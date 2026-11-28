@@ -29,8 +29,8 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | C183 | Flaky e2e: `code-machine-parity.spec.ts:668` (retry: rolling back to a prompt drops the turn after it) failed once on #402's full run (`toHaveCount`), passed on the rerun; the PR touched no server code | Open | Reproduce and fix at the cause (after release, per the flake rule) |
 | C184 | Desktop: "Back to chat" from the Pystino console (it opens in the main view; #397's Home was in the panel), macOS header as title bar (C177), tab close ×, window-close "Object has been destroyed" crash (not reproduced on Linux; guards follow the macOS trace) | Done (v0.67.5, #403) | Owner to check on the Mac |
 | C185 | Image ships the Mistral Vibe lock and GALOPIN_VERSION (the Dockerfile's galopin stage had drifted from build-dist.sh: `--engine vibe` 404'd on every Docker deployment); spec pins the two together | Done (v0.67.5) | — |
-| C186 | The model knows the page open in the desktop app's panel (title + address without query/fragment, token-like path segments redacted, only while the panel is open: owner's choice); the browse task starts in that tab | In review (#404, v0.67.6) | — |
-| C187 | Desktop: a stopped browse task frees the browser at once (the app's 30 s taskActive gate) | In review (#405, folded into v0.67.6) | — |
+| C186 | The model knows the page open in the desktop app's panel (title + address without query/fragment, token-like path segments redacted, only while the panel is open: owner's choice); the browse task starts in that tab | Done (v0.67.6, #404) | — |
+| C187 | Desktop: a stopped browse task frees the browser at once (the app's 30 s taskActive gate) | Done (v0.67.6, via #404) | — |
 | C150 [#270](https://github.com/paoloviviani/Cerea/issues/270) | Clone a Git repository when creating a new workspace | Open, no code on main | Schedule |
 
 ## 1. Owner decisions and ideas
