@@ -35,6 +35,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | C189 | Desktop on macOS: closing the window leaves the app running; Dock reopens; bridge starts once | Done (v0.67.8, #407) | Owner to check on the Mac |
 | C190 | Agents: ACP engine ids with @ and / (Mistral Vibe `acp:@mistralai/mistral-vibe`) reach the models/modes routes, exact match against the device's backends; the composer shows why a model list failed | Done (v0.67.8) | — |
 | C191 | Session create (`v1/agents`) forwards any `provider` string to the machine: check it against the device's registered backends like the models/modes routes | Open | Small |
+| C192 | Flaky Go test `TestEnsureProxyStartsAndStopsThenReuses` (agent/launch_cmd_test.go:190): picked a port another process held on the CI runner ("port 33329 is in use"); passed on the same commit in the full run. Fix at the cause: let the OS pick (listen on :0) or retry on EADDRINUSE in the test | Open | Fix after v0.67.8 |
 | C150 [#270](https://github.com/paoloviviani/Cerea/issues/270) | Clone a Git repository when creating a new workspace | Open, no code on main | Schedule |
 
 ## 1. Owner decisions and ideas
