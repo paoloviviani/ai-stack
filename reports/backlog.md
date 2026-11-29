@@ -36,6 +36,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | C190 | Agents: ACP engine ids with @ and / (Mistral Vibe `acp:@mistralai/mistral-vibe`) reach the models/modes routes, exact match against the device's backends; the composer shows why a model list failed | Done (v0.67.8) | — |
 | C191 | Session create (`v1/agents`) forwards any `provider` string to the machine: check it against the device's registered backends like the models/modes routes | Open | Small |
 | C192 | Flaky Go test `TestEnsureProxyStartsAndStopsThenReuses` (agent/launch_cmd_test.go:190): picked a port another process held on the CI runner ("port 33329 is in use"); passed on the same commit in the full run. Fix at the cause: let the OS pick (listen on :0) or retry on EADDRINUSE in the test | Open | Fix after v0.67.8 |
+| C193 | Desktop app is the only desktop runtime: tray/menu-bar icon on every platform (Linux only with a StatusNotifier host; otherwise close quits), close never quits with a tray, no background galopin service (one-time Remove/Keep dialog), start at login into the icon at pairing, other-galopin warning with a checked "Stop it", Cerea connector app retired (one-time removal dialog on Macs) | Done (v0.67.9, #413) | Owner to check on the Mac |
 | C150 [#270](https://github.com/paoloviviani/Cerea/issues/270) | Clone a Git repository when creating a new workspace | Open, no code on main | Schedule |
 
 ## 1. Owner decisions and ideas
