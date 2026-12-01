@@ -105,6 +105,46 @@ verified is marked as such in the ADR that depends on it.
 | [0093](0093-env-authoritative-single-idp-and-local-accounts.md) | One IdP, set only in `.env` and re-seeded into the gateway on every start (the previous row is disabled, never deleted); provider CRUD and its UI are removed. External IdPs need an env admin rule (`OIDC_ADMIN_EMAIL`, or `OIDC_ADMIN_CLAIM` with its value) or the gateway refuses to start. The gateway user id is the person, and the chat keys on it. Link-by-email is an env switch, off by default and never onto an admin; admins merge users in the console. Bundled Authelia accounts are managed from the Users page, with groups only in the console. Also: `./configure --break-glass`, last-admin guards, no bootstrap re-arm, an append-only `identity_events` table. Supersedes parts of 0051, 0056 and 0088 |
 | [0094](0094-apache-2.0-for-all-repositories.md) | Pystino, cerea-deploy and ai-stack move to Apache-2.0 (owner's decision, sole copyright holder); `LICENCE` becomes `LICENSE`. Supersedes 0001 decision 1; the dependency policy stands. |
 
+## Since 0095 (Cerea and galopin era)
+
+| # | Decision |
+|---|---|
+| [0095](0095-join-modes-pre-registration-group-mapping.md) | Join modes, pre-registration for any issuer, and one group-mapping surface |
+| [0096](0096-chat-only-people-capabilities.md) | Chat-only people: per-capability group flags |
+| [0097](0097-galopin-answers-permission-requests.md) | Galopin answers permission requests and writes no rules |
+| [0098](0098-group-quota-per-member.md) | Per-member group quota rules |
+| [0099](0099-delegates-report-back.md) | Delegates: spawned sessions report back |
+| [0100](0100-decision-models.md) | Decision models through the gateway |
+| [0101](0101-model-aliases.md) | Model aliases: the first step towards routing |
+| [0102](0102-local-mcp-connectors.md) | Local MCP connectors through galopin |
+| [0103](0103-document-service.md) | Office documents as typed tools on a server-side document service |
+| [0104](0104-connector-enablement-and-on-demand-tools.md) | Connector enablement in one place, tools loaded on demand |
+| [0105](0105-machine-permission-asks.md) | Machine permission asks: a skip flag and a review-model auto mode |
+| [0106](0106-chat-drives-agent-sessions.md) | The chat drives coding-agent sessions; a project has a per-user agent profile |
+| [0107](0107-permission-classes-and-auto.md) | Permission classes on the machine, who answers in Cerea, and Auto with a decision-model reviewer |
+| [0108](0108-engine-independent-agent-features.md) | Engine-independent coding-agent features in galopin and Cerea |
+| [0109](0109-one-person-one-selector.md) | One person, one selector — no machine limits; auto-approval per user |
+| [0110](0110-goose-supported-engine.md) | Goose as an officially supported engine (opt-in, beside opencode) |
+| [0111](0111-slides-artifact.md) | Slides artifact (reveal.js in the preview sandbox) |
+| [0112](0112-redaction-visibility.md) | Redaction visibility for users (own rules, a log without values, a per-response summary) |
+| [0113](0113-privacy-pipeline.md) | Privacy routing in Pystino (per-request rules by kind, detector profiles, no state between requests) |
+| [0114](0114-privacy-rules-model-v2.md) | Privacy rules model v2 (two kinds, rules "When policies + conditions -> mode", claim order) |
+| [0115](0115-server-sandboxes.md) | Server-side sandboxes: one sandbox manager, two workload classes (code execution and hosted machines) |
+| [0116](0116-browser-use.md) | Browser use: a `browse` tool backed by a sub-agent, a wrapped browser runtime, and approvals by action class |
+| [0117](0117-desktop-app.md) | Cerea desktop app: Electron, with the connector built in and a first-class browser |
+| [0118](0118-project-context-for-agents.md) | Project context for coding agents: a linked workspace, a project file, read-only tools and a two-way handover |
+| [0119](0119-oversize-message-chunking.md) | Large content reaches the model as a file it reads with code |
+| [0120](0120-public-artifact-links.md) | Share links for artifacts |
+| [0121](0121-relayed-coordination.md) | Relayed coordination across the owner's computers |
+| [0122](0122-desktop-direct-browser.md) | The chat in the desktop app drives its own embedded browser directly, with no galopin |
+| [0123](0123-allow-is-allow.md) | Allow is allow: the secrets boundary moves to egress |
+| [0124](0124-desktop-only-runtime.md) | The desktop app is the only desktop runtime |
+| [0125](0125-gateway-model-identity.md) | Gateway model identity is one predicate, and the proxy's provider decides it |
+| [0126](0126-upload-chunk-content-type.md) | The /api content-type gate accepts octet-stream on the upload-chunk route only |
+| [0127](0127-browser-upload-from-conversation.md) | The browsing agent may put a conversation's file into a web page, one approval per file |
+| [0128](0128-handback-readopts-owned-tabs.md) | An explicit hand-back gives the task back the tabs it owned, without a new approval |
+| [0132](0132-mcp-apps.md) | MCP Apps, interactive tool UIs from connectors |
+
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
 assistant-ui; Next.js 16 + AI SDK superseded by 0041; the PWA). They are
