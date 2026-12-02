@@ -143,6 +143,9 @@ verified is marked as such in the ADR that depends on it.
 | [0126](0126-upload-chunk-content-type.md) | The /api content-type gate accepts octet-stream on the upload-chunk route only |
 | [0127](0127-browser-upload-from-conversation.md) | The browsing agent may put a conversation's file into a web page, one approval per file |
 | [0128](0128-handback-readopts-owned-tabs.md) | An explicit hand-back gives the task back the tabs it owned, without a new approval |
+| [0129](0129-agent-session-cleanup.md) | An agent cleans up the sessions it started |
+| [0130](0130-cloud-environments.md) | Cloud environments: hosted galopins in gVisor behind an egress allow-list (class P of 0115) |
+| [0131](0131-browser-asks-only-for-effects.md) | The browsing agent asks only for real effects |
 | [0132](0132-mcp-apps.md) | MCP Apps, interactive tool UIs from connectors |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
