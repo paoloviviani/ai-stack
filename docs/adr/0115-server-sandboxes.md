@@ -1,6 +1,7 @@
 # ADR 0115: Server-side sandboxes: one sandbox manager, two workload classes (code execution and hosted machines)
 
 - Status: accepted 2026-11-12. Step 1 (manager, socket proxy) and step 2 (class E, `execute_code` on the server) shipped in Cerea v0.52.1 (#225, #231), off by default. Class P (hosted machines) is C116; packages C117; shared budget C118; follow-ups C119.
+- Amended by ADR 0134 (2026-12-02, v0.69.2): the two classes are enabled independently and may run in one manager instance or on separate hosts; "one manager" holds as a component.
 - Backlog: C72 (Cerea #184, "Sandbox ADR for coding agents"). This ADR covers it and also covers the server backend for `execute_code`.
 - Related: the execution-engine direction (Pyodide in the browser, with self-healing), ADR 0097/0099 (Plan · Ask · Allow and delegate report-back), ADR 0110 (goose engine), and the privacy-withheld files of Cerea #193.
 

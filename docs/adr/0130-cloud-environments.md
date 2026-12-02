@@ -1,6 +1,6 @@
 # ADR 0130: cloud environments, class P of ADR 0115: hosted galopins (several per user), in gVisor, behind an egress allow-list
 
-- Status: **accepted** (2026-12-02; shipped in Cerea v0.69.1, v0.69.0 tagged but never published; moved from Cerea `docs/dev` at the owner's direction). Deployment topology and independent enablement amended by ADR 0134 (draft in Cerea `docs/dev`, PR #447). Owner decision of 2026-12-01: build it on our own sandbox
+- Status: **accepted** (2026-12-02; shipped in Cerea v0.69.1, v0.69.0 tagged but never published; moved from Cerea `docs/dev` at the owner's direction). Deployment topology and independent enablement amended by ADR 0134 (shipped in v0.69.2). Owner decision of 2026-12-01: build it on our own sandbox
   model (containers, gVisor and the manager), replacing "OpenShell evaluation first" in the amendment of
   ADR 0115 and in backlog C116. This amends ADR 0115 for class P only. Phase 1 (this change): the backend
   and a server API. Phase 2 (this change, stacked on it): several environments per user (3 by default, the
