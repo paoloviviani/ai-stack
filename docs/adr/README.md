@@ -147,6 +147,7 @@ verified is marked as such in the ADR that depends on it.
 | [0130](0130-cloud-environments.md) | Cloud environments: hosted galopins in gVisor behind an egress allow-list (class P of 0115) |
 | [0131](0131-browser-asks-only-for-effects.md) | The browsing agent asks only for real effects |
 | [0132](0132-mcp-apps.md) | MCP Apps, interactive tool UIs from connectors |
+| [0133](0133-browser-file-transfer-chunks.md) | Browser files cross the link in chunks; the limit is an operator setting (amends 0127) |
 | [0134](0134-cloud-environments-topology.md) | Cloud environments are enabled independently of code execution and can run on their own host (amends 0115, 0130) |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`

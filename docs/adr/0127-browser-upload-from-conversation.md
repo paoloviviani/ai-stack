@@ -1,6 +1,7 @@
 # ADR 0127: the browsing agent may put a conversation's file into a web page, one approval per file
 
 - Status: **accepted** (2026-12-01; shipped in Cerea v0.68.0; moved from Cerea `docs/dev` at the owner's direction). Extends ADR 0116 (browser use): a new action in the browser runtime contract, and a new door in the desktop app's bridge. Changes a security boundary (files leaving the conversation for a website) and the wire contract.
+- Amended by ADR 0133 (2026-12-03, v0.70.0): files cross the link in chunks and the limit is `CHAT_BROWSER_MAX_FILE_MB` (100 MB by default); documents and recordings stay under the 30 MB attachment limit. The size, request-cap and "about 2.7 MB" statements below describe the first version.
 
 ## Context
 

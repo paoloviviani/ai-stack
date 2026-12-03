@@ -1,6 +1,6 @@
 # ADR 0116: Browser use: a `browse` tool backed by a sub-agent, a wrapped browser runtime, and approvals by action class
 
-- Status: accepted 2026-11-12. The owner gave the go; building started 2026-11-12 at 14:00 CET. Shipped in Cerea v0.51.0 (off by default); approval rule of section 4 changed by ADR 0131; desktop path by ADR 0122.
+- Status: accepted 2026-11-12. The owner gave the go; building started 2026-11-12 at 14:00 CET. Shipped in Cerea v0.51.0 (off by default); approval rule of section 4 changed by ADR 0131; desktop path by ADR 0122; how a download reaches the conversation (section 5) amended by ADR 0133.
 - Builds on ADR 0115 (server sandboxes: the later hosted mode), ADR 0097/0099 (Plan · Ask · Allow; delegate and report-back), Cerea #193 (privacy-withheld files).
 - Runtime engine decided 2026-11-12 by the evaluation (§7): **Playwright's AI snapshot core, wrapped in our own runtime**.
 
