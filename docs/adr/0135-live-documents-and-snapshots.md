@@ -1,6 +1,7 @@
-# ADR 0135: live documents and snapshots, the assistant as a co-editor (amends ADR 0103)
+# ADR 0135: live documents and snapshots, turn-based editing with the assistant (amends ADR 0103)
 
-- Status: **proposed** (2026-12-07). Owner direction of 2026-12-07: "for documents where we support user editing,
+- Status: **proposed** (2026-12-07); **§2 replaced by turn-based editing** (owner, 2026-12-07 evening, see the
+  last section). Owner direction of 2026-12-07: "for documents where we support user editing,
   versions should be really snapshots, while the document being actively worked on is still the same"; "in general
   keep at most one version per turn for the assistant"; co-editing means **the user and the assistant** in the same
   document, with the assistant's edits as tracked changes marked as its own.
@@ -103,3 +104,25 @@ with the co-editor is a *live* backend (reads and edits go into the open session
 eigenpal's free edition on small deployments) would be a *non-live* backend that only produces user saves into the
 working copy and snapshots. With no editor configured, the tools behave exactly as before (the stored-file engine).
 
+
+## Amendment: turn-based editing, no live co-editor (owner, 2026-12-07 evening)
+
+Owner: "Drop the live edit, keep the turn based." The live co-editor was built as draft PRs (Cerea #516 participant
+service, #520 live tools, part of #522) and works, but costs too much for what it adds: a 3.7 GB image and ~0.6 GB per
+open document, a headless browser per session, a ~0.8 s keystroke drop in the user's editor on the assistant's first
+change, an editor crash on the assistant's track-changes switch, and tracked live replacements that sometimes landed
+twice (about 6 in 40 real runs, cause unknown). §2 is replaced by:
+
+- **The user and the assistant take turns on a file.** When the assistant first reads or writes a file that is open in
+  an editor during a turn, the editor saves the user's text into the working copy and switches to reading, with a short
+  note that the assistant is working on the file. Locking from the first read (not only the write) keeps the assistant
+  from editing stale text; a turn that does not touch the file locks nothing.
+- The assistant edits the working copy with our own engine (ADR 0103 §5): direct edits by default, tracked changes
+  credited to "Cerea assistant" only when the user asks (C261).
+- **When the turn ends** (finished, failed or stopped) the lock is released and the editor reopens on the result.
+  Versions follow §1 and §3 unchanged: "Before the assistant's changes" before the turn's first write, one snapshot per
+  turn.
+- The model-facing tools keep one schema; there is no live backend. Every editor (Euro-Office, a future client-only
+  editor, none) uses the same path, so the lock is the only editor-specific part.
+- The co-editor drafts stay closed for reference; live co-editing can be reconsidered if Euro-Office gains a server-side
+  editing API or the costs above change.
