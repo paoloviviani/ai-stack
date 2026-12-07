@@ -124,5 +124,6 @@ twice (about 6 in 40 real runs, cause unknown). §2 is replaced by:
   turn.
 - The model-facing tools keep one schema; there is no live backend. Every editor (Euro-Office, a future client-only
   editor, none) uses the same path, so the lock is the only editor-specific part.
-- The co-editor drafts stay closed for reference; live co-editing can be reconsidered if Euro-Office gains a server-side
-  editing API or the costs above change.
+- Live co-editing is **parked for good for Euro-Office** (owner: "keep the code around in case it's needed, but I would
+  park the feature for good, at least for euro office"). The branches (`feat/live-coeditor`, `feat/live-tools`,
+  `feat/live-ux`, `spike/coeditor`) are kept; the PRs stay closed.
