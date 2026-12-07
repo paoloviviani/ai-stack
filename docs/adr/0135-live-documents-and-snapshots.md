@@ -86,3 +86,12 @@ Cerea wiring (the document tools routing to the live session, one snapshot per t
    before a restore). The working copy is kept by force-saves, so a long session that never closes loses no work; it
    only has no intermediate history points.
 3. **At most one version per assistant turn applies to every file and artifact**, edited by users or not.
+
+## Clarification (2026-12-07, Opus, within the owner's decisions)
+
+The "once per assistant turn" event has two halves: just **before** the assistant's first write of a turn, if the
+working copy holds user changes not yet in a snapshot, they are snapshotted ("Before the assistant's changes"); the
+turn's own snapshot is taken when the turn ends. So undoing the assistant's turn is restoring the snapshot before it,
+and the user's edits are never merged into the assistant's snapshot. Working copies live in their own collection
+(`liveDocuments`), not as numbered versions; existing versions are the snapshots, nothing is migrated.
+
