@@ -222,3 +222,9 @@ desktop, the mobile editor on phones). Shipped in Cerea #505. The assistant's ed
 before the assistant reads a file the user has open, the editor is asked to save (force-save), which stands in for
 co-editing. One version per editing session. Live co-editing by the assistant inside the open editor, and the
 live-document/snapshot version model, are ADR 0135 (proposed).
+
+Gotenberg stays next to Euro-Office (owner, 2026-12-07): previews, `convert_document` and `look_doc` keep using
+Gotenberg even where the Office editor is configured. Its HTML/Markdown conversions have no Euro-Office equivalent,
+and routing conversions to an organisation's own, external Euro-Office would add load and reachability concerns.
+This supersedes §4's "a deployment runs one or the other, never both".
+
