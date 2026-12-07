@@ -212,3 +212,13 @@ A chart image made in the sandbox can be handed to `doc_create`/`doc_edit` as an
   - step 1: slide backgrounds (colour, gradient, cover image) and positioned shapes, validated in bounds;
   - later: designed layouts (big number, timeline, comparison, full picture).
   - Each addition narrows the exception.
+
+## Amendment (2026-12-07, owner): Euro-Office connected directly
+
+§4 "Euro-Office as an editing engine" is realised as the **human-editing surface**, without Nextcloud: Cerea connects
+directly to any Euro-Office Document Server with its URL and a shared JWT secret (or runs the kit's bundled
+`euro-office` profile), and Office files open in its editor in the side pane (reading first, compact or full editor on
+desktop, the mobile editor on phones). Shipped in Cerea #505. The assistant's edits stay on the typed document tools;
+before the assistant reads a file the user has open, the editor is asked to save (force-save), which stands in for
+co-editing. One version per editing session. Live co-editing by the assistant inside the open editor, and the
+live-document/snapshot version model, are ADR 0135 (proposed).
