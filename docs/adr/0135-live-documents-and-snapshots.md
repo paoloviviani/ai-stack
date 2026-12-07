@@ -31,7 +31,6 @@ assistant with its own name needs its own editor session.
   - when the user asks for one ("Save a version", with an optional name);
   - when the last editor session closes with changes;
   - **once per assistant turn** that changed the document (§3);
-  - automatically after a period of editing (default: at most one per 30 minutes of activity);
   - before a restore. Restoring a snapshot makes the live document equal to it; nothing is deleted.
 - Snapshots are immutable and are what share links, downloads of "a version" and the history pane show. The chat's
   file card points at the live document, with the history behind it.
@@ -42,9 +41,9 @@ assistant with its own name needs its own editor session.
 - When a document is open in an editor, the assistant's document tools act on the **live session**, not on the file:
   Cerea joins the same document key as a second participant named "Cerea assistant" (its own avatar/colour) and
   applies the edits there, so the user sees them appear and keeps typing.
-- **Suggestions:** when the user asks for suggestions (or a deployment/user default says so), the assistant's edits
-  are **tracked changes authored by "Cerea assistant"**; the user accepts or rejects them in the editor's Review
-  mode. Otherwise edits are applied directly, still attributed to the assistant in the document history.
+- **Direct edits by default.** The assistant edits the document directly. Only when the user explicitly asks for
+  suggestions/tracked changes does it make **tracked changes authored by "Cerea assistant"**, which the user accepts or
+  rejects in the editor's Review mode (owner decision 2026-12-07).
 - When no editor is open, the assistant edits the working copy with our own engine (ADR 0103 §5, precise edits),
   and C261 writes tracked changes with the same author name, so the result looks the same when the user opens it.
 - The assistant reads the live document (force-save, or reading through its own session), so it always sees the
@@ -78,8 +77,12 @@ latency, memory per participant, and that the session's save carries both. Also 
 user's own editor can set the author of a tracked change (which would avoid the participant), and the minimal
 Cerea wiring (the document tools routing to the live session, one snapshot per turn).
 
-## Open questions
+## Owner decisions (2026-12-07)
 
-1. Default for assistant edits in an open document: tracked changes (suggestions) or direct edits?
-2. Periodic snapshot interval (proposed 30 minutes of activity) and whether users can turn it off.
-3. Should "one version per assistant turn" also apply to files the user never edits (all artifacts)? Proposed: yes.
+1. Assistant edits in an open document are **direct edits** unless the user explicitly asks for tracked changes; then
+   the assistant uses tracked changes credited to "Cerea assistant".
+2. **No periodic snapshots.** Snapshots are taken on events only (user request, last editor session closing with
+   changes — which Euro-Office also reports when every participant has left or timed out —, once per assistant turn,
+   before a restore). The working copy is kept by force-saves, so a long session that never closes loses no work; it
+   only has no intermediate history points.
+3. **At most one version per assistant turn applies to every file and artifact**, edited by users or not.
