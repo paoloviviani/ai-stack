@@ -149,6 +149,7 @@ verified is marked as such in the ADR that depends on it.
 | [0132](0132-mcp-apps.md) | MCP Apps, interactive tool UIs from connectors |
 | [0133](0133-browser-file-transfer-chunks.md) | Browser files cross the link in chunks; the limit is an operator setting (amends 0127) |
 | [0134](0134-cloud-environments-topology.md) | Cloud environments are enabled independently of code execution and can run on their own host (amends 0115, 0130) |
+| [0135](0135-live-documents-and-snapshots.md) | Live documents and snapshots, the assistant as a co-editor; at most one version per assistant turn (amends 0103) — proposed |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
