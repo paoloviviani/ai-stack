@@ -95,3 +95,11 @@ turn's own snapshot is taken when the turn ends. So undoing the assistant's turn
 and the user's edits are never merged into the assistant's snapshot. Working copies live in their own collection
 (`liveDocuments`), not as numbered versions; existing versions are the snapshots, nothing is migrated.
 
+## Backend-agnostic tools (owner, 2026-12-07)
+
+The model-facing document tools (`doc_outline`, `doc_read`, `doc_edit`, `doc_create`…) keep one schema whatever editor
+is deployed. Live documents and snapshots are backend-neutral; editors plug in behind a small interface: Euro-Office
+with the co-editor is a *live* backend (reads and edits go into the open session), a client-only browser editor (e.g.
+eigenpal's free edition on small deployments) would be a *non-live* backend that only produces user saves into the
+working copy and snapshots. With no editor configured, the tools behave exactly as before (the stored-file engine).
+
