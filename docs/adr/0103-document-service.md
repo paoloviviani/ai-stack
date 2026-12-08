@@ -2,6 +2,7 @@
 
 - Date: 2026-10-26
 - Status: **Accepted** 2026-10-26 by the owner, with the recommended answers to the open questions (below).
+- Shipped: the Euro-Office editor amendment (connected directly, 2026-12-07) is released in Cerea 0.78.0 (2026-12-08).
 - Related:
   - 0055: `/v1/ocr`, the local extractor. Reading stays there.
   - The Office-preview work (backlog C10: Gotenberg, pptx-glimpse, `convert_document`).
