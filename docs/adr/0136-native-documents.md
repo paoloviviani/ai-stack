@@ -1,7 +1,7 @@
 # ADR 0136: native documents, and the model picks the body (amends ADR 0103 and ADR 0111)
 
 - Status: **accepted** by the owner 2026-12-07/08 (decisions below); built in Cerea `main` for the release after 0.78.0
-  (exports #536, routing #537, editor in progress; issues #532, #534, #535, #538). Backlog C273.
+  (exports #536, routing #537, editor #539, all merged; issues #532, #534, #535, #538). Backlog C273.
 - Amends: ADR 0103 (document service: what the model makes by default; PDF engine), ADR 0111 (slides: which deck is the
   default). Builds on ADR 0135 (turn-based editing with the assistant).
 - Sources: `reports/2026-12-07-document-strategy-review.md` (advisor review), `reports/2026-12-08-native-docs-spike.md`
