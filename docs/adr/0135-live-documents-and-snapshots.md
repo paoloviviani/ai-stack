@@ -1,6 +1,6 @@
 # ADR 0135: live documents and snapshots, turn-based editing with the assistant (amends ADR 0103)
 
-- Status: **proposed** (2026-12-07); **§2 replaced by turn-based editing** (owner, 2026-12-07 evening, see the
+- Status: **accepted** — one version per turn released in 0.78.0, turn-based editing released in 0.79.0 (2026-12-08); proposed 2026-12-07; **§2 replaced by turn-based editing** (owner, 2026-12-07 evening, see the
   last section). Owner direction of 2026-12-07: "for documents where we support user editing,
   versions should be really snapshots, while the document being actively worked on is still the same"; "in general
   keep at most one version per turn for the assistant"; co-editing means **the user and the assistant** in the same
