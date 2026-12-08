@@ -149,7 +149,8 @@ verified is marked as such in the ADR that depends on it.
 | [0132](0132-mcp-apps.md) | MCP Apps, interactive tool UIs from connectors |
 | [0133](0133-browser-file-transfer-chunks.md) | Browser files cross the link in chunks; the limit is an operator setting (amends 0127) |
 | [0134](0134-cloud-environments-topology.md) | Cloud environments are enabled independently of code execution and can run on their own host (amends 0115, 0130) |
-| [0135](0135-live-documents-and-snapshots.md) | Live documents and snapshots, the assistant as a co-editor; at most one version per assistant turn (amends 0103) — proposed |
+| [0135](0135-live-documents-and-snapshots.md) | Live documents and snapshots; turn-based editing with the assistant (live co-editor parked); at most one version per assistant turn (amends 0103) — proposed; one version per turn released 0.78.0, turn lock merged |
+| [0136](0136-native-documents.md) | Native documents (Markdown artifact edited with Milkdown Crepe, exports for every feature), the model picks the body, Gotenberg as PDF engine (amends 0103, 0111) — accepted |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
