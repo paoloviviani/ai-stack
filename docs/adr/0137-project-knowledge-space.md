@@ -14,8 +14,8 @@ A project gave its chats five kinds of context with different owners and rules: 
 3. **Past chats move into the same space** (transcripts as their own document kind, with the existing on/off switch), in the same work.
 4. **Permissions:** everyone who can see the project adds files and notes; the uploader (or the member whose chat the assistant wrote it in) and the owner remove them. Only the owner changes how the project answers: instructions, defaults, **linked knowledge bases**, sharing.
 5. **User-owned knowledge bases stay unchanged** and are shown in a project as **Linked knowledge bases** (owned elsewhere; linking shares nothing; retrieval runs as the reader). Only a base's owner adds to it. The unfinished "editor" share role on bases is **removed**. Linking a base to a project **checks the owner can read it**.
-6. **Assistant tools** in project chats: add, replace and list project files (the assistant never pins), and a **grep-like search tool** over the text of project files (and linked bases the reader can read): pattern search with context lines and a read-by-range companion.
-7. **Search mode per project (beta):** a project setting chooses how project knowledge reaches the model — **embedded index** (default: passages retrieved automatically on every turn) or **agentic (beta)**: no automatic retrieval; the model searches with the grep-like tools as it needs. A deliberate exception to "fewer knobs", for evaluation; revisit after use.
+6. **Assistant tools** in project chats: add, replace and list project files (the assistant never pins).
+7. **Agentic / iterative search: deferred** (owner, 2026-12-08). The grep-like tool and the per-project "search mode (beta)" first proposed here are withdrawn pending refinement; see the amendment below.
 8. **Naming:** the UI's words everywhere — "Project files", "Project notes", "Linked knowledge bases".
 9. **Quota:** fixed, shown on the page, no setting: 200 files per project space, 20 MB each.
 
@@ -23,4 +23,7 @@ A project gave its chats five kinds of context with different owners and rules: 
 
 - One place for "what this project knows"; pins replace a second files list; the assistant can add searchable material.
 - Migration of context documents and the past-chats base; embeddings billed to the project owner, as for past chats today.
-- The agentic mode needs extracted text for every searchable file (already stored per document) and tools that scale to the quota.
+
+## Amendment: search is deferred and reframed (owner, 2026-12-08)
+
+The owner stopped the agentic search work for refinement after an advisor note: the real split is single-shot vs iterative retrieval, not embeddings vs grep. For prose, gains come mostly from the model iterating (reformulating, reading whole documents), less from the search backend; lexical search misses paraphrase and cross-lingual queries that embeddings catch; chunking hurts long documents most; exhaustive "every document mentioning X" questions need per-document processing. Direction for the later stage, to be evaluated before building: keep automatic single-shot retrieval as the default, and give the model iterative tools over the same index (a hybrid keyword + dense `search`, a document outline, and full-document reading), rather than a mode switch. Every searchable file keeps its extracted text and a stable id so these tools can be added without migration.

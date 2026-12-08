@@ -151,7 +151,7 @@ verified is marked as such in the ADR that depends on it.
 | [0134](0134-cloud-environments-topology.md) | Cloud environments are enabled independently of code execution and can run on their own host (amends 0115, 0130) |
 | [0135](0135-live-documents-and-snapshots.md) | Live documents and snapshots; turn-based editing with the assistant (live co-editor parked); at most one version per assistant turn (amends 0103) — accepted; one version per turn released 0.78.0, turn-based editing released 0.79.0 |
 | [0136](0136-native-documents.md) | Native documents (Markdown artifact edited with Milkdown Crepe, exports for every feature), the model picks the body, Gotenberg as PDF engine (amends 0103, 0111) — accepted, released 0.79.0 |
-| [0137](0137-project-knowledge-space.md) | One searchable space per project (project files with pins, past chats), linked knowledge bases, assistant file tools and grep-like search, agentic search mode (beta) — accepted |
+| [0137](0137-project-knowledge-space.md) | One searchable space per project (project files with pins, past chats), linked knowledge bases, assistant file tools; iterative search deferred — accepted |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
