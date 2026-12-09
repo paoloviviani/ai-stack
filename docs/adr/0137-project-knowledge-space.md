@@ -1,6 +1,6 @@
 # ADR 0137: one searchable space per project, and agentic search (beta)
 
-- Status: **accepted** by the owner 2026-12-08; project space merged in Cerea #562 (2026-12-09). Backlog C275. Source: `reports/2026-12-08-project-knowledge-model.md` (advisor review).
+- Status: **accepted** by the owner 2026-12-08; released in Cerea 0.80.0 (2026-12-09: project space #562, file tools #563). Backlog C275. Source: `reports/2026-12-08-project-knowledge-model.md` (advisor review).
 - Amends: the project model in Cerea `docs/knowledge.md` (context documents, project memory, attached knowledge bases, past chats).
 
 ## Context
