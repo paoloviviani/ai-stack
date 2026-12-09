@@ -1,6 +1,6 @@
 # ADR 0137: one searchable space per project, and agentic search (beta)
 
-- Status: **accepted** by the owner 2026-12-08. Backlog C275. Source: `reports/2026-12-08-project-knowledge-model.md` (advisor review).
+- Status: **accepted** by the owner 2026-12-08; project space merged in Cerea #562 (2026-12-09). Backlog C275. Source: `reports/2026-12-08-project-knowledge-model.md` (advisor review).
 - Amends: the project model in Cerea `docs/knowledge.md` (context documents, project memory, attached knowledge bases, past chats).
 
 ## Context
@@ -22,7 +22,7 @@ A project gave its chats five kinds of context with different owners and rules: 
 ## Consequences
 
 - One place for "what this project knows"; pins replace a second files list; the assistant can add searchable material.
-- Migration of context documents and the past-chats base; embeddings billed to the project owner, as for past chats today.
+- Migration of context documents into the project space (the past-chats base is reused as the space); reading and embeddings are billed to the member who adds a file, as past chats are. Notes follow the same removal rule as files (author and owner).
 
 ## Amendment: search is deferred and reframed (owner, 2026-12-08)
 
