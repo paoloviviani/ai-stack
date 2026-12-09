@@ -54,3 +54,11 @@ prose had none that a user could edit.
 - A wrong body costs one export click, not a conversation; the routing hit rate is checked locally with
   `scripts/routing-eval.ts`, never in CI.
 - Open: C269 (Gotenberg next to Euro-Office) stays parked.
+
+## Amendment: fancy decks as templates (owner, 2026-12-08; Cerea #557)
+
+- A "fancy" PowerPoint deck is made **template-first**: the sandbox makes only the template (the powerpoint skill's bundled `make_template.py`: theme colours and fonts, backgrounds, master motifs, real layouts), and the deck is built with `doc_create` from it (`theme.template`), so it stays an editable PowerPoint file whose new slides match. No question is asked.
+- Hand-drawn sandbox slides are the last resort, only for designs that cannot be a template, and the model **asks the user first** unless they asked for free-form.
+- A user's own deck is always the base (`theme.template` or `doc_edit` in place); decks containing charts are accepted as templates.
+- The engine takes the theme's colours for charts and tables, fits titles, and warns about untitled slides. Euro-Office built-in themes were evaluated and dropped (`reports/2026-12-08-eo-themes-spike.md`).
+- Loaded skills are replayed whole (up to 60,000 characters) and bundled skill files are never cut.
