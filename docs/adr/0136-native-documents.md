@@ -62,3 +62,7 @@ prose had none that a user could edit.
 - A user's own deck is always the base (`theme.template` or `doc_edit` in place); decks containing charts are accepted as templates.
 - The engine takes the theme's colours for charts and tables, fits titles, and warns about untitled slides. Euro-Office built-in themes were evaluated and dropped (`reports/2026-12-08-eo-themes-spike.md`).
 - Loaded skills are replayed whole (up to 60,000 characters) and bundled skill files are never cut.
+
+## Amendment: fancy decks in one call (owner, 2026-12-09; Cerea #574)
+
+Fancy decks are one `doc_create` call: `spec.theme.design` (mode, accents, fonts, background, motifs) makes the documents service build the template in memory (`cerea_documents/template_design.py`, formerly the skill's `make_template.py`) and the deck on it, so the sandbox is not used for decks except the ask-first hand-drawn fallback. The template is an intermediate product, saved only on request (`theme.save_template`, returned as `<deck>-template.pptx`). `design` and `template` are mutually exclusive. This supersedes the sandbox-template step of the previous amendment.
