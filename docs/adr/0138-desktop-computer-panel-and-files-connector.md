@@ -39,7 +39,7 @@ galopin offers a built-in local connector, **`cerea-files`**, beside `cerea-brow
   - **writing, only in folders that allow changes:** write, edit, create folder, move.
 
   There is **no delete**. A move never replaces an existing file.
-- **Documents.** `read document` returns a Word, PDF, Excel or PowerPoint file as the file itself (an embedded resource). Cerea converts it with the document service it already uses for uploads, and stores it as a file of the conversation, so the knowledge-base tools (ADR 0137) can add it to a knowledge base.
+- **Documents.** `read document` returns a Word, PDF, Excel or PowerPoint file as the file itself (an embedded resource). Cerea stores it as a conversation file and **does not convert it up front** (owner 2026-12-12: extraction is billed per page and many uses need no text). The model decides: `doc_read` for the text (kept beside the file once read), `look_doc` for the pages as images, or the file as is, for example `add_knowledge_file` (ADR 0137). The note that replaces the bytes names the file, its size and page count, and these next steps.
 - **Approvals.** Nothing asks beyond the chat's own "Asking before acting" policy, since there is no delete.
 - **In Cerea,** `cerea-files` is **on by default** under "Use in my chats". Choosing folders in the app is the only opt-in. With no folders, it offers nothing.
 - **It is served only while the profile is active** and the app (or `galopin run`) is running.
