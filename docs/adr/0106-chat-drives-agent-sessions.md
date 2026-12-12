@@ -104,3 +104,18 @@ plain offline line.
   section. No protocol change: galopin is untouched.
 - The executor's session-starting code is shared between scheduled runs and `agent_start`, so the
   two cannot drift.
+
+## Amendment 2026-12-12: the chat picks up when a session it started ends
+
+Owner decision, 2026-12-12. This is not in Cerea 0.84.0; it goes in the next batch.
+
+A session started from a chat with `agent_start`, or prompted with `agent_send`, wakes **that chat** when it **finishes or fails**. Cerea runs a chat turn with nobody typing. The turn reads the result with `agent_read` and carries on with the task.
+
+- **How the turn runs.** It is the same turn as a scheduled chat's (`schedules/chatScheduleExecutor.ts`): the conversation route's pipeline, a push notification and an unread mark. It runs on the user's background sign-in grant (`schedules/grants.ts`). When the user has no grant yet, the first `agent_start` from a chat asks for it once.
+- **Approvals.** The woken turn follows the chat's own setting, as any turn does. On manual approval, a tool that needs it is parked as a card, with a push notification, and resumes on the user's click. It is not refused.
+- **"Needs approval" does not wake the chat.** The session's card reaches the chat with a push notification, as now. Once the user answers, the session goes on and wakes the chat when it finishes.
+- **Which chat.** Only the chat that started or last prompted the session is woken.
+- **Several sessions ending together** wake it once.
+- **A turn already running** delays the wake until that turn ends.
+- **At most 5 automatic wakes per chat per hour.** Past that, the chat gets the card and a push notification, but no turn.
+- **What the woken turn's user message says.** It is a short header naming the session(s) and how each ended ("finished", "failed"), not the session's text. The session's output is untrusted (`untrusted.ts`) and is only read through `agent_read`.
