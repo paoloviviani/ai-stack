@@ -1,6 +1,6 @@
 # Backlog
 
-**State on 2026-12-10: Cerea 0.81.0 + Pystino 0.38.0 released (evidence `reports/2026-12-10-pystino-0.38.0-cerea-0.81.0-release-evidence.md`); live on Cerea 0.81.0 / Pystino 0.38.0 (upgraded 2026-12-10).** Cleaned and aligned with GitHub issues on 2026-11-19: every row checked against `origin/main`, release tags, PR and issue states. Closed rows and their PR or version are in `backlog-archive-2026-11-19.md`; older detail is in `backlog-archive-2026-11-06.md` and `backlog-notes-2026-11-06.md`. IDs are stable. Update this file, don't keep lists in chat. Rows marked "(verify)" were not conclusively checked.
+**State on 2026-12-10: Cerea 0.82.0 released and live (2026-12-12; Pystino 0.38.0 unchanged).** Cleaned and aligned with GitHub issues on 2026-11-19: every row checked against `origin/main`, release tags, PR and issue states. Closed rows and their PR or version are in `backlog-archive-2026-11-19.md`; older detail is in `backlog-archive-2026-11-06.md` and `backlog-notes-2026-11-06.md`. IDs are stable. Update this file, don't keep lists in chat. Rows marked "(verify)" were not conclusively checked.
 
 Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G = galopin. Every open issue in both repos has a row below.
 
