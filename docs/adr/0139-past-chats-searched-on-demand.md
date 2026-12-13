@@ -44,3 +44,12 @@ Memories cannot hold operational detail (commands, dates, outputs, what failed),
 - Turns without a reference to past work carry no transcript text: fewer tokens, less untrusted content, and no remarks about passages.
 - A small model may not call the tool when it should. The eval measures this. The description is the lever.
 - The project page and docs describe past chats as "searchable by the assistant when you refer to earlier work".
+
+## Amendment 2026-12-13: knowledge bases and project files
+
+Owner, the same day; in 0.86.0. Files and knowledge bases keep their automatic retrieval: the default stays single-shot, as decided for C277.
+
+- **No automatic search on turns that ask nothing.** A short acknowledgement or yes/no answer ("ok", "go ahead", "vai", "grazie") triggers no search. The rule is deterministic and conservative; when unsure, the chat searches.
+- **A `search_knowledge` tool**, the first piece of C277. It searches the same files and bases, with the same access rules, so the model can search again with other words or name a base. It shares its search helper with `search_past_chats`.
+- **Not done yet:** a relevance floor on passages. With hybrid (rank-fusion) scores, it needs checking before it is used.
+- **Still later in C277:** outline and full-document reading.
