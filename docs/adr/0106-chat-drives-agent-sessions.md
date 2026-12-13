@@ -118,4 +118,5 @@ A session started from a chat with `agent_start`, or prompted with `agent_send`,
 - **Several sessions ending together** wake it once.
 - **A turn already running** delays the wake until that turn ends.
 - **At most 5 automatic wakes per chat per hour.** Past that, the chat gets the card and a push notification, but no turn.
+  Raised to 20 per chat per hour, owner 2026-12-13.
 - **What the woken turn's user message says.** It is a short header naming the session(s) and how each ended ("finished", "failed"), not the session's text. The session's output is untrusted (`untrusted.ts`) and is only read through `agent_read`.
