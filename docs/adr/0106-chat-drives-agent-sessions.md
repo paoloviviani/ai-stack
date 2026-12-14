@@ -120,3 +120,15 @@ A session started from a chat with `agent_start`, or prompted with `agent_send`,
 - **At most 5 automatic wakes per chat per hour.** Past that, the chat gets the card and a push notification, but no turn.
   Raised to 20 per chat per hour, owner 2026-12-13.
 - **What the woken turn's user message says.** It is a short header naming the session(s) and how each ended ("finished", "failed"), not the session's text. The session's output is untrusted (`untrusted.ts`) and is only read through `agent_read`.
+
+## Amendment 2026-12-14: one set of defaults for every new session; no project agent profile
+
+Owner decision, 2026-12-14.
+
+- **Personal defaults** in Settings → Agents, under "New coding sessions":
+  - **Begin in:** Plan / Ask / Auto / Allow, default Ask.
+  - **Model:** a model from the user's catalogue, or "Computer's default" (the default).
+
+  They apply to every new session: one started from the Agents panel (the new-session dialog preselects them, and they can still be changed per session), one started from a chat, and one started by a woken chat turn. Schedules keep their own explicit step and model; the schedule editor starts from the defaults. If a computer does not offer the default model, the session uses the computer's default and the start card says so.
+- **The project agent profile is removed:** the per-project computer, workspace, mode, model and step, its settings UI, its API and the tool-preprompt line. The model chooses the computer and workspace from the conversation, using `agent_sessions`, and asks when it cannot tell. The model never chooses the step or overrides the model default.
+- This supersedes the per-project default step (docs/code-panel.md) and the 2026-12-13 setting "Sessions started from a chat begin in", which becomes "New coding sessions → Begin in", with the stored value kept.
