@@ -1,6 +1,6 @@
 # ADR 0142: An OS sandbox for agent commands on users' computers
 
-- **Status:** Proposed (2026-12-16). The owner asked for a decision stated plainly, even if it is "not in 1.0". The recommendation is below; the owner decides.
+- **Status:** Proposed (2026-12-16). The owner asked for a decision stated plainly, even if the decision is "not now". The recommendation is below; the owner decides.
 - **Completes:** ADR 0097, the three-layer plan of 2026-10-13. Layer 1 (containment) was left to the owner.
 - **Related:**
   - ADR 0097 Decision 8: the ceiling's honesty clause, "bash can do anything";
@@ -26,10 +26,10 @@ Other harnesses close this gap with the operating system's own sandbox:
 
 ## Options
 
-- **A. Not in 1.0.**
+- **A. Not now.**
   - Keep today's model, and state it plainly in the docs, the pairing screen and the "Add coding agents" card: agents on your computer run with your rights; for untrusted work, use a cloud environment.
   - No engineering cost. The gap stays.
-- **B. Opt-in sandbox per computer in 1.0, Linux and macOS.**
+- **B. Opt-in sandbox per computer, Linux and macOS.**
   - galopin starts each engine inside an OS sandbox when the computer's owner turns it on (`galopin policy set sandbox on`, a local login as for the ceiling).
   - Writes are allowed only to the session's workspace roots, the engine's own state directories and a temp directory.
   - Reads are denied on a fixed secret list, shared with the files connector's deny list: `~/.ssh`, cloud credential directories, browser profiles, galopin's own credentials, keychains.
@@ -41,7 +41,7 @@ Other harnesses close this gap with the operating system's own sandbox:
 
 ## Recommendation
 
-**B, opt-in, Linux and macOS, as a 1.0 item. Option A's plain statement ships now, whatever is decided.**
+**B, opt-in, Linux and macOS. Option A's plain statement ships now, whatever is decided.**
 
 - **Why not A alone:** an agent in Allow on a personal laptop is the main risk this product has, and the precedents show it is solvable with the OS's own tools.
 - **Why opt-in first:** engines differ in what they need (language servers, package managers, docker), and a sandbox that breaks a build trains users to turn it off. Opt-in lets us learn the allow-list per engine before considering C.
