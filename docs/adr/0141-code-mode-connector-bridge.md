@@ -1,0 +1,90 @@
+# ADR 0141: Code mode: code in the server sandbox can call the conversation's tools
+
+- **Status:** Proposed (owner, 2026-12-16: "write the ADR, but keep it there"; scope and option (b) decided by the owner). No implementation until the owner accepts it.
+- **Amends:** the 2026-12-12 chat-as-harness advisory (backlog C287). Code mode is separated from "shell in the chat", and the hand-off to a coding agent is not part of it.
+- **Related:**
+  - ADR 0115 (server sandboxes, class E `execute_code` pool, gVisor);
+  - ADR 0075 (tool-calling permission framework);
+  - ADR 0123 (Allow is Allow);
+  - ADR 0130 (cloud environments, egress allow-list);
+  - C133 (opencode Code Mode, held).
+
+## Context
+
+The chat calls one tool per model step and reads every result back into the context. Work that chains many calls, or filters a large result, costs a round trip per call and fills the context:
+- "for each of these 40 issues, fetch the assignee";
+- "find the five rows that matter in this 500-row export";
+- "compare two calendars".
+
+Coding harnesses solve this with **code mode**: the model writes a short program that calls the tools, loops, filters and combines, and only what the program prints comes back.
+
+Cerea already has the pieces:
+- `execute_code` runs Python in a per-conversation gVisor sandbox when the server backend is enabled (ADR 0115).
+- Every tool call goes through one invocation path (`textGeneration/mcp/toolInvocation.ts`), with the approval gate (ADR 0075), the tool blocker and the untrusted-data guard.
+- A paused code run already exists: a parked `execute_code` call extends its deadline while it waits (`codeExecution/deadlines.ts`, `extendCodeDeadlineForPause`).
+
+The advisory of 2026-12-12 mixed two questions. A shell in the chat on a laptop needs an OS sandbox, and that is where the hand-off to a coding agent came from. Code that calls tools is a different feature: it needs a sandbox that can reach the tools, and the server sandbox already is one.
+
+## Decision
+
+1. **Scope.**
+   - Code mode exists only where the deployment runs the server code sandbox. The browser's Pyodide worker never gets it.
+   - Nothing else changes:
+     - Connectors keep working as normal tool calls.
+     - `execute_code` without tool calls behaves exactly as today.
+     - Agent sessions and cloud environments are unaffected.
+2. **The bridge.**
+   - The sandbox gets one extra network route: to a Cerea bridge endpoint on the chat server, never to a connector directly.
+   - The bridge accepts `list` and `call(name, arguments)`. It runs each call through the same invocation path a model's own tool call takes, as the conversation's user:
+     - the same resolver;
+     - the same enabled-tool set for this conversation and turn;
+     - the same approval gate, blocker, audit, and transcript update (each call shows in the chat as a tool call nested under the code run);
+     - the same metering.
+   - No connector credential, OAuth token or gateway key ever enters the sandbox.
+3. **The credential.**
+   - Each code run gets a bridge token. It is bound to the conversation, the message and that run, and valid only while the run lives.
+   - It can call only the tools enabled for that turn, minus those excluded below. A token from one conversation is useless in another.
+4. **Inside the sandbox.**
+   - A small preinstalled Python module: `tools.list()`, `tools.call(name, **arguments)`, and an async variant.
+   - Results come back as the tool's structured content (JSON) or text, and errors as a Python exception carrying the tool's message.
+   - The model gets one instruction, shown only when code mode is available: what the module does, and when to prefer it (many calls, loops, filtering large results), or a plain tool call (one call, or one the user should watch).
+   - The model chooses.
+5. **Approvals: a tool set to "ask" pauses the run (option b).**
+   - A bridged call to a tool whose policy is manual opens the same approval card a direct call would, with the code run shown as the caller.
+   - The script blocks on that call. The run's clock stops while it waits, as a parked call's does today, with the same paused-wait limits.
+   - Approve: the call runs and the script continues. Deny: the script gets an exception saying the user declined, and can handle it or stop.
+   - An unanswered card past the paused-wait limit ends the run with a clear message.
+   - "Allow for this conversation" grants apply as they do to direct calls.
+   - Plan mode (or a turn in which a tool is not offered) refuses the call with an exception. It never opens a card for a tool the turn cannot use.
+6. **Limits.**
+   - **Per run:** a cap on bridged calls (proposed: 100) and on bytes returned to the sandbox. Hitting either is an exception, not a silent cut.
+   - **Per turn:** the existing tool-call budget counts bridged calls too, so a loop cannot multiply what a turn may do.
+7. **Untrusted data.**
+   - Bridged results are untrusted, as any connector result is. They reach the program's variables unguarded; that is the point of filtering.
+   - The guard applies where text re-enters the model: everything the run prints or returns is fenced as untrusted output, as `execute_code` output already is.
+   - The code itself is written by the model, so the usual rule holds: no new permission comes from content.
+8. **Excluded tools.** Not callable through the bridge in the first version:
+   - tools that start or drive agent sessions on the user's computers (`agent_start`, `agent_send`);
+   - the browsing sub-agent;
+   - `execute_code` itself (no recursion).
+
+   They stay available as normal tool calls.
+9. **No new setting.** Code mode is on wherever the server sandbox is on. An operator who wants it off disables the bridge route in the sandbox configuration. That is an operator switch, not a user setting.
+
+## Consequences
+
+- Chains and filters run in one model step: fewer round trips, a smaller context, and cheaper turns for small models that struggle with long tool sequences.
+- Security is the chat's own: the same policy, cards and audit per call, and the sandbox never holds a credential. The blast radius of an injected instruction is bounded by the per-run cap and by cards on every "ask" tool.
+- **Cost:**
+  - a bridge endpoint with run-scoped tokens;
+  - a sandbox network rule for one route;
+  - the Python module;
+  - nested tool-call display in the transcript;
+  - the pause path for a server run, which today pauses only in the browser backend.
+- **Not covered:** local connectors on a user's computer are reached as today, by the server through galopin. The bridge calls them the same way; no new path is opened to the computer.
+
+## Open questions for the owner
+
+1. **The per-run cap:** 100 bridged calls, or a different number?
+2. **Nested calls in the transcript:** shown under the code run, collapsed by default?
+3. **Eval before release:** cases where code mode should be chosen (loops, filtering) and where it should not (a single call), on Qwen4 and a frontier model, as for ADR 0139.
