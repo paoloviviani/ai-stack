@@ -57,7 +57,7 @@ The advisory of 2026-12-12 mixed two questions. A shell in the chat on a laptop 
    - "Allow for this conversation" grants apply as they do to direct calls.
    - Plan mode (or a turn in which a tool is not offered) refuses the call with an exception. It never opens a card for a tool the turn cannot use.
 6. **Limits.**
-   - **Per run:** a cap on bridged calls (proposed: 100) and on bytes returned to the sandbox. Hitting either is an exception, not a silent cut.
+   - **Per run:** a cap of 100 bridged calls (owner 2026-12-16) and on bytes returned to the sandbox. Hitting either is an exception, not a silent cut.
    - **Per turn:** the existing tool-call budget counts bridged calls too, so a loop cannot multiply what a turn may do.
 7. **Untrusted data.**
    - Bridged results are untrusted, as any connector result is. They reach the program's variables unguarded; that is the point of filtering.
@@ -85,6 +85,6 @@ The advisory of 2026-12-12 mixed two questions. A shell in the chat on a laptop 
 
 ## Open questions for the owner
 
-1. **The per-run cap:** 100 bridged calls, or a different number?
+1. ~~The per-run cap~~: 100 bridged calls per run (owner 2026-12-16).
 2. **Nested calls in the transcript:** shown under the code run, collapsed by default?
 3. **Eval before release:** cases where code mode should be chosen (loops, filtering) and where it should not (a single call), on Qwen4 and a frontier model, as for ADR 0139.
