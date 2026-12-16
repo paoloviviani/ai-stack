@@ -1,6 +1,6 @@
 # ADR 0142: An OS sandbox for agent commands on users' computers
 
-- **Status:** Proposed (2026-12-16). The owner asked for a decision stated plainly, even if the decision is "not now". The recommendation is below; the owner decides.
+- **Status:** Parked (owner 2026-12-16: not for discussion now). Written as a draft by mistake; kept for when the galopin sandbox comes up again. Nothing here is planned.
 - **Completes:** ADR 0097, the three-layer plan of 2026-10-13. Layer 1 (containment) was left to the owner.
 - **Related:**
   - ADR 0097 Decision 8: the ceiling's honesty clause, "bash can do anything";
