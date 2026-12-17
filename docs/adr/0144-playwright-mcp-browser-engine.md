@@ -1,6 +1,7 @@
 # ADR 0144: Playwright MCP as a browser engine, with Cerea's gate in front
 
 - **Status:** Accepted (owner, 2026-12-17: "Three A" on the advisory's decisions). It is being built; the release waits for it.
+- **Amended 2026-12-17 (owner):** Playwright replaces the `browse` loop outright in the same release. There is one engine; decisions 1, 2 and 8 below are superseded by the amendment at the end.
 - **Amends:** ADR 0116 (browser use). ADR 0131 (classification and approvals) carries over unchanged as the gate's rules.
 - **Related:** ADR 0143 (background tasks), ADR 0117 (the desktop app's CDP bridge), ADR 0102 (local MCP connectors).
 - **Evidence:**
@@ -54,3 +55,12 @@ Our `browse` sub-agent (its own loop over the `cerea-browser` runtime) is cheap 
 - **Approvals stay where they matter,** and Cerea is the only place that decides them. A compromised Playwright process is bounded by the galopin ceiling and the bridge policy, not by a second Cerea check on the machine.
 - **Token cost is higher than our loop's,** which the owner accepts. Trimming bounds the growth.
 - **No live view on phones,** same as today; every card carries a screenshot.
+
+## Amendment, 2026-12-17: one engine
+
+The owner decided not to ship two engines. Keeping our loop as the default bought nothing: one user, the bake-off favours Playwright (9/9 vs 6/9 on neutral apps), and two engines mean two code paths, a per-computer switch and double testing. Rollback is the previous release.
+
+- `galopin browser enable` sets up the managed `cerea-playwright` entry; there is no `--engine` switch, and an existing `cerea-browser` entry is replaced.
+- The `browse` sub-agent loop and the `cerea-browser` runtime are retired in the same release.
+- The release still waits for the owner's hands-on test on a desktop computer, as part of the release evidence.
+- Lost with the old loop: the 25-second hold while the user has taken over the browser, and its lower token cost.
