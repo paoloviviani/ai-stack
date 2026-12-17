@@ -1,6 +1,6 @@
 # ADR 0146: Streaming speech-to-text
 
-- **Status:** Proposed (2026-12-17). Phase A: this ADR and a throw-away spike (`spike/streaming-transcription` in Pystino, `scripts/spikes/streaming_transcription_bench.py`, not for merge). No production route exists yet.
+- **Status:** Accepted (owner, 2026-12-17), with the decisions below.
 - **Owner's words (2026-12-17):** streaming transcription is "a useful pystino feature in general"; "start already with streaming". The first client is Cerea's composer (a later Cerea change).
 - **Related:** ADR 0113/0114 (privacy pipelines and rules), ADR 0039 (redaction rules only), ADR 0008 amendment (self-hosted zero price), ADR 0145 (Pystino as an upstream), the batch route `POST /v1/audio/transcriptions` (`routers/transcription.py`, `gateway/audio.py`), quota P50 (a cost cap's headroom must hold the request's minimum).
 
@@ -144,3 +144,12 @@ The idle timeout, reservation slice and rate cap stay constants until a real dep
 6. After emulation, which native adapter first: OpenAI passthrough or Mistral Voxtral?
 7. Confirm that a Pystino chained to a Pystino (ADR 0145) should pass the realtime socket through unchanged.
 8. Unverified, to re-check before the adapters: OpenAI's session cap and `completed.usage` fields; Mistral's limits and price; the exact `input_audio_buffer.clear` support in the current OpenAI guide.
+
+## Owner decisions, 2026-12-17
+
+1. **Pystino exposes both** the WebSocket (`/v1/realtime?intent=transcription`, OpenAI Realtime transcription contract) and the existing file endpoint.
+2. **No emulation.** The WebSocket is offered only for models whose upstream has a native live mode. For file-only upstreams (a local Whisper/speaches, hosted file-only engines), the WebSocket refuses with a clear error and clients use the file endpoint. If a local engine is too slow for live use, it is used as file-only. The CPU latencies measured here were incidental to this deployment.
+3. **Mistral first** (multilingual): a translator from Mistral's native live WebSocket to the OpenAI contract. OpenAI passthrough is second.
+4. **No new settings.** The session cap (30 min), idle timeout and concurrency limits are constants.
+5. **Cerea** talks only to Pystino's WebSocket, through its own server with the user's token. It shows the live text in the composer (never auto-sent, marked as dictated) and falls back to the file route when the model has no live mode.
+6. **Chained Pystinos** (ADR 0145): the downstream passes the session through to an upstream Pystino that offers it.
