@@ -43,6 +43,11 @@ Our `browse` sub-agent (its own loop over the `cerea-browser` runtime) is cheap 
    - the "This computer" row.
 8. **Retiring `browse`** happens only after the bake-off re-run shows Playwright at least as good on the neutral apps, judged on success, honesty and cards raised.
 
+## Scope
+
+- **In scope:** computers with the desktop app, the chat's browser with a live view.
+- **Out of scope:** cloud environments (owner, 2026-12-17). Their image ships a headless Chromium with Playwright for the coding agents' own use: tests, scripts, scraping. The chat does not browse there, and that stays as it is.
+
 ## Consequences
 
 - The chat model drives the browser directly, with the whole conversation in view.

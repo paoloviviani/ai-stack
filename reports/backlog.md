@@ -173,7 +173,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | C307 | MCP sampling for local connectors (so a connector like Stagehand needs no model key), idea 2026-12-16 | Idea |
 | C308 | **Save this chat with tool calls and results**, Markdown or JSON (#664, issue #663) | Merged, unreleased |
 | C309 | **Long tool phases: 80 rounds / 20 min / 2.5M tokens per turn**, honest stop message (#665) | Merged, unreleased |
-| C310 | **Browser migration to Playwright MCP** (owner 2026-12-17: release waits for it; Fable advisory `2026-12-17-playwright-migration-advisory.md`): switchable engine, Cerea-side gate with element facts, galopin ceiling, batch snapshot trim (turn loop + replay), embedded-browser attach via launcher, downloads/uploads, bake-off re-run, ADR 0144, retire browse loop | Waiting for 3 owner decisions |
+| C310 | **Browser migration to Playwright MCP** (owner 2026-12-17: release waits for it; Fable advisory `2026-12-17-playwright-migration-advisory.md`): switchable engine, Cerea-side gate with element facts, galopin ceiling, batch snapshot trim (turn loop + replay), embedded-browser attach via launcher, downloads/uploads, one-browser lease, This computer row, bake-off re-run, ADR 0144, retire browse loop (cloud environments out of scope: their Chromium is for coding agents) | In progress (owner: three A, 2026-12-17) |
 
 ## 7. Dropped and done
 
