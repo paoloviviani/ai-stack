@@ -174,6 +174,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | C308 | **Save this chat with tool calls and results**, Markdown or JSON (#664, issue #663) | Merged, unreleased |
 | C309 | **Long tool phases: 80 rounds / 20 min / 2.5M tokens per turn**, honest stop message (#665) | Merged, unreleased |
 | C310 | **Browser migration to Playwright MCP** (owner 2026-12-17: release waits for it; Fable advisory `2026-12-17-playwright-migration-advisory.md`): switchable engine, Cerea-side gate with element facts, galopin ceiling, batch snapshot trim (turn loop + replay), embedded-browser attach via launcher, downloads/uploads, one-browser lease, This computer row, bake-off re-run, ADR 0144, retire browse loop (cloud environments out of scope: their Chromium is for coding agents) | In progress (owner: three A, 2026-12-17) |
+| C311 | **Browser work in a background task on a cheaper model** (owner 2026-12-17: async threads could help with token cost; NOT in the Playwright release): long browsing jobs run as a background task (ADR 0143) on a cheaper model, reporting back; check how Playwright, the gate cards (needs_user) and the one-browser lease behave there | Later (owner: off this release) |
 
 ## 7. Dropped and done
 
