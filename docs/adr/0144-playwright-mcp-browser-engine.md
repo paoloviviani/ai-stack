@@ -1,0 +1,51 @@
+# ADR 0144: Playwright MCP as a browser engine, with Cerea's gate in front
+
+- **Status:** Accepted (owner, 2026-12-17: "Three A" on the advisory's decisions). It is being built; the release waits for it.
+- **Amends:** ADR 0116 (browser use). ADR 0131 (classification and approvals) carries over unchanged as the gate's rules.
+- **Related:** ADR 0143 (background tasks), ADR 0117 (the desktop app's CDP bridge), ADR 0102 (local MCP connectors).
+- **Evidence:**
+  - the bake-off (`reports/2026-12-17-browser-bakeoff.md`);
+  - the competitive study (`reports/2026-12-16-browser-use-competitive-study.md`);
+  - the Fable advisory (`reports/2026-12-17-playwright-migration-advisory.md`);
+  - the owner's runs on a real, messy portal.
+
+## Context
+
+Our `browse` sub-agent (its own loop over the `cerea-browser` runtime) is cheap but unreliable on real sites: it loses what it read, it oscillates, and it claims "confirmed" falsely. The owner drove Microsoft's Playwright MCP (Apache-2.0) directly from the chat model on the same portal. It was focused and succeeded, but:
+- it was cut off by the chat's 20-round cap (now a budget, #665);
+- it clicked Save with no approval;
+- it cost a lot of tokens (full snapshots on every action).
+
+## Decision
+
+1. **A second, switchable engine.**
+   - The machine side: `galopin browser enable --engine playwright` writes a managed `cerea-playwright` entry in place of `cerea-browser`. Only one engine drives a browser at a time.
+   - The chat side: `CHAT_BROWSER_ENGINE` decides what is offered.
+   - **Ours stays the default** (owner decision 2). Playwright is opt-in per computer until the bake-off re-run decides. Then the `browse` loop is retired.
+2. **The ceiling is in galopin.** The managed entry pins `@playwright/mcp`, launches with `--no-webmcp`, no `--caps` (no coordinate clicks, cookies or storage, network routing, devtools), and one call at a time. `allowedTools` excludes:
+   - `browser_run_code_unsafe`: code in the galopin process;
+   - `browser_network_request`: request headers, cookies included, would reach the chat;
+   - `browser_close`.
+3. **The judgement is in Cerea** (owner decision 3: no second, runtime-side check).
+   - Every call to the managed server passes a gate at `toolInvocation.ts`'s approval hook.
+   - Before an acting call, the gate reads the element's facts itself with its own `browser_evaluate` on the target ref: form membership, method, action host, submit type, download, contenteditable. Then it applies ADR 0131's `classifyAction` and `decide` unchanged, with the site rules, the site scope and the card with a screenshot.
+   - Reads never ask. The per-tool classification table is in the advisory.
+4. **`browser_evaluate` asks** (owner decision 1), with "allow on this site for this chat". The gate's own fact-reading calls do not come from the model and are not gated.
+5. **Context.** The turn's round budget (#665) applies. Old page snapshots are trimmed in batches by one pure function, applied identically in the turn loop and when a turn is replayed, so the prompt prefix stays stable:
+   - the latest three snapshots are kept;
+   - only the YAML snapshot block of older results is replaced;
+   - everything else is kept verbatim.
+6. **The desktop app's own browser.** A galopin launcher reads the per-start CDP endpoint and starts Playwright MCP against the bridge's Unix socket (`ws+unix://…`). No debugging port is opened. The bridge's policy applies unchanged, widened only for Playwright's download directory.
+7. **Kept from today:**
+   - downloads into the conversation (through the files connector);
+   - uploads from the conversation (staged, always asking);
+   - one browser per computer for background tasks (ADR 0143's lease);
+   - the "This computer" row.
+8. **Retiring `browse`** happens only after the bake-off re-run shows Playwright at least as good on the neutral apps, judged on success, honesty and cards raised.
+
+## Consequences
+
+- The chat model drives the browser directly, with the whole conversation in view.
+- **Approvals stay where they matter,** and Cerea is the only place that decides them. A compromised Playwright process is bounded by the galopin ceiling and the bridge policy, not by a second Cerea check on the machine.
+- **Token cost is higher than our loop's,** which the owner accepts. Trimming bounds the growth.
+- **No live view on phones,** same as today; every card carries a screenshot.
