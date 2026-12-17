@@ -1,6 +1,6 @@
 # ADR 0145: Pystino as an upstream of Pystino
 
-- **Status:** Proposed (2026-12-17). Built on `feat/pystino-upstream` (backlog P37); the owner asked for it on 2026-12-17: "pystino should be offered as builtin upstream, so pystino over pystino works flawlessly".
+- **Status:** Accepted (owner, 2026-12-17). Built on `feat/pystino-upstream` (backlog P37); the owner asked for it on 2026-12-17: "pystino should be offered as builtin upstream, so pystino over pystino works flawlessly".
 - **Related:** ADR 0032 (provider plugins), ADR 0081 (the public model list carries no prices), ADR 0053 (price sources), ADR 0113 (privacy pipelines and routing), the memory rule "provider type is the protocol".
 
 ## Context
