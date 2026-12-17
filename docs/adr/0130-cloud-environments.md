@@ -256,3 +256,10 @@ Decided by the owner on 2026-12-01 (phase 1 accepted as built, one change):
 - **Several environments per user**, 3 by default (`SANDBOX_MACHINES_PER_USER`, `--cloud-per-user`), each
   nameable and renameable.
 - amd64 only for `galopin-hosted`.
+
+
+## Amendment 2026-12-17: the chat's browser is parked
+
+- The owner's intent for the image's Chromium was the coding agents' own Playwright use: tests, scripts, scraping.
+- The entrypoint no longer runs `galopin browser enable --headless`, and an existing `cerea-browser` entry is removed at start. The chat does not browse in a cloud environment until its live view exists (#214), since headless chat browsing is of little use without one.
+- Playwright's Chromium stays baked in the image.

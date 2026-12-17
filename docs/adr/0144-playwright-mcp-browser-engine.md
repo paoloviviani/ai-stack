@@ -46,7 +46,7 @@ Our `browse` sub-agent (its own loop over the `cerea-browser` runtime) is cheap 
 ## Scope
 
 - **In scope:** computers with the desktop app, the chat's browser with a live view.
-- **Out of scope:** cloud environments (owner, 2026-12-17). Their image ships a headless Chromium with Playwright for the coding agents' own use: tests, scripts, scraping. The chat does not browse there, and that stays as it is.
+- **Out of scope:** cloud environments. Their image keeps Playwright's headless Chromium for the coding agents' own use. The chat's browser there (enabled by ADR 0130's entrypoint until 2026-12-17) is parked until the live view exists (#214, owner 2026-12-17).
 
 ## Consequences
 
