@@ -51,3 +51,7 @@ Verified over two real gateways: chat, streaming (usage on the last chunk, `reas
 - A discovered or imported model from any OpenAI-compatible server now carries the features and modalities its listing states; a previously imported model keeps what it has (the probe on a Pystino provider proposes the difference).
 - The console model page shows **Update from the other gateway** for models behind a Pystino provider (type chosen in the console, since the seeded provider names no plugin).
 - Open: pass-through billing between gateways (above); an end-to-end run of the surfaces not exercised here.
+
+## Amendment, 2026-12-17 (owner): costs come from the upstream Pystino
+
+In this scenario the upstream Pystino is authoritative for cost. It reports, to the gateway that calls it, what it charged for each request: the cost it computed with its own prices. The downstream bills from that reported cost (provider-reported billing, as for Melious and OpenRouter), not from a price typed at import. The downstream never looks past its upstream: how the upstream itself is billed by its own providers is not its concern and is never exposed. To be built as the next step of P37.
