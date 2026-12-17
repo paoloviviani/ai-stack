@@ -33,7 +33,8 @@ Our `browse` sub-agent (its own loop over the `cerea-browser` runtime) is cheap 
    - Reads never ask. The per-tool classification table is in the advisory.
 4. **`browser_evaluate` asks** (owner decision 1), with "allow on this site for this chat". The gate's own fact-reading calls do not come from the model and are not gated.
 5. **Context.** The turn's round budget (#665) applies. Old page snapshots are trimmed in batches by one pure function, applied identically in the turn loop and when a turn is replayed, so the prompt prefix stays stable:
-   - the latest three snapshots are kept;
+   - the latest page text (a snapshot or a `browser_find` result) is kept; older ones are trimmed two at a time (amended 2026-12-17 after measuring: snapshots are 5k–205k tokens on real pages, so keeping three barely helps);
+   - a single page text over about 24k tokens is cut at a line boundary, with a note on how to read less (`browser_snapshot` `target`/`depth`, `browser_find` `maxResults`);
    - only the YAML snapshot block of older results is replaced;
    - everything else is kept verbatim.
 6. **The desktop app's own browser.** A galopin launcher reads the per-start CDP endpoint and starts Playwright MCP against the bridge's Unix socket (`ws+unix://…`). No debugging port is opened. The bridge's policy applies unchanged, widened only for Playwright's download directory.
