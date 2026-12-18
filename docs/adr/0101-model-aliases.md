@@ -161,6 +161,11 @@ list of targets with a selection rule**. This step keeps that path open:
 - **Health and latency need shared state.** Latency-based or health-based
   selection needs per-target health (a circuit breaker) and latency
   averages, shared across workers in Valkey.
+  *Update 2026-12-18 (backlog P36, Pystino #103):* the circuit breaker was
+  built without shared state. It is in memory per gateway process, applies
+  only to aliases with more than one target, and has no setting; each worker
+  learns a dead target from its own failures. Latency-based selection is
+  still deferred.
 - **Residency and ZDR rules need provider metadata** that Pystino does not
   record yet (region, retention). The provider-catalogue idea (YAML
   descriptions of providers) is where it would come from.
