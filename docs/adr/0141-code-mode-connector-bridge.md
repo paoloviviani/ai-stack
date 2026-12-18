@@ -1,6 +1,6 @@
 # ADR 0141: Code mode: code in the server sandbox can call the conversation's tools
 
-- **Status:** Proposed (owner, 2026-12-16: "write the ADR, but keep it there"; scope and option (b) decided by the owner). No implementation until the owner accepts it.
+- **Status:** Accepted (owner, 2026-12-18; scope and option (b) decided 2026-12-16). No implementation until the owner gives the go to build.
 - **Amends:** the 2026-12-12 chat-as-harness advisory (backlog C287). Code mode is separated from "shell in the chat", and the hand-off to a coding agent is not part of it.
 - **Related:**
   - ADR 0115 (server sandboxes, class E `execute_code` pool, gVisor);
@@ -86,5 +86,5 @@ The advisory of 2026-12-12 mixed two questions. A shell in the chat on a laptop 
 ## Open questions for the owner
 
 1. ~~The per-run cap~~: 100 bridged calls per run (owner 2026-12-16).
-2. **Nested calls in the transcript:** shown under the code run, collapsed by default?
-3. **Eval before release:** cases where code mode should be chosen (loops, filtering) and where it should not (a single call), on Qwen4 and a frontier model, as for ADR 0139.
+2. ~~Nested calls in the transcript~~: shown collapsed under the code run; failed calls and pending approvals are always visible without a click (owner 2026-12-18).
+3. ~~Eval before release~~ (owner 2026-12-18: yes, local, on demand): cases where code mode should be chosen (loops, filtering) and where it should not (a single call), on Qwen4 and a frontier model, as for ADR 0139.
