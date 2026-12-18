@@ -1,7 +1,7 @@
-# Release evidence: Cerea 0.90.0 and Pystino 0.41.0 (proposed)
+# Release evidence: Cerea 0.90.0 and Pystino 0.41.0
 
 - **Date:** 2026-12-17.
-- **Status:** awaiting the owner's go.
+- **Status:** released 2026-12-18 (owner go: "Release then").
 - **Governing ADR:** 0146 (streaming transcription, accepted 2026-12-17: no emulation, Mistral first, no new settings), with 0145 for Pystino to Pystino.
 
 ## What is in it
@@ -37,6 +37,13 @@
 - A session opened and closed with no audio writes a zero-cost row (harmless noise in the ledger).
 - The per-user session limit (3) is counted per gateway worker process.
 - The first words spoken while the socket opens (under a second) are not in the live text.
+
+## Release run (2026-12-18)
+
+- **Pystino 0.41.0:** CI green on `08fe96f`, tagged, images published, anonymous pull OK, and the `stack` workflow on the tag succeeded.
+- **Cerea 0.90.0:**
+  - release checks: `E2E_OK` with gateway 0.41.0, and `UPGRADE_OK v0.50.0 -> v0.90.0` with chat, knowledge base and project data intact;
+  - publishing: `stable` moved, the GitHub release is published, and the desktop preview builds are attached.
 
 ## Rollback
 
