@@ -20,8 +20,9 @@ The owner's words: "read only tools always approved by default, no exception, no
    - **The second option is either Allow or Auto, never both:**
      - **Allow** (as today): every call runs without a card.
      - **Auto:** a decision model reviews each writing call and either lets it run or escalates it to the user as a card. Auto never refuses on its own, and when the reviewer can't decide it falls back to a card (allow-or-escalate and fail closed, as in ADR 0107 and ADR 0109).
-3. **The administrator decides which second option the deployment offers,** Allow or Auto. Users see one label, two choices in total, and no reviewer setting of their own.
-4. **Unchanged:**
+3. **Auto goes through Pystino, like the agents' reviewer** (owner 2026-12-18): one call per writing tool call to the gateway's decision route (`POST /v1/decisions`, ADR 0100), using the same reviewer code as the agents (`src/lib/server/review/`). That brings the same accounting, quotas and model access. Anything that isn't a clear probability escalates to a card.
+4. **The administrator decides which second option the deployment offers,** Allow or Auto. Users see one label, two choices in total, and no reviewer setting of their own.
+5. **Unchanged:**
    - the browser keeps its gate (reads and typing run, commits ask);
    - cards that always confirm still always confirm;
    - an unattended run with nobody to ask refuses what would open a card, as today.
