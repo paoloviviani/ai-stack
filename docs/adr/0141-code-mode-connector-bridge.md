@@ -98,7 +98,11 @@ Building it showed that items 2, 3 and 9 do not hold as written. The owner chose
 - **Item 6 (per turn):** the chat has no per-turn tool-call budget to share, so a bridged call is not counted there. The bound is 100 calls per run, 4 MiB per result and 16 MiB per run, with at most six `execute_code` calls per turn.
 - **Where code runs:** a run whose code uses `tools` is served live inside the turn, not parked, so the turn's event log has a single writer. Code that does not use `tools` is parked as before. A sandbox that cannot be reached before the code has run falls back to the ordinary path.
 - **Known limit:** a background thread left running by an earlier run in the same sandbox can still call during a later run. The call is attributed to the later run, never to another user or conversation.
-- **Evaluated (2026-12-19):** in the bulk case the model always chose code mode and it cut tokens and time sharply. On filtering and joining it was rarely chosen (Qwen4 0 of 6, Sonnet 1 of 6). The model instruction is to be sharpened in a follow-up, and its prompt cost (about 600 to 800 tokens) trimmed.
+- **Evaluated (2026-12-19):** in the bulk case the model always chose code mode and it cut tokens and time sharply. On filtering and joining it was rarely chosen (Qwen4 0 of 6, Sonnet 1 of 6). The instruction was then rewritten to state the rule by the shape of the result (Cerea PR 709). Re-run, 3 repeats per case, so indicative only:
+  - **Choice rate where code fits (9 runs):** Qwen4 3/9 to 6/9, Sonnet 4/9 to 9/9. Plain cases: still 0/6 use code, all answers correct.
+  - **Gap:** Qwen4 never uses code on the calendar join (0/3). On the order filter it now uses code, but its prompt tokens rose from 8,894 to 20,009 (3.3 steps against 2).
+  - **Overhead on plain cases:** unchanged, about +560 prompt tokens for Qwen4 and +776 for Sonnet.
+  - Open: a small wording change for Qwen4 on joins, without raising the overhead.
 - **Measured:** the sandbox-side file round trip is about 20 ms per call with a 10 ms poll (the test in the Cerea repository). The manager's latency on a real stack is measured by the evaluation, not yet.
 
 ## Open questions for the owner
