@@ -1,6 +1,6 @@
 # ADR 0141: Code mode: code in the server sandbox can call the conversation's tools
 
-- **Status:** Accepted (owner, 2026-12-18; scope and option (b) decided 2026-12-16). No implementation until the owner gives the go to build.
+- **Status:** Accepted (owner, 2026-12-18; scope and option (b) decided 2026-12-16). Owner gave the go to build 2026-12-18; see the amendment below for what the implementation changes.
 - **Amends:** the 2026-12-12 chat-as-harness advisory (backlog C287). Code mode is separated from "shell in the chat", and the hand-off to a coding agent is not part of it.
 - **Related:**
   - ADR 0115 (server sandboxes, class E `execute_code` pool, gVisor);
@@ -82,6 +82,24 @@ The advisory of 2026-12-12 mixed two questions. A shell in the chat on a laptop 
   - nested tool-call display in the transcript;
   - the pause path for a server run, which today pauses only in the browser backend.
 - **Not covered:** local connectors on a user's computer are reached as today, by the server through galopin. The bridge calls them the same way; no new path is opened to the computer.
+
+## Amendment 2026-12-18 (implementation)
+
+Building it showed that items 2, 3 and 9 do not hold as written. The owner chose the file transport and an instance-wide admin switch on 2026-12-18.
+
+- **Items 2 and 3 (bridge route and token): replaced by a file transport.**
+  - Exec sandboxes have no network (`NetworkMode: none`, enforced by the socket-proxy policy), so a route would need manager, proxy and network changes that no test here can exercise.
+  - The `tools` module writes each request as a file under `/workspace/.bridge/`. The chat reads it and answers through the manager's file API, with a short wait helper inside the sandbox (`bridge.py wait`). The model and the code only see `tools.call()`.
+  - The credential in item 3 is not needed: the chat chooses the run id and does not trust the sandbox's own `active` file for attribution. Only the run's own requests are answered, and only while it lives.
+  - Several calls can be in flight (at most four, the manager's exec limit per lease).
+  - The galopin tools relay was checked and not reused: it covers connector tools only, decides approvals on the user's computer, has machine-scoped limits and audit, and needs a network path the sandbox does not have.
+- **Item 9 (no setting): replaced by one admin switch**, `CHAT_CODE_MODE` (Administration → Assistant → Code mode, on by default), so the owner can test with and without. It is instance-wide and is the off switch; no operator route edit is needed.
+- **Item 5 (pause):** the run's clock stops while a call waits, as specified. The wait for an approval card is capped at about three minutes, below the manager's 300 s exec limit, not at the parked-call limit. An unanswered card ends the call with an exception and the card is closed.
+- **Item 6 (per turn):** the chat has no per-turn tool-call budget to share, so a bridged call is not counted there. The bound is 100 calls per run, 4 MiB per result and 16 MiB per run, with at most six `execute_code` calls per turn.
+- **Where code runs:** a run whose code uses `tools` is served live inside the turn, not parked, so the turn's event log has a single writer. Code that does not use `tools` is parked as before. A sandbox that cannot be reached before the code has run falls back to the ordinary path.
+- **Known limit:** a background thread left running by an earlier run in the same sandbox can still call during a later run. The call is attributed to the later run, never to another user or conversation.
+- **Evaluated (2026-12-19):** in the bulk case the model always chose code mode and it cut tokens and time sharply. On filtering and joining it was rarely chosen (Qwen4 0 of 6, Sonnet 1 of 6). The model instruction is to be sharpened in a follow-up, and its prompt cost (about 600 to 800 tokens) trimmed.
+- **Measured:** the sandbox-side file round trip is about 20 ms per call with a 10 ms poll (the test in the Cerea repository). The manager's latency on a real stack is measured by the evaluation, not yet.
 
 ## Open questions for the owner
 
