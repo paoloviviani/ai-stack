@@ -31,4 +31,6 @@ Follows the rework of the quota screens (one Quotas page with tabs, L5). A user'
 
 - One migration, one column, no engine change.
 - Users can limit themselves and their keys; they can never widen anything.
+- Found while building it: a rule scoped to an API key was never enforced, because the request did not name its key to the quota engine. Fixed with this change, so an existing administrator rule on a key starts to apply.
+- Users cannot switch a self-imposed rule off (only change the limit or delete it): a rule that is off is invisible in the list of rules that constrain them.
 - Open: whether to warn a user when a self quota sits above an admin ceiling (inert). Not built.
