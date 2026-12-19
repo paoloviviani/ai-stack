@@ -1,6 +1,6 @@
 # ADR 0144: Playwright MCP as a browser engine, with Cerea's gate in front
 
-- **Status:** Accepted (owner, 2026-12-17: "Three A" on the advisory's decisions). It is being built; the release waits for it.
+- **Status:** Accepted (owner, 2026-12-17: "Three A" on the advisory's decisions). Released in Cerea 0.89.0 (2026-12-17; #681).
 - **Amended 2026-12-17 (owner):** Playwright replaces the `browse` loop outright in the same release. There is one engine; decisions 1, 2 and 8 below are superseded by the amendment at the end.
 - **Amends:** ADR 0116 (browser use). ADR 0131 (classification and approvals) carries over unchanged as the gate's rules.
 - **Related:** ADR 0143 (background tasks), ADR 0117 (the desktop app's CDP bridge), ADR 0102 (local MCP connectors).

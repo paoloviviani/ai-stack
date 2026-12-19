@@ -152,6 +152,17 @@ verified is marked as such in the ADR that depends on it.
 | [0135](0135-live-documents-and-snapshots.md) | Live documents and snapshots; turn-based editing with the assistant (live co-editor parked); at most one version per assistant turn (amends 0103) — accepted; one version per turn released 0.78.0, turn-based editing released 0.79.0 |
 | [0136](0136-native-documents.md) | Native documents (Markdown artifact edited with Milkdown Crepe, exports for every feature), the model picks the body, Gotenberg as PDF engine (amends 0103, 0111) — accepted, released 0.79.0 |
 | [0137](0137-project-knowledge-space.md) | One searchable space per project (project files with pins, past chats), linked knowledge bases, assistant file tools; iterative search deferred — accepted |
+| [0138](0138-desktop-computer-panel-and-files-connector.md) | The desktop app's "This computer" panel and the files connector — accepted |
+| [0139](0139-past-chats-searched-on-demand.md) | A project's past chats are searched on demand, not injected — accepted, released in Cerea 0.86.0 |
+| [0140](0140-provider-bill-reconciliation.md) | Reconciling the ledger with the provider's bill — proposed; step 1 (the provider's request id on usage records) shipped in Pystino 0.43.0 |
+| [0141](0141-code-mode-connector-bridge.md) | Code mode: code in the server sandbox calls the conversation's tools — accepted, released in Cerea 0.92.0 |
+| [0142](0142-os-sandbox-for-agent-commands.md) | An OS sandbox for agent commands on users' computers — parked |
+| [0143](0143-background-tasks-for-the-chat.md) | Background tasks: sub-agents outlive the turn, report back and are resumed — accepted, released in Cerea 0.89.0 |
+| [0144](0144-playwright-mcp-browser-engine.md) | Playwright MCP as the browser engine, with Cerea's gate in front (amends 0116) — accepted, released in Cerea 0.89.0 |
+| [0145](0145-pystino-as-an-upstream.md) | Pystino as an upstream of Pystino — accepted, released in Pystino 0.40.0 |
+| [0146](0146-streaming-transcription.md) | Streaming speech-to-text — accepted, released in Pystino 0.41.0 and Cerea 0.90.0 |
+| [0147](0147-chat-tool-permissions.md) | Chat tool permissions: read-only runs, Ask for writes, Allow or Auto chosen by the administrator — accepted, released in Cerea 0.91.0 and 0.92.0 |
+| [0148](0148-self-imposed-quotas.md) | Self-imposed quotas for users and API keys — accepted, released in Pystino 0.43.0 |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with

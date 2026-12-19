@@ -1,6 +1,6 @@
 # ADR 0146: Streaming speech-to-text
 
-- **Status:** Accepted (owner, 2026-12-17), with the decisions below.
+- **Status:** Accepted (owner, 2026-12-17), with the decisions below. Released: Pystino 0.41.0 (#100) and 0.42.0 (#101); Cerea 0.90.0 (#692, live dictation).
 - **Owner's words (2026-12-17):** streaming transcription is "a useful pystino feature in general"; "start already with streaming". The first client is Cerea's composer (a later Cerea change).
 - **Related:** ADR 0113/0114 (privacy pipelines and rules), ADR 0039 (redaction rules only), ADR 0008 amendment (self-hosted zero price), ADR 0145 (Pystino as an upstream), the batch route `POST /v1/audio/transcriptions` (`routers/transcription.py`, `gateway/audio.py`), quota P50 (a cost cap's headroom must hold the request's minimum).
 

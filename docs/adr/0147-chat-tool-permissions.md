@@ -1,6 +1,6 @@
 # ADR 0147: Chat tool permissions: read-only always runs, Ask for writes, and Allow or Auto chosen by the administrator
 
-- **Status:** Accepted (owner, 2026-12-18). Part 1 (read-only tools) and sub-agent approvals are built. Part 2 (Auto for the chat) and the unattended-run wording are amended on 2026-12-18 from the owner's words and built in Cerea PR 708.
+- **Status:** Accepted (owner, 2026-12-18). Part 1 (read-only tools) and sub-agent approvals are released in Cerea 0.91.0 (#699, #700, #702). Part 2 (Auto for the chat) and the unattended-run wording are amended on 2026-12-18 from the owner's words and released in Cerea 0.92.0 (#708).
 - **Amends:**
   - ADR 0075 (the tool-calling permission framework) for the chat;
   - ADR 0107 and ADR 0109, by bringing their decision-model reviewer ("Auto") to the chat's tools.

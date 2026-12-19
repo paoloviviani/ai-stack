@@ -1,8 +1,8 @@
 # ADR 0148: Self-imposed quotas for users and API keys
 
-- **Status:** Accepted (owner, 2026-12-18), with the decisions below.
+- **Status:** Accepted (owner, 2026-12-18), with the decisions below. Released in Pystino 0.43.0 (#106 backend, #110 console).
 - **Owner's words (2026-12-18):** "user self-imposed quotas. same options as global ones, but applying only to the user, and also the possibility to impose per API key."
-- **Related:** ADR 0009 (all matching rules must pass), ADR 0025 (calendar periods), ADR 0052 (quota notifications), ADR 0098 (per-member and per-user rules), ADR 0096 (capabilities), backlog L5 (console: one Quotas page with tabs, in progress in another thread).
+- **Related:** ADR 0009 (all matching rules must pass), ADR 0025 (calendar periods), ADR 0052 (quota notifications), ADR 0098 (per-member and per-user rules), ADR 0096 (capabilities), backlog L5 (console: one Quotas page, Pystino #108, released in 0.43.0).
 
 ## Context
 
