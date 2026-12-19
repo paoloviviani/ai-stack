@@ -56,3 +56,23 @@ Pending the owner: A, B or C.
 - **ADR 0097 Decision 8** gains a sentence: with the sandbox on, `bash` is contained to the workspace and the network allow-list. Without it, the honesty clause stands.
 - **A new compatibility suite per engine** runs under the sandbox (build, test, git, package install through the proxy).
 - **Docs:** what the sandbox allows, how to add a path or host, and that Windows is not covered.
+
+## Assessment note, 2026-12-19: `@anthropic-ai/sandbox-runtime` (stays Parked)
+
+Owner asked how the library could serve this sandbox, then parked it again (2026-12-19). Read from its code and docs only; nothing was run.
+
+**Licence and maturity (the check this ADR left open).** Apache-2.0, which matches our licence rule. Version 0.0.84, labelled "Beta Research Preview", active at the time of reading. About 32k lines of TypeScript, Node 22.12 or later. macOS (Seatbelt) and Linux (bubblewrap plus a seccomp filter) are the main targets. Windows is alpha: it needs a one-time elevated install and a dedicated local account, and the README lists known bypasses, so Windows stays refused as in option B.
+
+**What it covers.** Writes only to listed paths; reads allowed except a deny list; network deny-by-default through a filtering proxy (on Linux the sandbox has no network namespace access of its own and reaches the proxy over a bind-mounted socket; on macOS the profile allows one localhost port); Unix sockets and user namespaces blocked; optional TLS termination with per-request filtering, credential masking and violation reports. This matches option B's filesystem and network rules.
+
+**Gaps and open questions for galopin.**
+- The engines are pointed at galopin's loopback shim. On Linux that loopback is not the host's, so the shim must be allow-listed as an IP literal and reached through the proxy, or exposed on a Unix socket. An engine that ignores the proxy settings for localhost would break. Not tested.
+- opencode is an HTTP server on loopback that galopin talks to, with the same Linux problem; goose and vibe are driven over stdio and are simpler.
+- galopin is one Go binary and the library is Node: either require Node on every computer or package its single-file proxy build. A packaging decision.
+- Not covered by any OS sandbox of this kind: what the user allows (workspace writes, allowed hosts), files written in the workspace that later run outside it (shell startup files, git hooks), tools that need user namespaces (Chromium, rootless podman), docker and language servers that need access outside the allow-list.
+
+**Spike plan, if un-parked (about 2 to 3 days, estimate).** Wrap one stdio engine (goose) and opencode on Linux and macOS; check the gateway shim and model calls work; run build, test, git and a package install through the proxy. Pass or fail on two questions: does opencode work through the proxy under the Linux network namespace, and can the Node dependency be packaged acceptably.
+
+**Effort (estimate, not measured).** Option B as written, with this library: about 3 to 4 weeks (opt-in policy, profiles and proxy plumbing, a compatibility suite per engine, docs). Writing our own Seatbelt and bubblewrap profiles would cost several times more.
+
+**Recommendation if un-parked.** Build option B on this library rather than writing profiles ourselves; run the spike first. Status and Decision are unchanged: Parked, nothing planned.
