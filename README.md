@@ -16,8 +16,8 @@ by number is the answer that costs the least.
 
 | Repository | What it is | State |
 |---|---|---|
-| [pystino](https://github.com/paoloviviani/Pystino) | The gateway and its console: OpenAI-compatible `/v1` surfaces, accounting, quotas, redaction, the admin SPA | **Built and running.** Six `/v1` surfaces, 1241 tests |
-| [Cerea](https://github.com/paoloviviani/Cerea) | The chat application, a `/v1` *client* — it imports nothing from the gateway | Restarting from scratch; the monorepo's version is archived, not carried over |
+| [pystino](https://github.com/paoloviviani/Pystino) | The gateway and its console: OpenAI-compatible `/v1` surfaces, accounting, quotas, redaction, the admin SPA | **Released**, current version 0.44.0 (2026-12-19): the `/v1` surfaces, accounting and quotas, privacy pipelines, routing, decision models, streaming transcription, the admin console |
+| [Cerea](https://github.com/paoloviviani/Cerea) | The chat application, a `/v1` *client* — it imports nothing from the gateway | **Released**, current version 0.93.0 (2026-12-19): chat with connectors, coding agents on paired computers, browser use, Office documents, sandboxes, knowledge, background tasks, a desktop app and a deploy kit |
 | this one | Decisions, scope, roadmap | — |
 
 The boundary that makes this work is that the chat application talks to the
@@ -31,9 +31,12 @@ merge worse.
 
 ## What is here
 
-- **[docs/adr/](docs/adr/README.md)** — the decision record, 0001 to 0060.
+- **[docs/adr/](docs/adr/README.md)** — the decision record, 0001 to 0148.
   Read the index first. An ADR whose decision was reversed is kept and marked,
   never deleted: the reversal is usually the most useful part.
+- **[reports/backlog.md](reports/backlog.md)** — the backlog (one row per open item and
+  open issue), with release evidence reports and archives beside it in
+  [reports/](reports/).
 - **[docs/architecture.md](docs/architecture.md)** — the topology across all
   three repositories.
 - **[docs/phase-2-plan.md](docs/phase-2-plan.md)** — what Phase 2 planned and
