@@ -9,7 +9,6 @@
 - **Related:**
   - ADR 0152, one component to store and move files: steps 2 and 3 use it;
   - ADR 0151, live view on agent machines: a page that needs a server is a running app.
-- **Number note:** 0149 is reserved for the browser extension design.
 
 ## Context
 
@@ -53,7 +52,8 @@ For a page (html, or slides as html), Cerea reads the files it references by rel
 
 The rules:
 - **Bounds.** At most 64 files and 16 MiB read, and 24 MiB written.
-- **Left out:** anything absolute, outside the folder, a secret file (`.env` and the protocol's §9.4 credential patterns), on the deny list, or past the bounds. The panel lists what was not loaded.
+- **Left out:** anything absolute, outside the folder, a secret file, on the deny list, or past the bounds. The panel lists what was not loaded.
+- **Secret files** are one fixed list defined once in galopin (`protected.SecretFile`): `.env`, `.env.*` except example, sample and template files, `.envrc`, and the built-in credential patterns of the protocol's §9.4. Policy never removes it, `--no-default-file-deny` included. The same list applies to bundling, to the copy and to writing back.
 - **Not served:** module `import` of relative files, `fetch` and XHR. A page that needs a server is a running app: ADR 0151.
 - **Confinement is lexical.** Links inside the workspace are followed, as the file explorer follows them.
 - **The sandbox and CSP are unchanged.** Share links of bundled pages are served under the same sandbox.
@@ -68,10 +68,10 @@ The rules:
 **What is copied, with caps that Cerea enforces on the ticket:**
 - text kinds up to 2 MiB;
 - images up to 8 MiB;
-- a page and its bundled files up to 16 MiB;
+- a page: its source files are copied (at most 64, one ticket each, 16 MiB in all) and the page is re-bundled when opened, so the copy is never the inlined document;
 - PDFs and Office documents up to 30 MiB.
 
-Other files stay references (download from the computer). Copies count where the chat's produced files count. Past the user's storage limit, the card opens from the computer as today and says the copy was not kept.
+Other files stay references (download from the computer). Per agent session, the copies are capped the way a conversation's produced files are (`deliverables.ts`): at most 200 copies and 250 MiB in all, and at most 20 versions kept per path (the oldest is dropped first). Past a cap, the card opens from the computer as today and says the copy was not kept. A per-user storage limit does not exist today; adding one would be a new setting and is the owner's decision.
 
 **Keying and listing.**
 - The registry scope is the agent session (`deviceId`, `sessionId`).
@@ -80,7 +80,7 @@ Other files stay references (download from the computer). Copies count where the
 
 **Deletion.** The copies of a session are deleted, and their share links stop working:
 - when the session is deleted in Cerea;
-- when a sweep finds the session gone from the machine's `session.list` while the machine is online;
+- when a sweep finds the session gone from the machine's `session.list` while the machine is online, only if that listing was complete (not cut at a page limit) and the session stayed missing for 7 days;
 - when the machine is removed or unpaired;
 - with the account (erasure registry).
 
@@ -113,6 +113,6 @@ Each step is reviewed by Opus before merge. It is verified by running a real age
 ## Consequences
 
 - An agent's page, deck, diagram or document opens, versions, shares and edits like a chat's.
-- **A privacy change.** Files the user opens from an agent session are now also stored in Cerea, within the caps. A page's bundled files are copied with it. Secret files never are.
+- **A privacy change.** Files the user opens from an agent session are now also stored in Cerea, within the caps. A page's source files are copied with it. Secret files (item 2's list) never are.
 - **The protocol is additive:** `show_user`'s `as` argument, the `view` field, and ADR 0152's two ops.
 - Pages that need their own server, and dev services, are ADR 0151's.

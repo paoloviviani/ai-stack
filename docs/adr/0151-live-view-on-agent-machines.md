@@ -6,7 +6,6 @@
   - ADR 0144: the agent machine gets a second, separate browser for the user and the coding agent. The chat's gated `cerea-playwright` browser is unchanged.
 - **Supersedes:** the transport of Cerea PR 214 (parked as C120), which is built on the retired `cerea-browser` runtime. Its client module, input mapping, pacing and session API are reused.
 - **Related:** ADR 0150 (agent artifacts: static pages need no streamed browser); ADR 0152 (downloads from that browser reach Cerea through its tickets).
-- **Number note:** 0149 is reserved for the browser extension design.
 
 ## Context
 
@@ -29,8 +28,9 @@ Today:
    - Cloud browsing for the chat stays parked (ADR 0144, "Out of scope").
 2. **A separate agent-machine browser.**
    - galopin launches its own Chromium for this, with its own persistent profile. It is not the chat's profile, and not the desktop app's browser. The chat's sign-ins are never visible to it, and ADR 0144's gate and ceiling for the chat are untouched.
-   - galopin owns the CDP endpoint on a private socket or loopback. The live view attaches to it through galopin. The endpoint is never handed to the agent.
-   - The coding agent reaches the same browser through a Playwright MCP that galopin installs with its agent tools (ADR 0108's MCP path). It has the same tool ceiling as ADR 0144 decision 2: no `browser_run_code_unsafe`, no `browser_network_request`, no `--caps`.
+   - galopin owns the CDP endpoint: `--remote-debugging-pipe` or a Unix socket only galopin can open, never a loopback port (as ADR 0144 decision 6 and ADR 0122 chose). The live view attaches through galopin, and the endpoint is never handed to the agent.
+   - Honestly: an agent with a shell on the machine can read the profile folder anyway. The tool ceiling limits the agent's tools, not the agent.
+   - The coding agent reaches the same browser through a Playwright MCP that galopin installs with its agent tools (ADR 0108's MCP path). It has the same tool ceiling as galopin's managed `cerea-playwright` entry: no `browser_run_code_unsafe`, no `browser_network_request`, no `--caps`.
    - The agent's calls are governed by the session's own permission mode (Plan, Ask, Allow), not by the chat's browser gate.
    - The agents' own test browsers (the cloud image's Playwright) are unchanged.
 3. **Sharing, without a lease.**
@@ -39,8 +39,8 @@ Today:
    - One agent-machine browser per machine. Sessions share it, and each tab says which session opened it.
 4. **Who may open it.**
    - The machine must allow it and the user must own the paired machine.
-   - The live view is a separate power from the terminal, because the terminal does not exist on Windows. It is a new machine policy field (open owner decision 1).
-   - Reaching the machine's local services is what a user with a terminal there can already do.
+   - The live view is a separate power from the terminal, so an owner can allow a browser view without a terminal, or the reverse. It is a new machine policy field (open owner decision 1).
+   - With the terminal also allowed, reaching the machine's local services is nothing new. With the terminal denied, the browser view is itself the grant, and the policy field says so.
    - The UI always names the computer and the site (ADR 0116's rule).
 5. **Agent links.**
    - A new agent tool, `open_in_browser {url, title?, note?}`, puts a card in the session. The card opens the URL in the agent-machine browser, in a new tab.
@@ -48,9 +48,10 @@ Today:
    - The card shows the full origin.
    - The tool raises no permission card. It only offers a link, and the agent can already navigate the browser itself.
 6. **Streaming.**
-   - **Default: H.264 encoded inside Chrome with WebCodecs.**
+   - **Default: video encoded inside Chrome with WebCodecs.** The codec is negotiated: H.264 where the Chromium build has it, VP8 or VP9 otherwise (open-source Chromium builds usually lack H.264 encoding; the measurement step checks the exact build).
      - The source is a tab capture from a capture page. galopin launches Chrome with `--auto-select-tab-capture-source-by-title`, so there is no prompt (as ADR 0116 §6 planned).
-     - Frames travel on the machine link as a new binary frame type, with frame dropping under back-pressure and a keyframe on request. This is a protocol addition: binary frames exist today only for terminals.
+     - The capture follows the active tab: when the user or the agent switches tab, galopin switches the capture. The capture page itself is hidden from the agent's Playwright tabs, so the agent cannot navigate or close it.
+     - Frames travel on the machine link as a new binary frame kind, only on a channel opened by an attach op, behind a machine capability and a `welcome.features` flag, in the same frame-kind registry that ADR 0149 uses for its debugger frames. Frames are dropped under back-pressure, and a keyframe is sent on request. This is a protocol addition: binary frames exist today only for terminals.
      - From Cerea, frames reach the viewer over a WebSocket and are decoded with WebCodecs onto a canvas.
      - The target is 1 to 2 Mbit/s at 15 to 30 fps, with no new server component.
    - **Fallback:** CDP screencast (JPEG frames on repaint, as in PR 214) where WebCodecs or the tab capture is not available.

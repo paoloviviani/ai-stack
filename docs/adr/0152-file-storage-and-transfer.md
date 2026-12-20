@@ -1,7 +1,7 @@
 # ADR 0152: One component to store and move files
 
 - **Status:** Accepted in principle (owner, 2026-12-20: "Yes, component first", on building one file storage-and-transfer component before agent artifacts steps 2 and 3). The details below are proposed and are confirmed by the first user's PR.
-- **Evidence:** the architecture tech-debt review of 2026-12-20, section 1 (`reports/2026-12-20-architecture-tech-debt.md` once filed; today in the project's shared files).
+- **Evidence:** the architecture tech-debt review of 2026-12-20, section 1 (filed separately in `reports/`).
 - **Related:**
   - ADR 0150, agent artifacts: its first user (the copy in Cerea, and edits written back);
   - the `BlobStore` seam (GridFS or S3-compatible), which it keeps;
@@ -36,24 +36,26 @@ Every new feature that moves a file adds one more of each. Agent artifacts steps
 Build one component with three parts. It is not a sync engine: nothing in the product needs continuous two-way sync of a working tree. What is needed is "copy this revision here" and "write this version there, unless it changed".
 
 1. **Content-addressed blobs.**
-   - New blobs are keyed by the sha256 of their bytes on the existing `BlobStore`, so the same bytes are stored once.
-   - Cerea computes the hash itself; a hash sent by a machine or a browser is checked, never trusted.
+   - New blobs are named by owner and sha256 (`<owner>-<sha256>`, the naming the seam already uses) on the existing `BlobStore`, so the same bytes of one user are stored once. Deduplication is per owner, never across users: erasure then deletes a user's blobs directly, and no user can learn whether another holds a file.
+   - The seam keys blobs by `ObjectId` today and keeps sha256 only as metadata. Step 1 adds a unique index on bucket, owner and sha256, and handles two uploads of the same bytes racing (the second finds the first).
+   - Cerea computes the hash itself while it streams; a hash sent by a machine or a browser is checked, never trusted.
 2. **One file registry.** One collection for the files the product keeps. Each entry records:
    - **owner**: the user;
    - **scope**: a conversation, a project, or an agent session (`deviceId` and `sessionId`);
    - **kind and provenance**: made by a run, uploaded, or copied from computer X at path P, with the revision read and the revision shown;
    - **versions**: a list of `{sha256, size, mime, author (assistant, agent, user), turn, at}`.
 
-   The registry, not the blob store, holds the references. It is added to the erasure registry and the identity merge. Deleting an entry releases its blobs, and one mark-and-sweep over the registry collects orphans. The Artifacts tab reads it.
+   The registry, not the blob store, holds the references. It is added to the erasure registry and the identity merge (`userKeyedCollections`, ahead of any blob cleanup; on a merge, entries that collide on owner and sha256 are folded into one). Deleting an entry releases its blobs, and one mark-and-sweep over the registry collects orphans. The Artifacts tab reads it.
 3. **One transfer primitive.**
    - **Tickets.** A ticket is short-lived, single-purpose and single-use. It is bound to the user, to the device where one is involved, to a direction, to a maximum size and, for a download, to a sha256. It is never logged.
-   - **Endpoint.** Plain HTTPS on Cerea's own origin. Uploads are resumable with the tus protocol; downloads support `Range`.
-   - **Libraries.** Standard ones, not ours: `@tus/server` on the server, and a tus client in galopin and in the browser. Each licence must be compatible with Apache-2.0 and is checked before the first PR.
+   - **Endpoint.** Plain HTTPS on Cerea's own origin, which galopin already knows from enrolment. The ticket travels in a header, never in the URL, so proxies do not log it. Uploads are resumable with the tus protocol; downloads support `Range`.
+   - **Staging.** A resumable upload needs a store that every replica can reach before the blob is complete: S3 multipart where the deployment uses S3, otherwise a staging collection in the database, copied into `BlobStore` when the upload completes. A sweeper removes staged uploads whose ticket has expired.
+   - **Libraries.** Standard ones where they fit: `@tus/server` on the server and `tus-js-client` in the browser. Go tus clients are thin, so galopin may carry a small client of its own against the tus specification; that choice, and each licence's compatibility with Apache-2.0 and maintenance state, are settled before the first PR.
    - **Two machine ops.** galopin already connects to Cerea's origin, so the machine link needs only:
      - `files.push {path, ticket}`: galopin reads the file under the files policy, confinement and deny list, uploads it, and answers `{sha256, size, revision}`;
-     - `files.pull {ticket, path, ifRevision}`: galopin downloads, checks the sha256, and writes atomically only if the file is still at `ifRevision`. This needs the machine's `fileWrite` power and the deployment's `CODE_FILE_WRITE_ENABLED`.
+     - `files.pull {ticket, path, ifRevision}`: galopin downloads, checks the sha256, and writes only if the file is still at `ifRevision`, else answers `conflict` with `details.revision`. This needs the machine's `fileWrite` power and the deployment's `CODE_FILE_WRITE_ENABLED`. Its cap is the ticket's maximum size, at most 50 MiB: deliberately above `files.write`'s 1 MiB, which stays for small inline edits. Its confinement is `files.write`'s, word for word: inside the workspace root (`os.Root`); `.git`, deny-listed and secret paths are `forbidden`; a symlink is never written through; the folder must exist; a temporary file then a rename, keeping the mode; one audit line per write.
    - Payloads under 256 KiB may still ride inline on the link.
-   - Secret files (`.env` and the §9.4 credential patterns) are always refused by `files.push`, whatever the deny list says.
+   - Secret files (galopin's fixed list, `protected.SecretFile`: `.env`, `.env.*` except example, sample and template files, `.envrc`, and the built-in §9.4 credential patterns) are always refused by `files.push` and never written by `files.pull`, whatever the deny list says.
 
 ## Staging
 
