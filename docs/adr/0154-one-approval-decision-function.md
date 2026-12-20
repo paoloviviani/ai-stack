@@ -9,15 +9,15 @@
   - ADR 0143 (background tasks);
   - ADR 0147 (chat tool permissions).
 - **Related:** ADR 0097 and ADR 0107 (galopin's permission handling).
-- **Source:** the architecture review of 2026-12-20, section 4.
+- **Source:** the [architecture review of 2026-12-20](../../reports/2026-12-20-architecture-tech-debt.md), section 4.
 
 ## Context
 
 The rules are coherent on paper, but the decision "run, ask, review or refuse" is computed in many places:
-- `textGeneration/toolApprovalPolicy.ts` and `mcp/toolInvocation.ts` (the main chat);
+- `textGeneration/toolApprovalPolicy.ts` and `textGeneration/mcp/toolInvocation.ts` (the main chat);
 - `browser/playwrightGate.ts` and `browser/policy.ts` (the browser);
 - `codeExecution/nestedApproval.ts` (code mode);
-- `schedules/grants.ts` and `permission.ts`;
+- `schedules/grants.ts` and `schedules/permission.ts`;
 - `backgroundTasks/runner.ts` (`needs_user`);
 - `builtinTools/subAgentApprovals.ts`;
 - `code/relay/cards.ts`.

@@ -6,7 +6,7 @@
   - ADR 0093 (the environment is authoritative for the IdP);
   - ADR 0114 (privacy rules, console-decided);
   - ADR 0004 (the gateway runtime).
-- **Source:** the architecture review of 2026-12-20, section 7.
+- **Source:** the [architecture review of 2026-12-20](../../reports/2026-12-20-architecture-tech-debt.md), section 7.
 - **Scope:** a refactor. **No new setting and no changed default.**
 
 ## Context

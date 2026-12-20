@@ -163,10 +163,15 @@ verified is marked as such in the ADR that depends on it.
 | [0146](0146-streaming-transcription.md) | Streaming speech-to-text — accepted, released in Pystino 0.41.0 and Cerea 0.90.0 |
 | [0147](0147-chat-tool-permissions.md) | Chat tool permissions: read-only runs, Ask for writes, Allow or Auto chosen by the administrator — accepted, released in Cerea 0.91.0 and 0.92.0 |
 | [0148](0148-self-imposed-quotas.md) | Self-imposed quotas for users and API keys — accepted, released in Pystino 0.43.0 |
-| [0152](0152-one-sse-writer-and-one-request-id.md) | One SSE writer and one request id across chat and gateway; the abort poll becomes a signal — accepted 2026-12-20 |
+| [0149](0149-cerea-browser-extension.md) | Cerea's browser extension, a thin pipe to Playwright MCP — accepted 2026-12-20, being built |
+| [0150](0150-agent-artifacts-at-chat-parity.md) | Agent artifacts at parity with the chat's: every kind, pages with their files, a copy in Cerea with versions, edits written back — accepted |
+| [0151](0151-live-view-on-agent-machines.md) | Live view on agent machines: a separate browser shared by the user and the agent, video streaming, agent links (amends 0116) — parked (owner, 2026-12-20) |
+| [0152](0152-file-storage-and-transfer.md) | One component to store and move files: sha256 blobs, one file registry, tus tickets with two machine ops — accepted in principle |
 | [0153](0153-durable-jobs-and-leases.md) | Durable jobs and leases: one module per application (Cerea jobs and lease, Pystino `PeriodicService` and one single-execution rule) — accepted 2026-12-20 |
 | [0154](0154-one-approval-decision-function.md) | One approval decision function for the chat; no rule changes — accepted 2026-12-20 |
 | [0155](0155-typed-configuration-and-settings-registry.md) | Typed configuration in Cerea, one settings registry, one settings version in Pystino; no new setting, no changed default — accepted 2026-12-20 |
+| [0156](0156-reviewer-context-with-provenance.md) | What the reviewer reads: the user's own words, the recent calls, and where outbound targets came from (amends 0107, 0147) — accepted, not built |
+| [0157](0157-one-sse-writer-and-one-request-id.md) | One SSE writer and one request id across chat and gateway; the abort poll becomes a signal — accepted 2026-12-20 |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with

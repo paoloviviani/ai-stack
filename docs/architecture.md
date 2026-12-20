@@ -68,7 +68,7 @@ OpenAI-compatible endpoint.
 
 Pystino is a `uv` workspace for Python and a `pnpm` workspace for the console
 and UI package ([ADR 0002](adr/0002-monorepo-tooling.md)); Cerea is an npm
-project with Go modules for galopin and Python for the document service. Nothing
+project with a Go module for galopin and Python for the document service. Nothing
 is imported across repositories. What both sides agree on is written down as a
 contract: `/v1` and the management API (OpenAPI), the machine protocol
 (`agent/PROTOCOL.md`, with shared fixtures that keep the TypeScript and Go
@@ -84,7 +84,7 @@ one interface.
 
 | Path | What it owns |
 |---|---|
-| `routers/_metered.py` | resolve → reserve → record → settle, shared by all five `/v1` routes so the ordering cannot drift between them |
+| `routers/_metered.py` | resolve → reserve → record → settle, shared by every metered `/v1` route so the ordering cannot drift between them |
 | `protocols.py` | per API surface: where usage, the served model and assistant text live in a frame |
 | `accounting/cost.py` | the money arithmetic, and the two prompt-slice readers |
 | `quota/engine.py` | admission; `counters.py` has the three counter stores |
@@ -114,11 +114,13 @@ These are not accidents to tidy away; each one prevents a named failure.
   what past requests cost, so it cannot be done; a change adds a row.
 - **Models only deactivate, never delete.** Deleting one would orphan the usage
   rows that reference it.
-- **The base compose files bind `127.0.0.1`.** A public address is a deliberate
-  act through the proxy overlay ([ADR 0035](adr/0035-public-tls-exposure.md)),
-  and `scripts/test_public_tls_live.py` checks that nothing else leaked onto
-  one.
-- **Quotas are "all rules must pass"; redaction is "strictest answer wins".**
-  Inverted on purpose: a permissive quota rule raises a ceiling, a permissive
-  redaction rule removes protection — see
-  [Redaction](https://github.com/paoloviviani/Pystino/blob/main/docs/redaction.md#adding-a-scope-can-only-tighten).
+- **Only the proxy publishes ports.** Caddy listens on `PUBLIC_BIND` (ports
+  80 and 443); every service behind it, including the gateway on
+  `127.0.0.1:8000`, stays off the public address
+  ([ADR 0035](adr/0035-public-tls-exposure.md)). Pystino's
+  `scripts/test_public_tls_live.py` checks that nothing else leaked onto it.
+- **Quotas are "all rules must pass"; redaction is "block first, then the
+  first rule to hide a span decides how", administrators before users**
+  ([ADR 0114](adr/0114-privacy-rules-model-v2.md)). A user's rule can add
+  protection but never loosen it — see
+  [Redaction](https://github.com/paoloviviani/Pystino/blob/main/docs/redaction.md#the-first-rule-to-hide-a-span-decides-how).

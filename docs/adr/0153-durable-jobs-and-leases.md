@@ -7,7 +7,7 @@
   - ADR 0135 (live documents and snapshots);
   - ADR 0115 (sandboxes);
   - ADR 0004 (the gateway runtime) and ADR 0006 (Valkey for counters).
-- **Source:** the architecture review of 2026-12-20, section 2.
+- **Source:** the [architecture review of 2026-12-20](../../reports/2026-12-20-architecture-tech-debt.md), section 2.
 
 ## Context
 
@@ -17,7 +17,7 @@
 - chat wakes: `code/chatWake.ts` (`leaseUntil` and `attempts`);
 - parked calls: `generation/parkedSweeper.ts`.
 
-It has **four more lease locks:** live documents (`documents/live/turnLock.ts`), artifact edits (`artifactEdits/lockTarget.ts`), browser leases (`browser/lease.ts`) and migrations (`migrations/lock.ts`). About twenty `setInterval` loops also run in the process.
+It has **four more lease locks:** live documents (`documents/live/turnLock.ts`), artifact edits (`artifactEdits/lockTarget.ts`), browser leases (`browser/lease.ts`) and migrations (`src/lib/migrations/lock.ts`). About twenty `setInterval` loops also run in the process.
 
 **Pystino has about twelve background services** written one by one: `fx.py`, `erasure.py`, `retention.py`, `provider_credit.py`, `failover_notice.py`, `quota/auto_reconcile.py`, `quota/notifications.py`, `directory/service.py`, `metrics.py` and four configuration pollers. It runs two workers by default (`apps/gateway/Dockerfile`), and the guard against double work differs per loop: a Valkey lock (directory sync), `FOR UPDATE SKIP LOCKED` (erasure), or nothing. A `loops.py` with the stop logic exists but is not the base of the others.
 

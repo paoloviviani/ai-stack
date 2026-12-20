@@ -11,7 +11,6 @@ Date: 2026-09-13
 > `/v1/models`, still hold. Read the passages below about the chat's vendor
 > adapters as history.
 
-
 ## Status
 
 Accepted. Supersedes the normalisation layer built with the search surface
