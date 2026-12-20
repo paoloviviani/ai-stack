@@ -1,5 +1,7 @@
 # ADR 0115: Server-side sandboxes: one sandbox manager, two workload classes (code execution and hosted machines)
 
+- **Amendment, 2026-12-20:** the class E exec daemon (`sandbox/exec-image/execd.py` in Cerea) is deliberately **not** a Jupyter kernel, and the table row below that says it speaks the Jupyter kernel protocol no longer holds. It is a small standard-library Python server that keeps one long-lived interpreter per lease and returns `stdout`, `stderr`, the last expression's value, an error traceback and the files written to `/mnt/output`. A kernel would add a messaging protocol, several processes and a dozen packages for none of that. If rich MIME outputs are ever wanted, this is the seam to swap for ipykernel: the client script and the reply shape would stay.
+
 - Status: accepted 2026-11-12. Step 1 (manager, socket proxy) and step 2 (class E, `execute_code` on the server) shipped in Cerea v0.52.1 (#225, #231), off by default. Class P (hosted machines) is C116; packages C117; shared budget C118; follow-ups C119.
 - Amended by ADR 0134 (2026-12-02, v0.69.2): the two classes are enabled independently and may run in one manager instance or on separate hosts; "one manager" holds as a component.
 - Backlog: C72 (Cerea #184, "Sandbox ADR for coding agents"). This ADR covers it and also covers the server backend for `execute_code`.

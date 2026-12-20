@@ -2,6 +2,16 @@
 
 Date: 2026-09-13
 
+> **Amendment, 2026-12-20.** The decision "the chat speaks each vendor's API"
+> was later reversed in practice: the chat's per-vendor search adapters were
+> removed in favour of the gateway's unified `POST /v1/search`, where the
+> gateway picks the backend and translates both ways (see the header of
+> `src/lib/server/textGeneration/builtinTools/gatewaySearchTool.ts` in Cerea).
+> Metering search at the gateway, and keeping search backends off
+> `/v1/models`, still hold. Read the passages below about the chat's vendor
+> adapters as history.
+
+
 ## Status
 
 Accepted. Supersedes the normalisation layer built with the search surface
