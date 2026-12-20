@@ -52,3 +52,7 @@ The owner's words: "read only tools always approved by default, no exception, no
 - **Sub-agents** benefit at once from part 1. Asking through the parent's card (C317) shipped in Cerea 0.91.0.
 - **Built in part 2 (2026-12-18):** the administrator's section, the reviewer in the main loop, in sub-agents and in background tasks, and the unattended wording. Not built: the "Test on the standard cases" button for the chat's policy (the agents have one; the chat's default text has no standard cases yet).
 - **Open:** a call the reviewer allowed shows no mark on the tool's details yet; only the review log records it.
+
+## Amendment 2026-12-20: the reviewer reads the user's own words (ADR 0156)
+
+§3's "never the conversation" changes: the reviewer also reads the user's own messages (only those whose `origin` is `typed` or `schedule`), the run's recent tool calls with source labels, and a server-computed origin for each argument of the reviewed call. Tool results and fetched text still never reach it. For sub-agents and background tasks, the user's words are those of the conversation that started the run.
