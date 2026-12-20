@@ -1,73 +1,84 @@
 # Architecture
 
+Two repositories carry the code, and this one carries the decisions. **Cerea**
+is the chat application (with its coding-agent host, deploy kit, sandboxes and
+desktop app). **Pystino** is the gateway the chat calls. The two meet only at
+`/v1` and OIDC.
+
 ## Topology
 
 ```
-                     ┌──────────────────┐
-  browser ──────────▶│  apps/web (Vite) │  the chat, at /chat
-                     └────────┬─────────┘
-                              │ OIDC + /chat/api
-                              ▼
-                     ┌──────────────────┐
-                     │   apps/chat-api  │  a /v1 client — imports nothing
-                     └────────┬─────────┘  from the gateway (ADR 0040)
-                              │
-  opencode ────────▶ ┌────────▼─────────────────────────────┐
-  OpenAI SDK         │             apps/gateway              │
-  any OpenAI client  │                                       │
-  apps/console ◀─────│  /v1/*        API key (or OIDC token, │
-  (served by the     │               ADR 0040)               │
-   gateway)          │  /api/*       session cookie          │
-                     │  /console     the admin SPA           │
-                     │                                       │
-                     │  ┌────────────────────────────────┐   │
-                     │  │ resolve → reserve → redact →   │   │
-                     │  │ upstream → record → settle     │   │
-                     │  └────────────────────────────────┘   │
-                     └───┬─────────────┬──────────────┬──────┘
-                         │             │              │
-                ┌────────▼───┐  ┌──────▼─────┐  ┌─────▼───────────┐
-                │ PostgreSQL │  │   Valkey   │  │ upstream        │
-                │ the ledger │  │  counters  │  │ OpenAI-compat   │
-                │ of record  │  │ (a cache)  │  │ (Cortecs, …)    │
-                └────────────┘  └────────────┘  └─────────────────┘
+  browser ──────────────▶ ┌────────────────────────────┐
+  desktop app             │ Cerea chat (SvelteKit)     │  served at /chat
+  phone (PWA)             │ conversations, tools,      │  MongoDB, plus Postgres
+                          │ artifacts, /code panel     │  (pgvector) for knowledge,
+                          └──────┬──────────────┬──────┘  and GridFS or S3 for files
+                                 │              │
+                  WSS link       │              │ /v1 with the user's own OIDC
+          ┌──────────────────────┘              │ token (or an API key), ADR 0040
+          ▼                                     ▼
+  galopin (agent/)              ┌───────────────────────────────────────┐
+  on a user's computer          │               Pystino gateway          │
+  or in a cloud environment     │                                       │
+                                │  /v1/*       API key or OIDC token    │
+  opencode, OpenAI SDK,         │  /api/*      session cookie           │
+  any OpenAI client ──────────▶ │  /console    the admin SPA            │
+                                │                                       │
+                                │  resolve → reserve → redact →         │
+                                │  upstream → record → settle           │
+                                └───┬──────────┬───────────┬────────────┘
+                                    │          │           │
+                           ┌────────▼───┐ ┌────▼─────┐ ┌───▼───────────┐
+                           │ PostgreSQL │ │  Valkey  │ │ upstream      │
+                           │ the ledger │ │ counters │ │ providers     │
+                           └────────────┘ └──────────┘ └───────────────┘
 
-                services/redaction   out of process — spaCy must never
-                (Presidio)           enter the gateway's event loop
+   services/redaction  out of process (Presidio, and the extractor variant
+                       that reads documents); spaCy never enters the gateway
 ```
 
-Everything a browser sees comes from one FastAPI service on this branch: the
-gateway (console, management API, `/v1`). The chat application — its own
-FastAPI service and SPA at `/chat`, coupled to the gateway only through `/v1`
-and OIDC — lives on the `chat` branch, and is what the topology diagram above
-still shows.
+Cerea's own side services, all optional and started by its deploy kit: a
+document service, Gotenberg (previews and PDF), an Office editor, a sandbox
+manager with an egress proxy (server-side code execution and cloud
+environments, ADR 0115), a Playwright browser, an S3-compatible store and a
+bundled identity provider (Authelia) behind a TLS proxy.
+
+The chat is a `/v1` client: it imports nothing from the gateway. With Pystino
+it signs every call with the signed-in user's token, so spend, quotas, model
+access and redaction follow the user. Without Pystino it runs against any
+OpenAI-compatible endpoint.
 
 ## Components
 
-| Component | Role |
-|---|---|
-| `apps/gateway` | The substance. `/v1` proxy surfaces, management API, console hosting, the ledger, quotas, redaction interface. |
-| `apps/chat-api` | The chat backend: conversations, and the loop that produces them. A `/v1` client; imports nothing from the gateway. |
-| `apps/web` | The chat SPA (Vite), served by chat-api at `/chat`. Lives under `/chat` **in every deployment shape** — behind the proxy, `/api` and `/auth` at the origin root belong to the gateway. |
-| `apps/console` | The admin SPA, served by the gateway at `/console`. Optional at build time. |
-| `packages/ui` | Design tokens and primitives — Material Design 3 in one file (`tokens.css`), shared by console and chat. |
-| `packages/shared-py` | The detection contract and the deterministic placeholder scheme — the wire format between gateway and redaction. |
-| `services/redaction` | Presidio behind the detection contract, out of process. |
-| `deploy/compose` | The stack: base + dev override + smoke + redaction + chat + proxy overlays. |
-| `scripts/` | Live checks against a running stack; the fake upstream; the pricing importer; the benchmark. |
+| Component | Repository | Role |
+|---|---|---|
+| Chat (`src/`) | Cerea | SvelteKit application, a hard fork of chat-ui: conversations, tool loop, connectors, artifacts, documents, knowledge, schedules, background tasks, the `/code` panel. Served at `/chat`. |
+| galopin (`agent/`) | Cerea | Go machine agent. Holds one enrollment credential, supervises an agent engine (opencode, goose and others over ACP) and dials out to the chat over WSS ([ADR 0089](adr/0089-owned-machine-agent-over-opencode-serve.md)). Its own policy (`internal/decide`) is the machine's veto. |
+| Deploy kit (`kit/`) | Cerea | Compose files, Caddy, Authelia, `configure` and the pinning tool for the full stack. |
+| Sandboxes (`sandbox/`) | Cerea | Sandbox manager, socket proxy, egress proxy and the code-execution image ([ADR 0115](adr/0115-server-sandboxes.md)). |
+| Desktop app (`desktop/`) | Cerea | Electron shell with the connector and an embedded browser ([ADR 0117](adr/0117-desktop-app.md)). |
+| Gateway (`apps/gateway`) | Pystino | The substance: `/v1` proxy surfaces, management API, console hosting, the ledger, quotas, privacy rules, identity. |
+| Console (`apps/console`) | Pystino | The admin SPA, served by the gateway at `/console`. Its client types are generated from the gateway's OpenAPI. |
+| `packages/shared-py`, `packages/ui` | Pystino | The detection contract and placeholder scheme (gateway to redaction wire format); design tokens. |
+| `services/redaction` | Pystino | Presidio behind the detection contract, out of process, with the document extractor variant. |
+| `deploy/` | Pystino | Compose, Caddy and Authelia for running Pystino alone. |
+| `docs/` | this repository | The decision record, the backlog and the plans. |
 
-## Two workspaces, one deliberate exception
+## One workspace per language, no shared code
 
-Python is a `uv` workspace (`apps/gateway`, `apps/chat-api`,
-`packages/shared-py`); TypeScript is a `pnpm` workspace (`packages/ui`,
-`apps/console`, `apps/web`). No orchestrator binds them
-([ADR 0002](adr/0002-monorepo-tooling.md)).
+Pystino is a `uv` workspace for Python and a `pnpm` workspace for the console
+and UI package ([ADR 0002](adr/0002-monorepo-tooling.md)); Cerea is an npm
+project with Go modules for galopin and Python for the document service. Nothing
+is imported across repositories. What both sides agree on is written down as a
+contract: `/v1` and the management API (OpenAPI), the machine protocol
+(`agent/PROTOCOL.md`, with shared fixtures that keep the TypeScript and Go
+sides honest).
 
-`services/redaction` is **not** a workspace member on purpose: it depends on
-Presidio and spaCy, and the point of keeping redaction out of process is that
-those must never enter the gateway's dependency tree or its lockfile. The
-service narrows what it uses to a Protocol, so the coupling is one interface.
-Its tests still run from the repo root via the root pytest config.
+`services/redaction` is **not** a member of Pystino's workspace on purpose: it
+depends on Presidio and spaCy, and the point of keeping redaction out of
+process is that those must never enter the gateway's dependency tree or its
+lockfile. The service narrows what it uses to a Protocol, so the coupling is
+one interface.
 
 ## Inside the gateway
 
@@ -87,7 +98,7 @@ Its tests still run from the repo root via the root pytest config.
 
 These are not accidents to tidy away; each one prevents a named failure.
 
-- **chat-api imports nothing from the gateway.** It is a `/v1` client
+- **The chat imports nothing from the gateway.** It is a `/v1` client
   ([ADR 0040](adr/0040-bearer-tokens-on-v1.md)). The alternative — a shared
   in-process library — couples the two release cycles and lets the chat bypass
   the metering path it exists to exercise.
