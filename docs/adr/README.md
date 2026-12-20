@@ -168,6 +168,7 @@ verified is marked as such in the ADR that depends on it.
 | [0151](0151-live-view-on-agent-machines.md) | Live view on agent machines: a separate browser shared by the user and the agent, video streaming, agent links (amends 0116) — parked (owner, 2026-12-20) |
 | [0152](0152-file-storage-and-transfer.md) | One component to store and move files: sha256 blobs, one file registry, tus tickets with two machine ops — accepted in principle |
 | [0156](0156-reviewer-context-with-provenance.md) | What the reviewer reads: the user's own words, the recent calls, and where outbound targets came from (amends 0107, 0147) — accepted, not built |
+| [0157](0157-engine-own-providers-on-agent-machines.md) | An agent engine's own providers, kept by one flag like opencode's; Vibe's Mistral provider from the user's keyring sign-in — accepted, built (Cerea #738), not released |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
