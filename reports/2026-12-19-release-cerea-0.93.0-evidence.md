@@ -13,7 +13,7 @@
 
 ## Verified
 
-- #710: CI green; its fetch specs (32) pass, and the 500 without the header and 200 with any value were reproduced from chat-test against the shipment page (both as stated in the PR; I did not repeat them).
+- #710: CI green; its fetch specs (32) pass, and the 500 without the header and 200 with any value were reproduced from a development machine against the shipment page (both as stated in the PR; I did not repeat them).
 - The release gate (`release.sh`: CI and kit on the release commit, tag, images, anonymous pull, fresh-kit sign-in `E2E_OK`, upgrade check from 0.50.0) is reported in the thread.
 
 ## Not verified
