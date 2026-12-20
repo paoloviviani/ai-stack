@@ -31,4 +31,4 @@
 
 ## Rollback
 
-Pystino 0.44.0 (run the 0098 downgrade or leave the kind change; 0.44.0 works with kind router).
+Pystino 0.44.0, after running the 0098 downgrade (not tested here).
