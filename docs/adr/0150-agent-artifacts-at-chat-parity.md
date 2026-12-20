@@ -1,6 +1,6 @@
 # ADR 0150: Agent artifacts at parity with the chat's
 
-- **Status:** Accepted (owner, 2026-12-20: "start implementing agent artifacts"; "we need to strive to match what we have on the chat"). Steps 2 and 3 are built on ADR 0152 (owner, 2026-12-20: "Yes, component first").
+- **Status:** Accepted (owner, 2026-12-20: "start implementing agent artifacts"; "we need to strive to match what we have on the chat"). Steps 2 and 3 are built on ADR 0152 (owner, 2026-12-20: "Yes, component first"). Step 1 merged in Cerea PR 737 (2026-12-20), unreleased.
 - **Extends:** the `show_user` agent tool, added in Cerea 0.89.0 (machine protocol §6 "Agent tools", §7 "Presented files").
 - **Keeps:**
   - ADR 0135's version rule (decision 3 and owner decision 3: at most one version per assistant turn);
