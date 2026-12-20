@@ -1,0 +1,48 @@
+# ADR 0152: One SSE writer and one request id across chat and gateway
+
+- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them").
+- **Related:**
+  - ADR 0040 (the chat is a `/v1` client);
+  - ADR 0143 (background tasks);
+  - ADR 0106 (the chat drives agent sessions);
+  - ADR 0140 (the provider's request id on usage records, the other half of correlating a request).
+- **Source:** the architecture review of 2026-12-20, sections 3 and 10.
+
+## Context
+
+**Four hand-written SSE endpoints.** Cerea formats event frames by hand in four server endpoints, and each has its own heartbeat and lifetime rules:
+- `routes/conversation/[id]/stream/+server.ts`;
+- `routes/api/v2/generations/live/+server.ts`;
+- `routes/api/v2/code/agents/[id]/stream` (through the code route);
+- `routes/api/v2/code/workspaces/[id]/files-events`.
+
+Four client readers each have their own reconnect (`reattachStream.ts`, `codeAgentStream.ts`, `codeFileWatch.ts`, `messageUpdates.ts`). The client side is a separate, later step.
+
+**A whole-collection poll.** `src/lib/server/abortedGenerations.ts` (inherited from chat-ui) reads the entire `abortedGenerations` collection every 500 ms in every process. The turn stream tails the turn log on a timer, and the liveness feed polls every 2 s per user (`TICK_MS`). Aborts raised in the same process still travel through the database.
+
+**Two request ids that never meet.** Cerea makes a request id (`src/lib/server/requestContext.ts`) but sends none to Pystino. Pystino defines `x-request-id` (`apps/gateway/src/gateway/deps.py`) and sends its own id upstream (`upstream.py`, around line 160). An operator who has a failed chat turn cannot find the gateway's ledger row for it, and the reverse.
+
+## Decision
+
+1. **One server-side SSE helper in Cerea** for event, id and data framing, the heartbeat, a lifetime cap and abort on client disconnect. The four endpoints use it. **The wire behaviour does not change:** same event names, same ids, same heartbeat comment, same reconnect semantics, so the four client readers keep working untouched. Each endpoint's specs stay green before and after.
+2. **Cerea sends its request id as `x-request-id` on every gateway call** (the shared gateway client, so no call site is missed).
+3. **Pystino accepts a well-formed incoming `x-request-id`:** bounded length and a safe character set (letters, digits and a few separators). Anything else is ignored and Pystino makes its own, as today. Pystino logs the accepted id beside its own ledger request id. The ledger's id stays the primary key; the incoming id is a correlation field only and never decides identity, quota or access.
+4. **Pystino returns its ledger request id in a response header** on `/v1` responses, so Cerea can log it next to its own id.
+5. **The abort poll is replaced** by an in-process abort signal for aborts raised in the same process, plus an incremental poll ("changed since") for aborts written by other producers, instead of reading the whole collection every 500 ms.
+6. **OpenTelemetry is the later step, not now.** The id in this ADR is the part that is useful without a collector.
+
+## Alternatives considered
+
+- **Leave the four endpoints as they are.** Cheap today, but every new stream (agent artifacts, live view) copies one more variant of the heartbeat and lifetime rules.
+- **A streaming library or a WebSocket layer.** More than the problem needs, and it would change the wire format of four endpoints used by shipped clients.
+- **OpenTelemetry now.** The right end state across chat, gateway and machine, but it needs a collector and a decision about where traces go. The request id is the cheap first half and stays useful afterwards.
+- **Cerea reuses Pystino's id, or the reverse.** Rejected: each side keeps its own id (Pystino's is the ledger's key), and the two are linked, not merged.
+
+## Consequences
+
+- One place to fix a heartbeat or lifetime bug, and a new stream is a few lines.
+- A support question about one turn can be answered across Cerea's logs and Pystino's ledger.
+- The abort poll no longer scans the collection on every tick in every process. Aborts raised elsewhere still arrive, at most one incremental poll interval late, as now.
+- Cerea's single-replica rule is not changed by this ADR. Whether the in-process signal should become a shared bus is the separate event-bus decision (review section 3), still to be recorded.
+- A new header is added to `/v1` responses. Clients that ignore it are unaffected.
+- Effort is small and risk low; the helper is built behind the existing endpoint tests.

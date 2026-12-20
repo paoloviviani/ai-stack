@@ -81,7 +81,7 @@ verified is marked as such in the ADR that depends on it.
 | [0068](0068-minimal-idp.md) | The gateway is a minimal IdP for browser-facing clients: discovery, authorization-code + PKCE, `id_token`, JWKS, userinfo, `end_session` — built on 0046's credential machinery, which it supersedes in its browser-facing half. Access tokens stay opaque; the minting endpoints leave the public internet; the IdP is off unless enabled |
 | [0069](0069-authorisation-is-a-gateway-fact.md) | Authorisation is a gateway fact: the IdP authenticates, once — `first_login` is the sync stance and the automatic admin path (`GATEWAY_OIDC__ADMIN_GROUPS`) is removed, not deprecated |
 | [0070](0070-the-vector-store-belongs-to-the-chat.md) | The vector store belongs to the chat: the gateway keeps embedding and document-reading endpoints, the chat keeps documents, chunks, vectors, sharing and reindexing |
-| [0071](0071-the-gateway-meters-search-it-does-not-translate-it.md) | The gateway meters search and passes it through verbatim; the chat speaks each vendor's API; search backends stay off `/v1/models` and get their own console screen |
+| [0071](0071-the-gateway-meters-search-it-does-not-translate-it.md) | The gateway meters search and passes it through verbatim; search backends stay off `/v1/models` and get their own console screen. Amended 2026-12-20: the chat's per-vendor adapters were removed for the gateway's unified `POST /v1/search` |
 | [0072](0072-skills-phase-1.md) | Skills in the open SKILL.md format, stored in Mongo and loaded in stages: frontmatter every turn, bodies on trigger, no matcher; owner-only plus a deployment catalogue; execution client-side only (amended by 0073) |
 | [0073](0073-the-browser-runs-python-the-model-heals-the-rest.md) | The browser sandbox stays Pyodide (WASIX considered and deferred); the model heals non-Python skill steps at run time; packages are served same-origin with a default-deny PyPI opt-in, not tunnelled over sockets; skills carry bundled files loaded on demand and run client-side (amends 0072; reaffirms 0021) |
 | [0074](0074-gateway-specific-capabilities-live-under-v1-pystino.md) | Gateway-specific capabilities live under `/v1/pystino`, bearer-authenticated and off the OpenAI-standard paths; the first is `GET /v1/pystino/usage`, the caller's own quota rules and spend in one JSON (raw per-rule values, no synthesized "remaining"), sharing the `/api/me/*` query logic — which is why it does not reopen the deferred OpenAI-shaped `/v1` usage decision |
@@ -129,7 +129,7 @@ verified is marked as such in the ADR that depends on it.
 | [0112](0112-redaction-visibility.md) | Redaction visibility for users (own rules, a log without values, a per-response summary) |
 | [0113](0113-privacy-pipeline.md) | Privacy routing in Pystino (per-request rules by kind, detector profiles, no state between requests) |
 | [0114](0114-privacy-rules-model-v2.md) | Privacy rules model v2 (two kinds, rules "When policies + conditions -> mode", claim order) |
-| [0115](0115-server-sandboxes.md) | Server-side sandboxes: one sandbox manager, two workload classes (code execution and hosted machines) |
+| [0115](0115-server-sandboxes.md) | Server-side sandboxes: one sandbox manager, two workload classes (code execution and hosted machines). Amended 2026-12-20: the exec daemon is deliberately not a Jupyter kernel |
 | [0116](0116-browser-use.md) | Browser use: a `browse` tool backed by a sub-agent, a wrapped browser runtime, and approvals by action class |
 | [0117](0117-desktop-app.md) | Cerea desktop app: Electron, with the connector built in and a first-class browser |
 | [0118](0118-project-context-for-agents.md) | Project context for coding agents: a linked workspace, a project file, read-only tools and a two-way handover |
@@ -163,6 +163,10 @@ verified is marked as such in the ADR that depends on it.
 | [0146](0146-streaming-transcription.md) | Streaming speech-to-text — accepted, released in Pystino 0.41.0 and Cerea 0.90.0 |
 | [0147](0147-chat-tool-permissions.md) | Chat tool permissions: read-only runs, Ask for writes, Allow or Auto chosen by the administrator — accepted, released in Cerea 0.91.0 and 0.92.0 |
 | [0148](0148-self-imposed-quotas.md) | Self-imposed quotas for users and API keys — accepted, released in Pystino 0.43.0 |
+| [0152](0152-one-sse-writer-and-one-request-id.md) | One SSE writer and one request id across chat and gateway; the abort poll becomes a signal — accepted 2026-12-20 |
+| [0153](0153-durable-jobs-and-leases.md) | Durable jobs and leases: one module per application (Cerea jobs and lease, Pystino `PeriodicService` and one single-execution rule) — accepted 2026-12-20 |
+| [0154](0154-one-approval-decision-function.md) | One approval decision function for the chat; no rule changes — accepted 2026-12-20 |
+| [0155](0155-typed-configuration-and-settings-registry.md) | Typed configuration in Cerea, one settings registry, one settings version in Pystino; no new setting, no changed default — accepted 2026-12-20 |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
