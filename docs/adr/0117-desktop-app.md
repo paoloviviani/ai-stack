@@ -2,7 +2,7 @@
 
 - Status: accepted 2026-11-13 (owner: "Electron is fine"). Built: in the repository since Cerea v0.66.0, preview builds attached to every release since v0.67.0; its own browser by ADR 0122, the only desktop runtime by ADR 0124.
 - Builds on:
-  - ADR 0116 (browser use; phase 2 live view and takeover, Cerea #214);
+  - ADR 0116 (browser use; phase 2 live view and takeover, Cerea #214, re-scoped by ADR 0151);
   - Cerea #209 (the "Cerea connector" macOS menu-bar app, C108);
   - ADR 0097/0099 (Plan · Ask · Allow).
 - Supersedes, once shipped: the Cerea connector menu-bar app as the main way to connect a Mac.

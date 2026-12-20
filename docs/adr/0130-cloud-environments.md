@@ -238,7 +238,7 @@ environments" with the action, not an error.
 - The administration screen's toggle (the API exists).
 - Credential injection at egress (the seam above), for git hosts and approved APIs.
 - Packages (ADR 0115's C117), per-project environments, a shared budget with class E (C118).
-- The live view of the environment's browser (#214).
+- The live view of the environment's browser (#214; re-scoped to agent machines by ADR 0151).
 - A gateway-issued credential for the environment instead of the owner's token (above).
 - A hard disk quota (an xfs project quota or a managed volume driver), and per-user quotas.
 
