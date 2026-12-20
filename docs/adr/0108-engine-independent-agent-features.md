@@ -1,6 +1,6 @@
 # ADR 0108: Engine-independent coding-agent features in galopin and Cerea
 
-- Status: accepted (owner, 2026-11-06); its "no second engine yet" is superseded by ADR 0110 (goose opt-in, same day); its `show_user` agent tool is extended by ADR 0150 (agent artifacts at parity with the chat's, 2026-12-20)
+- Status: accepted (owner, 2026-11-06); its "no second engine yet" is superseded by ADR 0110 (goose opt-in, same day)
 - Context: the ACP spike (Cerea PR #122) showed goose (`goose acp`) and pi (`pi-acp`) run behind galopin's
   ACP backend with small fixes, but Cerea's view would be poorer than with opencode (no diffs, empty history
   after resume, no usage, connectors only where the engine speaks MCP). No user asks for another engine now.
