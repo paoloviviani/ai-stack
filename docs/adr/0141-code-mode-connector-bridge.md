@@ -105,6 +105,12 @@ Building it showed that items 2, 3 and 9 do not hold as written. The owner chose
   - Open: a small wording change for Qwen4 on joins, without raising the overhead.
 - **Measured:** the sandbox-side file round trip is about 20 ms per call with a 10 ms poll (the test in the Cerea repository). The manager's latency on a real stack is measured by the evaluation, not yet.
 
+## Amendment 2026-12-20 (code blocks, exports, return type)
+
+- **Code blocks in chat no longer run where `execute_code` is offered** (owner 2026-12-20, Cerea PR 735). A model quoted the code-mode snippet it had just run as a Python code block, and the chat ran it again in the browser (Pyodide), where `tools` does not exist. Code blocks now run (auto-run and Run button) only where the model is not offered the tool: the deployment has it off, or the model's tool calling is off. Elsewhere they are only shown, and the system prompt says so. This narrows the auto-run code-fence channel of [0073](0073-the-browser-runs-python-the-model-heals-the-rest.md).
+- **Exports nest the run's calls** (Cerea PR 734): the JSON and Markdown exports list a run's own tool calls under its `execute_code` step, as the chat does, not as separate top-level calls.
+- **Return type:** `tools.call` returns Python objects only for a tool with structured content (some connector tools). Built-in tools such as `web_search` return their text as a `str`. The prompt now says so (Cerea PR 734). Giving built-in tools structured results would be a separate decision.
+
 ## Open questions for the owner
 
 1. ~~The per-run cap~~: 100 bridged calls per run (owner 2026-12-16).

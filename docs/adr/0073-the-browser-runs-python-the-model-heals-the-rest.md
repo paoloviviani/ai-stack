@@ -11,6 +11,8 @@ package policy and the skill-asset ingestion below. Relates to
 is reaffirmed, not touched. The client-side sandbox itself (worker, network gate,
 file egress) is documented in `Cerea/docs/pyodide.md`.
 
+Narrowed 2026-12-20 by [0141](0141-code-mode-connector-bridge.md#amendment-2026-12-20-code-blocks-exports-return-type): Python code blocks in chat run only where the model is not offered `execute_code`.
+
 ## Context
 
 The chat can run model-written Python in the person's own browser (Pyodide,
