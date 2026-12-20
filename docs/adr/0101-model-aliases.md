@@ -166,6 +166,16 @@ list of targets with a selection rule**. This step keeps that path open:
   only to aliases with more than one target, and has no setting; each worker
   learns a dead target from its own failures. Latency-based selection is
   still deferred.
+  *Update 2026-12-19 (backlog P57, Pystino #115):* failover is configurable.
+  A deployment default (Routing screen) sets the error mode (`standard`,
+  `passthrough`, `all`), the targets tried per request and the three breaker
+  numbers; an alias can override each. The defaults equal the old constants.
+  *Amendment 2026-12-20 (owner, backlog P60, Pystino #125):* the error mode is
+  set on aliases only. The model-level override that #115 also added is
+  removed: it never applied to a direct call, an alias with one target or the
+  last target, and a model's page could not show which aliases overrode it.
+  Precedence is the alias, then the deployment default. Migration 0099 clears
+  any value left on a served model.
 - **Residency and ZDR rules need provider metadata** that Pystino does not
   record yet (region, retention). The provider-catalogue idea (YAML
   descriptions of providers) is where it would come from.

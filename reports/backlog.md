@@ -96,6 +96,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | P13 [#14](https://github.com/paoloviviani/Pystino/issues/14) | Console language picker | Open (no second console language yet) | After the first translation |
 | P30 [#60](https://github.com/paoloviviani/Pystino/issues/60) | Live checks fail on a fresh stack (redaction, providers, reporting scripts); partly repaired by #54 and #59 (verify) | Open | Re-run on main, fix or close |
 | G16 [Pystino #19](https://github.com/paoloviviani/Pystino/issues/19) | Spurious ERROR on standalone Pystino (machine-client poll) | Parked | — |
+| P60 | **Error mode on aliases only** (owner 2026-12-20): remove the model-level *Upstream errors* override added by #115; precedence becomes the alias, then the deployment default; migration 0099 clears values on served models (column stays, aliases share the table). ADR 0101 amended | Open: PR [#125](https://github.com/paoloviviani/Pystino/pull/125). Not run: read-only check of live rows on the test stack (machine unreachable) | Merge on green; check live rows before the next upgrade |
 | P59 | Pystino complexity: ruff C901 reports 105 over-complex functions and PLR0915 36 functions with too many statements (the admin routers `admin_models`, `admin_privacy`, `admin_groups` are the biggest files); 23 manual list comprehensions (PERF401) | Idea | Not a bug list. Split only when touching the code; do not enable the rules in CI without an owner yes |
 
 ## 3. Cerea chat
