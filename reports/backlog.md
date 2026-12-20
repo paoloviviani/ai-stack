@@ -2,7 +2,7 @@
 
 **State on 2026-12-19: Cerea 0.93.0 and Pystino 0.44.0 released (2026-12-19).** Reconciled on 2026-12-19 with release tags (Cerea v0.89.0 to v0.93.0, Pystino v0.40.0 to v0.44.0), merged PRs and GitHub issue states in Cerea and Pystino; every open issue has a row. Whether the live test stack runs these versions is not recorded here. Closed rows and their PR or version are in `backlog-archive-2026-12-19.md` (this reconciliation), `backlog-archive-2026-12-16.md`, `backlog-archive-2026-11-19.md` and `backlog-archive-2026-11-06.md`; older detail is in `backlog-notes-2026-11-06.md`. IDs are stable (the failover row that shared P54 with the quotas row became P57). Update this file, don't keep lists in chat.
 
-**Open list on 2026-12-20 (109 rows):** Open 39 (incl. flakes), Partly shipped 14, Owner decision 12, Parked 23, Idea 15, Watch 4 (flakes not reproduced), Later 1 (C311). Done and dropped rows are in `backlog-archive-2026-12-19.md`. Status words: Open, Partly shipped (what is left in the row), Owner decision, Parked (owner, date), Idea, Watch (flake not reproduced), "(verify)" = not conclusively checked.
+**Open list on 2026-12-20 (108 rows):** Open 40 (incl. flakes), Partly shipped 14, Owner decision 12, Parked 23, Idea 13, Watch 4 (flakes not reproduced), Later 1 (C311). Done and dropped rows are in `backlog-archive-2026-12-19.md`. Status words: Open, Partly shipped (what is left in the row), Owner decision, Parked (owner, date), Idea, Watch (flake not reproduced), "(verify)" = not conclusively checked.
 
 **Top 10 open items** (judged from owner notes and risk; not an order of work agreed with the owner):
 
@@ -23,7 +23,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 
 | ID | Item | Status | Next step |
 |---|---|---|---|
-| C323 | **Cerea browser extension** (ADR 0149; owner 2026-12-20: scope "B only", go to the end, unpacked extension, no store listing, tab group created when the extension opens, no Windows test machine). Thin MV3 extension (sign-in, machine link as a `browser` machine, debugger pipe with a ceiling, Cerea tab group, side panel); Playwright MCP sandboxed on the Cerea server; same gate. Replaces C121 and C315 (Microsoft's Bridge, dropped 2026-12-20: galopin's browser covers Mac and Linux) | In progress: spike 1 done (works; 12 to 19 dependent round trips per action) | Spike 2 (Playwright's own extension relay), then build |
+| C323 | **Cerea browser extension** (ADR 0149; owner 2026-12-20: scope "B only", go to the end, unpacked extension, no store listing, tab group created when the extension opens, no Windows test machine). Thin MV3 extension (sign-in, machine link as a `browser` machine, debugger pipe with a ceiling, Cerea tab group, side panel); Playwright MCP sandboxed on the Cerea server; same gate. Replaces C121 and C315 (Microsoft's Bridge, dropped 2026-12-20: galopin's browser covers Mac and Linux) | Open: spikes 1 and 2 done (works with Playwright MCP unmodified; 12 to 19 dependent round trips per action) | Build (Cerea side, extension), evidence |
 | C216 | Browser use: "Allow again in this task" on approval cards + prune Cancel/Apply/Accept/Share/Reply/Post from the always-ask words unless they submit a form (amends ADR 0131) | Owner decision | Owner decision (Fable review item 3) |
 | C217 | Browser use: record a successful task and offer "run it again" (replay with the same classification and approvals); agent scratchpad first | Idea | Owner decision |
 | C218 | Browser eval harness as a local, on-demand tool (fixtures + runner, no hints in goals, counts cards and false claims); never in CI (owner 2026-12-02) | Owner decision: harness lives outside the repo | Decide whether to commit it under a dev-only path |
@@ -78,7 +78,6 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | C83 | Workflows: multi-step recipes with typed outputs, approval gates, shared definitions | Owner decision (first process and run-as open) | — |
 | C84 | Meeting notes: import/record, transcript, template summary, actions via connectors | Owner decision (online vs in-person open) | — |
 | C85 | Memory as a knowledge graph, per user/project | Idea | — |
-| C121 | Browser extension as an entry point for chat-only users (ADR 0116 option C) | Superseded by C323 (ADR 0149) | — |
 | C105 | /code dev-server previews through galopin, owner-only | Idea (design; browser use has shipped) | — |
 | C106 | web_fetch site allow/deny lists | Parked (owner request 2026-11-12, not to be implemented yet) | — |
 | C127 | Project context for coding agents (ADR 0118) | Parked (kept warm) | — |
