@@ -163,6 +163,7 @@ verified is marked as such in the ADR that depends on it.
 | [0146](0146-streaming-transcription.md) | Streaming speech-to-text — accepted, released in Pystino 0.41.0 and Cerea 0.90.0 |
 | [0147](0147-chat-tool-permissions.md) | Chat tool permissions: read-only runs, Ask for writes, Allow or Auto chosen by the administrator — accepted, released in Cerea 0.91.0 and 0.92.0 |
 | [0148](0148-self-imposed-quotas.md) | Self-imposed quotas for users and API keys — accepted, released in Pystino 0.43.0 |
+| [0149](0149-cerea-browser-extension.md) | Cerea's browser extension, a thin relay to Playwright MCP — proposed (scope accepted 2026-12-20) |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
