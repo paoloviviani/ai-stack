@@ -23,6 +23,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 
 | ID | Item | Status | Next step |
 |---|---|---|---|
+| C323 | **Agent artifacts at parity with the chat's** (ADR 0150, owner go 2026-12-20): extend `show_user` with every chat kind, pages with their relative files, a copy in Cerea (versions, offline, Artifacts tab, share, Office), edits written back to the computer | In progress | PR 1: kinds and pages |
 | C216 | Browser use: "Allow again in this task" on approval cards + prune Cancel/Apply/Accept/Share/Reply/Post from the always-ask words unless they submit a form (amends ADR 0131) | Owner decision | Owner decision (Fable review item 3) |
 | C217 | Browser use: record a successful task and offer "run it again" (replay with the same classification and approvals); agent scratchpad first | Idea | Owner decision |
 | C218 | Browser eval harness as a local, on-demand tool (fixtures + runner, no hints in goals, counts cards and false claims); never in CI (owner 2026-12-02) | Owner decision: harness lives outside the repo | Decide whether to commit it under a dev-only path |
@@ -129,7 +130,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | C128 | galopin upgrade follow-ups (#238 re-review): pid re-scan, `/proc` scan with a space, saved `upgrade-*` cleanup, XDG vars, `was-running` marker | Open (low) | Backlog |
 | C130 | opencode 2 follow-ups (#239 re-review): project-config + provider pair via re-enroll; `checkFloor` only at start; npm integrity for the CLI | Open | — |
 | C119 | Sandbox follow-ups (#231): warm pool, staging document-tool files, usage into quotas, shared lease map, rich outputs, start-up ordering | Open | — |
-| C120 | Browser use phase 2a: live view and takeover (PR [#214](https://github.com/paoloviviani/Cerea/pull/214), conflicting with main since ~11-24) | Parked (owner: on hold; proposal 2026-11-24 awaits decision; PR #214 open) | Owner decision |
+| C120 | Live view on agent machines (ADR 0151): one browser shared by the user and the agent, H.264 streaming, `open_in_browser` agent links. PR [#214](https://github.com/paoloviviani/Cerea/pull/214) (old runtime) is superseded; its client parts are reused | Scope agreed (owner 2026-12-20); built after C323 | — |
 | G3 [#21](https://github.com/paoloviviani/Cerea/issues/21) | OS-level sandbox for agent commands | Open (issue #21; not built; hosted sandboxes are C116) | Merge into C116 |
 | G12 [#24](https://github.com/paoloviviani/Cerea/issues/24) | Machines show offline after a server restart | Open (issue #24; not investigated) | Low |
 | G14 | `TMPDIR` inside the galopin tree | Open (still the case) | Low |
