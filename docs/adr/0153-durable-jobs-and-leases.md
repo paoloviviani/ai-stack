@@ -32,7 +32,7 @@ The same questions (who owns the work, what if the owner dies, how many retries,
 
 **Pystino**
 4. One **`PeriodicService` base** for the background loops, grown from the stop logic in `loops.py` (interval, jitter, stop between passes, error counting, metrics).
-5. One **single-execution rule across workers:** a Postgres advisory lock taken by the base class. It replaces the per-loop guards, including the Valkey lock for directory sync, so Valkey is no longer needed for locking (it stays for counters, ADR 0006).
+5. One **single-execution rule across workers:** a Postgres advisory lock taken by the base class. It replaces the per-loop guards, including the Valkey lock for directory sync, so Valkey is no longer needed for locking (it stays for counters, ADR 0006). Passes that only refresh a per-worker cache stay per worker. The failover notice also stays per worker for now: it drains a per-process tally, so a lock would drop the other workers' failures; sharing that tally is a separate change.
 
 Semantics of each runner (parked approvals, resumable threads, erasure's row claiming) do not change. A loop that needs row-level claiming (`SKIP LOCKED`) keeps it inside its own work.
 
