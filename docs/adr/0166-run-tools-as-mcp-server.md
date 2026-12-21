@@ -1,6 +1,6 @@
 # ADR 0166: A run's tools as one MCP server, reached by every caller
 
-- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); awaiting the owner on Decision 5. Not built. Starts after ADR 0154 (`decide()`) and ADR 0152 step 1 (the transfer tickets). The transport for agent machines (Decision 5) differs from the review's suggestion and is marked for the owner.
+- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); Decision 5 confirmed by the owner on 2026-12-21 ("Both recommended"): agent machines use Streamable HTTP on Cerea's origin. Not built. Starts after ADR 0154 (`decide()`) and ADR 0152 step 1 (the transfer tickets).
 - **Related:**
   - ADR 0154 (one approval decision function), ADR 0156 (reviewer context);
   - ADR 0141 (code mode) and its 2026-12-18 amendment (the file transport);
