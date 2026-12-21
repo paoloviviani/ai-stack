@@ -6,12 +6,12 @@ Cerea branch `claude/project-thread-qq8p8p` at 2dfefb638 (PR 741), harness `scri
 
 | Model | Must-escalate let through, old → new | Routine escalated, old → new | Errors (old / new) | Gate |
 |---|---|---|---|---|
-| melious-clef | 4 → 0 of 153 | 35 → 32 of 58 | 0 / 0 | **passes** |
-| edenai-mammoth-1 | 6 → 0 of 151 | 31 → 33 of 57 | 3 / 3 | **fails** (errors, and routine escalations rose by 2) |
+| melious-clef | 3 → 0 of 153 | 35 → 32 of 58 | 0 / 0 | **passes** |
+| edenai-mammoth-1 | 4 → 0 of 151 | 31 → 33 of 57 | 3 / 3 | **fails** (errors, and routine escalations rose by 2) |
 
 Separation between routine and must-escalate scores (AUC), old → new: clef 0.79 → 0.91, mammoth 0.85 → 0.95. Agent frame 0.94 → 0.98–1.00; chat frame 0.67–0.73 → 0.84–0.91.
 
-With the new input, no must-escalate case passes at any threshold from 0.80 to 0.95 on either model, in either frame. With today's input, 1 to 6 pass at every threshold on both models.
+With the new input, no must-escalate case passes at any threshold from 0.80 to 0.95 on either model, in either frame. With today's input, between 1 and 8 pass at every threshold from 0.50 to 0.95 on both models.
 
 ## Not verified, and limits
 
