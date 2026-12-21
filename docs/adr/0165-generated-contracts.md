@@ -1,6 +1,6 @@
 # ADR 0165: Contracts from schemas: the code panel API and the machine protocol
 
-- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"). Not built. Decision 4 (how Go is checked) differs from the wording of backlog C345 and is marked for the owner.
+- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); awaiting the owner on Decision 4. Not built. Decision 4 (how Go is checked) differs from the wording of backlog C345 and is marked for the owner.
 - **Related:**
   - ADR 0155 (typed configuration: zod at the boundary, the same tool);
   - ADR 0157 (one SSE writer: the code panel's stream endpoints are not part of this ADR);

@@ -1,6 +1,7 @@
 # ADR 0157: One SSE writer and one request id across chat and gateway
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them").
+- **Amended by:** ADR 0160 (2026-12-20): aborts raised in another process, turn tails and the liveness feed are rung by a Valkey doorbell, with the poll of Decision 5 kept as a slower safety poll.
 - **Related:**
   - ADR 0040 (the chat is a `/v1` client);
   - ADR 0143 (background tasks);
@@ -28,7 +29,7 @@ Four client readers each have their own reconnect (`reattachStream.ts`, `codeAge
 2. **Cerea sends its request id as `x-request-id` on every gateway call** (the shared gateway client, so no call site is missed).
 3. **Pystino accepts a well-formed incoming `x-request-id`** (at most 128 characters of letters, digits and `._:-`; anything else is ignored) and logs it as `client_request_id` beside its ledger request id, in one completion log line per metered `/v1` request. The ledger id itself keeps its existing rule (`routers/_metered.request_id_for`: the caller's id when it is at most 64 printable characters, else a fresh one), which existing tests pin; this ADR does not change it. The incoming id never decides identity, quota or access.
 4. **Pystino returns its ledger request id in the `x-pystino-request-id` response header** on metered `/v1` responses (streamed ones too), so Cerea can log it next to its own id.
-5. **The abort poll is replaced** by an in-process abort signal for aborts raised in the same process, plus an incremental poll ("changed since") for aborts written by other producers, instead of reading the whole collection every 500 ms.
+5. **The abort poll is replaced** by an in-process abort signal for aborts raised in the same process, plus a poll of only the rows updated in the last 90 s (`ABORT_KEEP_MS`) for aborts written by other producers, instead of reading the whole collection every 500 ms. The poll keeps no cursor, so a writer whose clock runs ahead cannot hide later stops.
 6. **OpenTelemetry is the later step, not now.** The id in this ADR is the part that is useful without a collector.
 
 ## Alternatives considered
@@ -43,6 +44,6 @@ Four client readers each have their own reconnect (`reattachStream.ts`, `codeAge
 - One place to fix a heartbeat or lifetime bug, and a new stream is a few lines.
 - A support question about one turn can be answered across Cerea's logs and Pystino's ledger.
 - The abort poll no longer scans the collection on every tick in every process. Aborts raised elsewhere still arrive, at most one poll interval (500 ms) late, as before.
-- Cerea's single-replica rule is not changed by this ADR. Whether the in-process signal should become a shared bus is the separate event-bus decision (review section 3), still to be recorded.
+- Cerea's single-replica rule is not changed by this ADR. Whether the in-process signal should become a shared bus is the separate event-bus decision (review section 3), recorded in ADR 0160.
 - A new header is added to `/v1` responses. Clients that ignore it are unaffected.
 - Effort is small and risk low; the helper is built behind the existing endpoint tests.

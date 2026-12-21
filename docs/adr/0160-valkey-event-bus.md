@@ -43,10 +43,11 @@ Cerea's cross-request signals are Mongo polls, and its cross-request state is in
 
 ## Decision
 
-1. **Valkey is a required dependency of the chat, and the kit ships it in every preset.**
+1. **Valkey is required for more than one chat replica, and the kit ships it in every preset.**
    - The `valkey` service runs whenever the `chat` or `gateway` profile is on.
-   - The chat gets its own URL setting and its own logical database (not the gateway's db 0), so a key or channel name cannot collide with Pystino's.
-   - A deployment outside the kit must provide a Valkey.
+   - **One new variable, and no operator choice.** The chat reads one URL variable, `CHAT_VALKEY_URL`. The kit sets it itself in `compose.yaml` (`redis://valkey:6379/1`): the database number in the URL path keeps the chat off the gateway's db 0, so a key or channel name cannot collide with Pystino's. The kit requires the variable and always fills it; `./configure` asks nothing and `.env.example` gains no line an operator has to fill. No other setting is added (no separate database number, prefix or switch). The variable's name and its being the only new one need the owner's yes before the build.
+   - **When `CHAT_VALKEY_URL` is unset** (a deployment outside the kit that runs one replica): Cerea runs single-replica on today's polling, as defined in Decision 6. Nothing fails.
+   - A deployment outside the kit that runs more than one replica must provide a Valkey and set the variable.
 2. **Mongo stays the store of record and the replay source.**
    - Messages on the bus are doorbells: "key K changed (up to sequence N)". They carry nothing that a reader needs for correctness, and the reader then reads Mongo.
    - `Last-Event-ID` replay keeps reading the turn log in Mongo, unchanged.
@@ -66,9 +67,20 @@ Cerea's cross-request signals are Mongo polls, and its cross-request state is in
    - the per-owner serialisation in `relay/limits.ts`, as a short lock (the counters themselves stay in Mongo);
    - rate-limit windows.
 5. **At-most-once, with a safety poll.** Pub/sub can lose a message: during a reconnect, or when no subscriber is listening. Every subscriber therefore keeps a slow safety poll. A lost doorbell costs latency, never an event, because the reader still drains Mongo by sequence.
-6. **When Valkey is down: degrade on one replica, fail readiness on several.** This is the recommendation, and the reason follows.
-   - **One replica** (`CHAT_REPLICAS` unset or 1, which is every kit preset today): the bus falls back to in-process delivery plus today's poll intervals, and every moved structure falls back to its in-memory form. The chat logs the outage and reports it on the admin status. It keeps serving.
-   - **More than one replica**: readiness fails. Machine routing, tickets and rate limits have no Mongo fallback, so a replica without Valkey would silently answer "unreachable" for computers held elsewhere.
+   - **Every safety poll stays well inside what its Mongo read can still see.** The abort poll reads only rows updated in the last 90 s (`ABORT_KEEP_MS`) and keeps no cursor (ADR 0157), so a poll interval near 90 s could miss a stop. The intervals:
+
+     | Site | Valkey down or unset (today's polling) | Valkey up: safety poll |
+     |---|---|---|
+     | Aborts (`ABORT_POLL_MS`) | 500 ms | 5 s, well under the 90 s window |
+     | Turn tail (`TAIL_INTERVAL_MS`) | 250 ms | 2 s |
+     | Liveness feed (`TICK_MS`) | 2 s | 10 s |
+
+     The turn tail and the liveness feed read Mongo by sequence or in full on every tick, so for them a longer interval only delays; the abort row's 90 s keep is the one bound that a safety poll must respect. These are code constants, not settings.
+   - The poll switches back to today's interval as soon as the subscriber's connection drops, and to the safety interval once it has resubscribed and drained once.
+6. **When Valkey is unset or down: single-replica mode on one replica, fail readiness on several.** This is the recommendation, and the reason follows.
+   - **Single-replica mode, defined:** the bus delivers in process only; aborts, the turn tail and the liveness feed poll Mongo at today's intervals (500 ms, 250 ms and 2 s, the left column of the table in Decision 5); terminal tickets, relay views and the relay lock, and rate-limit windows use their in-memory forms. This is exactly how Cerea runs today.
+   - **One replica** (`CHAT_REPLICAS` unset or 1, which is every kit preset today): with `CHAT_VALKEY_URL` unset, the chat runs in single-replica mode from boot, silently. With it set but Valkey unreachable, the chat switches to single-replica mode, logs the outage and reports it on the admin status. It keeps serving in both cases.
+   - **More than one replica configured** (`CHAT_REPLICAS` above 1): readiness fails when `CHAT_VALKEY_URL` is unset or Valkey is unreachable. Machine routing, tickets and rate limits have no Mongo fallback, so a replica without Valkey would silently answer "unreachable" for computers held elsewhere. This is the only case in which a missing Valkey fails anything.
    - **Why this split:** taking a single-replica install down because a non-authoritative store is unavailable would make Valkey a new single point of failure for no correctness gain. On several replicas, degrading would hide real failures.
 7. **The single-replica limit is lifted only when everything in Context has moved** and a test with two replicas passes: machine routing, terminal tickets, relay, background-task controls and rate limits. Until then the docs keep saying one replica, and `warnIfRelayNeedsSingleReplica` stays.
 8. **No change streams.** MongoDB 4.4 stays supported, and nothing in this ADR needs a replica set.
@@ -92,7 +104,7 @@ Cerea's cross-request signals are Mongo polls, and its cross-request state is in
 
 1. **Kit:**
    - run `valkey` with the `chat` profile;
-   - add the chat's Valkey URL and database to `./configure` and `.env.example`;
+   - set `CHAT_VALKEY_URL` (database 1) in `compose.yaml` for the chat service; no `./configure` question and no `.env.example` line to fill;
    - add tests in `kit/tests`.
 2. **A bus module in Cerea** with two implementations, Valkey and in-process, behind one interface, chosen at boot and switched on outage.
 3. **Publish where the data is written:**

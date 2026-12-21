@@ -49,7 +49,7 @@ OAuth and OIDC client code was written by hand in three places, each next to a m
 4. **Cerea's sign-in moves to `openid-client` 6.**
    - Version 6 replaces the `Issuer`/`Client` classes and the `custom.http_options` hook with functions and a custom fetch (from the package's v6 changelog, to be confirmed at the upgrade).
    - `oidcBackchannel.ts` therefore becomes a fetch wrapper that adds the forwarded headers.
-   - The 3.5 s default timeout noted in `auth.ts` must be re-applied.
+   - The 15 s timeout that `auth.ts` sets (`custom.setHttpOptionsDefaults({ timeout: 15_000 })`, replacing openid-client's 3.5 s default) must be re-applied.
 
 ## Alternatives considered
 

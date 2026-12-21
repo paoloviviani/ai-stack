@@ -44,9 +44,16 @@ Two deployments are kept by hand:
 
 1. **`kit/` in Cerea is the only hand-written deployment.**
    - Pystino's `deploy/` stays at its path, so existing installs and documentation links keep working.
-   - Its files are generated, and each one carries a header that names the Cerea kit tag it came from and says "do not edit".
+   - Its deployment files are generated, and each one carries a header that names the Cerea kit tag it came from and says "do not edit": `compose.yaml`, `.env.example`, the `caddy/` and `authelia/` trees, and the pin tool.
+   - **Hand-kept files stay in `deploy/`,** are not generated and carry no such header:
+     - `release.env` (the compatibility manifest; its upstream-image lines are written by the generator, Decision 4);
+     - `ci/e2e_login.py` (Pystino's CI login check);
+     - `dev/smoke.yml`;
+     - `providers.d/` and `proxy.d/` (operator drop-in directories, with their READMEs);
+     - `.gitignore`.
+     The generator never writes or deletes them, and the CI check of Decision 5 compares only the generated files.
 2. **The generator lives in the kit** (`kit/tools/gen-pystino-deploy`; Python, standard library only, like `./configure`). It writes a gateway-only deployment:
-   - **Compose:** the kit's services of the `gateway`, `authelia` and `redaction` profiles. The gateway services become always on, as in Pystino's today. Chat, Mongo and every chat add-on are dropped.
+   - **Compose:** the kit's services that have no profile (`postgres`, `bootstrap`, `proxy`) plus those of the `gateway`, `authelia` and `redaction` profiles (`valkey`, `migrate`, `gateway`; `authelia`; `redaction`, and `extractor`, which `redaction` needs). The gateway services become always on, as in Pystino's today. Chat, Mongo and every chat add-on are dropped.
    - **Project name:** `pystino` is kept, so the existing volumes (`pystino_postgres-data`, `pystino_valkey-data`, …) are found.
    - **Caddy:** the kit's Caddyfile in `PROXY_DEFAULT=gateway` mode, without the chat and share imports.
    - **Authelia:** the kit's file, with the `cerea` client and the chat-only lifespan rendered out.
@@ -55,8 +62,9 @@ Two deployments are kept by hand:
 3. **The kit gains the variables Pystino has and it lacks** (the eight above) before the first generation, so nothing a Pystino-only operator sets is silently dropped.
 4. **Versioning.**
    - **The kit tag governs** every service definition, Caddy and Authelia file and upstream image.
+   - **Upstream image pins: the kit wins, and `release.env` records it.** The generator writes the upstream image pins of the services it emits (`POSTGRES_IMAGE`, `VALKEY_IMAGE`, and the others it reads from the kit at that tag) into `release.env`, replacing those lines. Nobody edits them by hand on the Pystino side; Pystino's `ci.yml` fails if they differ from what the generator writes.
    - **Pystino's version is an input.** Pystino's release sets `PYSTINO_VERSION` in `release.env` and runs the generator against the Cerea tag named by `CEREA_VERSION`. Pystino can therefore release a new gateway without waiting for a Cerea release. Its deployment files change only when it moves to a newer kit tag.
-   - **One manifest.** `release.env` stays the single compatibility manifest (ADR 0087). Its `MONGO_IMAGE` line is reconciled with the kit's default when this lands.
+   - **One manifest.** `release.env` stays the single compatibility manifest (ADR 0087): `PYSTINO_VERSION` and `CEREA_VERSION` set by the release, the upstream pins written by the generator. Its `MONGO_IMAGE` line (read by the Cerea kit, not by the gateway-only output) is reconciled with the kit's default when this lands, and from then on is written by the generator too.
 5. **CI checks that the generated output is current.**
    - **Pystino:** `ci.yml` fetches the kit at `CEREA_VERSION`, regenerates `deploy/` into a temporary directory, and fails on any difference. The existing compose and Caddy checks stay.
    - **Cerea:** `kit.yml` runs the generator and resolves the output for every remaining profile, so a kit change that breaks the gateway-only output fails in Cerea first.
@@ -85,5 +93,5 @@ Two deployments are kept by hand:
 1. Add the eight variables to the kit and reconcile `MONGO_IMAGE` in `release.env`.
 2. Write the generator and its tests in `kit/tests`, including a golden test of the gateway-only compose against today's `deploy/compose.yaml`, with service-by-service differences reviewed.
 3. Add the Cerea CI job (generate and resolve), then tag a kit release.
-4. In Pystino: replace `deploy/` with the generated output, remove `pin.py`, and add the "generated output is current" CI step. Bring up the stack with an old `.env` in `stack.yml`.
+4. In Pystino: replace the generated files of `deploy/` with the generator's output (the hand-kept files of Decision 1 stay), let the generator write the upstream pins in `release.env`, remove `pin.py`, and add the "generated output is current" CI step. Bring up the stack with an old `.env` in `stack.yml`.
 5. Update Pystino's `docs/deployment.md` and the kit README.
