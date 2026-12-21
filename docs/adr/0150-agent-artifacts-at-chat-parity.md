@@ -1,6 +1,6 @@
 # ADR 0150: Agent artifacts at parity with the chat's
 
-- **Status:** Accepted (owner, 2026-12-20: "start implementing agent artifacts"; "we need to strive to match what we have on the chat"). Steps 2 and 3 are built on ADR 0152 (owner, 2026-12-20: "Yes, component first"). Step 1 merged in Cerea PR 737 (2026-12-20), unreleased.
+- **Status:** Accepted (owner, 2026-12-20: "start implementing agent artifacts"; "we need to strive to match what we have on the chat"). Steps 2 and 3 are built on ADR 0152 (owner, 2026-12-20: "Yes, component first"). Merged, unreleased: step 1 in Cerea PR 737 (2026-12-20); the copy in Cerea in PR 756 and share links in PR 759 (2026-12-21); edits written back for Markdown and CSV tables in PR 761 (2026-12-21). Office editing of agent copies is deferred (backlog C356): the Office editor is keyed by conversation.
 - **Extends:** the `show_user` agent tool, added in Cerea 0.89.0 (machine protocol §6 "Agent tools", §7 "Presented files").
 - **Keeps:**
   - ADR 0135's version rule (decision 3 and owner decision 3: at most one version per assistant turn);
@@ -105,8 +105,10 @@ The tool description says:
 ## Delivery
 
 1. Kinds, pages with their files, the tool description (items 1, 2, 5): Cerea PR 737.
-2. ADR 0152 step 1, with the copy in Cerea as its first user (item 3).
-3. Edits written back (item 4).
+2. ADR 0152 step 1 (Cerea PR 748), with the copy in Cerea as its first user (item 3): Cerea PR 756; share links: Cerea PR 759.
+3. Edits written back (item 4), Markdown and CSV tables: Cerea PR 761. Office documents follow (C356).
+
+Implementation notes from review (2026-12-21): the server verifies the show on the computer's own transcript before copying; Archive is treated like Delete; a revoked computer's copies go at the next daily sweep; Delete older versions spares versions with a live share link, like the chat; an edit is written only with the revision it was opened on, only for strict UTF-8 text, and a CSV only when the grid round-trips the file; line endings and BOM are kept.
 
 Each step is reviewed by Opus before merge. It is verified by running a real agent session that shows each kind, on the owner's scenario, before it is called done.
 
