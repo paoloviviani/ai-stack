@@ -1,6 +1,6 @@
 # ADR 0156: What the reviewer reads: the user's own words, the recent calls, and where outbound targets came from
 
-- **Status:** Accepted (owner, 2026-12-20: "Go" on the four-part design). Not built yet.
+- **Status:** Accepted (owner, 2026-12-20: "Go" on the four-part design). Built in Cerea PR [#741](https://github.com/paoloviviani/cerea/pull/741) (merged 2026-12-21, unreleased); the evaluation is in `reports/2026-12-21-reviewer-context-eval.md`: the gate passes on clef and fails on mammoth, and the owner chose to merge knowing that. Not built: the settings page example with context, and the new cases in the save-time test.
 - **Amends:**
   - ADR 0107 §4, which left "reviewer access to the session transcript" out of scope;
   - ADR 0147 §4, which says the chat's reviewer "sees the tool, its arguments and the chat's title, never the conversation".
