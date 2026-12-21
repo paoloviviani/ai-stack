@@ -146,6 +146,7 @@ Prefixes: P = Pystino, C = Cerea (including the galopin agent under `agent/`), G
 | ID | Title | Status | Next step |
 |---|---|---|---|
 | G18 | `galopin launch <tool>`: today only `launch opencode` exists; goose, Mistral Vibe and Claude Code shipped in Cerea v0.64.0 (#350, live 2026-11-23; per-launch proxy secret, whoami check, key-header stripping); Codex, pi, trust list (also answers C80) still open | Partly shipped: goose, Mistral Vibe, Claude Code in v0.64.0 (#350); left: Codex, pi, trust list | Codex/pi when wanted |
+| C352 | **Vibe on the user's own Mistral plan** (ADR 0158, owner 2026-12-20): `--allow-opencode-provider` keeps Vibe's built-in Mistral provider, key from the OS keyring only, models stay free models, web search off unless the flag and `--allow-free-models` are both on (every Vibe machine). Built in Cerea [#738](https://github.com/paoloviviani/Cerea/pull/738) | Merged (Cerea #738), not released | Release with the next batch; then a real-account test: sign-in, both models, which Mistral allowance it draws from |
 | C82 | ADR 0109 follow-ups: re-send Auto map to machines offline at save; optional admin caps | Open (verify) | — |
 | C128 | galopin upgrade follow-ups (#238 re-review): pid re-scan, `/proc` scan with a space, saved `upgrade-*` cleanup, XDG vars, `was-running` marker | Open (low) | Backlog |
 | C130 | opencode 2 follow-ups (#239 re-review): project-config + provider pair via re-enroll; `checkFloor` only at start; npm integrity for the CLI | Open | — |
