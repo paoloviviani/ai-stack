@@ -172,7 +172,7 @@ verified is marked as such in the ADR that depends on it.
 | [0155](0155-typed-configuration-and-settings-registry.md) | Typed configuration in Cerea, one settings registry, one settings version in Pystino; no new setting, no changed default — accepted 2026-12-20 |
 | [0156](0156-reviewer-context-with-provenance.md) | What the reviewer reads: the user's own words, the recent calls, and where outbound targets came from (amends 0107, 0147) — accepted, not built |
 | [0157](0157-one-sse-writer-and-one-request-id.md) | One SSE writer and one request id across chat and gateway; the abort poll becomes a signal — accepted 2026-12-20 |
-| [0158](0158-engine-own-providers-on-agent-machines.md) | An agent engine's own providers, kept by one flag like opencode's; Vibe's Mistral provider from the user's keyring sign-in — accepted, built in Cerea PR 738 (in review), not released |
+| [0158](0158-engine-own-providers-on-agent-machines.md) | An agent engine's own providers, kept by one flag like opencode's; Vibe's Mistral provider from the user's keyring sign-in — accepted, merged in Cerea PR 738, not released |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
