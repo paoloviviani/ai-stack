@@ -108,7 +108,7 @@ The tool description says:
 2. ADR 0152 step 1 (Cerea PR 748), with the copy in Cerea as its first user (item 3): Cerea PR 756; share links: Cerea PR 759.
 3. Edits written back (item 4), Markdown and CSV tables: Cerea PR 761. Office documents follow (C356).
 
-Implementation notes from review (2026-12-21): the server verifies the show on the computer's own transcript before copying; Archive is treated like Delete; a revoked computer's copies go at the next daily sweep; Delete older versions spares versions with a live share link, like the chat; an edit is written only with the revision it was opened on, only for strict UTF-8 text, and a CSV only when the grid round-trips the file; line endings and BOM are kept.
+Implementation notes from review (2026-12-21): the server verifies the show on the computer's own transcript before copying; Archive is treated like Delete; a computer the owner removes loses its copies at once (in the background), and one revoked by the gateway loses them at the next daily sweep, which also catches a failed removal; Delete older versions spares versions with a live share link, like the chat; an edit is written only with the revision it was opened on, only for strict UTF-8 text, and Edit is offered on a CSV only when the grid round-trips the file; line endings and BOM are kept.
 
 Each step is reviewed by Opus before merge. It is verified by running a real agent session that shows each kind, on the owner's scenario, before it is called done.
 
