@@ -2,6 +2,7 @@
 
 - Date: 2026-10-22
 - Status: **Accepted** 2026-10-22 by the owner, with the changes in "Owner decisions" below. Wire contract: Cerea `agent/PROTOCOL.md` §10 and its fixtures.
+- Amended: 2026-12-20, connectors-only computers pair at their first hello (see "Amendment" below; amends 0089 decision 4 for connectors-only computers).
 - Related: 0090 (machine powers: files and terminals), 0097 (agent permission architecture: the machine ceiling), the machine protocol (`agent/PROTOCOL.md`). A step towards a desktop app; this one is headless.
 
 ## Context
@@ -104,6 +105,32 @@ servers to the chat.
 - Changed from the draft above: traffic uses a bidirectional `mcp` frame rather than an
   `mcp.send` op and an event, and a stdio process lives as long as its channel (one process
   per channel, at most 4 per server).
+
+## Amendment (2026-12-20, owner): a connectors-only computer pairs at its first hello
+
+Owner decision: "for agents the confirmation should stay, for connectors only no".
+
+- A computer enrolled with `galopin enroll --connectors-only` arrives **paired** at its first
+  connection, with no Approve in the Local connectors tab. This extends what the desktop app
+  already did for its own computer (ADR 0138) to every connectors-only enrolment. A coding-agent
+  computer still waits for the user's Confirm in the Agents panel (ADR 0089, decision 4).
+- **The server holds such a computer to connectors.** The mode is the computer's own claim, so
+  the Approve is replaced by limits Cerea enforces: a connectors computer is sent only MCP,
+  browser-staging and upgrade operations; its calls back to Cerea for schedules, connectors and
+  coordination are refused; it is never the target of an agent session, a workspace, a terminal,
+  a schedule or a relayed request. A computer that later says it runs coding agents goes back to
+  pending for a fresh Confirm. The status change is one conditional write, so two connections of
+  one computer cannot combine into an agent computer that skipped its Confirm.
+- **Nothing reaches the model without a user's act.** Cerea records how each computer was
+  paired (at its first connection, by the desktop app, by an Approve, or as a cloud
+  environment). The two local connectors that are otherwise on by default, shared folders and
+  the browser, start **off** for a computer that paired itself at its first connection, until
+  the user turns them on with the usual switch. The desktop app's own computer, which the app
+  names from its signed-in window, keeps them on. Every other local tool still asks for approval
+  per call (decision 5 above).
+- No new setting. Computers that were waiting for an Approve are paired at their next
+  connection, with shared folders and the browser off.
+- Implemented in Cerea PR #740. Backlog C352.
 
 ## Consequences
 
