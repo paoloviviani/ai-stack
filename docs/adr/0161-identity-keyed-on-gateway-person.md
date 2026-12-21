@@ -1,6 +1,7 @@
 # ADR 0161: Cerea keys per-user data on the gateway person id; a merge becomes an alias
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"). The owner also approved running the re-key migration "tonight".
+  - **Built, switched off:** Cerea PR [#749](https://github.com/paoloviviani/Cerea/pull/749) (merged 2026-12-21). The migration did not run: it waits for the owner-key retype. Known gaps for the file registry are listed in Cerea `docs/dev/person-key.md` (PR [#755](https://github.com/paoloviviani/Cerea/pull/755)).
 - **Related:**
   - ADR 0093 ("the gateway user id is the person", decision 4; merges, decision 6 and §7 of its design report; erasure, decision 8 and §9 of the design). This ADR amends its chat-side merge (design §7.2);
   - ADR 0082 (the satellite and generic presets);
