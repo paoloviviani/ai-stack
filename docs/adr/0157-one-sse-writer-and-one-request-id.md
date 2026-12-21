@@ -1,6 +1,7 @@
 # ADR 0157: One SSE writer and one request id across chat and gateway
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them").
+  - **Built:** Cerea PR [#739](https://github.com/paoloviviani/Cerea/pull/739) and Pystino PR [#127](https://github.com/paoloviviani/Pystino/pull/127) (merged 2026-12-21, unreleased).
 - **Amended by:** ADR 0160 (2026-12-20): aborts raised in another process, turn tails and the liveness feed are rung by a Valkey doorbell, with the poll of Decision 5 kept as a slower safety poll.
 - **Related:**
   - ADR 0040 (the chat is a `/v1` client);

@@ -1,6 +1,7 @@
 # ADR 0160: Valkey pub/sub as Cerea's event bus; Mongo stays the record
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"; "Valkey, yes ship it by default").
+  - **Built:** step 1 in Cerea PR [#746](https://github.com/paoloviviani/Cerea/pull/746) (merged 2026-12-21, unreleased).
 - **Related:**
   - ADR 0006 (Valkey, not Redis; counters are never authoritative);
   - ADR 0157 (the abort poll made incremental, one SSE writer);

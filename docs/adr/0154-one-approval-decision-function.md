@@ -1,6 +1,7 @@
 # ADR 0154: One approval decision function for the chat
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them").
+  - **Built:** Cerea PR [#747](https://github.com/paoloviviani/Cerea/pull/747) (merged 2026-12-21, unreleased).
 - **Governing ADRs, none of whose rules change:**
   - ADR 0075 (the tool-calling permission framework);
   - ADR 0123 (Allow is allow);
