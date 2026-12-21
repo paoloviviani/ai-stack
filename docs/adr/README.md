@@ -116,7 +116,7 @@ verified is marked as such in the ADR that depends on it.
 | [0099](0099-delegates-report-back.md) | Delegates: spawned sessions report back |
 | [0100](0100-decision-models.md) | Decision models through the gateway |
 | [0101](0101-model-aliases.md) | Model aliases: the first step towards routing |
-| [0102](0102-local-mcp-connectors.md) | Local MCP connectors through galopin |
+| [0102](0102-local-mcp-connectors.md) | Local MCP connectors through galopin; amended 2026-12-20: a connectors-only computer pairs at its first hello, held to connectors by the server, with shared folders and the browser off until the user turns them on |
 | [0103](0103-document-service.md) | Office documents as typed tools on a server-side document service |
 | [0104](0104-connector-enablement-and-on-demand-tools.md) | Connector enablement in one place, tools loaded on demand |
 | [0105](0105-machine-permission-asks.md) | Machine permission asks: a skip flag and a review-model auto mode |

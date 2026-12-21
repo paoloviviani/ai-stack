@@ -4,7 +4,7 @@
 - Status: **accepted**. P0 and the nine parity milestones are merged into `main` in Cerea and Pystino and deployed.
 - Supersedes: 0085, which adopted the paseo daemon and a self-hosted paseo-relay.
 - Related: 0084 (the bundled IdPs and the `opencode-enrollment` device-grant client), 0040 (bearer tokens on `/v1`), 0061 (`x-bill-to`), 0086 (the stack the agent's Cerea side deploys in).
-- Amended by: 0090 (files and a terminal on the machine agent; its C4 consequence for machines enrolled with those powers).
+- Amended by: 0090 (files and a terminal on the machine agent; its C4 consequence for machines enrolled with those powers); 0102's 2026-12-20 amendment (decision 4: a connectors-only computer pairs at its first hello with no Confirm, held to connectors by the server; coding-agent computers keep the Confirm).
 - Wire spec: Cerea `agent/PROTOCOL.md`. The agent was renamed **galopin** and moved from Pystino `deploy/agent` into Cerea `agent/` with its history on 2026-09-24; `pystino-agent` below is its former name.
 
 ## Context
