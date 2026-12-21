@@ -69,4 +69,4 @@ What the fixtures cannot see: a field added to a TypeScript interface and to a G
 - The code panel gets one file per resource and a typed client; a path or body change fails type checking on both sides.
 - Every machine protocol shape has one schema; drift between TypeScript and Go fails a test even when no fixture covers the field.
 - Effort M, risk low: no wire change, and each step keeps the existing specs.
-- **For the owner:** Decision 4 recommends checking Go against the schema instead of generating Go, which departs from C345's "generate the Go machine-protocol structs". If generation is preferred, only Decision 4 changes.
+- **Owner decision (2026-12-21, "Both recommended"):** Go is checked against the schema, not generated, which departs from C345's wording.
