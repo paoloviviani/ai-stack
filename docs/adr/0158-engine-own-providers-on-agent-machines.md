@@ -1,14 +1,14 @@
-# ADR 0157: an agent engine's own providers, kept by one flag, like opencode's
+# ADR 0158: An agent engine's own providers, kept by one flag, like opencode's
 
-- Status: **accepted** (2026-12-20, the owner's decision). Built in Cerea PR [#738](https://github.com/paoloviviani/Cerea/pull/738), not released.
-- Builds on ADR 0089 (only gateway models unless the machine allows free models) and ADR 0125 (gateway identity is one predicate). Engine manifests: backlog C314.
+- **Status:** Accepted (owner, 2026-12-20: "Build the opt-in now"; "The opt in should work exactly how open code use free models/own provider works"). Built in Cerea PR [#738](https://github.com/paoloviviani/Cerea/pull/738) (in review), not released.
+- **Builds on:** ADR 0089 (only gateway models unless the machine allows free models) and ADR 0125 (gateway identity is one predicate). **Related:** backlog C314 (engine manifests).
 
 ## Context
 
 A user who already pays for a Mistral plan (Le Chat Pro or Team) and signs in to Mistral Vibe
 with it wants the same plan to power Vibe sessions that Cerea drives on their paired computer.
 galopin runs Vibe with a private home and a config whose only provider is galopin's proxy to the
-gateway, so a user's own Vibe sign-in was never used.
+gateway, so a user's own Vibe sign-in was used for no model (only Vibe's own web search tool could reach it, see Decision 4).
 
 opencode machines already have this: `--allow-opencode-provider` keeps opencode's built-in
 providers next to the gateway's, the user signs in with opencode itself, and `--allow-free-models`
@@ -36,8 +36,10 @@ Vibe's shell tool passes on to every command it runs.
    (`vibe --setup`). galopin keeps stripping `MISTRAL_*` from Vibe's environment and never reads or
    passes on a key from a `.env` file, so the key is never in the environment of the commands the
    agent runs. A computer with no OS keyring cannot use this.
-4. **No spend outside the gateway without the flag.** Vibe's own web search tool calls Mistral with
-   the user's key; galopin's config disables it unless the flag is on.
+4. **No spend outside the gateway unless both flags are on.** Vibe's own `web_search` tool calls
+   Mistral with whatever key Vibe finds in the keyring. galopin's config disables it unless the flag
+   and `--allow-free-models` are both on. This applies to every Vibe machine, including those
+   without the flag: before, a key in the keyring was enough to turn it on.
 
 ## Consequences
 
@@ -48,8 +50,8 @@ Vibe's shell tool passes on to every command it runs.
   an offering for third parties without written consent; the docs and the dialog say so.
 - The keyring keeps the key out of the environment, but any process the user runs can still ask an
   unlocked keyring for it; Bash stays "ask" by default.
-- A sign-in made while `galopin run` is running needs a restart of `galopin run`: Vibe caches a
-  missing key for the life of its process.
+- A sign-in, sign-out or key rotation made while `galopin run` is running needs a restart of
+  `galopin run`: Vibe caches the key, or its absence, for the life of its process.
 
 ## Options considered
 
