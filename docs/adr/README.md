@@ -163,7 +163,7 @@ verified is marked as such in the ADR that depends on it.
 | [0146](0146-streaming-transcription.md) | Streaming speech-to-text — accepted, released in Pystino 0.41.0 and Cerea 0.90.0 |
 | [0147](0147-chat-tool-permissions.md) | Chat tool permissions: read-only runs, Ask for writes, Allow or Auto chosen by the administrator — accepted, released in Cerea 0.91.0 and 0.92.0 |
 | [0148](0148-self-imposed-quotas.md) | Self-imposed quotas for users and API keys — accepted, released in Pystino 0.43.0 |
-| [0149](0149-cerea-browser-extension.md) | Cerea's browser extension, a thin pipe to Playwright MCP — accepted 2026-12-20, built, Cerea PR 793 in review |
+| [0149](0149-cerea-browser-extension.md) | Cerea's browser extension, a thin pipe to Playwright MCP — accepted 2026-12-20, built (Cerea PR 793) |
 | [0150](0150-agent-artifacts-at-chat-parity.md) | Agent artifacts at parity with the chat's: every kind, pages with their files, a copy in Cerea with versions, edits written back — accepted |
 | [0151](0151-live-view-on-agent-machines.md) | Live view on agent machines: a separate browser shared by the user and the agent, video streaming, agent links (amends 0116) — parked (owner, 2026-12-20) |
 | [0152](0152-file-storage-and-transfer.md) | One component to store and move files: sha256 blobs, one file registry, tus tickets with two machine ops — accepted in principle |
