@@ -182,6 +182,7 @@ verified is marked as such in the ADR that depends on it.
 | [0165](0165-generated-contracts.md) | Contracts from schemas: the code panel API and the machine protocol — accepted 2026-12-20; awaiting owner on Decision 4; not built |
 | [0166](0166-run-tools-as-mcp-server.md) | A run's tools as one MCP server, reached by every caller — accepted 2026-12-20; awaiting owner on Decision 5; not built |
 | [0167](0167-web-fetch-falls-back-to-playwright.md) | Web fetch falls back to the headless browser whenever one is deployed; the fetch-backend setting goes — accepted 2026-12-20, not built |
+| [0168](0168-pdf-notes-and-forms.md) | PDFs in Cerea: a real viewer, then notes and form filling saved as versions, with the pdf.js already shipped — accepted 2026-12-22; step 1 in review, step 2 not built |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
