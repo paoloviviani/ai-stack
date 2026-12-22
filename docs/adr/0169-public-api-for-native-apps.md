@@ -1,12 +1,12 @@
 # ADR 0169: One public API for native apps and the web interface
 
-- **Status:** Accepted (owner, 2026-12-22, "Approve as proposed"). Nothing is built yet; building starts after Cerea 0.96.0 is released. The points marked **Owner** below were decided with this approval, as written.
+- **Status:** Accepted (owner, 2026-12-22, "Approve as proposed"). Step 0 is built and in review (Cerea #802 to #805), to be merged after 0.96.0. The points marked **Owner** below were decided with this approval, as written. **Changed while building (2026-12-22)**, each in its section: no OAuth library (5), the issuer in every answer (5), and no change to stored data for messages (7) and file ids (11).
 - **Backlog:** C367.
 - **Builds on:**
   - ADR 0165: one zod description per endpoint, checked in tests. This ADR extends that pattern from the code panel to the public API;
   - ADR 0157 and ADR 0160: one SSE writer, one request id, doorbells between processes and no payloads on the bus;
   - ADR 0163: a maintained library for OAuth instead of our own code;
-  - ADR 0152: one file registry and one transfer primitive. Section 11 needs its step 3 (chat files in the registry), which is not built;
+  - ADR 0152: one file registry and one transfer primitive. Section 11 does not wait for its step 3 (chat files in the registry);
   - ADR 0135: file versions are snapshots, and a save never overwrites;
   - ADR 0130: cloud environments and their own tokens, which stay separate.
 - **Verified against:** Cerea main `1bc3a49`, cerea-app `175d9fa`, by reading the code. No prototype was run.
@@ -67,9 +67,11 @@ Cerea issues its own tokens to apps, on top of its existing web sign-in, so it w
 
 - **Which apps:** any native app, with the user's consent. Apps are not registered. The return address stays on the user's device, so the answer does not go to a website. What remains is a program already running on that device which gives itself a trusted name; PKCE does not stop that, only the user's attention on the consent page does. The alternative is a list of allowed apps kept by the administrator, which stops an honest unknown app more than a dishonest one, because a public app cannot prove its name. **Owner.**
 - **Tokens:** random, stored only as hashes. The access token lasts 15 minutes. The refresh token is replaced at every use; an old one used again ends that sign-in, with a short allowance for a lost answer (RFC 9700). A sign-in unused for 30 days ends.
-- **One record per app and device**, listed in Settings with the last use and a **Remove** button. Removing it closes its open streams and terminals within seconds. It also ends when the account is deactivated, merged or erased, and when the gateway reports that the user's sign-ins from before a certain time are no longer valid. Signing out of the web interface does not end it, and the Settings page says so.
+- **One record per sign-in**, with the app's and the device's name, listed in Settings with the last use and a **Remove** button. Removing it closes its open streams and terminals within seconds. It also ends when the account is deactivated, merged or erased, and when the gateway reports that the user's sign-ins from before a certain time are no longer valid. Signing out of the web interface does not end it, and the Settings page says so.
 - **Calls to the gateway** are made by the server with the user's stored background grant, as scheduled runs do today. The identity provider's tokens never reach the app. There is one grant per user. Where there is none, because the provider issues no refresh token or the instance has no secret key, an app's sign-in lasts only as long as the provider's token. If the provider later refuses the grant, every app of that user receives `reauth_required`.
-- **Library:** `@node-oauth/oauth2-server` (MIT). It has code exchange, S256, mandatory PKCE and refresh rotation, and leaves storage and pages to us. Detecting a reused refresh token and closing streams are ours to add. A short trial inside Cerea comes first, including return addresses with a changing port.
+- **No library.** The plan was `@node-oauth/oauth2-server` after a short trial. In the trial it revoked the old refresh token and stored the new one in two separate steps, so two refreshes at the same moment could not be told apart from a stolen token used twice. It also refused app names outside ASCII. The code exchange, refresh and revocation are therefore our own, small, and covered by a test for each refusal and race. This departs from ADR 0163, which stays the rule where Cerea is the client.
+- **Who answered.** Every answer to the app names the Cerea it comes from (`iss`, RFC 9207), and discovery publishes the same address. An app compares the two. Otherwise a hostile server that the user also added could pass on a sign-in at the real one.
+- **Losing the background grant ends the access it gave.** If the grant is lost and made again later, the app needs a new consent. A sign-in in the web interface alone does not bring old tokens back.
 
 ### 6. What a token can do
 
@@ -90,7 +92,7 @@ Cerea issues its own tokens to apps, on top of its existing web sign-in, so it w
 
 - `POST /api/v3/conversations/{id}/messages` answers `202` with the ids. Before it answers, the message, the state of the reply and its event log are stored; if that fails, the send fails. So a client that follows immediately always finds the reply, and a stop sent immediately always reaches it. Today the log is created after the message, and a reply can run without one.
 - **Safe to repeat.** The client chooses the message ids. An id is claimed once, atomically, with a fingerprint of the content. The same ids with the same content return the first answer, and different content is refused with 409. Today every repeat is refused.
-- **Several devices.** Today a conversation's messages are saved as one list, so two devices writing at the same time can overwrite each other. Messages have to be written one by one, or with a check that the conversation did not change, before this API is offered. This is a prerequisite of step 1.
+- **Several devices.** Today a conversation's messages are saved as one list, so two devices writing at the same time can overwrite each other. So each writer now changes only what is its own: new messages are added together with their link in the parent, and a reply is saved by its id. The stored format stays the same, with no migration, and an older version can read everything. This is a prerequisite of step 1.
 - A send on a branch whose reply is still running gets 409 `reply_running`. The client waits or stops the reply. Editing a message or asking again makes a new branch, as today.
 
 **Following**
@@ -127,10 +129,11 @@ When it sends a message, a client says what it can run; the first such ability i
 
 ### 11. Files
 
-- **Every file of a chat needs a stable id**, which it does not have today: files are found by name, content and message. This is step 3 of ADR 0152, and it has to be done before files enter this API.
+- **Every file of a chat has a stable id**, and so has every version. The ids are computed from what is stored, so nothing is migrated. When step 3 of ADR 0152 moves chat files into the registry, it stores the same ids. Renaming a file has to wait for that, because today's id depends on the name.
+- **A version can still change while a reply runs**, because everything the assistant writes to one file in one reply is one version (ADR 0135). A version therefore also has a content key. Downloads use it as their ETag, and a save sends it together with the version id.
 - **Uploading comes first**, then the message refers to the file by its id. No base64. Large files use the resumable transfer that exists (tus, ADR 0152). Today only machines can use it, so the user needs a way to start an upload. An upload that no message uses is deleted after a day.
 - **Downloads** support ranges, are served as attachments and check the owner every time.
-- **A new version of an existing file:** `POST /api/v3/conversations/{id}/files/{fileId}/versions` with the bytes, the version it started from, the branch of the conversation, and an id that makes a repeat safe. While the assistant is working on the file it answers 409 `file_locked`, and the app keeps the user's copy and tries again later. If a newer version appeared meanwhile, or the file is open in the built-in Office editor, the save is kept as the newest version and names the version it started from (ADR 0135 and ADR 0168). This is what editing in the user's own Word or Pages needs.
+- **A new version of an existing file:** `POST /api/v3/conversations/{id}/files/{fileId}/versions` with the bytes, the version it started from and its content key, the branch of the conversation, and an id that makes a repeat safe. While the assistant is working on the file it answers 409 `file_locked`, and the app keeps the user's copy and tries again later. If a newer version appeared meanwhile, or the file is open in the built-in Office editor, the save is kept as the newest version and names the version it started from (ADR 0135 and ADR 0168). This is what editing in the user's own Word or Pages needs.
 - **Pictures and PDFs made by the server:** Office previews, Mermaid diagrams as pictures and slides as PDF, where the server has the service that draws them. `me` says so.
 
 ### 12. Terminals
@@ -143,7 +146,7 @@ The web interface moves with each step, and each step can be released on its own
 
 | Step | Contents | What the app can do then |
 |---|---|---|
-| 0 | contract, OpenAPI file, tests, discovery, app sign-in, Settings list, errors, one caller object. Underneath: messages written one by one, file ids | sign in |
+| 0 | contract, OpenAPI file, tests, discovery, app sign-in, Settings list, errors, one caller object. Underneath: messages written one by one, file ids (no stored data changes) | sign in |
 | 1 | conversations with search and branches, sending, following and stopping, files, models and custom models, settings, approvals and questions, sub-agents and background tasks, events, dictation | chat |
 | 2 | the user's computers, offering this computer, connectors with their sign-in, the choice of browser | replace the chat side of the desktop app |
 | 3 | agents, workspaces, git, terminals, cloud environments, schedules | agents |
@@ -185,5 +188,5 @@ Step 0 begins with a table that gives every existing route a step or a place in 
 - Cerea becomes responsible for issuing tokens. That part needs its own security review before it is released.
 - Once stable, an API change is a promise to others: some clean-ups will wait for the next version.
 - The existing native app uses internal routes and stops working as they are removed. The release notes announce each removal.
-- Two pieces of groundwork come first and touch stored data: messages written one by one, and stable file ids. Each needs its own plan and tests.
+- Two pieces of groundwork come first: messages written one by one, and stable file ids. Neither changes stored data.
 - About 60 server files read the web session's id directly. They have to accept "a session or an app sign-in" before step 1 is complete.
