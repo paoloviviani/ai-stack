@@ -77,7 +77,9 @@ Owner, 2026-12-22. Built in Cerea PR [782](https://github.com/paoloviviani/Cerea
 - **Limits, in the turn and in the background alike.** They replace the 25 steps, 400k tokens and 8 minutes in the Context above:
   - 100 tool calls, each call counted;
   - 30 minutes;
-  - 20 web pages with each of the two page-reading tools, where the whole turn used to share them;
+  - 20 web pages, counted over both page-reading tools, where the whole turn used to share them (in
+    0.96.0 each tool has its own 20; one count since Cerea PR
+    [799](https://github.com/paoloviviani/Cerea/pull/799), merged 2026-12-22, not released yet);
   - no token limit. Compaction, the model's context and the gateway's quotas still apply.
 - **Every count starts again** with each new run: once the sub-agent has reported and is continued, or when it is moved to the background. A pause for approval keeps the counts. At a limit it reports what it has.
 - **Web pages.** At its page limit a read tool is taken away. `web_fetch` does not fetch a page again that failed for good; a temporary failure gets one more try.
