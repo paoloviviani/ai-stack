@@ -1,6 +1,6 @@
 # ADR 0166: A run's tools as one MCP server, reached by every caller
 
-- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); Decision 5 confirmed by the owner on 2026-12-21 ("Both recommended"): agent machines use Streamable HTTP on Cerea's origin. Not built. Starts after ADR 0154 (`decide()`) and ADR 0152 step 1 (the transfer tickets).
+- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); Decision 5 confirmed by the owner on 2026-12-21 ("Both recommended"): agent machines use Streamable HTTP on Cerea's origin. Steps 1, 2 and 4 merged (Cerea #767, #771); step 3 is in Cerea #780, not merged. See the amendment of 2026-12-22. Started after ADR 0154 (`decide()`) and ADR 0152 step 1 (the transfer tickets).
 - **Related:**
   - ADR 0154 (one approval decision function), ADR 0156 (reviewer context);
   - ADR 0141 (code mode) and its 2026-12-18 amendment (the file transport);
@@ -55,3 +55,10 @@ Each path has its own tool listing, limits, result shape and approval handling. 
 - The machine connector relay's custom frames retire after a release; galopin's engine-facing tools do not change.
 - A new token type on Cerea's origin: short-lived, per run and device, revocable. Risk medium; effort M to L.
 - Unverified here: Streamable HTTP behaviour of the Go SDK v1.4.0 through the reverse proxies the kit ships; checked in step 4 before release.
+
+## Amendment 2026-12-22 (step 3)
+
+- **In process, the loops share the grant, not the MCP server object.** `runTools/loopTools.ts` checks the run's grant, then hands the calls to `executeToolCalls`. It shares `RunGrant`, the check and the refusal text with `server.ts`; it does not go through `tools/call`. The loops need what an MCP result cannot carry: live progress, parking on a card, pictures and objects shared across the turn.
+- **No budget in process.** The loops' own limits bound a turn and a sub-agent, as before.
+- **A turn's grant names no tool set.** Its offer is the turn's own listing, read at each call, because connectors join during the turn. An unknown tool keeps the error it has today. A sub-agent's grant is its live allowlist and is what refuses a tool it was not given.
+- **A resumed sub-agent** may still run the calls it was paused on, even if a tool is no longer in its list. The model cannot call that tool again.
