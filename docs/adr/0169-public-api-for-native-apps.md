@@ -1,6 +1,6 @@
 # ADR 0169: One public API for native apps and the web interface
 
-- **Status:** Proposed (2026-12-22). Nothing is built. The owner asked for "a public API of cerea, so that any native app has a surface to attach", used by a desktop app with a fully native interface. The points marked **Owner** below are the owner's to decide.
+- **Status:** Accepted (owner, 2026-12-22, "Approve as proposed"). Nothing is built yet; building starts after Cerea 0.96.0 is released. The points marked **Owner** below were decided with this approval, as written.
 - **Backlog:** C367.
 - **Builds on:**
   - ADR 0165: one zod description per endpoint, checked in tests. This ADR extends that pattern from the code panel to the public API;
