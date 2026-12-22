@@ -2,7 +2,7 @@
 
 **State on 2026-12-22: Cerea 0.94.1 and Pystino 0.45.1 are released (2026-12-20); one batched release is being prepared.** Reconciled on 2026-12-22 with merged PRs, open PRs, GitHub issue states and, for the rows that say "checked", the code on main. Every open issue in Cerea and Pystino has a row. What the live test stack runs is not recorded here. Closed rows are in `backlog-archive-2026-12-22.md` (this pass), `backlog-archive-2026-12-19.md`, `backlog-archive-2026-12-16.md`, `backlog-archive-2026-11-19.md` and `backlog-archive-2026-11-06.md`; older detail is in `backlog-notes-2026-11-06.md`. Update this file, don't keep lists in chat.
 
-**145 rows:** Open 41, Partly shipped 24, Mostly done 1, Planned 8, Owner decision 9, Watch 4, Parked 25, Later 1, Idea 19, Done 12. Counted by the word that starts each status.
+**145 rows:** Open 41, Partly shipped 24, Mostly done 1, Planned 8, Owner decision 9, Watch 4, Parked 25, Later 1, Idea 19, Done 13. Counted by the word that starts each status.
 
 **Status words:** Open, Planned (owner yes, not started or just started), Partly shipped or Mostly done (what is left is in the row), Owner decision, Parked (owner, date), Idea, Later (owner: not now), Watch (flake not reproduced), Done (merged; section 8 until it is released, then archived), "(verify)" = not conclusively checked.
 
