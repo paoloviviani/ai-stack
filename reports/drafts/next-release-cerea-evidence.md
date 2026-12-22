@@ -29,9 +29,9 @@
 
 **Still open:** #773 and part 4 (the rest of the re-key retype), then turning the re-key migration on; #779, the desktop app's fix for Vibe shown as not installed, which the desktop builds of this release must include (owner, 2026-12-22).
 
-**Expected if merged before the final tests:** #776 (fewer browser approval cards, backlog C216 and C180) and #777 (PDF viewer).
+**Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. **Expected if merged before the final tests:** #777 (PDF viewer).
 
-- #776, from its author: the full-app browser spec passes 9 of 9 locally (real galopin, pinned Playwright MCP, headless Chromium), and CI skips that spec. The desktop app's browser panel and a live model were not tested. No setting, no migration. It can add cards on existing deployments: a download or commit link that leads to another site now needs both sites on the administrator's allow list.
+- #776, from its author: the full-app browser spec passed 9 of 9 locally on `881093576`, before main was merged in (real galopin, pinned Playwright MCP, headless Chromium), and CI skips that spec. The desktop app's browser panel and a live model were not tested. No setting, no migration. It can add cards on existing deployments: a download or commit link that leads to another site now needs both sites on the administrator's allow list.
 
 **Not in this release** (owner, 2026-12-22): the shared agent loop (ADR 0164) and step 3 of the tool server (ADR 0166). They go in the one after.
 
@@ -79,5 +79,6 @@ Cerea 0.94.1 with Pystino 0.45.1, tested, as long as the re-key migration has no
 ## Before tagging
 
 - Repeat the checks above on the release commit, with the migration on, and run the full end-to-end suite there (`ci.yml` with `full=true`).
+- Run `tests/playwright-browser-e2e.spec.ts` by hand on the release commit; CI skips it.
 - Update galopin's `agent/LAST_CHANGED` (galopin changed in this batch).
 - Add the missing entries to `kit/CHANGELOG.md`: see `next-release-cerea-notes.md`.
