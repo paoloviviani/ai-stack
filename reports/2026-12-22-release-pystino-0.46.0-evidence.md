@@ -19,6 +19,7 @@ No database migration in this release.
 ## Verified
 
 - CI green on `3e131222`.
+- The release itself: CI green on the release commit `d7a2401d`, the `stack` and `images` workflows green on the tag, both images readable without a login, and the GitHub release published.
 - The gateway and pattern-redaction images build from `3e131222`.
 - On those images, with a Keycloak identity provider on another origin: console sign-in, `/api/me` with the administrator rule by email, and the chat's calls through the gateway.
 - Upgrade from 0.45.1 with existing data, and back to 0.45.1 on the same database, as part of the kit README's upgrade and going-back steps (see the [Cerea report](2026-12-22-release-cerea-0.95.0-evidence.md)).
@@ -34,6 +35,7 @@ No database migration in this release.
 
 ## Risks
 
+- The job locks touch every periodic job they cover: a lock that was never released would stop that job, and it would show as a stale pass in the logs.
 - A running background pass now gets up to 10 seconds to finish at shutdown instead of being cancelled, so a stop can take longer.
 - Back up before a live upgrade.
 
