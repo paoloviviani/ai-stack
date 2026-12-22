@@ -33,7 +33,7 @@
 
 **Merged, but tested only on branches so far:** part 4 of the re-key retype (#781) and its safety checks (#785).
 
-**Still open:** turning the re-key migration on (#786), the corrected upgrade instructions (#787), and a follow-up to #776: Post, Share and Reply buttons outside a form ask for approval again (owner, 2026-12-22).
+**Still open:** turning the re-key migration on (#786), the corrected upgrade instructions (#787), and a follow-up to #776: Accept, Post, Share and Reply buttons outside a form ask for approval again (owner, 2026-12-22).
 
 **Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). #777 (PDF viewer: select, search, zoom, contents and links, no page limit), at `8208da9f2`.
 
