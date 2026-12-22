@@ -3,7 +3,7 @@
 - Date: 2026-09-25
 - Status: **accepted** (2026-09-25). It implements the user's eight decisions of 2026-09-25, and the top orchestrator confirmed the design.
 - Supersedes: 0051's "rows belong to the console" (the provider row becomes a projection of the environment); 0056's `link_local_by_email` (replaced by `OIDC_LINK_BY_EMAIL`, which links across issuers); 0088's `admin_source` per provider row (replaced by the env admin rules); the plan's Proposal A and its self-service password change, which are not built.
-- Amended by: 0161 (2026-12-20, not built): the chat's half of a merge (decision 6, "The chat merges its own records when it next sees the target"; design report §7.2) becomes an alias row in Cerea, and Cerea keys per-user rows on the gateway user id instead of moving them. Moving rows becomes optional background compaction.
+- Amended by: 0161 (2026-12-20; the re-key is built, the alias row is not, so a merge still moves rows): the chat's half of a merge (decision 6, "The chat merges its own records when it next sees the target"; design report §7.2) becomes an alias row in Cerea, and Cerea keys per-user rows on the gateway user id instead of moving them. Moving rows becomes optional background compaction.
 - Amends: 0048 (group mappings live only in the global policy); 0069 (admin can come from env rules, with provenance `env`); 0091 (`./configure` owns the IdP, the SMTP settings and the break-glass).
 - Related: 0040 (the `/v1` audience), 0057 (membership provenance), 0089 and 0090 (galopin enrollment).
 - Detailed design, with the env table, schemas, flows and test plan: `reports/2026-09-25-auth-redesign-design.md`.

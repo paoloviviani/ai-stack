@@ -64,3 +64,44 @@ that key by an earlier version is never read again and expires with its chat. Th
 `classifier.spec.ts`: symbol-only buttons read; a verb title asks; a form submit asks; another
 site asks; `metaUnknown` asks. `spaTask.e2e.spec.ts`: the fixture's copy task gets exactly one card,
 for Save.
+
+## Amendment (2026-12-22, owner: "yes, go ahead and build them"; backlog C216)
+
+Built in Cerea PR [#776](https://github.com/paoloviviani/Cerea/pull/776).
+
+**1. Cancel and Apply no longer ask by name** (Annulla, Applica). They ask when they submit a form,
+whatever its method (a bulk "Apply" is often a GET form that deletes). Cancelling something the user
+has ("Cancel subscription", "Cancel order") still asks, like "Unsubscribe".
+
+Accept, Share, Reply and Post were relaxed the same way in #776 and put back before any release
+(owner, 2026-12-22; Cerea PR [#788](https://github.com/paoloviviani/Cerea/pull/788)): many sites
+publish from a plain script button, with no form, so those clicks ran unasked. They ask by name.
+
+**2. "Allow again in this task"** on the card.
+
+- **A task** is one reply of the assistant, with the helpers it starts, or one background task. The
+  grant is held in memory for that run and that computer. A reply that pauses and resumes asks again.
+- **What it covers** is exact: the same control (role, name, form) on the same kind of page (the
+  address with ids, numbers and dates replaced) with the same destination and the same chosen action;
+  the same other site; or the same question from the page.
+- **Not offered** for uploads, drags, scripts (which keep "Allow scripts in this chat"), key presses,
+  typing followed by Enter, the user's own tabs, controls inside an embedded frame, controls with
+  no name or that could not be read, and anything that looks like it is about money.
+- **Order:** the deny list, the unattended rule and the ceiling are decided before a grant is read.
+
+**3. Corrections made on the way.** A commit link or download that leads to another site now names
+that site on the card and is held against the deny list. On an allow-listed site it runs unasked only
+if both sites are on the list. A link that opens inside an embedded frame leaves only if it leaves both the
+tab's site and the frame's; one that opens in another tab or the whole page is judged against the
+tab's site. Pressing Enter in a form is also judged by the form's submit button,
+except in a search box or a form that states `method="get"`.
+
+**Residual risk.**
+
+- A plain script button named "Cancel" or "Apply", outside a form or a `type="button"` inside one,
+  runs unasked.
+- Two buttons with the same name on the same kind of page, outside any form, share one grant.
+- "About money" is a word and address list, so it cannot be complete.
+
+**Backlog C180 is closed by ADR 0144.** The runtime that stopped a task with `approval_required` is
+retired. The gate shows a card instead, and a denial is a tool error the turn survives.
