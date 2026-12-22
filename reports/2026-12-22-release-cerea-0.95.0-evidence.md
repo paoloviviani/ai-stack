@@ -1,5 +1,7 @@
 # Release evidence: Cerea 0.95.0
 
+> **After the release:** chat sign-in through GitLab fails in 0.95.0 with HTTP 500. The fix is for [0.95.1](2026-12-22-release-cerea-0.95.1-evidence.md).
+
 - **Date:** 2026-12-22. Final tests on the code of Cerea main at `5637cc473`, with Pystino `3e131222` unless noted. After that commit come only documentation (#790) and the release commit (#789: versions, changelog, one test).
 - **Owner go:** 2026-12-22, 08:46 UTC: "don't wait for me, go asap", for this release once #786, #787 and #788 were merged and the final tests had passed. The live stack is not part of it.
 - **Pins:** Pystino 0.46.0 (released before it, [evidence](2026-12-22-release-pystino-0.46.0-evidence.md)).
