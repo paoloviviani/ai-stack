@@ -1,7 +1,7 @@
 # ADR 0162: One deploy kit; Pystino's `deploy/` is generated from Cerea's `kit/`
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"). Asked about one kit with Pystino's deployment generated from it, the owner answered: "Acceptable". On 2026-12-21 the owner added that users must still be able to run Pystino from its own repository alone, and chose to commit the generated files there; only maintainers and CI fetch the kit.
-  - **Partly built, released in Cerea 0.95.0:** the generator in Cerea [#753](https://github.com/paoloviviani/Cerea/pull/753) and [#768](https://github.com/paoloviviani/Cerea/pull/768). Pystino's switch ([#130](https://github.com/paoloviviani/Pystino/pull/130)) merges after the Cerea release whose tag it names.
+  - **Partly built, released in Cerea 0.95.0:** the generator in Cerea [#753](https://github.com/paoloviviani/Cerea/pull/753) and [#768](https://github.com/paoloviviani/Cerea/pull/768). Pystino's switch ([#130](https://github.com/paoloviviani/Pystino/pull/130)) is not merged; it can be, now that the tag v0.95.0 exists.
 - **Related:**
   - ADR 0087 (two repositories) and ADR 0091 (the deployment repository and `./configure`);
   - ADR 0082 (the satellite and generic presets);

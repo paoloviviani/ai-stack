@@ -1,7 +1,7 @@
 # ADR 0141: Code mode: code in the server sandbox can call the conversation's tools
 
 - **Status:** Accepted (owner, 2026-12-18; scope and option (b) decided 2026-12-16). Owner gave the go to build 2026-12-18; see the amendment below for what the implementation changes. Released in Cerea 0.92.0 (2026-12-19; #707, #709).
-- **Amended by:** ADR 0166 (2026-12-20, not built): the bridge files under `/workspace/.bridge/` carry MCP JSON-RPC (`tools/list`, `tools/call`) instead of their own request and answer format. The file transport, the limits, the exclusions and `tools.call()` stay as below.
+- **Amended by:** ADR 0166 (2026-12-20, released in Cerea 0.95.0): the bridge files under `/workspace/.bridge/` carry MCP JSON-RPC (`tools/list`, `tools/call`) instead of their own request and answer format. The file transport, the limits, the exclusions and `tools.call()` stay as below.
 - **Amends:** the 2026-12-12 chat-as-harness advisory (backlog C287). Code mode is separated from "shell in the chat", and the hand-off to a coding agent is not part of it.
 - **Related:**
   - ADR 0115 (server sandboxes, class E `execute_code` pool, gVisor);

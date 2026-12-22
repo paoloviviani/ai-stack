@@ -1,6 +1,6 @@
 # ADR 0166: A run's tools as one MCP server, reached by every caller
 
-- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); Decision 5 confirmed by the owner on 2026-12-21 ("Both recommended"): agent machines use Streamable HTTP on Cerea's origin. Steps 1, 2 and 4 merged (Cerea #767, #771); step 3 is in Cerea #780, not merged. See the amendment of 2026-12-22. Started after ADR 0154 (`decide()`) and ADR 0152 step 1 (the transfer tickets).
+- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); Decision 5 confirmed by the owner on 2026-12-21 ("Both recommended"): agent machines use Streamable HTTP on Cerea's origin. Steps 1, 2 and 4 released in Cerea 0.95.0 (#767, #771); step 3 is in Cerea #780, not merged. See the amendment of 2026-12-22. Started after ADR 0154 (`decide()`) and ADR 0152 step 1 (the transfer tickets).
 - **Related:**
   - ADR 0154 (one approval decision function), ADR 0156 (reviewer context);
   - ADR 0141 (code mode) and its 2026-12-18 amendment (the file transport);

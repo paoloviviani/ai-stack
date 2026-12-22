@@ -115,7 +115,7 @@ The same session repeated it on `e90df7dd2` (#786, built unmodified, the switch 
 - #779 on a real Mac, on arm64 Linux, and a pairing against a real server followed by a real Vibe session. Its author ran it on Linux x86_64 (Go suite, desktop tests, three Electron smoke scripts, real installs of Vibe 3.1.3 and goose 1.63.0), and CI's macOS builds and smoke test passed.
 - #777 in Firefox and Safari, on a real phone, with a screen reader, and with a real JBIG2 or JPEG 2000 scan. Its author ran `tests/pdf-viewer.spec.ts` (10 of 10); the macOS smoke test got no runner.
 - Starlight in Safari and Firefox.
-- The macOS desktop builds and smoke test on the release commit: on main the jobs got no runner and were cancelled, on several commits. They passed on the release pull request one documentation change earlier, and on #779's branch.
+- The macOS smoke test on the release commit: the job got no runner on main and was cancelled, as on several earlier commits. The macOS builds passed there. The smoke test last passed on the release pull request, one documentation change earlier, and on #779's branch.
 
 ## Risks
 

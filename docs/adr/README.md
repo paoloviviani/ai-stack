@@ -172,17 +172,17 @@ verified is marked as such in the ADR that depends on it.
 | [0155](0155-typed-configuration-and-settings-registry.md) | Typed configuration in Cerea, one settings registry, one settings version in Pystino; no new setting, no changed default — accepted 2026-12-20 |
 | [0156](0156-reviewer-context-with-provenance.md) | What the reviewer reads: the user's own words, the recent calls, and where outbound targets came from (amends 0107, 0147) — accepted, built in Cerea PR 741, released in Cerea 0.95.0 |
 | [0157](0157-one-sse-writer-and-one-request-id.md) | One SSE writer and one request id across chat and gateway; the abort poll becomes a signal — accepted 2026-12-20 |
-| [0158](0158-engine-own-providers-on-agent-machines.md) | An agent engine's own providers, kept by one flag like opencode's; Vibe's Mistral provider from the user's keyring sign-in — accepted, merged in Cerea PR 738, not released |
+| [0158](0158-engine-own-providers-on-agent-machines.md) | An agent engine's own providers, kept by one flag like opencode's; Vibe's Mistral provider from the user's keyring sign-in — accepted, built in Cerea PR 738, released in Cerea 0.95.0 |
 | 0159 | Unused: the number was skipped, and no ADR carries it |
-| [0160](0160-valkey-event-bus.md) | Valkey pub/sub as Cerea's event bus, shipped in every kit preset and required for more than one chat replica; Mongo stays the record and the replay source — accepted 2026-12-20, not built |
+| [0160](0160-valkey-event-bus.md) | Valkey pub/sub as Cerea's event bus, shipped in every kit preset and required for more than one chat replica; Mongo stays the record and the replay source — accepted 2026-12-20; step 1 released in Cerea 0.95.0 |
 | [0161](0161-identity-keyed-on-gateway-person.md) | Cerea keys per-user data on the gateway person id; a merge becomes an alias row — accepted 2026-12-20; re-key built and on, released in Cerea 0.95.0; alias rows not built |
-| [0162](0162-one-deploy-kit.md) | One deploy kit: Pystino's `deploy/` is generated from Cerea's `kit/` — accepted 2026-12-20; generator built, Pystino's switch waits for the Cerea release |
+| [0162](0162-one-deploy-kit.md) | One deploy kit: Pystino's `deploy/` is generated from Cerea's `kit/` — accepted 2026-12-20; generator released in Cerea 0.95.0; Pystino's switch is Pystino #130, not merged |
 | [0163](0163-standard-oauth-libraries.md) | Maintained libraries for OAuth and OIDC protocol code (galopin on x/oauth2, Pystino stays on joserfc, Cerea MCP OAuth on the SDK's `auth()`) — accepted 2026-12-20; galopin and Cerea parts built, released in Cerea 0.95.0 |
 | [0164](0164-one-agent-loop-engine.md) | One agent loop engine for the chat turn and its sub-agents, with a policy per run kind — accepted 2026-12-20, in progress |
 | [0165](0165-generated-contracts.md) | Contracts from schemas: the code panel API and the machine protocol — accepted 2026-12-20; built, released in Cerea 0.95.0 |
 | [0166](0166-run-tools-as-mcp-server.md) | A run's tools as one MCP server, reached by every caller — accepted 2026-12-20; steps 1, 2 and 4 merged, step 3 in progress |
-| [0167](0167-web-fetch-falls-back-to-playwright.md) | Web fetch falls back to the headless browser whenever one is deployed; the fetch-backend setting goes — accepted 2026-12-20, not built |
-| [0168](0168-pdf-notes-and-forms.md) | PDFs in Cerea: a real viewer, then notes and form filling saved as versions, with the pdf.js already shipped — accepted 2026-12-22; step 1 merged, step 2 built and waiting for the next release |
+| [0167](0167-web-fetch-falls-back-to-playwright.md) | Web fetch falls back to the headless browser whenever one is deployed; the fetch-backend setting goes — accepted 2026-12-20; released in Cerea 0.95.0 |
+| [0168](0168-pdf-notes-and-forms.md) | PDFs in Cerea: a real viewer, then notes and form filling saved as versions, with the pdf.js already shipped — accepted 2026-12-22; step 1 released in Cerea 0.95.0, step 2 built and in review |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with

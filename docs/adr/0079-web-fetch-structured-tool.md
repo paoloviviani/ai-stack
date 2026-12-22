@@ -1,7 +1,7 @@
 # 0079 — `web_fetch_structured`: one more browser tool, gated from birth, built against `run-server` directly rather than `@playwright/mcp`; why no screenshot tool ships
 
 - Status: accepted, built
-- Amended by: 0167 (2026-12-20, not built): the first condition for offering the tool, "the configured fetch backend is specifically `playwright`", becomes "a renderer is configured" (`PLAYWRIGHT_WS_ENDPOINT` set), because `FETCH_BACKEND` is removed. The second condition, a recent successful liveness probe, stays.
+- Amended by: 0167 (2026-12-20, released in Cerea 0.95.0): the first condition for offering the tool, "the configured fetch backend is specifically `playwright`", becomes "a renderer is configured" (`PLAYWRIGHT_WS_ENDPOINT` set), because `FETCH_BACKEND` is removed. The second condition, a recent successful liveness probe, stays.
 - Date: 2026-09-18
 - Extends ADR 0075's gated set (`web_fetch` and MCP tools) to include one new
   builtin. Builds on the renderer ADR 0075 assumes but does not itself define
