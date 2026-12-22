@@ -2,7 +2,7 @@
 
 **State on 2026-12-22: Cerea 0.96.0 and Pystino 0.46.1 are released (2026-12-22).** Reconciled on 2026-12-22 with merged PRs, open PRs, GitHub issue states and, for the rows that say "checked", the code on main. Every open issue in Cerea and Pystino has a row. What the live test stack runs is not recorded here. Closed rows are in `backlog-archive-2026-12-22.md` (this pass), `backlog-archive-2026-12-19.md`, `backlog-archive-2026-12-16.md`, `backlog-archive-2026-11-19.md` and `backlog-archive-2026-11-06.md`; older detail is in `backlog-notes-2026-11-06.md`. Update this file, don't keep lists in chat.
 
-**155 rows:** Open 52, Partly shipped 23, Mostly done 15, In progress 1, Planned 5, Owner decision 9, Watch 4, Parked 26, Later 1, Idea 19. Counted by the word that starts each status.
+**156 rows:** Open 52, Partly shipped 23, Mostly done 15, In progress 1, Planned 5, Owner decision 10, Watch 4, Parked 26, Later 1, Idea 19. Counted by the word that starts each status.
 
 **Status words:** Open, Planned (owner yes, not started or just started), In progress, Partly shipped or Mostly done (what is left is in the row), Owner decision, Parked (owner, date), Idea, Later (owner: not now), Watch (flake not reproduced), Done (merged; section 8 until it is released, then archived), "(verify)" = not conclusively checked.
 
@@ -57,6 +57,7 @@
 | C79 | Session sharing: `galopin attach`, goose shared history (report `2026-11-06-session-sharing-goose-opencode.md`) | Owner decision (owner thinking) | — |
 | C83 | Workflows: multi-step recipes with typed outputs, approval gates, shared definitions | Owner decision (first process and run-as open) | — |
 | C84 | Meeting notes: import/record, transcript, template summary, actions via connectors | Owner decision (online vs in-person open) | — |
+| C378 | **Open a chat file in its own app and bring the edits back** (idea from a code reading of Unsloth's desktop app, 2026-12-22; that app was not run). The desktop app would show an **Open** button with the default app's icon, and a menu of other apps, on a file in the chat. Cerea would watch the copy it hands over, save each change as a new version, and tell the assistant. Today a user downloads the file, edits it and attaches it again. Unsloth opens a temporary copy too, but no code was found that brings the edits back. Would also serve deployments without Euro-Office. Unsloth's app is AGPL-3.0: the idea only, no code. Hard parts: how Word and other apps save (possibly by replacing the file, so watching one file may not be enough; not tried); an edit made while the assistant changes the same file; many saves of one file should not each become a version the user has to sort through; what happens when the app closes with the file still open; programs and scripts must not open this way | Owner decision (proposed 2026-12-22, not approved; nothing is built) | The owner decides. If yes: the native app first, with a short trial of how Word, Excel and PowerPoint save. Saving would add a version through the Office editor's existing path (ADR 0135), with its notice to the assistant |
 
 ## 2. Cerea chat
 
