@@ -31,7 +31,9 @@
 
 **Merged with no effect on users:** #784, a test that failed on main since #773.
 
-**Still open:** part 4 of the re-key retype (#781) and its safety checks (#785), then turning the re-key migration on.
+**Merged, but tested only on branches so far:** part 4 of the re-key retype (#781) and its safety checks (#785).
+
+**Still open:** turning the re-key migration on (#786).
 
 **Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). #777 (PDF viewer: select, search, zoom, contents and links, no page limit), at `8208da9f2`.
 
@@ -73,12 +75,20 @@ Run on images built from the unmerged safety branch (#785) with the switch turne
 - Every document was compared field by field: 534 owner fields moved to the right gateway id. The rest was identical, except 7 conversation statistics, which starting 0.94.1 also changes, and one expired lock. No collection lost or gained rows, apart from the migration's own records.
 - A second start changed nothing. Restoring the dump and starting 0.94.1 took 25 seconds, and upgrading again worked.
 - Not tested there: sign-in and anything a signed-in user sees, the real gateway, the knowledge chunks in Postgres, account merges, an interrupted run, and the image as CI builds it.
-- With the migration's author: a log line that counts 15 built-in skills as left, and 3 `mcpElicitations` rows that keep an old user id.
+- With the migration's author: a log line that counts 15 built-in skills as left (reworded in #786), and 3 `mcpElicitations` rows that keep an old user id.
+
+The same session repeated it on `e90df7dd2` (#786, built unmodified, the switch on): 0.91 seconds, the same 534 owner fields and nothing else moved, a second start changed nothing, and killed midway it finished 199 seconds after the restart with the same data. It then followed the kit README's way back to 0.94.1, as written at `d3f9b4bee`, in 62 seconds: rows added after the backup were gone, all 49,685 MongoDB documents were identical to the backup, and all 44 Postgres tables had the same row counts. A Postgres dump differed from the backup in 20 lines. 16 are CHECK constraints, and the 6 of those inspected look like the same rule printed differently. The other 4 lines were not looked at. Authelia's SQLite database was not compared.
+
+**The operator's path, on a scratch stack** with the bundled Authelia and synthetic data:
+
+- `scripts/release/upgrade-check.sh v0.94.1 claude/td-rekey-on`, as written at `d3f9b4bee`: `UPGRADE_OK`, the re-key done with nothing left over, and the user's data checked before and after it.
+- The kit README's "Upgrading to the release that moves to the gateway's user ids", as written at `da52c5a9b`, twice: once with a backup by hand and once with the restic sidecar, fetching the files back from its repository. Each time the upgrade finished, and going back gave a 0.94.1 that signs in, with the same data, no migration record, and without the chat made after the backup. The only change was pointing `.env` at local images. Restoring Postgres prints two harmless errors, that the `gateway` role and database already exist.
 
 ## Not verified
 
 - Everything listed as still open above, and the re-key migration on the release commit.
 - The re-key migration on a large real database (the real copy was small), with files in S3, with several chat replicas, or killed during an account merge or while files are moved.
+- The upgrade instructions' steps for an S3 bucket, and going back across a Pystino database change: both sides were at migration 0099.
 - The agent session in a browser: it was driven through the chat's API. Shown files other than Markdown, and pages with their files.
 - Code mode in a real sandbox on this build; CI's `sandbox` job covers it.
 - Connector OAuth against a real provider, and the sign-in started from the desktop app.
