@@ -1,8 +1,8 @@
-# Release evidence: Cerea, next release (DRAFT, not released)
+# Release evidence: Cerea 0.95.0
 
-- **State:** draft of 2026-12-21, tested at Cerea `5827bbaaf` with Pystino `3e131222`. The tests are to be repeated when the open work below is in; then this moves to `reports/` under the release's date and version.
-- **Owner go:** not given yet.
-- **Pins:** the next Pystino release (released first).
+- **Date:** 2026-12-22. Final tests on images built from `3c3ac45b0`, whose files are identical to Cerea main at `5637cc473`, with Pystino `3e131222`. After that commit come only documentation (#790) and the release commit (#789: versions, changelog, one test).
+- **Owner go:** 2026-12-22, 08:46 UTC: "don't wait for me, go asap", for this release once #786, #787 and #788 were merged and the final tests had passed. The live stack is not part of it.
+- **Pins:** Pystino 0.46.0 (released first, [evidence](2026-12-22-release-pystino-0.46.0-evidence.md)).
 
 ## What is in it
 
@@ -16,49 +16,53 @@
 | #740, #738 | Connectors-only computers pair without a Confirm; Vibe can keep its own Mistral provider. |
 | #774, #758, #766, #750 | Starlight background; expanded thinking looks different from the answer; project cards drawn as one box; Mistral 5 Nano's thinking levels are learned. |
 | #743, #744, #747, #763, #764, #767 | Internal: one jobs module, typed configuration, one approval decision function, the machine protocol and the code panel API under one contract, run tools as one MCP server (ADR 0153, 0154, 0155, 0165, 0166 steps 1-2). |
-| #749, #755, #757, #769, #770 | Preparation for keying user data on the gateway person (ADR 0161). **The migration is off at this commit.** |
+| #749, #755, #757, #769, #770, #773, #781, #785, #786, #787, #790 | User data is filed under the gateway's id for the user (ADR 0161). **The migration is on: it rewrites the chat's database at the first start.** With it, the upgrade and going-back instructions. |
+| #771 | Agent machines call run tools over HTTPS with a run token (ADR 0166 step 4). An older galopin keeps the previous path. |
+| #776, #788 | Fewer browser approval cards (backlog C216 and C180): "Allow again in this task", and a plain Cancel or Apply asks only when it could submit a form. Accept, Post, Share and Reply ask as before (owner, 2026-12-22). |
+| #777 | PDF viewer: select, search, zoom, contents and links, no page limit. |
+| #779 | The desktop app installs the goose or Vibe engine it pairs with. |
+| #778 | Two fixes found by these tests, below. |
 | #753, #768 | The kit generates Pystino's deployment; Postgres, Valkey and MongoDB pinned by digest (ADR 0162). |
-| #754, #760 | Two flaky tests fixed at their cause, both in the app: a table being edited keeps its "locked" note while the assistant writes, and stopping a run closes its approval card at once. |
-
-**Merged after these tests:** #771 (agent machines call run tools over HTTPS with a run token, ADR 0166 step 4). An older galopin keeps the previous path.
+| #754, #760, #784 | Flaky tests fixed at their cause; two were in the app: a table being edited keeps its "locked" note while the assistant writes, and stopping a run closes its approval card at once. |
 
 **Found by these tests and fixed in #778:**
 
 - Cerea refused every copy of a file an agent showed, so sharing and editing it failed too. It compared galopin's machine id with the pairing row's id. Never released.
 - Short share links on the app's own address (`/s/…`) opened the sign-in page instead of the shared file, since 0.55.0. Caddy applies `rewrite` before `uri strip_prefix`. Links on the share subdomain were not affected. The kit's tests of these routes were skipped in CI until now.
 
-**Merged after these tests as well:** #773 (re-key part 3, migration off).
-
-**Merged with no effect on users:** #784, a test that failed on main since #773.
-
-**Merged, but tested only on branches so far:** part 4 of the re-key retype (#781) and its safety checks (#785).
-
-**Still open:** turning the re-key migration on (#786), the corrected upgrade instructions (#787), and a follow-up to #776: Accept, Post, Share and Reply buttons outside a form ask for approval again (owner, 2026-12-22).
-
-**Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). #777 (PDF viewer: select, search, zoom, contents and links, no page limit), at `8208da9f2`.
-
-- #776, from its author: the full-app browser spec passed 9 of 9 locally on `881093576`, before main was merged in (real galopin, pinned Playwright MCP, headless Chromium), and CI skips that spec. The desktop app's browser panel and a live model were not tested. No setting, no migration. It can add cards on existing deployments: a download or commit link that leads to another site now needs both sites on the administrator's allow list.
-
 **Not in this release** (owner, 2026-12-22): the shared agent loop (ADR 0164) and step 3 of the tool server (ADR 0166). They go in the one after.
 
-## Verified
+## Verified on the final code
 
-All on images built from `5827bbaaf` and `3e131222` with the kit's build arguments, on a scratch machine.
+On images built from `3c3ac45b0` with the kit's build arguments, on a scratch machine. The live stack was not used.
 
-- CI green on `5827bbaaf`, with the smoke part of the end-to-end tests; the full end-to-end suite was skipped on that commit.
+- **Full CI on main at `5637cc473`**, with the full end-to-end suite: passed. ([run](https://github.com/paoloviviani/Cerea/actions/runs/51022143301))
+- **The browser spec that CI skips** (`tests/playwright-browser-e2e.spec.ts`: real galopin, pinned Playwright MCP, headless Chromium): 9 of 9.
+- **Upgrade from 0.94.1 with the re-key on:** a session opened before stays signed in, its background grant refreshes, kept files open, the computer stays paired, and a scan of every collection finds no row still owned by an old user id, apart from rows left on purpose.
+- **Sign-in with an identity provider on another origin** (Keycloak 26.4, private CA), the case that broke in 0.94.0: chat and console sign-in, token refresh and sign-out.
+- **A real agent session** through the kit's Caddy: connector call over HTTPS, a shown file kept in Cerea, a public link, an edit written back, a stale edit refused. The model was scripted.
+- **Valkey stopped and started again:** the chat keeps working and reconnects.
+- **Killed midway through the re-key**, with 4,050 conversations and 6 accounts: resumed alone and finished 246 seconds after the kill, with no conversation lost.
+- **`scripts/release/upgrade-check.sh v0.94.1 main`:** `UPGRADE_OK`, the re-key done with nothing left over, a chat with an attachment, a knowledge base and a project intact.
+- **The kit README's upgrade and going-back steps with the restic sidecar, as written in #790:** the block that fetches the backup stops with no id or a wrong one, and ends with `FETCHED: now upgrade` for the id the backup printed. The upgrade finished the re-key, and going back from those files, after a later backup had also run, gave 0.94.1 with the same data and no migration record.
+- **In a browser** (Chromium) on that upgraded stack: sign in, send a message, get the answer; the settings, projects, resources and agents pages open.
+
+## Verified earlier in the batch
+
+On images built from `5827bbaaf` and `3e131222` unless another commit is named.
+
 - **Sign-in with an identity provider on another origin** (Keycloak 26.4 over HTTPS with a private CA), the case that broke in 0.94.0: the whole path through the provider's form and the callback, for the chat and the console; token refresh through the background grant, twice, with rotation; sign-out at both ends, after which the provider asks for the password again. The client id and secret held `-`, `.`, `~` and `!`, which openid-client 6 now escapes, and Keycloak accepted them. 0.94.1 run side by side gives the same requests and answers, step by step.
 - **Sign-in with the bundled Authelia**, three times in one browser session as `signin_check.py` does.
 - **Upgrade from 0.94.1** (`upgrade-check.sh`, changed only to build Pystino from main too): `UPGRADE_OK`. A chat with an attachment, a knowledge base with a file and a project survive.
 - **A session opened on 0.94.1 stays signed in** after the upgrade, and the grant 0.94.1 stored still refreshes.
-- **Rollback** of the upgraded stack to 0.94.1 and Pystino 0.45.1: the same data checks pass.
+- **Rollback** of the upgraded stack to 0.94.1 and Pystino 0.45.1, before the re-key was switched on: the same data checks pass.
 - **Valkey:** stopped, sign-in, the main page and sign-out still work and the chat logs one warning; started again, the chat reconnects by itself. The `generic` preset, which had no Valkey before, starts healthy with it on a fresh install.
 - **galopin** from the built image enrolled with the device flow against Keycloak, refreshed its token, and appeared paired as a connectors-only computer with no Confirm. The 0.94.1 galopin connects to the new Cerea.
 - **A real agent session**, on images of `ba18e29f8` (with #771) and then of #778's branch, through the kit's Caddy: galopin with opencode 2.5.1 enrolled as an agent machine, confirmed in Cerea; the agent listed the connectors, called one over HTTPS after its approval card, and showed a Markdown file. With #778, Cerea kept a copy with the same bytes, the copy opened from a public link without signing in, an edit was written to the file on the computer, and a second edit from the old version was refused. The model was scripted.
-- **In a browser** (Chromium) on the upgraded stack: sign in, send a message, get the answer; the settings, projects, resources and agents pages open.
 
-### Rehearsal of the re-key migration (not the release commit)
+### Rehearsals of the re-key migration
 
-Run on images built from the unmerged safety branch (#785) with the switch turned on locally: `f185917f5` for the first four checks, `e950e7f46` for the others. The last three, from the kill onwards, were repeated on `9b9b6e0dc`, which changes how the lock is waited for. All data was synthetic, except in the run described last. This does not replace the retest on the release commit.
+Run on images built from the unmerged safety branch (#785) with the switch turned on locally: `f185917f5` for the first four checks, `e950e7f46` for the others. The last three, from the kill onwards, were repeated on `9b9b6e0dc`, which changes how the lock is waited for. All data was synthetic, except in the run described last.
 
 - **Upgrade from 0.94.1** with a chat, an attachment, a knowledge base and a project: the migration ends as `done`, the data checks pass, and a second start changes nothing.
 - **Agent data:** a session opened before the upgrade stays signed in, its background grant refreshes, cross-origin sign-in and sign-out work, old share links and kept files open, the computer stays paired, and a new agent session works.
@@ -82,13 +86,14 @@ The same session repeated it on `e90df7dd2` (#786, built unmodified, the switch 
 **The operator's path, on a scratch stack** with the bundled Authelia and synthetic data:
 
 - `scripts/release/upgrade-check.sh v0.94.1 claude/td-rekey-on`, as written at `d3f9b4bee`: `UPGRADE_OK`, the re-key done with nothing left over, and the user's data checked before and after it.
-- The kit README's "Upgrading to the release that moves to the gateway's user ids", with a backup by hand and with the restic sidecar. Going back gave a 0.94.1 that signs in, with the same data, no migration record, and without the chat made after the backup. The commands changed twice while they were tested, and the last version is in #787 (`b831c22b5`), which has to be in before the tag. The only changes made for the test were local images in `.env` and naming the snapshot to fetch.
+- The kit README's "Upgrading to the release that moves to the gateway's user ids", with a backup by hand and with the restic sidecar. Going back gave a 0.94.1 that signs in, with the same data, no migration record, and without the chat made after the backup. The commands changed twice while they were tested, and the version tested here is in #787 (`b831c22b5`). The only changes made for the test were local images in `.env` and naming the snapshot to fetch.
 - With a missing backup directory, or an old release that does not exist, the commands that remove the databases stop and delete nothing.
 - **Found and fixed on the way:** the sidecar's default retention keeps one snapshot a day, so another backup on the day of the upgrade deleted the one taken before it, which was the only way back. The instructions now fetch the backup's files before the upgrade, and going back from those files worked after a later backup had run.
 
 ## Not verified
 
-- Everything listed as still open above, and the re-key migration on the release commit.
+- The images CI publishes, before the tag. The release script then starts them on a fresh install and upgrades from 0.50.0.
+- A file version uploaded in the moments its account is being merged can be lost (backlog C366, known limit).
 - The re-key migration on a large real database (the real copy was small), with files in S3, with several chat replicas, or killed during an account merge or while files are moved.
 - The upgrade instructions' steps for an S3 bucket, and going back across a Pystino database change: both sides were at migration 0099.
 - The agent session in a browser: it was driven through the chat's API. Shown files other than Markdown, and pages with their files.
@@ -105,21 +110,15 @@ The same session repeated it on `e90df7dd2` (#786, built unmodified, the switch 
 
 ## Risks
 
-- **#741 went in with a mixed evaluation** ([report](../2026-12-21-reviewer-context-eval.md)): one reviewer model passed the gate, the other failed it (`s3://` errors, which Pystino #129 addresses, and two more routine calls sent to the user). The owner chose to merge.
+- **#741 went in with a mixed evaluation** ([report](2026-12-21-reviewer-context-eval.md)): one reviewer model passed the gate, the other failed it (`s3://` errors, which Pystino #129 addresses, and two more routine calls sent to the user). The owner chose to merge.
 - **#771 has no fallback:** with an updated galopin, a reverse proxy that breaks `POST /api/v2/runs/<id>/mcp` breaks connectors in agent sessions. The kit's own proxy passes it.
-- **The re-key migration, once on, goes forward only:** back up MongoDB first and stop every replica; the way back is the backup and the previous images. The rollback tested here is without it.
+- **The re-key migration goes forward only.** Stop every replica, back up, fetch the backup's files, then upgrade. The way back is that backup, restored into empty databases, and the previous release.
+- #776 can add cards on existing deployments: a download or commit link that leads to another site now needs both sites on the administrator's allow list.
 - Connector sign-in is stricter: a provider whose token answer has no `token_type`, or whose token endpoint is not HTTPS, is refused.
 - A desktop app update that brings a new Vibe version replaces it under a Vibe still open in a terminal (#779), as the install script already does.
 - A deployment that runs the headless browser but had `FETCH_BACKEND=direct` now uses the browser for pages a plain request cannot read.
-- The release gate still signs in only with the bundled provider on the chat's own origin. The cross-origin check above was run by hand and has to be repeated on the release commit.
+- The release gate still signs in only with the bundled provider on the chat's own origin. The cross-origin check above is run by hand.
 
 ## Rollback
 
-Cerea 0.94.1 with Pystino 0.45.1, tested, as long as the re-key migration has not run. Once it has, only by restoring the MongoDB backup taken before the upgrade, with the previous images; anything written since is lost. That way was tested back to 0.94.1 on the copy of a real database, and in the synthetic rehearsal back to the image just before the re-key.
-
-## Before tagging
-
-- Repeat the checks above on the release commit, with the migration on, and run the full end-to-end suite there (`ci.yml` with `full=true`).
-- Run `tests/playwright-browser-e2e.spec.ts` by hand on the release commit; CI skips it.
-- Update galopin's `agent/LAST_CHANGED` (galopin changed in this batch).
-- Add the missing entries to `kit/CHANGELOG.md`: see `next-release-cerea-notes.md`.
+By restoring the backup taken before the upgrade into empty databases and starting 0.94.1, as the kit README says; anything written since is lost. Tested on synthetic data and on a copy of a real database.
