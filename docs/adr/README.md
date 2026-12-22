@@ -176,7 +176,7 @@ verified is marked as such in the ADR that depends on it.
 | 0159 | Unused: the number was skipped, and no ADR carries it |
 | [0160](0160-valkey-event-bus.md) | Valkey pub/sub as Cerea's event bus, shipped in every kit preset and required for more than one chat replica; Mongo stays the record and the replay source — accepted 2026-12-20; step 1 released in Cerea 0.95.0 |
 | [0161](0161-identity-keyed-on-gateway-person.md) | Cerea keys per-user data on the gateway person id; a merge becomes an alias row — accepted 2026-12-20; re-key built and on, released in Cerea 0.95.0; alias rows not built |
-| [0162](0162-one-deploy-kit.md) | One deploy kit: Pystino's `deploy/` is generated from Cerea's `kit/` — accepted 2026-12-20; generator released in Cerea 0.95.0; Pystino's switch is Pystino #130, not merged |
+| [0162](0162-one-deploy-kit.md) | One deploy kit: Pystino's `deploy/` is generated from Cerea's `kit/` — accepted 2026-12-20; generator released in Cerea 0.95.0; Pystino's `deploy/` generated from it, merged, unreleased |
 | [0163](0163-standard-oauth-libraries.md) | Maintained libraries for OAuth and OIDC protocol code (galopin on x/oauth2, Pystino stays on joserfc, Cerea MCP OAuth on the SDK's `auth()`) — accepted 2026-12-20; galopin and Cerea parts built, released in Cerea 0.95.0 |
 | [0164](0164-one-agent-loop-engine.md) | One agent loop engine for the chat turn and its sub-agents, with a policy per run kind — accepted 2026-12-20, in progress |
 | [0165](0165-generated-contracts.md) | Contracts from schemas: the code panel API and the machine protocol — accepted 2026-12-20; built, released in Cerea 0.95.0 |
