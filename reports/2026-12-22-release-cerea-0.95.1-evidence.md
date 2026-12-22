@@ -2,7 +2,6 @@
 
 - **Date:** 2026-12-22. One fix on top of 0.95.0, in Cerea PR [#791](https://github.com/paoloviviani/Cerea/pull/791).
 - **Owner go:** 2026-12-22, 11:47 UTC: "yes" to releasing 0.95.1 and putting it on the live stack as soon as it is reviewed and tested.
-- **Status:** written before the release. The CI of #791 was still running, and `release.sh` had not been run.
 - **Pins:** Pystino 0.46.0, unchanged. Galopin did not change.
 
 ## Why
@@ -32,9 +31,21 @@ The test provider is Keycloak 26.4 behind a small proxy that compares the Basic 
 - **Tests in the code:** sign-in, refresh and revocation against a provider that does not decode. 5 of the 23 tests in that file fail with the code of 0.95.0, and all pass with the fix.
 - **Review:** two independent reviews found nothing wrong in the fix. Both found the same mistake in a test (two arguments swapped, which failed the type check); it is corrected.
 
+## The release itself
+
+Run by the release thread, which reported it as released. Checked again afterwards:
+
+- The tag `v0.95.1` and the `stable` branch point at `4f59f65a4`, and the [GitHub release](https://github.com/paoloviviani/Cerea/releases/tag/v0.95.1) is published.
+- [The `ci` run on that commit](https://github.com/paoloviviani/Cerea/actions/runs/51058300239) passed, with the short end-to-end suite. The full one passed on the pull request. The `cerea` image can be pulled without a login.
+- **The desktop builds were not attached** when this was written: their workflow was still waiting for a macOS runner.
+
+With a real GitLab, as reported and not repeated here:
+
+- Before the release, the owner signed in and chatted on a test build of the same fix.
+- After it, the release thread saw GitLab accept the credentials that the published image sends.
+
 ## Not verified
 
-- **A real GitLab** was not part of these tests.
 - **An underscore in the secret**, on the built image. The unit tests cover it.
 - **Token revocation** on the built image; unit tests only.
 - **Authelia** and other providers were not tried again.
