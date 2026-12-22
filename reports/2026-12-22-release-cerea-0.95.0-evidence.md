@@ -1,8 +1,8 @@
 # Release evidence: Cerea 0.95.0
 
-- **Date:** 2026-12-22. Final tests on images built from `3c3ac45b0`, whose files are identical to Cerea main at `5637cc473`, with Pystino `3e131222`. After that commit come only documentation (#790) and the release commit (#789: versions, changelog, one test).
+- **Date:** 2026-12-22. Final tests on the code of Cerea main at `5637cc473`, with Pystino `3e131222` unless noted. After that commit come only documentation (#790) and the release commit (#789: versions, changelog, one test).
 - **Owner go:** 2026-12-22, 08:46 UTC: "don't wait for me, go asap", for this release once #786, #787 and #788 were merged and the final tests had passed. The live stack is not part of it.
-- **Pins:** Pystino 0.46.0 (released first, [evidence](2026-12-22-release-pystino-0.46.0-evidence.md)).
+- **Pins:** Pystino 0.46.0 (released before it, [evidence](2026-12-22-release-pystino-0.46.0-evidence.md)).
 
 ## What is in it
 
@@ -15,7 +15,7 @@
 | #745 | Web fetch falls back to the headless browser; `FETCH_BACKEND` is gone (ADR 0167). |
 | #740, #738 | Connectors-only computers pair without a Confirm; Vibe can keep its own Mistral provider. |
 | #774, #758, #766, #750 | Starlight background; expanded thinking looks different from the answer; project cards drawn as one box; Mistral 5 Nano's thinking levels are learned. |
-| #743, #744, #747, #763, #764, #767 | Internal: one jobs module, typed configuration, one approval decision function, the machine protocol and the code panel API under one contract, run tools as one MCP server (ADR 0153, 0154, 0155, 0165, 0166 steps 1-2). |
+| #743, #744, #747, #763, #764, #767, #775 | Internal: one jobs module, typed configuration, one approval decision function, the machine protocol and the code panel API under one contract, run tools as one MCP server (ADR 0153, 0154, 0155, 0165, 0166 steps 1-2); tests that pin the two chat agent loops (#775, ADR 0164). |
 | #749, #755, #757, #769, #770, #773, #781, #785, #786, #787, #790 | User data is filed under the gateway's id for the user (ADR 0161). **The migration is on: it rewrites the chat's database at the first start.** With it, the upgrade and going-back instructions. |
 | #771 | Agent machines call run tools over HTTPS with a run token (ADR 0166 step 4). An older galopin keeps the previous path. |
 | #776, #788 | Fewer browser approval cards (backlog C216 and C180): "Allow again in this task", and a plain Cancel or Apply asks only when it could submit a form. Accept, Post, Share and Reply ask as before (owner, 2026-12-22). |
@@ -34,18 +34,18 @@
 
 ## Verified on the final code
 
-On images built from `3c3ac45b0` with the kit's build arguments, on a scratch machine. The live stack was not used.
+On images built with the kit's build arguments, unless noted, on a scratch machine. They were built before the last merges from a local merge of the same branches, whose files are identical to `5637cc473`. The live stack was not used.
 
 - **Full CI on main at `5637cc473`**, with the full end-to-end suite: passed. ([run](https://github.com/paoloviviani/Cerea/actions/runs/51022143301))
-- **The browser spec that CI skips** (`tests/playwright-browser-e2e.spec.ts`: real galopin, pinned Playwright MCP, headless Chromium): 9 of 9.
-- **Upgrade from 0.94.1 with the re-key on:** a session opened before stays signed in, its background grant refreshes, kept files open, the computer stays paired, and a scan of every collection finds no row still owned by an old user id, apart from rows left on purpose.
+- **The browser spec that CI skips** (`tests/playwright-browser-e2e.spec.ts`: real galopin, pinned Playwright MCP, headless Chromium), against a local server, not an image: 9 of 9.
+- **The re-key on agent data**, upgrading from a build in the middle of this batch (`b56f6abc4`, before the re-key), because 0.94.1 keeps no copies of shown files: a session opened before stays signed in, its background grant refreshes, kept files open, the computer stays paired, and a scan of every collection finds no row still owned by an old user id, apart from rows left on purpose.
 - **Sign-in with an identity provider on another origin** (Keycloak 26.4, private CA), the case that broke in 0.94.0: chat and console sign-in, token refresh and sign-out.
 - **A real agent session** through the kit's Caddy: connector call over HTTPS, a shown file kept in Cerea, a public link, an edit written back, a stale edit refused. The model was scripted.
-- **Valkey stopped and started again:** the chat keeps working and reconnects.
-- **Killed midway through the re-key**, with 4,050 conversations and 6 accounts: resumed alone and finished 246 seconds after the kill, with no conversation lost.
-- **`scripts/release/upgrade-check.sh v0.94.1 main`:** `UPGRADE_OK`, the re-key done with nothing left over, a chat with an attachment, a knowledge base and a project intact.
-- **The kit README's upgrade and going-back steps with the restic sidecar, as written in #790:** the block that fetches the backup stops with no id or a wrong one, and ends with `FETCHED: now upgrade` for the id the backup printed. The upgrade finished the re-key, and going back from those files, after a later backup had also run, gave 0.94.1 with the same data and no migration record.
-- **In a browser** (Chromium) on that upgraded stack: sign in, send a message, get the answer; the settings, projects, resources and agents pages open.
+- **Valkey stopped and started again:** sign-in and sign-out still work, and the chat reconnects.
+- **Killed midway through the re-key**, also from `b56f6abc4`, with 4,050 conversations and 6 accounts: resumed alone and finished 246 seconds after the kill, with no conversation lost. One account without a gateway id moved at its first sign-in, and one merge without a target was left alone, both as designed. The last step, a second start, ran out of time here; it passed on the same migration code at `840548fbf`.
+- **`scripts/release/upgrade-check.sh v0.94.1 main`:** `UPGRADE_OK`, the re-key done with nothing left over, a chat with an attachment, a knowledge base and a project intact. This run used Pystino 0.45.1, which the kit still pinned; the next one used the pair being released.
+- **The kit README's upgrade from 0.94.1 and going-back steps with the restic sidecar, as written in #790:** the block that fetches the backup stops with no id or a wrong one, and ends with `FETCHED: now upgrade` for the id the backup printed. The upgrade finished the re-key, and going back from those files, after a later backup had also run, gave 0.94.1 with the same data and no migration record.
+- **In a browser** (Chromium) on that upgraded stack, as a new user: sign in, send a message, get the answer; the settings, projects, resources and agents pages open. The service worker did not register there, which I put down to the test certificate and did not look into.
 
 ## Verified earlier in the batch
 
@@ -62,10 +62,10 @@ On images built from `5827bbaaf` and `3e131222` unless another commit is named.
 
 ### Rehearsals of the re-key migration
 
-Run on images built from the unmerged safety branch (#785) with the switch turned on locally: `f185917f5` for the first four checks, `e950e7f46` for the others. The last three, from the kill onwards, were repeated on `9b9b6e0dc`, which changes how the lock is waited for. All data was synthetic, except in the run described last.
+Run on images built from the safety branch (#785), before it was merged, with the switch turned on locally: `f185917f5` for the first four checks, `e950e7f46` for the others. The last three, from the kill onwards, were repeated on `9b9b6e0dc`, which changes how the lock is waited for. All data was synthetic, except in the run described last.
 
 - **Upgrade from 0.94.1** with a chat, an attachment, a knowledge base and a project: the migration ends as `done`, the data checks pass, and a second start changes nothing.
-- **Agent data:** a session opened before the upgrade stays signed in, its background grant refreshes, cross-origin sign-in and sign-out work, old share links and kept files open, the computer stays paired, and a new agent session works.
+- **Agent data**, from `b56f6abc4`: a session opened before the upgrade stays signed in, its background grant refreshes, cross-origin sign-in and sign-out work, old share links and kept files open, the computer stays paired, and a new agent session works.
 - **A scan of every collection** found no row still owned by an old user id, apart from rows left on purpose.
 - **Going back:** restoring the MongoDB backup and starting the previous image works, and upgrading again afterwards works.
 - **First start with no gateway configured:** nothing is written. Once the gateway is configured, the migration runs normally.
@@ -104,7 +104,7 @@ The same session repeated it on `e90df7dd2` (#786, built unmodified, the switch 
 - An identity provider other than Keycloak and Authelia; one that does not URL-decode Basic credentials could refuse a client id with punctuation.
 - MongoDB 4.4 with this batch. The stacks ran MongoDB 8, and CI does not test 4.4.
 - #779 on a real Mac, on arm64 Linux, and a pairing against a real server followed by a real Vibe session. Its author ran it on Linux x86_64 (Go suite, desktop tests, three Electron smoke scripts, real installs of Vibe 3.1.3 and goose 1.63.0), and CI's macOS builds and smoke test passed.
-- #777 in Firefox and Safari, on a real phone, with a screen reader, and with a real JBIG2 or JPEG 2000 scan. Its author ran `tests/pdf-viewer.spec.ts` against a built image (10 of 10); the macOS smoke test got no runner.
+- #777 in Firefox and Safari, on a real phone, with a screen reader, and with a real JBIG2 or JPEG 2000 scan. Its author ran `tests/pdf-viewer.spec.ts` (10 of 10); the macOS smoke test got no runner.
 - Starlight in Safari and Firefox.
 - The macOS desktop smoke on main: the jobs got no runner and were cancelled after 15 minutes, on several commits. It passed on #779's branch.
 

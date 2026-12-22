@@ -21,7 +21,7 @@ No database migration in this release.
 - CI green on `3e131222`.
 - The gateway and pattern-redaction images build from `3e131222`.
 - On those images, with a Keycloak identity provider on another origin: console sign-in, `/api/me` with the administrator rule by email, and the chat's calls through the gateway.
-- Upgrade from 0.45.1 with existing data, and back to 0.45.1 on the same database, as part of the Cerea upgrade check (see the [Cerea report](2026-12-22-release-cerea-0.95.0-evidence.md)).
+- Upgrade from 0.45.1 with existing data, and back to 0.45.1 on the same database, as part of the kit README's upgrade and going-back steps (see the [Cerea report](2026-12-22-release-cerea-0.95.0-evidence.md)).
 - With Valkey stopped: console and chat sign-in still work.
 - #129: its PR records a probe of the live Eden AI endpoint and tests that fail without the fix.
 
