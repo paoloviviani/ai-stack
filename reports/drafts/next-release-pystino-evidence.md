@@ -8,7 +8,7 @@
 
 | PR | Summary |
 |---|---|
-| #127 | One base for the 14 background loops, one advisory lock across workers for the jobs that must run once (ADR 0153). Metered `/v1` responses carry the ledger id in `x-pystino-request-id`; a well-formed incoming `x-request-id` is logged beside it (ADR 0157). |
+| #127 | One base for the 14 background loops, an advisory lock for the jobs that must never run on two workers at the same time (ADR 0153). Metered `/v1` responses carry the ledger id in `x-pystino-request-id`; a well-formed incoming `x-request-id` is logged beside it (ADR 0157). |
 | #128 | Tests only: 18 tests pin the security of the sign-in's ID token checks. No Authlib swap. |
 | #129 | Eden AI decision models accept `s3://` and `gs://` in the text. |
 
@@ -45,4 +45,4 @@ Pystino 0.45.1. No schema change, and the step back was run on a scratch stack.
 
 - `CHANGELOG.md` has no entry for #127. Proposed text:
   - **Responses carry the ledger's request id (gateway).** Every metered `/v1` response has `x-pystino-request-id`, the id of its row in the usage ledger, streamed responses included. A client's own `x-request-id` (up to 128 letters, digits and `._:-`) is written to the gateway's log next to it. No new setting.
-  - **Background jobs run once across workers (gateway).** Exchange rates, transcript retention, provider credit notices, directory sync and quota reconciliation take a database lock for each pass. A failing pass is logged with its traceback and the next one still runs.
+  - **Background jobs never run on two workers at the same time (gateway).** Exchange rates, transcript retention, provider credit notices, directory sync and quota reconciliation take a database lock for each pass. A failing pass is logged with its traceback and the next one still runs.

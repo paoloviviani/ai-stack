@@ -10,7 +10,7 @@
 |---|---|
 | #752, #751, #765, #742 | Sign-in on openid-client 6; connector OAuth on the MCP SDK; a connector's sign-in completes from the desktop app; galopin on `golang.org/x/oauth2` (ADR 0163). |
 | #737, #756, #759, #761, #748 | Files an agent shows: every kind the chat has, a copy kept in Cerea with versions, share links, and editing Markdown and CSV back to the computer (ADR 0150), on one file store and transfer (ADR 0152). |
-| #741 | The Auto reviewer reads the user's own messages and where outbound targets came from (ADR 0156, part 1). |
+| #741 | The Auto reviewer reads the user's own messages and where outbound targets came from, in chats and in agent sessions on users' computers (ADR 0156). |
 | #746, #739, #762 | Valkey for the chat's stop, turn and live-feed signals, in every kit profile with the chat (ADR 0160 step 1); one SSE writer and one request id (ADR 0157); the answer is saved before the turn is marked done. |
 | #745 | Web fetch falls back to the headless browser; `FETCH_BACKEND` is gone (ADR 0167). |
 | #740, #738 | Connectors-only computers pair without a Confirm; Vibe can keep its own Mistral provider. |
@@ -18,7 +18,7 @@
 | #743, #744, #747, #763, #764, #767 | Internal: one jobs module, typed configuration, one approval decision function, the machine protocol and the code panel API under one contract, run tools as one MCP server (ADR 0153, 0154, 0155, 0165, 0166 steps 1-2). |
 | #749, #755, #757, #769, #770 | Preparation for keying user data on the gateway person (ADR 0161). **The migration is off at this commit.** |
 | #753, #768 | The kit generates Pystino's deployment; Postgres, Valkey and MongoDB pinned by digest (ADR 0162). |
-| #754, #760 | Two flaky tests fixed at their cause. |
+| #754, #760 | Two flaky tests fixed at their cause, both in the app: a table being edited keeps its "locked" note while the assistant writes, and stopping a run closes its approval card at once. |
 
 **Merged after these tests:** #771 (agent machines call run tools over HTTPS with a run token, ADR 0166 step 4). An older galopin keeps the previous path.
 
@@ -30,7 +30,7 @@
 
 All on images built from `5827bbaaf` and `3e131222` with the kit's build arguments, on a scratch machine.
 
-- CI green on `5827bbaaf`.
+- CI green on `5827bbaaf`, with the smoke part of the end-to-end tests; the full end-to-end suite was skipped on that commit.
 - **Sign-in with an identity provider on another origin** (Keycloak 26.4 over HTTPS with a private CA), the case that broke in 0.94.0: the whole path through the provider's form and the callback, for the chat and the console; token refresh through the background grant, twice, with rotation; sign-out at both ends, after which the provider asks for the password again. The client id and secret held `-`, `.`, `~` and `!`, which openid-client 6 now escapes, and Keycloak accepted them. 0.94.1 run side by side gives the same requests and answers, step by step.
 - **Sign-in with the bundled Authelia**, three times in one browser session as `signin_check.py` does.
 - **Upgrade from 0.94.1** (`upgrade-check.sh`, changed only to build Pystino from main too): `UPGRADE_OK`. A chat with an attachment, a knowledge base with a file and a project survive.
@@ -52,10 +52,12 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 - An identity provider other than Keycloak and Authelia; one that does not URL-decode Basic credentials could refuse a client id with punctuation.
 - MongoDB 4.4 with this batch. The stacks ran MongoDB 8, and CI does not test 4.4.
 - Starlight in Safari and Firefox.
-- The macOS desktop smoke: its last run on main was cancelled.
+- The macOS desktop smoke: cancelled after 15 minutes on two main commits in a row (`d18078561`, `c933b885e`). The cause was not looked into.
 
 ## Risks
 
+- **#741 went in with a mixed evaluation** ([report](../2026-12-21-reviewer-context-eval.md)): one reviewer model passed the gate, the other failed it (`s3://` errors, which Pystino #129 addresses, and two more routine calls sent to the user). The owner chose to merge.
+- **#771 has no fallback:** with an updated galopin, a reverse proxy that breaks `POST /api/v2/runs/<id>/mcp` breaks connectors in agent sessions.
 - **The re-key migration, once on, goes forward only:** back up MongoDB first and stop every replica; the way back is the backup and the previous images. The rollback tested here is without it.
 - Connector sign-in is stricter: a provider whose token answer has no `token_type`, or whose token endpoint is not HTTPS, is refused.
 - A deployment that runs the headless browser but had `FETCH_BACKEND=direct` now uses the browser for pages a plain request cannot read.
@@ -67,6 +69,6 @@ Cerea 0.94.1 with Pystino 0.45.1, tested, as long as the re-key migration has no
 
 ## Before tagging
 
-- Repeat the checks above on the release commit, with the migration on.
+- Repeat the checks above on the release commit, with the migration on, and run the full end-to-end suite there (`ci.yml` with `full=true`).
 - Update galopin's `agent/LAST_CHANGED` (galopin changed in this batch).
 - Add the missing entries to `kit/CHANGELOG.md`: see `next-release-cerea-notes.md`.
