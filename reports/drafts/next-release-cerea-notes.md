@@ -9,6 +9,7 @@ Highlights:
 
 - *new* **Files your agents show work like the chat's own.** Diagrams, React pages, code and slides open in the panel, and a page brings the files next to it. Opening a file keeps a copy with its versions, so it opens when the computer is off. You can share a link to a copy, and edit a Markdown or CSV file and save it back to the computer.
 - *new* **The Auto reviewer knows what you asked for.** When Auto reviews a tool call, it now also reads your own messages and where an outside address came from, in chats and in agent sessions on your computers.
+- *new* **A better PDF viewer.** Select and copy text, search, zoom, use the contents list and the links, with no 60-page limit.
 - *new* **Starlight**, a moving background pattern, in Settings → Appearance. It stays still when your system asks for reduced motion.
 - *new* **Expanded thinking looks different from the answer**: italic, muted, with a line on its left.
 - *new* **Connecting an account from the desktop app completes.** The sign-in may finish in your normal browser, as long as you are signed in to Cerea there as the same user.

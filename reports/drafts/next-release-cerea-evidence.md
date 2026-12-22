@@ -31,7 +31,7 @@
 
 **Still open:** part 4 of the re-key retype and its safety checks, then turning the re-key migration on.
 
-**Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). **Expected if merged before the final tests:** #777 (PDF viewer).
+**Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). #777 (PDF viewer: select, search, zoom, contents and links, no page limit), at `8208da9f2`.
 
 - #776, from its author: the full-app browser spec passed 9 of 9 locally on `881093576`, before main was merged in (real galopin, pinned Playwright MCP, headless Chromium), and CI skips that spec. The desktop app's browser panel and a live model were not tested. No setting, no migration. It can add cards on existing deployments: a download or commit link that leads to another site now needs both sites on the administrator's allow list.
 
@@ -63,6 +63,7 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 - An identity provider other than Keycloak and Authelia; one that does not URL-decode Basic credentials could refuse a client id with punctuation.
 - MongoDB 4.4 with this batch. The stacks ran MongoDB 8, and CI does not test 4.4.
 - #779 on a real Mac, on arm64 Linux, and a pairing against a real server followed by a real Vibe session. Its author ran it on Linux x86_64 (Go suite, desktop tests, three Electron smoke scripts, real installs of Vibe 3.1.3 and goose 1.63.0), and CI's macOS builds and smoke test passed.
+- #777 in Firefox and Safari, on a real phone, with a screen reader, and with a real JBIG2 or JPEG 2000 scan. Its author ran `tests/pdf-viewer.spec.ts` against a built image (10 of 10); the macOS smoke test got no runner.
 - Starlight in Safari and Firefox.
 - The macOS desktop smoke: cancelled after 15 minutes on two main commits in a row (`d18078561`, `c933b885e`). The cause was not looked into.
 
