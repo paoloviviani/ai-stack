@@ -91,7 +91,7 @@ Each fix lands in one loop and not the other: the context budget, error classifi
 The port follows the decision. What the text above did not settle:
 
 - **One pull request.** The sub-agent port, the main turn's port and ADR 0166 step 3 are three commits of one pull request, because all three wait for the same release. Each commit passes the pins.
-- **The policy's fields** are named after what the engine does with them: tools, approvals and guards are `calls`; the sink is what the policy's model reader and calls yield; persistence is `thread`.
+- **The policy's fields** are named after what the engine does with them: tools, approvals and guards are `calls`; the sink is what the policy's model reader and calls yield; persistence is `thread`. A sub-agent's policy yields nothing and reports through its observer and progress emitter.
 - **`runMcpFlow.ts` keeps** the setup and the outer catch that decides between "aborted", "not applicable" and an error.
 - **One internal difference.** A turn stopped at the very end of a tool round does not record that round for the reviewer. Nothing reads the record after a stop.
-- **Oddities are kept, not fixed.** The pins record several, for example: Stop pressed on another server process while a request fails lets the turn answer again without tools; a reasoning block left open when the last answer is cut. Each is a separate bug to file or fix after the merge.
+- **Oddities are kept, not fixed.** The pins record several, for example: Stop pressed on another server process while a request fails, before anything was shown, still starts the tool-free fallback request, which stops at its first token; a reasoning block stays open when the last call, without tools, ends or is cut while still reasoning. Each is a separate bug to file or fix after the merge.

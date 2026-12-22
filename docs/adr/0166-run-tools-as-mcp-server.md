@@ -58,7 +58,7 @@ Each path has its own tool listing, limits, result shape and approval handling. 
 
 ## Amendment 2026-12-22 (step 3)
 
-- **In process, the loops share the grant, not the MCP server object.** `runTools/loopTools.ts` checks the run's grant, then hands the calls to `executeToolCalls`. It shares `RunGrant`, the check and the refusal text with `server.ts`; it does not go through `tools/call`. The loops need what an MCP result cannot carry: live progress, parking on a card, pictures and objects shared across the turn.
+- **In process, the loops share the grant, not the MCP server object.** This amends the first item of Decision 5. `runTools/loopTools.ts` checks the run's grant, then hands the calls to `executeToolCalls`. It shares `RunGrant`, the check and the refusal text with `server.ts`; it does not go through `tools/call`. The loops need what an MCP result cannot carry: live progress, parking on a card, pictures and objects shared across the turn.
 - **No budget in process.** The loops' own limits bound a turn and a sub-agent, as before.
 - **A turn's grant names no tool set.** Its offer is the turn's own listing, read at each call, because connectors join during the turn. An unknown tool keeps the error it has today. A sub-agent's grant is its live allowlist and is what refuses a tool it was not given.
-- **A resumed sub-agent** may still run the calls it was paused on, even if a tool is no longer in its list. The model cannot call that tool again.
+- **A resumed sub-agent** may still run the calls it was paused on, even if a tool is no longer in its list. The model is not offered that tool again unless the resumed run loads it.
