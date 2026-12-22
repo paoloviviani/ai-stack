@@ -33,7 +33,7 @@
 
 **Merged, but tested only on branches so far:** part 4 of the re-key retype (#781) and its safety checks (#785).
 
-**Still open:** turning the re-key migration on (#786).
+**Still open:** turning the re-key migration on (#786), and the corrected upgrade instructions (#787).
 
 **Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). #777 (PDF viewer: select, search, zoom, contents and links, no page limit), at `8208da9f2`.
 
@@ -82,7 +82,9 @@ The same session repeated it on `e90df7dd2` (#786, built unmodified, the switch 
 **The operator's path, on a scratch stack** with the bundled Authelia and synthetic data:
 
 - `scripts/release/upgrade-check.sh v0.94.1 claude/td-rekey-on`, as written at `d3f9b4bee`: `UPGRADE_OK`, the re-key done with nothing left over, and the user's data checked before and after it.
-- The kit README's "Upgrading to the release that moves to the gateway's user ids", as written at `da52c5a9b`, twice: once with a backup by hand and once with the restic sidecar, fetching the files back from its repository. Each time the upgrade finished, and going back gave a 0.94.1 that signs in, with the same data, no migration record, and without the chat made after the backup. The only change was pointing `.env` at local images. Restoring Postgres prints two harmless errors, that the `gateway` role and database already exist.
+- The kit README's "Upgrading to the release that moves to the gateway's user ids", with a backup by hand and with the restic sidecar. Going back gave a 0.94.1 that signs in, with the same data, no migration record, and without the chat made after the backup. The commands changed twice while they were tested, and the last version is in #787 (`b831c22b5`), which has to be in before the tag. The only changes made for the test were local images in `.env` and naming the snapshot to fetch.
+- With a missing backup directory, or an old release that does not exist, the commands that remove the databases stop and delete nothing.
+- **Found and fixed on the way:** the sidecar's default retention keeps one snapshot a day, so another backup on the day of the upgrade deleted the one taken before it, which was the only way back. The instructions now fetch the backup's files before the upgrade, and going back from those files worked after a later backup had run.
 
 ## Not verified
 
