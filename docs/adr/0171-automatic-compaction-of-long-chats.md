@@ -1,7 +1,7 @@
 # ADR 0171: Automatic compaction of long chats
 
 - **Status:** Accepted (owner, 2026-12-22: "build it, percentage of the limit should be configurable. for the agents I assume it depend on the agent engine"). Built in [Cerea #822](https://github.com/paoloviviani/Cerea/pull/822), not released yet. The owner asked for the feature and the configurable percentage; the other choices below were made while building it.
-- **Backlog:** C379.
+- **Backlog:** C380.
 - **Builds on:** ADR 0164 (one agent loop, which ends a turn's tool phase at 95% of the window).
 
 ## Context
@@ -32,4 +32,4 @@ A long chat was never summarized. As it grew, Cerea stopped sending the tool cal
 - One answer in a long chat takes longer, by the time of the summary (at most 10 minutes), and costs its tokens.
 - A summary loses detail. The model can no longer quote what it covers, although the user can.
 - The provider's prompt cache starts again after each summary, and holds between two of them.
-- The quality of a summary and the time it takes were not measured with a real model. That check comes before the release (C379).
+- The quality of a summary and the time it takes were not measured with a real model. That check comes before the release (C380).
