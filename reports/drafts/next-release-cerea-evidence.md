@@ -27,9 +27,9 @@
 - Cerea refused every copy of a file an agent showed, so sharing and editing it failed too. It compared galopin's machine id with the pairing row's id. Never released.
 - Short share links on the app's own address (`/s/…`) opened the sign-in page instead of the shared file, since 0.55.0. Caddy applies `rewrite` before `uri strip_prefix`. Links on the share subdomain were not affected. The kit's tests of these routes were skipped in CI until now.
 
-**Still open:** #773 and part 4 (the rest of the re-key retype), then turning the re-key migration on; #779, the desktop app's fix for Vibe shown as not installed, which the desktop builds of this release must include (owner, 2026-12-22).
+**Still open:** #773 and part 4 (the rest of the re-key retype), then turning the re-key migration on.
 
-**Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. **Expected if merged before the final tests:** #777 (PDF viewer).
+**Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). **Expected if merged before the final tests:** #777 (PDF viewer).
 
 - #776, from its author: the full-app browser spec passed 9 of 9 locally on `881093576`, before main was merged in (real galopin, pinned Playwright MCP, headless Chromium), and CI skips that spec. The desktop app's browser panel and a live model were not tested. No setting, no migration. It can add cards on existing deployments: a download or commit link that leads to another site now needs both sites on the administrator's allow list.
 
@@ -60,6 +60,7 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 - Upgrading an existing `generic` or `satellite` install (only a fresh `generic` one was started).
 - An identity provider other than Keycloak and Authelia; one that does not URL-decode Basic credentials could refuse a client id with punctuation.
 - MongoDB 4.4 with this batch. The stacks ran MongoDB 8, and CI does not test 4.4.
+- #779 on a real Mac, on arm64 Linux, and a pairing against a real server followed by a real Vibe session. Its author ran it on Linux x86_64 (Go suite, desktop tests, three Electron smoke scripts, real installs of Vibe 3.1.3 and goose 1.63.0), and CI's macOS builds and smoke test passed.
 - Starlight in Safari and Firefox.
 - The macOS desktop smoke: cancelled after 15 minutes on two main commits in a row (`d18078561`, `c933b885e`). The cause was not looked into.
 
@@ -69,6 +70,7 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 - **#771 has no fallback:** with an updated galopin, a reverse proxy that breaks `POST /api/v2/runs/<id>/mcp` breaks connectors in agent sessions. The kit's own proxy passes it.
 - **The re-key migration, once on, goes forward only:** back up MongoDB first and stop every replica; the way back is the backup and the previous images. The rollback tested here is without it.
 - Connector sign-in is stricter: a provider whose token answer has no `token_type`, or whose token endpoint is not HTTPS, is refused.
+- A desktop app update that brings a new Vibe version replaces it under a Vibe still open in a terminal (#779), as the install script already does.
 - A deployment that runs the headless browser but had `FETCH_BACKEND=direct` now uses the browser for pages a plain request cannot read.
 - The release gate still signs in only with the bundled provider on the chat's own origin. The cross-origin check above was run by hand and has to be repeated on the release commit.
 
