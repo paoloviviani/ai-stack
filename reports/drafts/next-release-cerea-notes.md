@@ -3,7 +3,14 @@
 Text for the version's section in `kit/CHANGELOG.md`. The entries already under "Unreleased" there stay, except "Python code blocks no longer run where `execute_code` is offered", which shipped in 0.94.1 and has to be dropped from it. The ones marked *new* are missing from it today.
 
 **Pins:** Cerea and Pystino at their new versions, other images unchanged except that Postgres, Valkey and MongoDB are pinned by digest.
-**To update:** the usual upgrade line, then `docker compose pull && docker compose up -d`. Update galopin on each agent machine (re-run the install line). No configuration changes needed. *(To revise if the re-key migration is on: back up MongoDB and stop every replica first.)*
+**To update:** this version rewrites the owner of every chat, file and setting once, and you cannot go back without a backup. *(Applies once the re-key migration is switched on; check the commands against `docs/dev/person-key.md` at the tag.)*
+
+1. Stop the chat on every host, and leave MongoDB running: `docker compose stop chat`.
+2. Back up: `docker compose exec backup cerea-backup now`, or without the backup sidecar `docker compose exec -T chat-mongo mongodump --quiet --archive --gzip > chat-mongo.archive.gz`. If your files are in S3, back up the bucket too.
+3. Run the usual upgrade line, then `docker compose pull && docker compose up -d`.
+4. Wait for `person_key_rekey_done` in `docker compose logs chat`. The chat works in the meantime. Expect about 25 minutes per 100,000 long conversations. If the chat is stopped midway, it resumes by itself, after up to about three minutes.
+
+Update galopin on each agent machine (re-run the install line). No configuration changes needed.
 
 Highlights:
 

@@ -29,7 +29,9 @@
 
 **Merged after these tests as well:** #773 (re-key part 3, migration off).
 
-**Still open:** part 4 of the re-key retype and its safety checks, then turning the re-key migration on.
+**Merged with no effect on users:** #784, a test that failed on main since #773.
+
+**Still open:** part 4 of the re-key retype (#781) and its safety checks (#785), then turning the re-key migration on.
 
 **Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). #777 (PDF viewer: select, search, zoom, contents and links, no page limit), at `8208da9f2`.
 
@@ -52,9 +54,23 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 - **A real agent session**, on images of `ba18e29f8` (with #771) and then of #778's branch, through the kit's Caddy: galopin with opencode 2.5.1 enrolled as an agent machine, confirmed in Cerea; the agent listed the connectors, called one over HTTPS after its approval card, and showed a Markdown file. With #778, Cerea kept a copy with the same bytes, the copy opened from a public link without signing in, an edit was written to the file on the computer, and a second edit from the old version was refused. The model was scripted.
 - **In a browser** (Chromium) on the upgraded stack: sign in, send a message, get the answer; the settings, projects, resources and agents pages open.
 
+### Rehearsal of the re-key migration (not the release commit)
+
+Run on images built from the unmerged safety branch (#785) with the switch turned on locally: `f185917f5` for the first four checks, `e950e7f46` for the others. The branch has changed since. All data was synthetic. This does not replace the retest on the release commit.
+
+- **Upgrade from 0.94.1** with a chat, an attachment, a knowledge base and a project: the migration ends as `done`, the data checks pass, and a second start changes nothing.
+- **Agent data:** a session opened before the upgrade stays signed in, its background grant refreshes, cross-origin sign-in and sign-out work, old share links and kept files open, the computer stays paired, and a new agent session works.
+- **A scan of every collection** found no row still owned by an old user id, apart from rows left on purpose.
+- **Going back:** restoring the MongoDB backup and starting the previous image works, and upgrading again afterwards works.
+- **First start with no gateway configured:** nothing is written. Once the gateway is configured, the migration runs normally.
+- **Killed midway**, with 4,050 conversations of about 31 KB and 6 accounts: Docker restarted the chat, which waited for the old lock, resumed, and finished 201 and 230 seconds after the kill in two runs. No conversation was lost. During the wait, a user with chats under both keys saw all 3,000 of them.
+- **A half-finished account merge** is completed. One whose target account is gone is left alone and logged for the operator.
+- **An account with no gateway id yet** is moved at its first sign-in, with all its chats, settings, projects and memories.
+
 ## Not verified
 
-- Everything listed as still open above, and the upgrade with the re-key migration on.
+- Everything listed as still open above, and the re-key migration on the release commit.
+- The re-key migration with real data, with files in S3, with several chat replicas, or killed during an account merge or while files are moved.
 - The agent session in a browser: it was driven through the chat's API. Shown files other than Markdown, and pages with their files.
 - Code mode in a real sandbox on this build; CI's `sandbox` job covers it.
 - Connector OAuth against a real provider, and the sign-in started from the desktop app.
@@ -79,7 +95,7 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 
 ## Rollback
 
-Cerea 0.94.1 with Pystino 0.45.1, tested, as long as the re-key migration has not run.
+Cerea 0.94.1 with Pystino 0.45.1, tested, as long as the re-key migration has not run. Once it has, only by restoring the MongoDB backup taken before the upgrade, with the previous images; anything written since is lost. That way was tested in the rehearsal, back to the image just before the re-key, not to 0.94.1.
 
 ## Before tagging
 
