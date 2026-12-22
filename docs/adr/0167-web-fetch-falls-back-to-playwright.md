@@ -1,6 +1,6 @@
 # ADR 0167: Web fetch falls back to the headless browser whenever one is deployed; the fetch-backend setting goes
 
-- **Status:** Accepted (owner, 2026-12-20: "Shall we consider such policy when playwright fetch is available in the deployment, removing one knob?", then "Queue"). Built in Cerea PR [#745](https://github.com/paoloviviani/Cerea/pull/745) (merged 2026-12-21, unreleased).
+- **Status:** Accepted (owner, 2026-12-20: "Shall we consider such policy when playwright fetch is available in the deployment, removing one knob?", then "Queue"). Built in Cerea PR [#745](https://github.com/paoloviviani/Cerea/pull/745) (merged 2026-12-21, released in Cerea 0.95.0).
 - **Amends:**
   - ADR 0079 (`web_fetch_structured`): its first condition, "the configured fetch backend is specifically `playwright`", becomes "a renderer is configured" (Decision 1). Its second condition, a recent successful liveness probe, stays.
 - **Keeps unchanged:** ADR 0075 (`web_fetch` is in the gated set, with its domain approvals); the SSRF guard on both paths; the renderer's isolation (the kit's `fetch` profile, no published port, no credentials).

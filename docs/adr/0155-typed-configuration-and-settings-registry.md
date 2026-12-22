@@ -1,7 +1,7 @@
 # ADR 0155: Typed configuration in Cerea, and one settings registry
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them").
-  - **Built:** step 1 (typed configuration) in Cerea PR [#744](https://github.com/paoloviviani/Cerea/pull/744) (merged 2026-12-21, unreleased); the settings registry is not started.
+  - **Built:** step 1 (typed configuration) in Cerea PR [#744](https://github.com/paoloviviani/Cerea/pull/744) (merged 2026-12-21, released in Cerea 0.95.0); the settings registry is not started.
 - **Related:**
   - ADR 0147 (administrator choices for the chat);
   - ADR 0093 (the environment is authoritative for the IdP);

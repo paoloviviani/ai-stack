@@ -1,6 +1,6 @@
 # ADR 0165: Contracts from schemas: the code panel API and the machine protocol
 
-- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); Decision 4 confirmed by the owner on 2026-12-21 ("Both recommended"): Go is checked against the schema, not generated. Built (Cerea [#763](https://github.com/paoloviviani/Cerea/pull/763), [#764](https://github.com/paoloviviani/Cerea/pull/764), merged 2026-12-21, unreleased).
+- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"); Decision 4 confirmed by the owner on 2026-12-21 ("Both recommended"): Go is checked against the schema, not generated. Built (Cerea [#763](https://github.com/paoloviviani/Cerea/pull/763), [#764](https://github.com/paoloviviani/Cerea/pull/764), merged 2026-12-21, released in Cerea 0.95.0).
 - **Related:**
   - ADR 0155 (typed configuration: zod at the boundary, the same tool);
   - ADR 0157 (one SSE writer: the code panel's stream endpoints are not part of this ADR);

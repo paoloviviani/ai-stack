@@ -1,7 +1,7 @@
 # ADR 0153: Durable jobs and leases: one module per application
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them").
-  - **Built:** Cerea PR [#743](https://github.com/paoloviviani/Cerea/pull/743) and Pystino PR [#127](https://github.com/paoloviviani/Pystino/pull/127) (merged 2026-12-21, unreleased).
+  - **Built:** Cerea PR [#743](https://github.com/paoloviviani/Cerea/pull/743) and Pystino PR [#127](https://github.com/paoloviviani/Pystino/pull/127) (merged 2026-12-21, released in Cerea 0.95.0 and Pystino 0.46.0).
 - **Related:**
   - ADR 0143 (background tasks);
   - ADR 0106 (chat wakes, wake-on-session-end);

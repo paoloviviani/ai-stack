@@ -1,6 +1,6 @@
 # ADR 0158: An agent engine's own providers, kept by one flag, like opencode's
 
-- **Status:** Accepted (owner, 2026-12-20: "Build the opt-in now"; "The opt in should work exactly how open code use free models/own provider works"). Built in Cerea PR [#738](https://github.com/paoloviviani/Cerea/pull/738) (merged 2026-12-21), not released.
+- **Status:** Accepted (owner, 2026-12-20: "Build the opt-in now"; "The opt in should work exactly how open code use free models/own provider works"). Built in Cerea PR [#738](https://github.com/paoloviviani/Cerea/pull/738) (merged 2026-12-21, released in Cerea 0.95.0).
 - **Builds on:** ADR 0089 (only gateway models unless the machine allows free models) and ADR 0125 (gateway identity is one predicate). **Related:** backlog C314 (engine manifests).
 
 ## Context

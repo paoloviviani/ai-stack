@@ -1,6 +1,6 @@
 # ADR 0164: One agent loop engine for the chat turn and its sub-agents
 
-- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"). In progress: pins merged (Cerea #775); the port is in Cerea #780, which merges after the release being prepared on 2026-12-22 is tagged. See the amendment of 2026-12-22.
+- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"). In progress: pins merged (Cerea #775, in 0.95.0); the port is in Cerea #780, not merged, kept out of 0.95.0 by the owner. See the amendment of 2026-12-22.
 - **Related:**
   - ADR 0154 (one approval decision function: the engine's approval policy calls `decide()`);
   - ADR 0156 (reviewer context: the seam described in Decision 5 must survive the port);
