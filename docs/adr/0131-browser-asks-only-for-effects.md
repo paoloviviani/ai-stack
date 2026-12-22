@@ -69,10 +69,13 @@ for Save.
 
 Built in Cerea PR [#776](https://github.com/paoloviviani/Cerea/pull/776).
 
-**1. Six words no longer ask by name.** Cancel, Apply, Accept, Share, Reply and Post, with their
-Italian forms, leave the verb list. They ask when they submit a form, whatever its method (a bulk
-"Apply" is often a GET form that deletes). Cancelling something the user has ("Cancel
-subscription", "Cancel order") still asks, like "Unsubscribe".
+**1. Cancel and Apply no longer ask by name** (Annulla, Applica). They ask when they submit a form,
+whatever its method (a bulk "Apply" is often a GET form that deletes). Cancelling something the user
+has ("Cancel subscription", "Cancel order") still asks, like "Unsubscribe".
+
+Accept, Share, Reply and Post were relaxed the same way in #776 and put back before any release
+(owner, 2026-12-22; Cerea PR [#788](https://github.com/paoloviviani/Cerea/pull/788)): many sites
+publish from a plain script button, with no form, so those clicks ran unasked. They ask by name.
 
 **2. "Allow again in this task"** on the card.
 
@@ -95,8 +98,8 @@ except in a search box or a form that states `method="get"`.
 
 **Residual risk.**
 
-- A plain script button with one of the six words, outside a form or a `type="button"` inside one,
-  runs unasked. Many web apps publish this way.
+- A plain script button named "Cancel" or "Apply", outside a form or a `type="button"` inside one,
+  runs unasked.
 - Two buttons with the same name on the same kind of page, outside any form, share one grant.
 - "About money" is a word and address list, so it cannot be complete.
 
