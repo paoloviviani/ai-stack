@@ -10,7 +10,7 @@ With 0.95.0, sign-in through GitLab ends in HTTP 500. It was found on the live s
 
 openid-client 6 escapes `- _ . ! ~ * ' ( )` in the client id and secret of the `Authorization: Basic` header. That is allowed, and a provider that decodes the header reads the right value. GitLab compares it as it arrives and answers `invalid_client`. Token refresh sends the same header.
 
-The [evidence of 0.95.0](2026-12-22-release-cerea-0.95.0-evidence.md) listed this as a risk, and it was not tested before the release. The release tests used Keycloak, which decodes.
+The [evidence of 0.95.0](2026-12-22-release-cerea-0.95.0-evidence.md) named this under "Not verified", for a client id with punctuation. It was not tested or raised with the owner before the release. The release tests used Keycloak, which decodes.
 
 ## What is in it
 
