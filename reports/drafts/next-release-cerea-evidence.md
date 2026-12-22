@@ -65,7 +65,7 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 - #779 on a real Mac, on arm64 Linux, and a pairing against a real server followed by a real Vibe session. Its author ran it on Linux x86_64 (Go suite, desktop tests, three Electron smoke scripts, real installs of Vibe 3.1.3 and goose 1.63.0), and CI's macOS builds and smoke test passed.
 - #777 in Firefox and Safari, on a real phone, with a screen reader, and with a real JBIG2 or JPEG 2000 scan. Its author ran `tests/pdf-viewer.spec.ts` against a built image (10 of 10); the macOS smoke test got no runner.
 - Starlight in Safari and Firefox.
-- The macOS desktop smoke: cancelled after 15 minutes on two main commits in a row (`d18078561`, `c933b885e`). The cause was not looked into.
+- The macOS desktop smoke on main: the jobs got no runner and were cancelled after 15 minutes, on several commits. It passed on #779's branch.
 
 ## Risks
 
