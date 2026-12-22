@@ -77,10 +77,10 @@ Owner, 2026-12-22. Built in Cerea PR [782](https://github.com/paoloviviani/Cerea
 - **Limits, in the turn and in the background alike.** They replace the 25 steps, 400k tokens and 8 minutes in the Context above:
   - 100 tool calls, each call counted;
   - 30 minutes;
-  - 20 web pages read, where the whole turn used to share 20;
+  - 20 web pages with each of the two page-reading tools, where the whole turn used to share them;
   - no token limit. Compaction, the model's context and the gateway's quotas still apply.
-- **Every count starts again** once the sub-agent has reported. At a limit it reports what it has.
-- **Web pages.** At the page limit the read tool is taken away. A page that failed for good is not fetched again; a temporary failure gets one more try.
+- **Every count starts again** with each new run: once the sub-agent has reported and is continued, or when it is moved to the background. A pause for approval keeps the counts. At a limit it reports what it has.
+- **Web pages.** At its page limit a read tool is taken away. `web_fetch` does not fetch a page again that failed for good; a temporary failure gets one more try.
 - **Every sub-agent is listed in "In this chat"**, not only background ones, and opens in the side view with its transcript: what it was asked, what it wrote, each call with its result, and why a call failed.
 - **Transcripts are stored** as long as the chat, removed with it and included in the user's export. Credentials are removed by pattern matching, which can miss one. Only the chat's owner can open them.
 - **Consequences.**
