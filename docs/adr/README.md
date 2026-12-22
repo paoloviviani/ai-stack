@@ -178,7 +178,7 @@ verified is marked as such in the ADR that depends on it.
 | [0161](0161-identity-keyed-on-gateway-person.md) | Cerea keys per-user data on the gateway person id; a merge becomes an alias row — accepted 2026-12-20; re-key built and on, released in Cerea 0.95.0; alias rows not built |
 | [0162](0162-one-deploy-kit.md) | One deploy kit: Pystino's `deploy/` is generated from Cerea's `kit/` — accepted 2026-12-20; generator released in Cerea 0.95.0; Pystino's `deploy/` generated from it, released in Pystino 0.46.1 |
 | [0163](0163-standard-oauth-libraries.md) | Maintained libraries for OAuth and OIDC protocol code (galopin on x/oauth2, Pystino stays on joserfc, Cerea MCP OAuth on the SDK's `auth()`) — accepted 2026-12-20; galopin and Cerea parts built, released in Cerea 0.95.0 |
-| [0164](0164-one-agent-loop-engine.md) | One agent loop engine for the chat turn and its sub-agents, with a policy per run kind — accepted 2026-12-20; engine released in Cerea 0.96.0, shared guards not started |
+| [0164](0164-one-agent-loop-engine.md) | One agent loop engine for the chat turn and its sub-agents, with a policy per run kind — accepted 2026-12-20; engine released in Cerea 0.96.0, shared guards merged |
 | [0165](0165-generated-contracts.md) | Contracts from schemas: the code panel API and the machine protocol — accepted 2026-12-20; built, released in Cerea 0.95.0 |
 | [0166](0166-run-tools-as-mcp-server.md) | A run's tools as one MCP server, reached by every caller — accepted 2026-12-20; steps 1, 2 and 4 released in Cerea 0.95.0, step 3 in Cerea 0.96.0 |
 | [0167](0167-web-fetch-falls-back-to-playwright.md) | Web fetch falls back to the headless browser whenever one is deployed; the fetch-backend setting goes — accepted 2026-12-20; released in Cerea 0.95.0 |
