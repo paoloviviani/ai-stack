@@ -19,5 +19,6 @@ Highlights:
 - **Sign-in library upgraded** (openid-client 6): see the note on client ids with punctuation.
 - **Valkey now runs with the chat too**: the `satellite` and `generic` presets get one more small container.
 - **Short share links open the shared file again.** On the app's own address (`/s/…`) they opened the sign-in page, since 0.55.0. Links on the share subdomain were not affected.
+- *new, if #776 merges in time* **Fewer browser approval cards.** A card offers "Allow again in this task", and Cancel, Apply, Accept, Share, Reply and Post ask only when they submit a form. A download or commit link that leads to another site now needs both sites on the administrator's allow list, so some deployments may see a new card there.
 - *new* **Fixes:** a chat woken by a background task no longer shows an empty answer; project cards have their outline again; a table keeps its "locked" note while the assistant is writing to it; after Mistral 5 Nano refuses Medium thinking once, Cerea remembers its levels and Retry works.
 - **The new Pystino:** Eden AI decision models accept `s3://` addresses, and every response carries the id of its usage row. See its changelog.

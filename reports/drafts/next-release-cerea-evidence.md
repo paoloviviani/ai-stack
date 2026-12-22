@@ -27,7 +27,11 @@
 - Cerea refused every copy of a file an agent showed, so sharing and editing it failed too. It compared galopin's machine id with the pairing row's id. Never released.
 - Short share links on the app's own address (`/s/…`) opened the sign-in page instead of the shared file, since 0.55.0. Caddy applies `rewrite` before `uri strip_prefix`. Links on the share subdomain were not affected. The kit's tests of these routes were skipped in CI until now.
 
-**Still open:** #773 and part 4 (the rest of the re-key retype), then turning the re-key migration on; and the desktop app's fix for Vibe shown as not installed, which the desktop builds of this release must include (owner, 2026-12-22).
+**Still open:** #773 and part 4 (the rest of the re-key retype), then turning the re-key migration on; #779, the desktop app's fix for Vibe shown as not installed, which the desktop builds of this release must include (owner, 2026-12-22).
+
+**Expected if merged before the final tests:** #776 (fewer browser approval cards, backlog C216 and C180) and #777 (PDF viewer).
+
+- #776, from its author: the full-app browser spec passes 9 of 9 locally (real galopin, pinned Playwright MCP, headless Chromium), and CI skips that spec. The desktop app's browser panel and a live model were not tested. No setting, no migration. It can add cards on existing deployments: a download or commit link that leads to another site now needs both sites on the administrator's allow list.
 
 **Not in this release** (owner, 2026-12-22): the shared agent loop (ADR 0164) and step 3 of the tool server (ADR 0166). They go in the one after.
 
