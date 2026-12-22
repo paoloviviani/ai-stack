@@ -157,13 +157,13 @@ verified is marked as such in the ADR that depends on it.
 | [0140](0140-provider-bill-reconciliation.md) | Reconciling the ledger with the provider's bill — proposed; step 1 (the provider's request id on usage records) shipped in Pystino 0.43.0 |
 | [0141](0141-code-mode-connector-bridge.md) | Code mode: code in the server sandbox calls the conversation's tools — accepted, released in Cerea 0.92.0 |
 | [0142](0142-os-sandbox-for-agent-commands.md) | An OS sandbox for agent commands on users' computers — parked |
-| [0143](0143-background-tasks-for-the-chat.md) | Background tasks: sub-agents outlive the turn, report back and are resumed — accepted, released in Cerea 0.89.0; amended 2026-12-22 (limits, transcripts) |
+| [0143](0143-background-tasks-for-the-chat.md) | Background tasks: sub-agents outlive the turn, report back and are resumed — accepted, released in Cerea 0.89.0; amended 2026-12-22 (limits, transcripts), released in Cerea 0.96.0 |
 | [0144](0144-playwright-mcp-browser-engine.md) | Playwright MCP as the browser engine, with Cerea's gate in front (amends 0116) — accepted, released in Cerea 0.89.0 |
 | [0145](0145-pystino-as-an-upstream.md) | Pystino as an upstream of Pystino — accepted, released in Pystino 0.40.0 |
 | [0146](0146-streaming-transcription.md) | Streaming speech-to-text — accepted, released in Pystino 0.41.0 and Cerea 0.90.0 |
 | [0147](0147-chat-tool-permissions.md) | Chat tool permissions: read-only runs, Ask for writes, Allow or Auto chosen by the administrator — accepted, released in Cerea 0.91.0 and 0.92.0 |
 | [0148](0148-self-imposed-quotas.md) | Self-imposed quotas for users and API keys — accepted, released in Pystino 0.43.0 |
-| [0149](0149-cerea-browser-extension.md) | Cerea's browser extension, a thin pipe to Playwright MCP — accepted 2026-12-20, built (Cerea PR 793) |
+| [0149](0149-cerea-browser-extension.md) | Cerea's browser extension, a thin pipe to Playwright MCP — accepted 2026-12-20, released in Cerea 0.96.0 (PR 793) |
 | [0150](0150-agent-artifacts-at-chat-parity.md) | Agent artifacts at parity with the chat's: every kind, pages with their files, a copy in Cerea with versions, edits written back — accepted |
 | [0151](0151-live-view-on-agent-machines.md) | Live view on agent machines: a separate browser shared by the user and the agent, video streaming, agent links (amends 0116) — parked (owner, 2026-12-20) |
 | [0152](0152-file-storage-and-transfer.md) | One component to store and move files: sha256 blobs, one file registry, tus tickets with two machine ops — accepted in principle |
@@ -176,13 +176,13 @@ verified is marked as such in the ADR that depends on it.
 | 0159 | Unused: the number was skipped, and no ADR carries it |
 | [0160](0160-valkey-event-bus.md) | Valkey pub/sub as Cerea's event bus, shipped in every kit preset and required for more than one chat replica; Mongo stays the record and the replay source — accepted 2026-12-20; step 1 released in Cerea 0.95.0 |
 | [0161](0161-identity-keyed-on-gateway-person.md) | Cerea keys per-user data on the gateway person id; a merge becomes an alias row — accepted 2026-12-20; re-key built and on, released in Cerea 0.95.0; alias rows not built |
-| [0162](0162-one-deploy-kit.md) | One deploy kit: Pystino's `deploy/` is generated from Cerea's `kit/` — accepted 2026-12-20; generator released in Cerea 0.95.0; Pystino's `deploy/` generated from it, merged, unreleased |
+| [0162](0162-one-deploy-kit.md) | One deploy kit: Pystino's `deploy/` is generated from Cerea's `kit/` — accepted 2026-12-20; generator released in Cerea 0.95.0; Pystino's `deploy/` generated from it, released in Pystino 0.46.1 |
 | [0163](0163-standard-oauth-libraries.md) | Maintained libraries for OAuth and OIDC protocol code (galopin on x/oauth2, Pystino stays on joserfc, Cerea MCP OAuth on the SDK's `auth()`) — accepted 2026-12-20; galopin and Cerea parts built, released in Cerea 0.95.0 |
-| [0164](0164-one-agent-loop-engine.md) | One agent loop engine for the chat turn and its sub-agents, with a policy per run kind — accepted 2026-12-20; engine merged, shared guards to do |
+| [0164](0164-one-agent-loop-engine.md) | One agent loop engine for the chat turn and its sub-agents, with a policy per run kind — accepted 2026-12-20; engine released in Cerea 0.96.0, shared guards not started |
 | [0165](0165-generated-contracts.md) | Contracts from schemas: the code panel API and the machine protocol — accepted 2026-12-20; built, released in Cerea 0.95.0 |
-| [0166](0166-run-tools-as-mcp-server.md) | A run's tools as one MCP server, reached by every caller — accepted 2026-12-20; all four steps merged, step 3 not released yet |
+| [0166](0166-run-tools-as-mcp-server.md) | A run's tools as one MCP server, reached by every caller — accepted 2026-12-20; steps 1, 2 and 4 released in Cerea 0.95.0, step 3 in Cerea 0.96.0 |
 | [0167](0167-web-fetch-falls-back-to-playwright.md) | Web fetch falls back to the headless browser whenever one is deployed; the fetch-backend setting goes — accepted 2026-12-20; released in Cerea 0.95.0 |
-| [0168](0168-pdf-notes-and-forms.md) | PDFs in Cerea: a real viewer, then notes and form filling saved as versions, with the pdf.js already shipped — accepted 2026-12-22; step 1 released in Cerea 0.95.0, step 2 built and in review |
+| [0168](0168-pdf-notes-and-forms.md) | PDFs in Cerea: a real viewer, then notes and form filling saved as versions, with the pdf.js already shipped — accepted 2026-12-22; step 1 released in Cerea 0.95.0, step 2 in Cerea 0.96.0 |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with

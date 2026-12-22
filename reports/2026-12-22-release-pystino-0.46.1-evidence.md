@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-22. The streaming fix, the upgrade and the step back were tested at `7a43b4c1` ([#134](https://github.com/paoloviviani/Pystino/pull/134)), which sets the version. The quotas, and the run together with Cerea 0.96.0, were tested at `5e156308` ([#135](https://github.com/paoloviviani/Pystino/pull/135)), which was added before the tag. The release commit is `d1570365e`, the merge of #135. Two more commits of #135 came after the tests: one is under "Not verified", the other changes only a time limit in CI.
 - **Owner go:** 2026-12-22, 14:43 UTC: "yes", to the question whether the fix for the stray thinking block should go out as 0.46.1 together with Cerea 0.96.0; and 15:22 UTC, asking for users' own quotas on whole providers in the same release. The upgrade of the live stack is not part of it.
-- **Status:** written before the tag.
+- **Status:** released on 2026-12-22. Written before the tag; "The release itself" was added afterwards.
 - **Paired with:** Cerea 0.95.1, the newest release when it was made. The release commit of Cerea 0.96.0 pins it.
 
 ## What is in it
@@ -31,6 +31,14 @@ No database migration and no new required setting.
   - once used up, both models of that provider answer 429 with a clear message, streamed calls included, and a model of another provider still works. After the quota is raised or deleted, calls work again;
   - a provider the user has no access to answers 404. An administrator's quota on a provider still applies, and the user can neither change nor remove it.
 - **Together with Cerea 0.96.0:** see [its report](2026-12-22-release-cerea-0.96.0-evidence.md).
+
+## The release itself
+
+Another Claude session ran the release. Checked again afterwards:
+
+- The tag `v0.46.1` points at `d1570365e`, whose own `ci` run on main had [passed](https://github.com/paoloviviani/Pystino/actions/runs/51115809002) before the tag.
+- The `images` and `stack` workflows passed on the tag, and the `pystino-gateway` image, which contains the console, and `pystino-redaction` can be read without a login.
+- The [GitHub release](https://github.com/paoloviviani/Pystino/releases/tag/v0.46.1) is published.
 
 ## Not verified
 

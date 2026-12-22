@@ -1,6 +1,6 @@
 # ADR 0168: PDF viewing, notes and forms in Cerea
 
-- **Status:** Accepted (owner, 2026-12-22: "very very good. go full steam with that", on the proposal of a viewer first, then notes and form filling saved as versions). Step 1 is released in Cerea 0.95.0 (PR 777). Step 2 is built (Cerea PR 783), not merged.
+- **Status:** Accepted (owner, 2026-12-22: "very very good. go full steam with that", on the proposal of a viewer first, then notes and form filling saved as versions). Step 1 is released in Cerea 0.95.0 (PR 777). Step 2 is released in Cerea 0.96.0 (PR 783).
 - **Backlog:** C361.
 - **Keeps:**
   - ADR 0135: versions are snapshots, a save never overwrites, a user's save never joins an assistant turn;
