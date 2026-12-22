@@ -22,6 +22,11 @@
 
 **Merged after these tests:** #771 (agent machines call run tools over HTTPS with a run token, ADR 0166 step 4). An older galopin keeps the previous path.
 
+**Found by these tests and fixed in #778:**
+
+- Cerea refused every copy of a file an agent showed, so sharing and editing it failed too. It compared galopin's machine id with the pairing row's id. Never released.
+- Short share links on the app's own address (`/s/…`) opened the sign-in page instead of the shared file, since 0.55.0. Caddy applies `rewrite` before `uri strip_prefix`. Links on the share subdomain were not affected. The kit's tests of these routes were skipped in CI until now.
+
 **Still open:** #773 and part 4 (the rest of the re-key retype), then turning the re-key migration on.
 
 **Not in this release** (owner, 2026-12-22): the shared agent loop (ADR 0164) and step 3 of the tool server (ADR 0166). They go in the one after.
@@ -38,13 +43,13 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 - **Rollback** of the upgraded stack to 0.94.1 and Pystino 0.45.1: the same data checks pass.
 - **Valkey:** stopped, sign-in, the main page and sign-out still work and the chat logs one warning; started again, the chat reconnects by itself. The `generic` preset, which had no Valkey before, starts healthy with it on a fresh install.
 - **galopin** from the built image enrolled with the device flow against Keycloak, refreshed its token, and appeared paired as a connectors-only computer with no Confirm. The 0.94.1 galopin connects to the new Cerea.
+- **A real agent session**, on images of `ba18e29f8` (with #771) and then of #778's branch, through the kit's Caddy: galopin with opencode 2.5.1 enrolled as an agent machine, confirmed in Cerea; the agent listed the connectors, called one over HTTPS after its approval card, and showed a Markdown file. With #778, Cerea kept a copy with the same bytes, the copy opened from a public link without signing in, an edit was written to the file on the computer, and a second edit from the old version was refused. The model was scripted.
 - **In a browser** (Chromium) on the upgraded stack: sign in, send a message, get the answer; the settings, projects, resources and agents pages open.
 
 ## Not verified
 
-- #771, including run tools through the kit's reverse proxy, which its PR leaves to be checked before the release.
 - Everything listed as still open above, and the upgrade with the re-key migration on.
-- A real agent session: showing, keeping, sharing and editing a file (ADR 0150 asks for this before calling it done).
+- The agent session in a browser: it was driven through the chat's API. Shown files other than Markdown, and pages with their files.
 - Code mode in a real sandbox on this build; CI's `sandbox` job covers it.
 - Connector OAuth against a real provider, and the sign-in started from the desktop app.
 - Web fetch falling back to the browser on the built image (the `fetch` profile was not started).
@@ -57,7 +62,7 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 ## Risks
 
 - **#741 went in with a mixed evaluation** ([report](../2026-12-21-reviewer-context-eval.md)): one reviewer model passed the gate, the other failed it (`s3://` errors, which Pystino #129 addresses, and two more routine calls sent to the user). The owner chose to merge.
-- **#771 has no fallback:** with an updated galopin, a reverse proxy that breaks `POST /api/v2/runs/<id>/mcp` breaks connectors in agent sessions.
+- **#771 has no fallback:** with an updated galopin, a reverse proxy that breaks `POST /api/v2/runs/<id>/mcp` breaks connectors in agent sessions. The kit's own proxy passes it.
 - **The re-key migration, once on, goes forward only:** back up MongoDB first and stop every replica; the way back is the backup and the previous images. The rollback tested here is without it.
 - Connector sign-in is stricter: a provider whose token answer has no `token_type`, or whose token endpoint is not HTTPS, is refused.
 - A deployment that runs the headless browser but had `FETCH_BACKEND=direct` now uses the browser for pages a plain request cannot read.
