@@ -1,6 +1,6 @@
 # ADR 0164: One agent loop engine for the chat turn and its sub-agents
 
-- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"). The engine is released in Cerea 0.96.0 (#780), after the pins (#775, in 0.95.0). Not started: the guards the loops should share, one change each (Decision 3). See the amendment of 2026-12-22.
+- **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them"). The engine is released in Cerea 0.96.0 (#780), after the pins (#775, in 0.95.0). The guards the loops should share (Decision 3) are merged, not released yet (#808, #811). See the amendments of 2026-12-22.
 - **Related:**
   - ADR 0154 (one approval decision function: the engine's approval policy calls `decide()`);
   - ADR 0156 (reviewer context: the seam described in Decision 5 must survive the port);
@@ -95,3 +95,13 @@ The port follows the decision. What the text above did not settle:
 - **`runMcpFlow.ts` keeps** the setup and the outer catch that decides between "aborted", "not applicable" and an error.
 - **One internal difference.** A turn stopped at the very end of a tool round does not record that round for the reviewer. Nothing reads the record after a stop.
 - **Oddities are kept, not fixed.** The pins record several, for example: Stop pressed on another server process while a request fails, before anything was shown, still starts the tool-free fallback request, which stops at its first token; a reasoning block stays open when the last call, without tools, ends or is cut while still reasoning. Each is a separate bug to file or fix after the merge.
+
+## Amendment 2026-12-22 (shared guards)
+
+The list went to the owner, who chose two changes, one pull request each. What was built, and what was left as it is:
+
+- **Context window, now also in the chat turn (Cerea #808).** The turn ends its tool phase when the next request would reach 95% of the model's window, and answers in one last call without tools. A request the provider refuses after tools have run, and whose size can explain it, ends the same way. The last call is cut to fit where it can be: the latest round's tool results are shortened only if needed, and a configured reply limit is lowered to what is left. If that call fails too, the turn ends with the provider's error. It differs from the sub-agent's check on purpose. There is no warning at 85%, because the history of a long chat often sits near there. The configured reply limit is not reserved, because that stopped long chats far too early. With an unknown window there is no check.
+- **Repairs of tool calls, now also for sub-agents (Cerea #811).** A call cut off by the output limit is asked for again, at most twice in a run, then handled as before. A final reply that writes a call as text is asked for again, at most once in a run. A sub-agent's reply is its whole result, so quoted code is ignored, and the first reply is returned if the retry gives nothing better (empty, cut off, or a call as text again) and no tool has run since.
+- **Half characters** are removed from the chat turn's tool results as well (#808).
+- **Error classification needed no change.** Errors that end the chat turn already go through the same `classifyGatewayError`, in the conversation route.
+- **Repeated calls stay different.** The chat turn refuses a call that has failed twice in a row with the same error, and stops using a tool that gave the same error twice. A sub-agent is nudged, once per run, when it makes the same call a third time, failed or not.
