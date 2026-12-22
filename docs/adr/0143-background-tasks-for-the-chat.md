@@ -72,7 +72,7 @@ Agent sessions on users' computers already work asynchronously: the chat starts 
 
 ## Amendment 2026-12-22: limits per sub-agent, and a transcript for every sub-agent
 
-Owner, 2026-12-22. Built in Cerea PR [782](https://github.com/paoloviviani/Cerea/pull/782), not merged. It ships with the shared agent loop (ADR 0164).
+Owner, 2026-12-22. Built in Cerea PR [782](https://github.com/paoloviviani/Cerea/pull/782), merged 2026-12-22, not released yet. It ships with the shared agent loop (ADR 0164).
 
 - **Limits, in the turn and in the background alike.** They replace the 25 steps, 400k tokens and 8 minutes in the Context above:
   - 100 tool calls, each call counted;
