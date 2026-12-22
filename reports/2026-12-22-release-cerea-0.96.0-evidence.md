@@ -3,7 +3,7 @@
 - **Date:** 2026-12-22. Release commit: `7619e0e71` ([#794](https://github.com/paoloviviani/Cerea/pull/794)).
 - **Tested commits:** the scripted tests ran on an image of the merged code before the release commit (`5e6d1cb04`, a test merge with the same application code). The real-model run used the first release commit, `ace160e8e`. What came after changes only the Pystino pin, the release notes, the documentation and where notices show (#800). The final run used `037f1690f` with Pystino `5e156308`; after `037f1690f` only a release note changed.
 - **Owner go:** 2026-12-22, 12:58 UTC: "I want you to finalize the follow-up release as fast as you can", and 13:05 UTC: "yes please, full steam". The second answered a message that read the first as the go to release once the tests pass. The upgrade of the live stack is not covered by this go.
-- **Status:** written before the tag.
+- **Status:** released on 2026-12-22. Written before the tag; "The release itself" was added afterwards.
 - **Pins:** [Pystino 0.46.1](2026-12-22-release-pystino-0.46.1-evidence.md), to be released just before. Galopin and the desktop app have no code change since 0.95.1.
 
 ## What is in it
@@ -51,6 +51,19 @@ The rest of this section is what the authors report, in the pull requests or in 
 - **#792:** a new browser test covers the three patterns, light and dark, in the chat, on the Chats page and in an agent session. Text contrast was computed for Glow and Bold and measured from pixels for Starlight, at 4.5:1 or more. Starlight's small dots are left out of that measurement.
 - **#793:** in CI, one browser suite runs the built app with the real extension and stand-ins for the identity provider and the model. The extension's own suites use a stand-in for Cerea.
 - **#798:** 56 of 56 text notes kept their full text, 28 of them on a slowed processor, with the save request simulated. In the pull request, the PDF browser tests passed 29 of 29 on a fresh build.
+
+## The release itself
+
+Another Claude session ran the release. As it reported:
+
+- `release.sh` printed `released v0.96.0` for `7619e0e71`, with CI and the kit workflow green on that commit.
+- The fresh-kit sign-in with the published images passed, and so did the upgrade check from 0.50.0.
+
+Checked again afterwards:
+
+- The tag `v0.96.0` and the `stable` branch point at `7619e0e71`, and the [GitHub release](https://github.com/paoloviviani/Cerea/releases/tag/v0.96.0) is published.
+- The `cerea` and `cerea-documents` images can be read without a login.
+- **The desktop builds were not attached** when this was written; [their workflow](https://github.com/paoloviviani/Cerea/actions/runs/51128519387) was still running.
 
 ## Not verified
 
