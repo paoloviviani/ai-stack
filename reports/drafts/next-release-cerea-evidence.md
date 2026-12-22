@@ -27,7 +27,9 @@
 - Cerea refused every copy of a file an agent showed, so sharing and editing it failed too. It compared galopin's machine id with the pairing row's id. Never released.
 - Short share links on the app's own address (`/s/…`) opened the sign-in page instead of the shared file, since 0.55.0. Caddy applies `rewrite` before `uri strip_prefix`. Links on the share subdomain were not affected. The kit's tests of these routes were skipped in CI until now.
 
-**Still open:** #773 and part 4 (the rest of the re-key retype), then turning the re-key migration on.
+**Merged after these tests as well:** #773 (re-key part 3, migration off).
+
+**Still open:** part 4 of the re-key retype and its safety checks, then turning the re-key migration on.
 
 **Merged after these tests too:** #776 (fewer browser approval cards, backlog C216 and C180), at `7f95cafe4`. #779 (the desktop app installs the goose or Vibe engine it pairs with), at `e1c35c9`; the desktop builds of this release must include it (owner, 2026-12-22). **Expected if merged before the final tests:** #777 (PDF viewer).
 
