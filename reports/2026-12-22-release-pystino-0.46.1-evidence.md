@@ -1,9 +1,9 @@
 # Release evidence: Pystino 0.46.1
 
-- **Date:** 2026-12-22. Tested at `7a43b4c1` ([#134](https://github.com/paoloviviani/Pystino/pull/134)), which sets the version, and for the quotas at `5e156308` ([#135](https://github.com/paoloviviani/Pystino/pull/135)), which was added before the tag.
+- **Date:** 2026-12-22. The streaming fix, the upgrade and the step back were tested at `7a43b4c1` ([#134](https://github.com/paoloviviani/Pystino/pull/134)), which sets the version. The quotas, and the run together with Cerea 0.96.0, were tested at `5e156308` ([#135](https://github.com/paoloviviani/Pystino/pull/135)), which was added before the tag. One more commit of #135 followed (see "Not verified").
 - **Owner go:** 2026-12-22, 14:43 UTC: "yes", to the question whether the fix for the stray thinking block should go out as 0.46.1 together with Cerea 0.96.0; and 15:22 UTC, asking for users' own quotas on whole providers in the same release. The upgrade of the live stack is not part of it.
 - **Status:** written before the tag.
-- **Paired with:** Cerea 0.95.1, the newest release when it was made. Cerea 0.96.0 is to pin it.
+- **Paired with:** Cerea 0.95.1, the newest release when it was made. The release commit of Cerea 0.96.0 pins it.
 
 ## What is in it
 
@@ -17,8 +17,8 @@ No database migration and no new required setting.
 
 ## Verified
 
-- **CI** passed on the release commit `7a43b4c1` (the console's job was skipped, because nothing in it changed) and on `b5256512`, the commit before it.
-- **An independent review** of the release commit, of the streaming change and of the changelog found nothing that must be fixed before the tag. The pinned digest of the Cerea image matches the registry, and the generator reports `deploy/` as current for kit v0.95.1.
+- **CI** passed on `5775b18f`, the last commit of #135, with the gateway's and the console's jobs. It had also passed on `7a43b4c1` and on `b5256512`, the commit before it.
+- **Independent reviews** of `7a43b4c1`, with the streaming change and the changelog, and of #135 found nothing that must be fixed before the tag. The pinned digest of the Cerea image matches the registry, and the generator reports `deploy/` as current for kit v0.95.1.
 - **The fix, on built images,** with a scripted provider and an email address replaced by the pipeline, in 12 streams:
   - on 0.46.0 the fault shows in all 12;
   - on 0.46.1, 10 of 12 have exactly the order of the same stream without the pipeline. The other two are the first and third points under "Known limits";
@@ -48,15 +48,14 @@ None of these blocks the release. None drops or doubles text, but the second can
 - With more than one choice (`n` above 1), a placeholder can stay unrestored in one choice when another one finishes. The user then sees the placeholder instead of the original text. In random streams with two choices, built to provoke it, this happened in 2,709 of 6,000, the same number on 0.46.0. To be fixed.
 - The end of a tool call's arguments is held until the end of the reply. The same in 0.46.0; clients that follow the call's index are not affected.
 - When a provider goes back from answer to reasoning, and sends that reasoning in one frame with more answer or with a tool call, the last characters of the earlier answer can arrive after it. Seen only in the random streams above.
-
 - Where quotas are switched off, as in the kit's homelab preset, the console still lets users add one, and it has no effect. The same in 0.46.0.
-- The quotas dialog of a key shows the limit but not the usage, and on a phone its Delete button is cut off. The same in 0.46.0.
+- The quotas dialog of a key shows the limit but not the usage, and on a phone its Delete button is partly cut off, but still works. The same in 0.46.0.
 
 ## Risks
 
-- The change is in the path of every streamed answer that goes through a privacy pipeline.
+- The change of #133 is in the path of every streamed answer that goes through a privacy pipeline.
 - Operators who deploy from the Pystino repository should upgrade at a quiet moment, because the gateway is briefly down.
 
 ## Rollback
 
-Pystino 0.46.0. No schema change, and the step back was run.
+Pystino 0.46.0. No schema change, and the step back was run at `7a43b4c1`, before #135 was added.

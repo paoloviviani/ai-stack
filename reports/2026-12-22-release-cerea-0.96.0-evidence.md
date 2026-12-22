@@ -1,10 +1,10 @@
 # Release evidence: Cerea 0.96.0
 
 - **Date:** 2026-12-22. Release commit: `7619e0e71` ([#794](https://github.com/paoloviviani/Cerea/pull/794)).
-- **Tested commits:** the scripted tests ran on an image of the merged code before the release commit (`5e6d1cb04`, a test merge with the same application code). The real-model run used the first release commit, `ace160e8e`. What came after changes only the Pystino pin, the release notes, the documentation and where notices show (#800).
+- **Tested commits:** the scripted tests ran on an image of the merged code before the release commit (`5e6d1cb04`, a test merge with the same application code). The real-model run used the first release commit, `ace160e8e`. What came after changes only the Pystino pin, the release notes, the documentation and where notices show (#800). The final run used `037f1690f` with Pystino `5e156308`; after `037f1690f` only a release note changed.
 - **Owner go:** 2026-12-22, 12:58 UTC: "I want you to finalize the follow-up release as fast as you can", and 13:05 UTC: "yes please, full steam". The second answered a message that read the first as the go to release once the tests pass. The upgrade of the live stack is not covered by this go.
 - **Status:** written before the tag.
-- **Pins:** [Pystino 0.46.1](2026-12-22-release-pystino-0.46.1-evidence.md), released just before. Galopin and the desktop app have no code change since 0.95.1.
+- **Pins:** [Pystino 0.46.1](2026-12-22-release-pystino-0.46.1-evidence.md), to be released just before. Galopin and the desktop app have no code change since 0.95.1.
 
 ## What is in it
 
@@ -24,11 +24,11 @@ There is no new setting, no change to the kit's compose file apart from the pins
 
 ### On the combined code
 
-- **CI with the full end-to-end suite:** [passed](https://github.com/paoloviviani/Cerea/actions/runs/51096957869) on `c6b818dec`, the last commit of the release pull request. The jobs of the document service and the browser runtime were skipped there, because nothing in them changed, and the macOS builds of the desktop app were cancelled by GitHub for lack of machines.
+- **CI with the full end-to-end suite:** [passed](https://github.com/paoloviviani/Cerea/actions/runs/51096957869) on `c6b818dec`, the last commit of the release pull request. The jobs of the document service and the browser runtime were skipped there, because nothing in them changed. In the separate desktop workflow the Linux build passed, and the three macOS jobs were cancelled because GitHub had no machine for them.
 - **Independent reviews** of the combination and of the release commit found no blocker. The second completed the release notes: what the browser extension needs from an operator's own proxy and identity provider.
 - **Real model.** Mistral 5 Nano on a separate stack, with the image built from `ace160e8e`, in 13 cases: a chain of 25 tool calls, a follow-up question, one and two sub-agents, approve and deny in the chat and in a sub-agent, Stop in the chat, in a sub-agent and after an approval, and background tasks. All 13 passed. One, denying a call in a sub-agent, passed on the second try: the first time the model never made the call. An earlier run, before the fixes in #782, had failed the case of Stop after an approval.
 - **Scripted model,** the same 13 cases with a stand-in for the model: all passed.
-- **The final code with Pystino 0.46.1's code:** the 13 cases with the scripted model, sign-in with both kinds of provider, the agent session and sign-in without Valkey passed again, on images of Cerea `037f1690f` (only a release note changed after it) and of Pystino #135 before its last change. The agent session's first run stopped on an error while the test script read its own log; it passed when repeated.
+- **The final code with Pystino 0.46.1's code:** the 13 cases with the scripted model, sign-in with both kinds of provider, the agent session and sign-in without Valkey passed again, on images of Cerea `037f1690f` (only a release note changed after it) and of Pystino `5e156308` (#135 before its last change, which only leaves out providers of disabled groups). The agent session's first run stopped on an error while the test script read its own log; it passed when repeated.
 - **PDF notes with the real model:** a highlight with a comment and a text note were saved as version 2, and Nano repeated both texts exactly.
 - **PDF editing in a browser,** desktop and phone size in Chromium: text notes, a second note on the saved version, a page rotated by 90 degrees, a zoomed page, and highlight, drawing, typed signature, image and form fields together. Every text note was saved where it was placed, with its complete text. Signed and encrypted files stay read-only.
 - **Browser extension,** the unchanged folder in Chromium with a real Keycloak sign-in and a scripted model: device sign-in, the connector switch, the chat in the side panel, and opening and reading pages. The approval card came before a form was submitted. Nothing was sent while it waited or after Deny, and exactly one request after Allow. A tab outside the group is invisible to the assistant. Stop, Cancel on the debugging bar, sign-out and Remove work.
