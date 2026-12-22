@@ -2,9 +2,9 @@
 
 - **Status:** Accepted (owner, 2026-12-20: "Very much yes, to all of them").
   - galopin: built in Cerea PR [#742](https://github.com/paoloviviani/Cerea/pull/742) (merged 2026-12-21).
-  - Cerea: MCP OAuth on the SDK's `auth()` in PR [#751](https://github.com/paoloviviani/Cerea/pull/751), `openid-client` 6 in PR [#752](https://github.com/paoloviviani/Cerea/pull/752) (both merged, unreleased).
+  - Cerea: MCP OAuth on the SDK's `auth()` in PR [#751](https://github.com/paoloviviani/Cerea/pull/751), `openid-client` 6 in PR [#752](https://github.com/paoloviviani/Cerea/pull/752) (both merged, released in Cerea 0.95.0).
   - Pystino: the Authlib swap was assessed and not adopted; the security tests are pinned in Pystino PR [#128](https://github.com/paoloviviani/Pystino/pull/128) (merged 2026-12-21).
-  - Cerea: MCP OAuth on `auth()` in Cerea PR [#751](https://github.com/paoloviviani/Cerea/pull/751) and `openid-client` 6 in Cerea PR [#752](https://github.com/paoloviviani/Cerea/pull/752) (both merged 2026-12-21, unreleased).
+  - Cerea: MCP OAuth on `auth()` in Cerea PR [#751](https://github.com/paoloviviani/Cerea/pull/751) and `openid-client` 6 in Cerea PR [#752](https://github.com/paoloviviani/Cerea/pull/752) (both merged 2026-12-21, released in Cerea 0.95.0).
 - **Related:**
   - ADR 0011 (OIDC for the management API);
   - ADR 0064 (the chat is the OAuth client for MCP connectors);

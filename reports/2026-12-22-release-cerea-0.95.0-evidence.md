@@ -32,6 +32,15 @@
 
 **Not in this release** (owner, 2026-12-22): the shared agent loop (ADR 0164) and step 3 of the tool server (ADR 0166). They go in the one after.
 
+## The release itself
+
+Run by the release thread, which reported these results:
+
+- `release.sh` printed `released v0.95.0` for `87fe70d55`, with CI and the kit workflow green on that commit.
+- The fresh-kit sign-in with the published images printed `E2E_OK`, and the upgrade check from 0.50.0 printed `UPGRADE_OK`.
+- Checked again afterwards: the tag and the `stable` branch point at `87fe70d55`, the GitHub release is published, and the `cerea` and `cerea-documents` images can be read without a login.
+- **The desktop builds were not attached yet** when this was written: their workflow on the tag was waiting for a macOS runner. The fix for goose and Vibe pairing (#779) reaches users only with them.
+
 ## Verified on the final code
 
 On images built with the kit's build arguments, unless noted, on a scratch machine. They were built before the last merges from a local merge of the same branches, whose files are identical to `5637cc473`. The live stack was not used.
@@ -92,7 +101,7 @@ The same session repeated it on `e90df7dd2` (#786, built unmodified, the switch 
 
 ## Not verified
 
-- The images CI publishes, before the tag. The release script then starts them on a fresh install and upgrades from 0.50.0.
+- On the published images: only the release script's own checks above. The other tests used images built from the same code.
 - A file version uploaded in the moments its account is being merged can be lost (backlog C366, known limit).
 - The re-key migration on a large real database (the real copy was small), with files in S3, with several chat replicas, or killed during an account merge or while files are moved.
 - The upgrade instructions' steps for an S3 bucket, and going back across a Pystino database change: both sides were at migration 0099.
@@ -106,7 +115,7 @@ The same session repeated it on `e90df7dd2` (#786, built unmodified, the switch 
 - #779 on a real Mac, on arm64 Linux, and a pairing against a real server followed by a real Vibe session. Its author ran it on Linux x86_64 (Go suite, desktop tests, three Electron smoke scripts, real installs of Vibe 3.1.3 and goose 1.63.0), and CI's macOS builds and smoke test passed.
 - #777 in Firefox and Safari, on a real phone, with a screen reader, and with a real JBIG2 or JPEG 2000 scan. Its author ran `tests/pdf-viewer.spec.ts` (10 of 10); the macOS smoke test got no runner.
 - Starlight in Safari and Firefox.
-- The macOS desktop smoke on main: the jobs got no runner and were cancelled after 15 minutes, on several commits. It passed on #779's branch.
+- The macOS desktop builds and smoke test on the release commit: on main the jobs got no runner and were cancelled, on several commits. They passed on the release pull request one documentation change earlier, and on #779's branch.
 
 ## Risks
 

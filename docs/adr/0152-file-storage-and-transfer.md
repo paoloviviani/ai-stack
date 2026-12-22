@@ -1,7 +1,7 @@
 # ADR 0152: One component to store and move files
 
 - **Status:** Accepted in principle (owner, 2026-12-20: "Yes, component first", on building one file storage-and-transfer component before agent artifacts steps 2 and 3). The details below are proposed and are confirmed by the first user's PR.
-  - **Built:** step 1 in Cerea PR [#748](https://github.com/paoloviviani/Cerea/pull/748) (merged 2026-12-21, unreleased).
+  - **Built:** step 1 in Cerea PR [#748](https://github.com/paoloviviani/Cerea/pull/748) (merged 2026-12-21, released in Cerea 0.95.0).
 - **Evidence:** the architecture tech-debt review of 2026-12-20, section 1 (filed separately in `reports/`).
 - **Related:**
   - ADR 0150, agent artifacts: its first user (the copy in Cerea, and edits written back);
