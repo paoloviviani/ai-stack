@@ -33,16 +33,16 @@ The test provider is Keycloak 26.4 behind a small proxy that compares the Basic 
 
 ## The release itself
 
-Run by the release thread, which reported it as released. Checked again afterwards:
+Another Claude session ran the release and reported it done. Checked again afterwards:
 
 - The tag `v0.95.1` and the `stable` branch point at `4f59f65a4`, and the [GitHub release](https://github.com/paoloviviani/Cerea/releases/tag/v0.95.1) is published.
 - [The `ci` run on that commit](https://github.com/paoloviviani/Cerea/actions/runs/51058300239) passed, with the short end-to-end suite. The full one passed on the pull request. The `cerea` image can be pulled without a login.
-- **The desktop builds were not attached** when this was written: their workflow was still waiting for a macOS runner.
+- **The desktop builds were not attached** when this was written: the Linux and Apple silicon builds had passed, and the workflow was still waiting for a macOS runner for the Intel build.
 
 With a real GitLab, as reported and not repeated here:
 
 - Before the release, the owner signed in and chatted on a test build of the same fix.
-- After it, the release thread saw GitLab accept the credentials that the published image sends.
+- After it, that session saw GitLab accept the credentials that the published image sends.
 
 ## Not verified
 
