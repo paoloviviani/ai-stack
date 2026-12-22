@@ -20,7 +20,11 @@
 | #753, #768 | The kit generates Pystino's deployment; Postgres, Valkey and MongoDB pinned by digest (ADR 0162). |
 | #754, #760 | Two flaky tests fixed at their cause. |
 
-**Still open:** #771 (agent machines call run tools over HTTPS), #773 (the rest of the re-key retype), turning the re-key migration on, the agent loop (ADR 0164), and step 3 of the tool server (ADR 0166).
+**Merged after these tests:** #771 (agent machines call run tools over HTTPS with a run token, ADR 0166 step 4). An older galopin keeps the previous path.
+
+**Still open:** #773 and part 4 (the rest of the re-key retype), then turning the re-key migration on.
+
+**Not in this release** (owner, 2026-12-22): the shared agent loop (ADR 0164) and step 3 of the tool server (ADR 0166). They go in the one after.
 
 ## Verified
 
@@ -38,6 +42,7 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 
 ## Not verified
 
+- #771, including run tools through the kit's reverse proxy, which its PR leaves to be checked before the release.
 - Everything listed as still open above, and the upgrade with the re-key migration on.
 - A real agent session: showing, keeping, sharing and editing a file (ADR 0150 asks for this before calling it done).
 - Code mode in a real sandbox on this build; CI's `sandbox` job covers it.

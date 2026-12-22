@@ -1,6 +1,6 @@
 # Release evidence: Pystino, next release (DRAFT, not released)
 
-- **State:** draft of 2026-12-21, tested at Pystino `3e131222`. To be finished when PR 130 is in, then moved to `reports/` under the release's date and version.
+- **State:** draft of 2026-12-21, tested at Pystino `3e131222`. No code has merged on Pystino since. To be moved to `reports/` under the release's date and version.
 - **Owner go:** not given yet.
 - **Paired with:** the next Cerea release, which pins it.
 
@@ -11,9 +11,10 @@
 | #127 | One base for the 14 background loops, one advisory lock across workers for the jobs that must run once (ADR 0153). Metered `/v1` responses carry the ledger id in `x-pystino-request-id`; a well-formed incoming `x-request-id` is logged beside it (ADR 0157). |
 | #128 | Tests only: 18 tests pin the security of the sign-in's ID token checks. No Authlib swap. |
 | #129 | Eden AI decision models accept `s3://` and `gs://` in the text. |
-| #130 (**open**) | `deploy/` generated from the Cerea kit and committed, so Pystino still deploys from its own repository (ADR 0162 step 4). |
 
-No database migration in this release so far.
+**Not in this release:** #130 (`deploy/` generated from the Cerea kit, ADR 0162 step 4). It needs the kit tag of the next Cerea release, which comes after this one, so it merges then and goes in the following Pystino release.
+
+No database migration in this release.
 
 ## Verified
 
@@ -26,7 +27,7 @@ No database migration in this release so far.
 
 ## Not verified
 
-- PR 130's generated `deploy/` tree: not merged, not started on a machine.
+- Pystino's own `deploy/` tree was not started; the tests used the Cerea kit.
 - The advisory locks with two gateway workers over a real pass of each job: the PR's tests cover the lock on a real Postgres, not the whole set of jobs.
 - The fixed Eden AI path against the live endpoint from a built image, and the full reviewer evaluation with it.
 - The console was signed in to, but its screens were not clicked through.
@@ -38,7 +39,7 @@ No database migration in this release so far.
 
 ## Rollback
 
-Pystino 0.45.1. No schema change so far, and the step back was run on a scratch stack.
+Pystino 0.45.1. No schema change, and the step back was run on a scratch stack.
 
 ## Before tagging
 
