@@ -56,21 +56,29 @@ All on images built from `5827bbaaf` and `3e131222` with the kit's build argumen
 
 ### Rehearsal of the re-key migration (not the release commit)
 
-Run on images built from the unmerged safety branch (#785) with the switch turned on locally: `f185917f5` for the first four checks, `e950e7f46` for the others. The branch has changed since. All data was synthetic. This does not replace the retest on the release commit.
+Run on images built from the unmerged safety branch (#785) with the switch turned on locally: `f185917f5` for the first four checks, `e950e7f46` for the others. The last three, from the kill onwards, were repeated on `9b9b6e0dc`, which changes how the lock is waited for. All data was synthetic, except in the run described last. This does not replace the retest on the release commit.
 
 - **Upgrade from 0.94.1** with a chat, an attachment, a knowledge base and a project: the migration ends as `done`, the data checks pass, and a second start changes nothing.
 - **Agent data:** a session opened before the upgrade stays signed in, its background grant refreshes, cross-origin sign-in and sign-out work, old share links and kept files open, the computer stays paired, and a new agent session works.
 - **A scan of every collection** found no row still owned by an old user id, apart from rows left on purpose.
 - **Going back:** restoring the MongoDB backup and starting the previous image works, and upgrading again afterwards works.
 - **First start with no gateway configured:** nothing is written. Once the gateway is configured, the migration runs normally.
-- **Killed midway**, with 4,050 conversations of about 31 KB and 6 accounts: Docker restarted the chat, which waited for the old lock, resumed, and finished 201 and 230 seconds after the kill in two runs. No conversation was lost. During the wait, a user with chats under both keys saw all 3,000 of them.
+- **Killed midway**, with 4,050 conversations of about 31 KB and 6 accounts: Docker restarted the chat, which waited for the old lock, resumed, and finished 195 to 230 seconds after the kill in three runs. In the one on `9b9b6e0dc`, MongoDB was also restarted during the wait. No conversation was lost. During the wait, a user with chats under both keys saw all 3,000 of them.
 - **A half-finished account merge** is completed. One whose target account is gone is left alone and logged for the operator.
 - **An account with no gateway id yet** is moved at its first sign-in, with all its chats, settings, projects and memories.
+
+**On a copy of a real deployment's database** (first run, by another session, on `e950e7f46` with the switch on; isolated from the live stack, with the owner's agreement; 28 conversations, 51,397 documents in 72 collections, MongoDB 8.0.34):
+
+- From 0.94.1 data the migration took 0.94 seconds and ended as `done`, with no leftovers, pending accounts, merges or collisions. The app answered about 4 seconds after the container started.
+- Every document was compared field by field: 534 owner fields moved to the right gateway id. The rest was identical, except 7 conversation statistics, which starting 0.94.1 also changes, and one expired lock. No collection lost or gained rows, apart from the migration's own records.
+- A second start changed nothing. Restoring the dump and starting 0.94.1 took 25 seconds, and upgrading again worked.
+- Not tested there: sign-in and anything a signed-in user sees, the real gateway, the knowledge chunks in Postgres, account merges, an interrupted run, and the image as CI builds it.
+- With the migration's author: a log line that counts 15 built-in skills as left, and 3 `mcpElicitations` rows that keep an old user id.
 
 ## Not verified
 
 - Everything listed as still open above, and the re-key migration on the release commit.
-- The re-key migration with real data, with files in S3, with several chat replicas, or killed during an account merge or while files are moved.
+- The re-key migration on a large real database (the real copy was small), with files in S3, with several chat replicas, or killed during an account merge or while files are moved.
 - The agent session in a browser: it was driven through the chat's API. Shown files other than Markdown, and pages with their files.
 - Code mode in a real sandbox on this build; CI's `sandbox` job covers it.
 - Connector OAuth against a real provider, and the sign-in started from the desktop app.
@@ -95,7 +103,7 @@ Run on images built from the unmerged safety branch (#785) with the switch turne
 
 ## Rollback
 
-Cerea 0.94.1 with Pystino 0.45.1, tested, as long as the re-key migration has not run. Once it has, only by restoring the MongoDB backup taken before the upgrade, with the previous images; anything written since is lost. That way was tested in the rehearsal, back to the image just before the re-key, not to 0.94.1.
+Cerea 0.94.1 with Pystino 0.45.1, tested, as long as the re-key migration has not run. Once it has, only by restoring the MongoDB backup taken before the upgrade, with the previous images; anything written since is lost. That way was tested back to 0.94.1 on the copy of a real database, and in the synthetic rehearsal back to the image just before the re-key.
 
 ## Before tagging
 
