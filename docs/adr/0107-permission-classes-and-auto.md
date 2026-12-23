@@ -165,3 +165,7 @@ Design and decisions: `reports/2026-11-27-parked-auto-secret-rules-and-session-a
 ## Amendment 2026-12-20: the reviewer reads the user's own words (ADR 0156)
 
 §4 left the session transcript out of the reviewer's input. ADR 0156 adds a bounded, provenance-labelled context instead: the user's own prompts (in agent sessions, those Cerea recorded by `clientMessageId` as sent from the composer or a schedule a person wrote; in the chat, messages stamped `typed` or `schedule`), the recent tool calls with source labels inside the untrusted fence, and a server-computed origin for each outbound target of the reviewed ask. Tool results are never passed whole. The `loop` row stays with the user: a loop is judged by the user, whatever the reviewer can now read.
+
+## Amendment 2026-12-23: credential paths leave the static escalate list (owner)
+
+§2's static escalate list keeps the agent's own state and configuration and writes to CI configuration and `.git`. Credential paths and `.env` files are no longer on it: the user's rows decide, and with Reviewer the reviewer judges them, a secret leaving the computer included. A leaving secret always comes to the user while the outside-access row is on Secret rules; otherwise the rows decide, and the secrets row starts on You. The threat model's line "credential paths always reach the user" no longer holds on Auto with those rows on Reviewer. Rules and consequences: [ADR 0109, amendment of 2026-12-23](0109-one-person-one-selector.md).

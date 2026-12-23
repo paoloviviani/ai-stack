@@ -21,7 +21,8 @@ else is chosen by the user in the GUI.
    limits; Cerea ignores any it receives. The Pair a machine dialog loses the limits table.
 2. **Fixed floor, in code, not configurable:** galopin's own state/config is always refused; in Auto, writes to
    `.git/**`, CI config and credential/secret paths always come to the user (static escalate list); loop alerts
-   stay a card; the reviewer's fixed frame and trailer stay.
+   stay a card; the reviewer's fixed frame and trailer stay. (Credential/secret paths: changed by the amendment of
+   2026-12-23.)
 3. **Optional local deny (advanced, hidden):** `galopin enroll ... --deny CLASS` (repeatable) and
    `galopin policy set --deny`, refuse-only, stored locally, never set over the link. Not in the Pair dialog. For
    an owner who does not fully trust the Cerea server.
@@ -53,3 +54,17 @@ button, composer/shield/Pair dialog without limits, docs.
 - A session's step is chosen in its composer; a project's agent profile (ADR 0106) can set the default step for new
   sessions in that project, so "this project is hands off" is a project setting, not a change to the user's
   reviewer policy.
+
+## Amendment 2026-12-23: the rows decide about secrets (owner)
+
+Until now a fixed list in Cerea sent every ask naming a `.env` file or a credential store to the user before the reviewer was asked, and an ask with a secret seen leaving the computer too, whatever the rows said. With "secrets" on Reviewer, the settings page promised something the list overrode. The owner decided that the choice made in the rows is the rule, with nothing hidden on top.
+
+- **A secrets ask** is one that names a `.env` file or a credential store, or in which galopin saw a secret leaving the computer. It goes to the reviewer unless the secrets row, the ask's own row or, for a command, the commands row is on You. The secrets row still starts on You.
+- **"A leaving secret always comes to the user" belongs to Secret rules** (the outside-access row, C175). With another value on that row, the rows decide as above; when they give the ask to the reviewer, it is told what galopin saw (names, never a value).
+- **By design, with Reviewer the model is the only check** on a secret leaving the computer. The owner was asked whether to keep a fixed stop there and declined.
+- **Consequence:** a command that has a secret's value written in it is sent to the reviewer's provider as written.
+- **Unchanged:** galopin's own state and configuration, writes to CI configuration and `.git`, repeated actions and relayed calls. Ask, Plan and Allow are not changed by this. (On Allow, only galopin's own state and a local deny are refused, and relayed calls still raise a card; the 2026-11-06 text above, which lists more cards on Allow, is out of date.)
+- **The default policy** now counts listing the setting names of a `.env` file, and reading values that are not secrets, as inspection, and tells the reviewer not to allow printing secret values or sending secrets anywhere. A policy a user wrote is not changed.
+- **Known limit:** galopin does not look inside a quoted command (`sh -c '…'`, also in a virtual machine or container), so a file sent from there is not reported to the reviewer or caught by Secret rules.
+
+Built in [Cerea #841](https://github.com/paoloviviani/Cerea/pull/841).
