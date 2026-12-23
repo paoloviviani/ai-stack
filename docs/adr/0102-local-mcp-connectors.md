@@ -3,6 +3,7 @@
 - Date: 2026-10-22
 - Status: **Accepted** 2026-10-22 by the owner, with the changes in "Owner decisions" below. Wire contract: Cerea `agent/PROTOCOL.md` §10 and its fixtures.
 - Amended: 2026-12-20, connectors-only computers pair at their first hello (see "Amendment" below; amends 0089 decision 4 for connectors-only computers).
+- Amended: 2026-12-23, use for agents is separate from connectors on a paired computer (see the second amendment below).
 - Related: 0090 (machine powers: files and terminals), 0097 (agent permission architecture: the machine ceiling), the machine protocol (`agent/PROTOCOL.md`). A step towards a desktop app; this one is headless.
 
 ## Context
@@ -131,6 +132,33 @@ Owner decision: "for agents the confirmation should stay, for connectors only no
 - No new setting. Computers that were waiting for an Approve are paired at their next
   connection, with shared folders and the browser off.
 - Implemented in Cerea PR #740. Backlog C352.
+
+## Amendment (2026-12-23, owner): use for agents is separate from connectors
+
+A computer that ran coding agents could only be revoked as a whole, and only from the Agents
+sidebar. The owner approved two separate actions:
+
+- **Stop using for agents**, in the Agents sidebar: the computer becomes "Connectors only" and its
+  connectors keep working. Its running sessions and terminals stop, and its schedules are switched
+  off. Its sessions are not deleted.
+- **Remove computer**, in the Agents sidebar and in Resources > Connectors: removes the computer
+  from Cerea, for agents and connectors alike. A cloud environment is still deleted from the
+  sidebar only.
+
+How it holds:
+
+- The choice is stored in Cerea and wins over the mode that galopin reports, so a reconnect does
+  not bring the agents back.
+- **Use for agents**, on the computer's card in Connectors, turns them on again. It needs no new
+  Confirm (unless the computer has meanwhile connected as connectors-only itself), because the owner had confirmed that computer for agents and asks for it themselves. It
+  needs the same recent sign-in as a Confirm. A computer that enrolled connectors-only cannot be
+  switched on this way: it gains agents by enrolling again and is confirmed as before.
+- While agents are off, Cerea stops agent work on every connection of the computer and once a
+  minute after, not only once: a computer may be offline at the switch, and a session can start by
+  itself later.
+- Not offered where the user has no local connectors, since nothing would be left of the computer.
+- No new setting. Implemented in Cerea PR #834 (remove from Connectors) and PR #836 (the two
+  actions). Backlog C383.
 
 ## Consequences
 
