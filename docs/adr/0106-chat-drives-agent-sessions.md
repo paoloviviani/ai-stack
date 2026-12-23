@@ -142,4 +142,8 @@ Owner decision, 2026-12-23.
 - **When a computer does not offer the user's default model**, `agent_start` starts nothing, and the chat asks the user which model to use. This replaces "the session uses the computer's default and the start card says so" in the amendment of 2026-12-14, for sessions started from a chat.
 - **Archive deletes.** galopin runs the same handler for archive and delete, so the Agents panel now says that archiving deletes the session. A real archive would need a change in galopin and is not planned.
 
-Known limit: only the tool's instructions make "the user asked" a condition of `agent_delete`. The limit that the code enforces is which sessions it can reach.
+Known limits:
+
+- Only the tool's instructions make "the user asked" a condition of `agent_delete`. The limit that the code enforces is which sessions it can reach.
+- An engine other than opencode can refuse or not support deleting. galopin does not report that, so Cerea says "deleted" and the session can come back after galopin restarts.
+- A session that galopin has lost track of and does not list, for example in an archived workspace, can be taken as already gone. Cerea then removes its own data for it (attachments, review marks) while the session is still on the computer.
