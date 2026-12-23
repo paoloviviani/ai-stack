@@ -1,6 +1,6 @@
 # ADR 0171: Automatic compaction of long chats
 
-- **Status:** Accepted (owner, 2026-12-22: "build it, percentage of the limit should be configurable. for the agents I assume it depend on the agent engine"). Built in [Cerea #822](https://github.com/paoloviviani/Cerea/pull/822), not released yet. The owner asked for the feature and the configurable percentage; the other choices below were made while building it.
+- **Status:** Accepted (owner, 2026-12-22: "build it, percentage of the limit should be configurable. for the agents I assume it depend on the agent engine"). Built in [Cerea #822](https://github.com/paoloviviani/Cerea/pull/822), merged 2026-12-23, not released yet. The owner asked for the feature and the configurable percentage; the other choices below were made while building it.
 - **Backlog:** C380.
 - **Builds on:** ADR 0164 (one agent loop, which ends a turn's tool phase at 95% of the window).
 

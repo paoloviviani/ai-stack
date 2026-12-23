@@ -157,7 +157,7 @@ verified is marked as such in the ADR that depends on it.
 | [0140](0140-provider-bill-reconciliation.md) | Reconciling the ledger with the provider's bill — proposed; step 1 (the provider's request id on usage records) shipped in Pystino 0.43.0 |
 | [0141](0141-code-mode-connector-bridge.md) | Code mode: code in the server sandbox calls the conversation's tools — accepted, released in Cerea 0.92.0 |
 | [0142](0142-os-sandbox-for-agent-commands.md) | An OS sandbox for agent commands on users' computers — parked |
-| [0143](0143-background-tasks-for-the-chat.md) | Background tasks: sub-agents outlive the turn, report back and are resumed — accepted, released in Cerea 0.89.0; amended 2026-12-22 (limits, transcripts), released in Cerea 0.96.0 |
+| [0143](0143-background-tasks-for-the-chat.md) | Background tasks: sub-agents outlive the turn, report back and are resumed — accepted, released in Cerea 0.89.0; amended 2026-12-22 (limits, transcripts), released in Cerea 0.96.0; archive and delete merged, not released yet |
 | [0144](0144-playwright-mcp-browser-engine.md) | Playwright MCP as the browser engine, with Cerea's gate in front (amends 0116) — accepted, released in Cerea 0.89.0 |
 | [0145](0145-pystino-as-an-upstream.md) | Pystino as an upstream of Pystino — accepted, released in Pystino 0.40.0 |
 | [0146](0146-streaming-transcription.md) | Streaming speech-to-text — accepted, released in Pystino 0.41.0 and Cerea 0.90.0 |
