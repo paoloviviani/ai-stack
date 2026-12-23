@@ -1,6 +1,6 @@
 # ADR 0169: One public API for native apps and the web interface
 
-- **Status:** Accepted (owner, 2026-12-22, "Approve as proposed"). Released in Cerea 0.97.0 as a preview: step 0 (#802 to #805), with the [table of routes](https://github.com/paoloviviani/Cerea/blob/main/docs/dev/public-api-routes.md) that section 14 asks for; step 1, chat (#813 to #816 and #824), which the web interface uses (#827, #829, #830 and #832), and step 2, connectors and computers (#840, #844 to #846). Steps 3 and 4 are not released. The points marked **Owner** below were decided with this approval, as written. **Changed while building (2026-12-22)**, each in its section: no OAuth library (5), the issuer in every answer (5), and no change to stored data for messages (7) and file ids (11).
+- **Status:** Accepted (owner, 2026-12-22, "Approve as proposed"). Released in Cerea 0.97.0 as a preview: step 0 (#802 to #805), with the [table of routes](https://github.com/paoloviviani/Cerea/blob/main/docs/dev/public-api-routes.md) that section 14 asks for; step 1, chat (#813 to #816 and #824), which the web interface uses (#827, #829, #830 and #832), and step 2, connectors and computers (#840, #844 to #846). The API of step 3 (agents) is built and reviewed: its groundwork (#848) is in 0.97.0, the rest is not released. #850, #856, #861 and #862 are on main, #865 to #867 wait for CI, and the web interface does not use it yet. Step 4 is not started. The points marked **Owner** below were decided with this approval, as written. **Changed while building (2026-12-22)**, each in its section: no OAuth library (5), the issuer in every answer (5), and no change to stored data for messages (7) and file ids (11). **Changed while building step 3 (2026-12-23):** what an answer to an agent's approval is tied to (7), and how long and how many terminal connections last (12).
 - **Backlog:** C367.
 - **Builds on:**
   - ADR 0165: one zod description per endpoint, checked in tests. This ADR extends that pattern from the code panel to the public API;
@@ -105,6 +105,7 @@ Cerea issues its own tokens to apps, on top of its existing web sign-in, so it w
 - **Drafts.** Text of a tool call or an artifact while it is being written is not in the event log today. A draft holds the whole text so far, so it must not travel on the bus (ADR 0160). The latest draft is kept in Valkey for a short time and the bus only says that it changed. Drafts have no number and are not replayed; the finished item replaces them. Their size and rate are limited.
 - **Token sizes.** The present request pads each piece of text so that a reply cannot be guessed from packet sizes. Every stream of the new API does the same.
 - Agent sessions follow the same rules and use the same events.
+- **Accepting an agent's request names what was shown.** The answer carries a digest of the request as the app listed it. If the request changed, the answer is refused and the app lists it again. Declining needs no digest.
 
 ### 8. One feed for everything that happens
 
@@ -139,6 +140,8 @@ When it sends a message, a client says what it can run; the first such ability i
 ### 12. Terminals
 
 The terminal's single-use ticket and its WebSocket messages become part of the contract, written beside the OpenAPI file with recorded examples as tests. Three things change: the connection accepts a ticket made for an app without an `Origin` header (one that is present must still match), the ticket is bound to the app's sign-in, and removing that sign-in closes the connection through the bus instead of at the next check. The ticket stays in the address, because it works once and for seconds only.
+
+An app's connection lasts 30 minutes. Then the app asks for a new ticket, which asks the gateway again whether the user may use agents, and goes on where it was. So an app can keep a terminal for up to about 36 minutes after an administrator takes that right away. A user has at most 32 open terminal connections per server process, 24 of them for apps and 16 for one app sign-in.
 
 ### 13. Order
 
