@@ -1,9 +1,9 @@
 # Release evidence: Cerea 0.97.0
 
-- **Date:** 2026-12-23. The release commit is the merge of [#855](https://github.com/paoloviviani/Cerea/pull/855).
+- **Date:** 2026-12-23. Release commit: `23670a4f7`, the merge of [#855](https://github.com/paoloviviani/Cerea/pull/855).
 - **Tested commits:** the final run used an image of `250daf239`, the release branch with everything in it. One commit came after it, `0d534287f`: it changes release notes, one documentation line, one browser test and the Pystino version that CI's contract tests use. The way back and the real-model runs used `83a021019`, main before #831 and #851 to #854 were added. The upgrade used `f098ecd02`, which also has #853.
 - **Owner go:** 2026-12-23, 14:27 UTC: "Yes go ahead with the release", and 14:59 UTC: "Confirmed", to the statement that this is the go to release once the tests pass. The upgrade of the live stack is not part of it.
-- **Status:** written before the tag.
+- **Status:** released on 2026-12-23. Written before the tag; "The release itself" was added afterwards.
 - **Pins:** [Pystino 0.47.0](2026-12-23-release-pystino-0.47.0-evidence.md), released before.
 
 ## What is in it
@@ -43,8 +43,18 @@ One new optional setting, `CHAT_COMPACTION_PERCENT`. The chat's existing data is
 
 ### On the code
 
-- **CI with the full end-to-end suite:** [passed](https://github.com/paoloviviani/Cerea/actions/runs/51391827135) on `0d534287f`, the last commit of #855, with the kit, documentation and contract checks. The contract check ran against Pystino 0.47.0. In the separate desktop workflow the Linux build passed; the macOS builds got no machine from GitHub. CI must pass again on the merge commit before the tag. On `250daf239`, one commit earlier, one browser test failed: it measured two controls one after the other while the page was still settling. The screenshot shows them in place, and `0d534287f` measures them at the same moment.
+- **CI with the full end-to-end suite:** [passed](https://github.com/paoloviviani/Cerea/actions/runs/51391827135) on `0d534287f`, the last commit of #855, with the kit, documentation and contract checks. The contract check ran against Pystino 0.47.0. In the separate desktop workflow the Linux build passed; the macOS builds got no machine from GitHub. On `250daf239`, one commit earlier, one browser test failed: it measured two controls one after the other while the page was still settling. The screenshot shows them in place, and `0d534287f` measures them at the same moment.
 - **Independent reviews** of the whole batch, of the release notes, and of the last changes found nothing that blocks. The repositories' rules ask for a separate review of each pull request; this report did not check each record.
+
+## The release itself
+
+Another Claude session ran the release. As it reported, `release.sh` printed `released v0.97.0`, and the fresh-kit sign-in with the published images and the upgrade check passed.
+
+Checked again afterwards:
+
+- `ci` and the kit workflow passed on `23670a4f7`. The tag `v0.97.0` and the `stable` branch point at it, and the [GitHub release](https://github.com/paoloviviani/Cerea/releases/tag/v0.97.0) is published.
+- The six images of the release can be read without a login.
+- **The desktop builds were not attached** when this was written: GitHub had no Mac machine for them.
 
 ## Not verified
 
@@ -55,7 +65,6 @@ One new optional setting, `CHAT_COMPACTION_PERCENT`. The chat's existing data is
 - **Summaries** at the default of 80% with a real model, by other models than Nano, and in languages other than English.
 - **An older galopin** with this chat, in this release's tests. The release notes say which computers must update.
 - **An operator's own reverse proxy** with the new paths.
-- **The published images:** they are built after the tag.
 - **A real native app** on the public API, and its sign-in through GitLab.
 - **The reviewer** against its older instructions, and with commands from real use.
 - **The browser extension's side panel, cloud environments (also with a sandbox host on another machine) and images in a chat** on the built image.
