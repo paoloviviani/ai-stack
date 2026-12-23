@@ -10,8 +10,9 @@
 | PR | Summary |
 |---|---|
 | [#138](https://github.com/paoloviviani/Pystino/pull/138) | A request gives its database connection back before it waits on a provider. Many simultaneous requests used to block each other and fail with a 500. |
-| [#139](https://github.com/paoloviviani/Pystino/pull/139) | The unused identity provider field `subject_claim` is removed (migration 0100), with smaller fixes to the privacy screens and to deleting users where there is no chat. |
-| [#137](https://github.com/paoloviviani/Pystino/pull/137), [#136](https://github.com/paoloviviani/Pystino/pull/136) | Fixes found while reworking the documentation, and the reworked documentation. |
+| [#139](https://github.com/paoloviviani/Pystino/pull/139) | The unused identity provider field `subject_claim` is removed (migration 0100). |
+| [#137](https://github.com/paoloviviani/Pystino/pull/137) | Fixes to the privacy screens, to audio under redaction, and to deleting and rejecting users where there is no chat. |
+| [#136](https://github.com/paoloviviani/Pystino/pull/136) | The documentation, one page per task. |
 
 One database migration, which drops a column. No new setting.
 
