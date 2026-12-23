@@ -3,7 +3,7 @@
 - **Date:** 2026-12-23. Tested at `cf90d180` on built images. The release commit is `ed030266`, the merge of [#140](https://github.com/paoloviviani/Pystino/pull/140). One more commit of #140 came after the tests; it changes only the changelog and two documentation pages.
 - **Owner go:** 2026-12-23, 14:27 UTC: "Yes go ahead with the release", and 14:59 UTC: "Confirmed", to the statement that this is the go to release once the tests pass. The upgrade of the live stack is not part of it.
 - **Status:** released on 2026-12-23. Written before the tag; "The release itself" was added afterwards.
-- **Paired with:** Cerea 0.96.0, the newest release when it was made. The release commit of Cerea 0.97.0 will pin it.
+- **Paired with:** Cerea 0.96.0, the newest release when it was made. Cerea 0.97.0 pins it.
 
 ## What is in it
 
