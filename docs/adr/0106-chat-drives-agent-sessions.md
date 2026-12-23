@@ -145,5 +145,5 @@ Owner decision, 2026-12-23.
 Known limits:
 
 - Only the tool's instructions make "the user asked" a condition of `agent_delete`. The limit that the code enforces is which sessions it can reach.
-- "Deleted" is said only when the engine confirmed it. An engine that refuses or cannot delete leaves the session in place, and the chat says so. With a galopin older than this change, a delete on an engine other than opencode is reported as not confirmed.
+- "Deleted" is said only when the engine confirmed it. An engine that refuses or cannot delete leaves the session in place, and the chat says so. With a galopin older than this change, a delete on an engine other than opencode is reported as not confirmed, and a session in an archived workspace can be taken as already gone.
 - On an engine that cannot list its sessions, a session that galopin no longer tracks after a restart cannot be deleted from Cerea.
