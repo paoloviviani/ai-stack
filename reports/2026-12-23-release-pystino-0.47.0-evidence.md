@@ -2,8 +2,8 @@
 
 - **Date:** 2026-12-23. Tested at `cf90d180` on built images. The release commit is `ed030266`, the merge of [#140](https://github.com/paoloviviani/Pystino/pull/140). One more commit of #140 came after the tests; it changes only the changelog and two documentation pages.
 - **Owner go:** 2026-12-23, 14:27 UTC: "Yes go ahead with the release", and 14:59 UTC: "Confirmed", to the statement that this is the go to release once the tests pass. The upgrade of the live stack is not part of it.
-- **Status:** written before the tag.
-- **Paired with:** Cerea 0.96.0, the newest release when it was made. The release commit of Cerea 0.97.0 will pin it.
+- **Status:** released on 2026-12-23. Written before the tag; "The release itself" was added afterwards.
+- **Paired with:** Cerea 0.96.0, the newest release when it was made. Cerea 0.97.0 pins it.
 
 ## What is in it
 
@@ -36,13 +36,18 @@ One database migration, which drops a column. No new setting.
 - **Deleting and rejecting users** where there is no chat, the switches of the privacy screens, and the console's pages in Chromium, without errors.
 - **Together with Cerea:** sign-in, refresh and sign-out with two kinds of provider, a coding-agent session and 13 agent cases, on Cerea's main of the day. The agent session's first run failed because the test computer was not connected (the test's identity provider had just been restarted), and two of the 13 cases first ran without the test connector; all passed when repeated. On a separate test stack the same 13 cases passed with a real model.
 
+## The release itself
+
+- The tag `v0.47.0` points at `ed030266`, and the [GitHub release](https://github.com/paoloviviani/Pystino/releases/tag/v0.47.0) is published.
+- `ci` passed on that commit, and the image and stack workflows on the tag.
+- The gateway and redaction images can be read without a login. The release tests of [Cerea 0.97.0](2026-12-23-release-cerea-0.97.0-evidence.md) ran against them.
+
 ## Not verified
 
 - Live transcription over WebSocket.
 - Many requests at once with sign-in tokens instead of API keys, or on routes other than chat completions.
 - Restoring Authelia's volume when going back.
 - `deploy/dev/smoke.yml` and the repository's own live-check scripts.
-- The published images: they are built after the tag.
 
 ## Risks
 
