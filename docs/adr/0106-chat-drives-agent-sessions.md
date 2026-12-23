@@ -145,5 +145,5 @@ Owner decision, 2026-12-23.
 Known limits:
 
 - Only the tool's instructions make "the user asked" a condition of `agent_delete`. The limit that the code enforces is which sessions it can reach.
-- An engine other than opencode can refuse or not support deleting. galopin does not report that, so Cerea says "deleted" and the session can come back after galopin restarts.
-- A session that galopin has lost track of and does not list, for example in an archived workspace, can be taken as already gone. Cerea then removes its own data for it (attachments, review marks) while the session is still on the computer.
+- "Deleted" is said only when the engine confirmed it. An engine that refuses or cannot delete leaves the session in place, and the chat says so. With a galopin older than this change, a delete on an engine other than opencode is reported as not confirmed.
+- On an engine that cannot list its sessions, a session that galopin no longer tracks after a restart cannot be deleted from Cerea.
