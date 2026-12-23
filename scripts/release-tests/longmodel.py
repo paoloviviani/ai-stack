@@ -13,17 +13,18 @@ ASK=[("the project's name","heron"),("the budget","18,500|18.500|18500"),("the s
 
 @case("compaction")
 def _():
-    on(SMALL); cid=newchat("always-allow"); found=[]; k=0
-    while k<16 and not found:
+    """All four facts come first, then noise until the chat has been summarized twice."""
+    on(SMALL); cid=newchat("always-allow"); found=[]; k=0; at=[]
+    while k<60 and (len(found)<2 or k<=len(FACTS)+1):
         fact=FACTS[k] if k<len(FACTS) else "Nothing to remember in this one."
-        t=Turn(cid,f"Note for later, reply only with OK. {fact} The rest of this message is noise, ignore it: {filler(k)}"); healthy(t); k+=1
-        found=[u for u in t.ups if u["type"]=="compaction"]
-    app(found,"the chat was summarized",f"after {k} messages, contextTokens={t.msg.get('stats')}")
-    app(found[-1]["status"]=="done","summary made",found[-1]); s=found[-1]["summary"]; stored=len(conv(cid)["messages"])
-    app(stored>=2*k,"every message is still stored",(stored,k))
+        t=Turn(cid,f"Note for later, reply only with OK. {fact} The rest of this message is noise, ignore it: {filler(k,700)}"); healthy(t); k+=1
+        new=[u for u in t.ups if u["type"]=="compaction" and u.get("status")=="done"]
+        if new: found.append(new[-1]); at.append((k,round(t.secs)))
+    app(len(found)>=2,"the chat was summarized twice",f"{len(found)} after {k} messages")
+    s=found[-1]["summary"]; stored=len(conv(cid)["messages"]); app(stored>=2*k,"every message is still stored",(stored,k))
     q=Turn(cid,"From our conversation, without calling any tool, answer in one short line each: "+"; ".join(a for a,_ in ASK)+"."); healthy(q)
-    ok=[a for a,p in ASK if re.search(p,q.text.lower())]; ins=[a for a,p in ASK if re.search(p,s.lower())]
-    return ("PASS" if len(ok)==len(ASK) else "MODEL"),f"summary after {k} messages, that answer took {t.secs:.0f}s, summary {len(s)} characters with {len(ins)}/{len(ASK)} facts, answers {len(ok)}/{len(ASK)} right, missing={[a for a,_ in ASK if a not in ok]}\n--- summary\n{s[:1800]}\n--- answer\n{q.text[:700]}"
+    ok=[a for a,p in ASK if re.search(p,q.text.lower())]; ins=[[a for a,p in ASK if re.search(p,x["summary"].lower())] for x in found]
+    return ("PASS" if len(ok)==len(ASK) else "MODEL"),f"summaries (message, seconds of that answer)={at}, facts in each summary={[len(x) for x in ins]} of {len(ASK)}, answers {len(ok)}/{len(ASK)} right, missing={[a for a,_ in ASK if a not in ok]}\n--- last summary\n{s[:2500]}\n--- answer\n{q.text[:700]}"
 
 @case("full-window")
 def _():
