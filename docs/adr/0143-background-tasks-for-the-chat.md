@@ -89,3 +89,13 @@ Owner, 2026-12-22. Built in Cerea PR [782](https://github.com/paoloviviani/Cerea
   - One sub-agent can cost much more than before.
   - The time sub-agents work no longer counts towards the turn's own time limit, so a turn that runs several one after the other can last hours.
 - **No new setting.**
+
+## Amendment 2026-12-22: archive and delete
+
+Owner, 2026-12-22. Built in Cerea PR [819](https://github.com/paoloviviani/Cerea/pull/819), merged, not released yet.
+
+- **Archive** takes a finished sub-agent or background task off the list in "In this chat". It stays under "Archived" in the same panel and can be brought back. A task that is continued comes back by itself.
+- **Delete** asks first, then removes the stored transcript. For a task moved from a sub-agent's card, that includes the transcript the card left. The chat's messages do not change: the card keeps its steps and answer and says that the transcript is deleted, and a task result the assistant already read stays in the message that read it.
+- **A working one is refused.** A task is cancelled first; a sub-agent ends with its turn.
+- **Stored as marks on the conversation** for sub-agents, because their list comes from the messages; tasks carry their own archive date.
+- **No new setting.**
