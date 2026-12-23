@@ -132,3 +132,18 @@ Owner decision, 2026-12-14.
   They apply to every new session: one started from the Agents panel (the new-session dialog preselects them, and they can still be changed per session), one started from a chat, and one started by a woken chat turn. Schedules keep their own explicit step and model; the schedule editor starts from the defaults. If a computer does not offer the default model, the session uses the computer's default and the start card says so.
 - **The project agent profile is removed:** the per-project computer, workspace, mode, model and step, its settings UI, its API and the tool-preprompt line. The model chooses the computer and workspace from the conversation, using `agent_sessions`, and asks when it cannot tell. The model never chooses the step or overrides the model default.
 - This supersedes the per-project default step (docs/code-panel.md) and the 2026-12-13 setting "Sessions started from a chat begin in", which becomes "New coding sessions → Begin in", with the stored value kept.
+
+## Amendment 2026-12-23: the chat stops and deletes its sessions; a missing default model stops the start
+
+Owner decision, 2026-12-23.
+
+- **`agent_stop`** stops a session that this chat started or prompted, together with its subagents.
+- **`agent_delete`** deletes, for good, a session that this chat started. There is no approval card. Work still running is stopped first. It is refused when another chat has prompted the session. Files on the computer stay.
+- **When a computer does not offer the user's default model**, `agent_start` starts nothing, and the chat asks the user which model to use. This replaces "the session uses the computer's default and the start card says so" in the amendment of 2026-12-14, for sessions started from a chat.
+- **Archive deletes.** galopin runs the same handler for archive and delete, so the Agents panel now says that archiving deletes the session. A real archive would need a change in galopin and is not planned.
+
+Known limits:
+
+- Only the tool's instructions make "the user asked" a condition of `agent_delete`. The limit that the code enforces is which sessions it can reach.
+- An engine other than opencode can refuse or not support deleting. galopin does not report that, so Cerea says "deleted" and the session can come back after galopin restarts.
+- A session that galopin has lost track of and does not list, for example in an archived workspace, can be taken as already gone. Cerea then removes its own data for it (attachments, review marks) while the session is still on the computer.
