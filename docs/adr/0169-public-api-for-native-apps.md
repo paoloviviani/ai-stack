@@ -152,7 +152,7 @@ The web interface moves with each step, and each step can be released on its own
 | 3 | agents, workspaces, git, terminals, cloud environments, schedules | agents |
 | 4 | artifacts and their edits, MCP apps (page, network rules, tool calls), new file versions, drawn previews, projects, knowledge, memory, skills, sharing, file transcription and text extraction, usage, export | everything the desktop app does today |
 
-In step 1 the web interface keeps a few old routes: the model catalogue, the live feed of running replies, file bytes and editors, and settings that only the web has. An old route is removed one release after the web interface stopped using it, because pages can stay open during an upgrade.
+In step 1 the web interface keeps some old routes, for example the model catalogue, the live feed of running replies, dictation, reading the settings at start, file bytes and editors. Cerea's table of routes marks those it no longer calls. An old route is removed one release after the web interface stopped using it, because pages can stay open during an upgrade, and only when no other program calls it.
 
 `v3` becomes stable after step 4. No code goes to Cerea's main branch before 0.96.0 is released.
 
