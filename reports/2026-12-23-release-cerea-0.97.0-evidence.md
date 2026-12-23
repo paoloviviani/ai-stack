@@ -43,7 +43,7 @@ One new optional setting, `CHAT_COMPACTION_PERCENT`. The chat's existing data is
 
 ### On the code
 
-- **CI with the full end-to-end suite** must be green on the last commit of #855 and again on the merge commit before the tag. On `250daf239` one browser test failed, and one of the four parts of the suite was cancelled when the next commit was pushed. The failed test measured two controls one after the other while the page was still settling. The screenshot shows them in place, and `0d534287f` measures them at the same moment.
+- **CI with the full end-to-end suite:** [passed](https://github.com/paoloviviani/Cerea/actions/runs/51391827135) on `0d534287f`, the last commit of #855, with the kit, documentation and contract checks. The contract check ran against Pystino 0.47.0. In the separate desktop workflow the Linux build passed; the macOS builds got no machine from GitHub. CI must pass again on the merge commit before the tag. On `250daf239`, one commit earlier, one browser test failed: it measured two controls one after the other while the page was still settling. The screenshot shows them in place, and `0d534287f` measures them at the same moment.
 - **Independent reviews** of the whole batch, of the release notes, and of the last changes found nothing that blocks. The repositories' rules ask for a separate review of each pull request; this report did not check each record.
 
 ## Not verified
