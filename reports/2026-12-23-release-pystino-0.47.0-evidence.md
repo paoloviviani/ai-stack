@@ -3,7 +3,7 @@
 - **Date:** 2026-12-23. Tested at `cf90d180` on built images. The release commit is `ed030266`, the merge of [#140](https://github.com/paoloviviani/Pystino/pull/140). One more commit of #140 came after the tests; it changes only the changelog and two documentation pages.
 - **Owner go:** 2026-12-23, 14:27 UTC: "Yes go ahead with the release", and 14:59 UTC: "Confirmed", to the statement that this is the go to release once the tests pass. The upgrade of the live stack is not part of it.
 - **Status:** written before the tag.
-- **Paired with:** Cerea 0.96.0, the newest release when it was made. The release commit of Cerea 0.97.0 pins it.
+- **Paired with:** Cerea 0.96.0, the newest release when it was made. The release commit of Cerea 0.97.0 will pin it.
 
 ## What is in it
 
@@ -29,12 +29,12 @@ One database migration, which drops a column. No new setting.
   | 120, not streamed / streamed | 56 / 55 answered, the rest failed | all answered |
   | Time | about 37 seconds | 7.5 to 8.5 seconds |
 
-  On 0.47.0, 360 successful requests gave exactly 360 usage rows, and the counters matched.
+  On 0.47.0, 360 successful requests gave exactly 360 usage rows, and the usage counters rose by the same amount.
 - **The paths the change touches:** provider errors, clients that hang up, a quota that runs out in the middle of a burst (40 answered, 80 refused with 429), the privacy pipeline, Valkey stopped, and requests through the proxy.
-- **Upgrade from 0.46.1** with data: 13 seconds, of which about 11 without service. The data was identical, and the same API key and console sign-in worked.
+- **Upgrade from 0.46.1** with data: 13 seconds, of which about 12 without service. The data was identical, and the same API key and console sign-in worked.
 - **Going back to 0.46.1** with the two commands in the changelog, run twice, without losing data. Without them 0.46.1 does not start on the new database. Restoring a dump also works, but the usage counters then need **Reconcile** in the console.
 - **Deleting and rejecting users** where there is no chat, the switches of the privacy screens, and the console's pages in Chromium, without errors.
-- **Together with Cerea:** sign-in, refresh and sign-out with two kinds of provider, a coding-agent session and 13 agent cases, on Cerea's main of the day. On a separate test stack the same 13 cases passed with a real model.
+- **Together with Cerea:** sign-in, refresh and sign-out with two kinds of provider, a coding-agent session and 13 agent cases, on Cerea's main of the day. The agent session's first run failed because the test computer was not connected (the test's identity provider had just been restarted), and two of the 13 cases first ran without the test connector; all passed when repeated. On a separate test stack the same 13 cases passed with a real model.
 
 ## Not verified
 

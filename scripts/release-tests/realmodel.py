@@ -161,3 +161,4 @@ def _():
     ids=[m["id"] for m in conv(cid)["messages"]]; app(b.mid in ids,"the message sent after Stop is still there",f"late helper calls={len(late)}"); app(not late,"no helper call later than 3 s after Stop",len(late))
     return "PASS",f"calls at stop={len(calls(t.t0))}, later message kept"
 print("RESULT "+" ".join(f"{n}={v}" for n,v in R)); print("REALMODEL_FAIL" if any(v=="FAIL" for _,v in R) else "REALMODEL_OK")
+if any(v=="FAIL" for _,v in R): sys.exit(1)

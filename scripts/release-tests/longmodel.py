@@ -32,7 +32,7 @@ def _():
     if len(got)<6: return "MODEL",f"only {len(got)} pages read, tools={t.tools[:8]}, answer={t.text[:200]!r}"
     app(len(got)<n,"it stopped before the window was full",len(got)); right=sum(rm_mcp.h(f"page{x['args'].get('page')}")[:8] in t.text for x in got)
     b=Turn(cid,"Without calling any tool: reply with the single word ready."); healthy(b)
-    return "PASS",f"{len(got)} pages of about 20,000 characters read, then it answered; {right}/{len(got)} code words right; next message answered {b.text[:30]!r}; {t.secs:.0f}s; answer={t.text[:500]!r}"
+    return "PASS",f"{len(got)} pages of about 15,000 characters read, then it answered; {right}/{len(got)} code words right; next message answered {b.text[:30]!r}; {t.secs:.0f}s; answer={t.text[:500]!r}"
 
 @case("cut-off")
 def _():
@@ -43,3 +43,4 @@ def _():
     u=next(iter(t.subs)); tr=un(client.get(f"{B}/api/v2/conversations/{cid}/subagents/{u}"))["transcript"]; app(tr["status"] in("done","failed","error"),"sub-agent ended",tr["status"])
     return ("PASS" if t.text.strip() and not t.errors else "MODEL"),f"sub-agent {tr['status']}, notes written={[len(x['args']['text'].split()) for x in w]} words, transcript={[e['kind']+':'+str(e.get('outcome') or '') for e in tr['entries']][:14]}, errors={t.errors[:1]}, answer={t.text[:300]!r}"
 print("RESULT "+" ".join(f"{n}={v}" for n,v in R)); print("LONGMODEL_FAIL" if any(v=="FAIL" for _,v in R) else "LONGMODEL_OK")
+if any(v=="FAIL" for _,v in R): sys.exit(1)

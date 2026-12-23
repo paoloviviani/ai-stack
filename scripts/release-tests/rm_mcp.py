@@ -1,5 +1,6 @@
 """Test connector (MCP, Streamable HTTP, stdlib only). Every call is appended to /log/calls.jsonl.
 next_clue: a chain whose next key only the previous answer holds, so a run of N calls cannot be guessed.
+It has no sign-in and listens on 127.0.0.1. For a chat in a container, set BIND to the address of the Docker bridge.
 write_note: declares no read-only hint, so Ask mode shows an approval card."""
 import hashlib,json,os,time; from http.server import *
 LOG=os.environ.get("CALL_LOG","/log/calls.jsonl"); DELAY=float(os.environ.get("CLUE_DELAY","0.2"))
@@ -17,7 +18,7 @@ def clue(key):
     w=WORDS[(i*7+n)%26]; j=i+1
     return f"Word {j}: {w}. "+("This was the last clue. DONE." if j==n else f"Next key: {n}-{j}-{h(f'{n}-{j}')[:6]}")
 def page(k,words=2600):
-    """About 20,000 characters. The code word is in the middle, so a shortened page can lose it."""
+    """About 15,000 characters. The code word is in the middle, so a shortened page can lose it."""
     f=" ".join(WORDS[(k*31+j*j+j)%26] for j in range(words)); m=len(f)//2
     return f"Page {k} of the archive. {f[:m]} The code word of page {k} is {h(f'page{k}')[:8]}. {f[m:]}"
 S=lambda p:{"type":"object","properties":{p:{"type":"string"}},"required":[p]}
@@ -38,10 +39,13 @@ class H(BaseHTTPRequestHandler):
         elif k=="tools/call":
             n=p["name"]; a=p.get("arguments") or {}; t=time.time()
             if n=="next_clue": time.sleep(DELAY); x=clue(str(a.get("key",""))); bad=x is None; x=x or "Unknown key. Use exactly the key the previous clue gave."
-            elif n=="big_page": k=int(a.get("page",0)); x=page(k); bad=False
-            else: x="Note written."; bad=False
+            elif n=="big_page":
+                try: x,bad=page(int(a.get("page"))),False
+                except (TypeError,ValueError): x,bad="page must be a whole number.",True
+            elif n=="write_note": x,bad="Note written.",False
+            else: x,bad="Unknown tool.",True
             with open(LOG,"a") as f: f.write(json.dumps({"t":t,"tool":n,"args":a,"bad":bad})+"\n")
             r={"content":[{"type":"text","text":x}],**({"isError":True} if bad else {})}
         else: return s.out(200,json.dumps({"jsonrpc":"2.0","id":m["id"],"error":{"code":-32601,"message":"no"}}).encode())
         s.out(200,json.dumps({"jsonrpc":"2.0","id":m["id"],"result":r}).encode())
-if __name__=="__main__": ThreadingHTTPServer(("0.0.0.0",38950),H).serve_forever()
+if __name__=="__main__": ThreadingHTTPServer((os.environ.get("BIND","127.0.0.1"),38950),H).serve_forever()
