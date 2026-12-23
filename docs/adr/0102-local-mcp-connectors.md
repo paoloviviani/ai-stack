@@ -157,6 +157,8 @@ How it holds:
   minute after, not only once: a computer may be offline at the switch, and a session can start by
   itself later.
 - Not offered where the user has no local connectors, since nothing would be left of the computer.
+- Removing a computer also asks the identity provider to end its sign-in (RFC 7009). For a computer
+  that is off or lost, the remove dialog says to end it there too. Cerea PR #842.
 - No new setting. Implemented in Cerea PR #834 (remove from Connectors) and PR #836 (the two
   actions). Backlog C383.
 
