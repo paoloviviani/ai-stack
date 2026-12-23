@@ -1,6 +1,6 @@
 # ADR 0169: One public API for native apps and the web interface
 
-- **Status:** Accepted (owner, 2026-12-22, "Approve as proposed"). Step 0 is merged on Cerea's main (#802 to #805, 2026-12-22), for the release after 0.96.0, with the [table of routes](https://github.com/paoloviviani/Cerea/blob/main/docs/dev/public-api-routes.md) that section 14 asks for. The points marked **Owner** below were decided with this approval, as written. **Changed while building (2026-12-22)**, each in its section: no OAuth library (5), the issuer in every answer (5), and no change to stored data for messages (7) and file ids (11).
+- **Status:** Accepted (owner, 2026-12-22, "Approve as proposed"). Step 0 is merged on Cerea's main (#802 to #805, 2026-12-22), for the release after 0.96.0, with the [table of routes](https://github.com/paoloviviani/Cerea/blob/main/docs/dev/public-api-routes.md) that section 14 asks for. The API of step 1 (chat) is on main too (#813 to #816 and #824, 2026-12-23), and the web interface uses it for chat (#827, #829, #830 and #832, 2026-12-23). The points marked **Owner** below were decided with this approval, as written. **Changed while building (2026-12-22)**, each in its section: no OAuth library (5), the issuer in every answer (5), and no change to stored data for messages (7) and file ids (11).
 - **Backlog:** C367.
 - **Builds on:**
   - ADR 0165: one zod description per endpoint, checked in tests. This ADR extends that pattern from the code panel to the public API;
@@ -147,10 +147,12 @@ The web interface moves with each step, and each step can be released on its own
 | Step | Contents | What the app can do then |
 |---|---|---|
 | 0 | contract, OpenAPI file, tests, discovery, app sign-in, Settings list, errors, one caller object. Underneath: messages written one by one, file ids (no stored data changes) | sign in |
-| 1 | conversations with search and branches, sending, following and stopping, files, models and custom models, settings, approvals and questions, sub-agents and background tasks, events, dictation | chat |
-| 2 | the user's computers, offering this computer, connectors with their sign-in, the choice of browser | replace the chat side of the desktop app |
+| 1 | conversations with search and branches, sending, following and stopping, files, models and custom models, settings, approvals and questions, sub-agents and background tasks, events, dictation, switching connectors on or off, a list of projects | chat |
+| 2 | the user's computers, offering this computer, adding connectors and their sign-in, the choice of browser | replace the chat side of the desktop app |
 | 3 | agents, workspaces, git, terminals, cloud environments, schedules | agents |
 | 4 | artifacts and their edits, MCP apps (page, network rules, tool calls), new file versions, drawn previews, projects, knowledge, memory, skills, sharing, file transcription and text extraction, usage, export | everything the desktop app does today |
+
+In step 1 the web interface keeps some old routes, for example the model catalogue, the live feed of running replies, dictation, reading the settings at start, file bytes and editors. Cerea's table of routes marks those it no longer calls. An old route is removed one release after the web interface stopped using it, because pages can stay open during an upgrade, and only when no other program calls it.
 
 `v3` becomes stable after step 4. No code goes to Cerea's main branch before 0.96.0 is released.
 
