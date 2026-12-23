@@ -60,11 +60,11 @@ button, composer/shield/Pair dialog without limits, docs.
 Until now a fixed list in Cerea sent every ask naming a `.env` file or a credential store to the user before the reviewer was asked, and an ask with a secret seen leaving the computer too, whatever the rows said. With "secrets" on Reviewer, the settings page promised something the list overrode. The owner decided that the choice made in the rows is the rule, with nothing hidden on top.
 
 - **A secrets ask** is one that names a `.env` file or a credential store, or in which galopin saw a secret leaving the computer. It goes to the reviewer unless the secrets row, the ask's own row or, for a command, the commands row is on You. The secrets row still starts on You.
-- **"A leaving secret always comes to the user" belongs to Secret rules** (the outside-access row, C175). With Reviewer on that row it is the reviewer's to judge, and it is told what galopin saw (names, never a value).
+- **"A leaving secret always comes to the user" belongs to Secret rules** (the outside-access row, C175). With another value on that row, the rows decide as above; when they give the ask to the reviewer, it is told what galopin saw (names, never a value).
 - **By design, with Reviewer the model is the only check** on a secret leaving the computer. The owner was asked whether to keep a fixed stop there and declined.
 - **Consequence:** a command that has a secret's value written in it is sent to the reviewer's provider as written.
-- **Unchanged:** galopin's own state and configuration, writes to CI configuration and `.git`, repeated actions and relayed calls. Ask, Plan and Allow are as before.
-- **The default policy** now counts listing the setting names of a `.env` file, and reading values that are not secrets, as inspection, and refuses printing secret values or sending secrets anywhere. A policy a user wrote is not changed.
+- **Unchanged:** galopin's own state and configuration, writes to CI configuration and `.git`, repeated actions and relayed calls. Ask, Plan and Allow are not changed by this. (On Allow, only galopin's own state and a local deny are refused, and relayed calls still raise a card; the 2026-11-06 text above, which lists more cards on Allow, is out of date.)
+- **The default policy** now counts listing the setting names of a `.env` file, and reading values that are not secrets, as inspection, and tells the reviewer not to allow printing secret values or sending secrets anywhere. A policy a user wrote is not changed.
 - **Known limit:** galopin does not look inside a quoted command (`sh -c '…'`, also in a virtual machine or container), so a file sent from there is not reported to the reviewer or caught by Secret rules.
 
 Built in [Cerea #841](https://github.com/paoloviviani/Cerea/pull/841).
