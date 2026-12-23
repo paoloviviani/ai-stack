@@ -23,3 +23,9 @@ Rows closed out of `backlog.md` on 2026-12-22 after a check against release tags
 | C354 | Effort refusal from Mistral 5 Nano (vLLM: `reasoning_effort should be one of ['low', 'high', 'max']`) was not recognised, so Cerea never learned its levels and Medium kept failing | Done (Cerea [PR 750](https://github.com/paoloviviani/Cerea/pull/750), merged 2026-12-21, released in Cerea 0.95.0) |
 | C352 | **Connectors-only computers pair without a Confirm** (owner 2026-12-20: "for agents the confirmation should stay, for connectors only no"). `galopin enroll --connectors-only` arrives paired at its first hello; the server holds it to connectors (no agent ops, calls or targets; demoted to pending if it later says agent); shared folders and the browser start off for a self-paired computer. ADR 0102 amendment, amends 0089 decision 4 | Done (Cerea [#740](https://github.com/paoloviviani/Cerea/pull/740), merged 2026-12-21, released in Cerea 0.95.0) |
 | G21 | **galopin `oauth.go`, §6: use `golang.org/x/oauth2` (PKCE, device flow, refreshing token sources; BSD-3, already in `go.sum` through the MCP SDK); check the licence at source first** (architecture review 2026-12-20 ([report](2026-12-20-architecture-tech-debt.md)), accepted by the owner 2026-12-20: "Very much yes, to all of them") | Done (Cerea PR 742, merged 2026-12-21, released in Cerea 0.95.0): galopin on `golang.org/x/oauth2`; device request and poll stay custom (ADR 0163) |
+
+## Dropped on 2026-12-23
+
+| ID | Item | Status |
+|---|---|---|
+| C379 | **Cerea for one user on a laptop, without Docker** (idea, 2026-12-22): the same Cerea and Pystino code as the hosted version, started by the desktop app, with one local user in place of sign-in, users and groups | Dropped (owner, 2026-12-23), before any product work. What sets Cerea apart is being shared, and a second way to install, update and test it is a lasting cost. The trial package was removed; no released code was changed |
