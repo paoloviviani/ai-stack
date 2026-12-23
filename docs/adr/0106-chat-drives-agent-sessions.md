@@ -140,6 +140,7 @@ Owner decision, 2026-12-23.
 - **`agent_stop`** stops a session that this chat started or prompted, together with its subagents.
 - **`agent_delete`** deletes, for good, a session that this chat started. There is no approval card. Work still running is stopped first. It is refused when another chat has prompted the session. Files on the computer stay.
 - **When a computer does not offer the user's default model**, `agent_start` starts nothing, and the chat asks the user which model to use. This replaces "the session uses the computer's default and the start card says so" in the amendment of 2026-12-14, for sessions started from a chat.
+- **The step names the agent.** When `agent_start` gives no mode, a session on Plan runs the engine's plan agent and a session on any other step runs its build agent. The chat can name another agent only on a computer running opencode, and only one that the computer offers ([Cerea #854](https://github.com/paoloviviani/Cerea/pull/854)).
 - **Archive deletes.** galopin runs the same handler for archive and delete, so the Agents panel now says that archiving deletes the session. A real archive would need a change in galopin and is not planned.
 
 Known limits:
