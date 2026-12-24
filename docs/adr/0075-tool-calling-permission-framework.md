@@ -96,8 +96,8 @@ pictures opened a card.
   text. This holds in later messages too, for as long as Cerea keeps the page for that chat and its owner.
 - **It clears a picture only.** The request is one plain fetch: no browser and no other spelling of the
   address. If the answer is not a picture, its content is withheld and the address asks while the page is
-  kept; a sub-agent is refused it, unless the reviewer allows it (Auto). A redirect is followed as in any fetch, but its target is not cleared
-  for a fetch of its own. Links ask as before.
+  kept; a sub-agent is refused it, unless the reviewer allows it (Auto). A redirect is followed as in any
+  fetch, but its target is not cleared for a fetch of its own. Links ask as before.
 - **Three more cases no longer ask** (owner, the same day): reading on in a page the chat was already
   allowed to read, an address that an earlier search in the same chat returned, and an address the user
   wrote without `https://`. The first two are kept on the conversation (the latest 500), written by the
