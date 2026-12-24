@@ -92,12 +92,12 @@ page keeps them at addresses that the user did not write and a search did not re
 pictures opened a card.
 
 - **A picture listed by a page the chat was allowed to read is fetched without a card.** The address must
-  be exactly one that Cerea took from the page's own picture elements, not from its text. This holds in
-  later messages too, for as long as Cerea keeps the page for that chat and its owner.
+  be exactly one that Cerea took from the page's picture elements or its preview picture, not from its
+  text. This holds in later messages too, for as long as Cerea keeps the page for that chat and its owner.
 - **It clears a picture only.** The request is one plain fetch: no browser and no other spelling of the
-  address. If the answer is not a picture, its content is withheld and the address asks from then on; a
-  sub-agent, which cannot ask the user, is refused it unless the reviewer allows it (Auto).
-  Links, and the address a picture redirects to, ask as before.
+  address. If the answer is not a picture, its content is withheld and the address asks while the page is
+  kept; a sub-agent is refused it. A redirect is followed as in any fetch, but its target is not cleared
+  for a fetch of its own. Links ask as before.
 - Unchanged: blocked private addresses, the size limit and the number of fetches per reply.
 - **The card says what it is for:** the site, the whole address and why the user is asked, instead of the
   tool's name.
