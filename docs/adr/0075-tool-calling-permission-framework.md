@@ -84,3 +84,24 @@ effects. Five points, all agreed with the user:
   directly — they accumulate by tapping "accept for the conversation."
 - No "always allow across chats" grant exists beyond the setting itself —
   the setting IS the standing grant. Nothing to audit beyond it.
+
+## Amendment (2026-12-24): pictures a read page lists
+
+Owner's decision of 2026-12-24: as few cards as possible. `web_fetch` can get pictures, and nearly every
+page keeps them at addresses that the user did not write and a search did not return, so each page with
+pictures opened a card.
+
+- **A picture listed by a page the chat was allowed to read is fetched without a card.** The address must
+  be exactly one that Cerea took from the page's own picture elements, not from its text. This holds in
+  later messages too, for as long as Cerea keeps the page for that chat and its owner.
+- **It clears a picture only.** The request is one plain fetch: no browser and no other spelling of the
+  address. If the answer is not a picture, its content is withheld and the address asks from then on; a
+  sub-agent, which cannot ask the user, is refused it unless the reviewer allows it (Auto).
+  Links, and the address a picture redirects to, ask as before.
+- Unchanged: blocked private addresses, the size limit and the number of fetches per reply.
+- **The card says what it is for:** the site, the whole address and why the user is asked, instead of the
+  tool's name.
+
+**Accepted risk.** The card stops chat content from leaving inside a made-up address. A page writes its
+list before the model sees it, so an exact match carries no chat content. A hostile page can still learn a
+little from which of its own pictures are fetched. No cookie or sign-in is sent with the request.
