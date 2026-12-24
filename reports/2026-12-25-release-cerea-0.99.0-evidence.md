@@ -24,11 +24,11 @@ galopin is unchanged since 0.98.0.
 
 ### On the image of the release code (`74c9623a9`)
 
-- **Upgrade from the published 0.98.0, back, and forward again,** on the same data (4,470 chats). Users stayed signed in, stored grants refreshed, and sign-in to chat and console and sign-out passed each time. No collection or table lost documents, and going back needs no database step. The replaced index of the chats is built and the old one dropped; 0.98.0 builds its own again and leaves the new one, which does no harm.
+- **Upgrade from the published 0.98.0, back, and forward again,** on the same data (4,470 chats). Users stayed signed in, stored grants refreshed, and sign-in to chat and console and sign-out passed each time. No collection or table lost documents, and going back needs no database step. The old index of the chats is dropped. The new one was already there from an earlier run; its building was seen on the image of `a35d34a1d`, on the same data. 0.98.0 builds its own again and leaves the new one, which does no harm.
 - **Sign-in, refresh and sign-out** with Keycloak on another address and with a stand-in that refuses escaped client credentials, as GitLab does. With Valkey stopped, sign-in to chat and console and sign-out only.
 - **A full coding session** on a paired computer with the image's own galopin and the real opencode: a connector call, a kept and shared file, an edit written back, an outdated edit refused. The first try failed because the test did not wait until galopin had connected; the second passed.
 - **13 agent cases with a scripted model:** long tool chains, helpers, approvals, stop and background work. All passed.
-- **In Chromium,** desktop and phone size:
+- **In Chromium,** on desktop; the ⋯ menu, the Completed list and the extension's card also at phone size:
   - The extension's download has the server's version and the repository's files, loads unchanged and opens its panel. Signed out, it is refused. Signing in with it was done with a copy that had the permission for the address already granted, because the browser's own question cannot be answered in the test.
   - The ⋯ menu of an agent session: all five items on desktop, opening by button and long press and deleting on the phone. The entry under Computers follows.
   - The Completed section, with helpers and tasks written into the database, not run.
@@ -36,7 +36,7 @@ galopin is unchanged since 0.98.0.
 
 ### On the image of main `a35d34a1d`
 
-- **Every area that moved to the public API,** in Chromium: projects, knowledge bases, memory, skills, tools with scripted speech and transcription models, public links, chat files with the document editor and exports, PDF notes, artifacts, and 19 settings, administration and other pages. Refusals show a sentence.
+- **Most areas that moved to the public API** (the exceptions are under "Not verified"), in Chromium: projects, knowledge bases, memory, skills, tools with scripted speech and transcription models, public links, chat files with the document editor and exports, PDF notes, artifacts, and 19 settings, administration and other pages. Refusals show a sentence.
 - **Windows following each other:** created, renamed, moved, archived, restored and deleted chats showed in a second tab and a second browser within about a second. Drafts and the scroll position stayed. A window that had been offline or hidden caught up. Another user received nothing. One event connection for each window, and no growing number of requests in six minutes. Over HTTP/1.1 no event connection is held.
 - **The chat rail** with 150 questions: jumps to messages not drawn yet, preview, keyboard, during a streaming reply, dark and light, 768 to 1700 pixels wide.
 - **General use:** send, stop, regenerate, edit, branches, search.
@@ -47,7 +47,7 @@ Each pull request had its own Opus review. The release pull request was reviewed
 
 ## Known faults, not fixed
 
-Backlog C404. The ones users may meet: an open project page does not follow a chat moved into it in another window, and a chat deleted elsewhere says so only when the user sends.
+Backlog C404. The ones users may meet: an open project page does not follow a chat moved into it in another window, and a chat deleted elsewhere says so only when the user sends. The test data also logs `person_key_rekey_merge_without_target` at every start, on 0.98.0 too: one test account with an unfinished merge.
 
 ## Not verified
 
@@ -61,7 +61,7 @@ Backlog C404. The ones users may meet: an open project page does not follow a ch
 
 ## Risks
 
-- #886 changes the calls behind most pages. A fault that shows only with real data or a real service would be in the areas listed above as not verified. Going back to 0.98.0 is changing the version and restarting.
+- #886 changes the calls behind most pages. A fault that shows only with real data or a real service would be in the areas listed above as not verified. Going back to 0.98.0 is putting its kit files back and running `docker compose up -d`.
 - Behind an own reverse proxy that passes only listed paths, pages fail if `/chat/api/v3/` is not passed in full. The notes say so.
 
 ## Still to do
