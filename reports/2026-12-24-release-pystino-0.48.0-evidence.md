@@ -2,7 +2,7 @@
 
 - **Date:** written 2026-12-24, before the tag. **Not released yet:** see "Still to do".
 - **Tested commit:** main `bcf53475`, on a built image. The release pull request, [#147](https://github.com/paoloviviani/Pystino/pull/147) (`a769a5c17`), adds the version, the pins of the deploy files and the notes, and no other code.
-- **Owner go:** 2026-12-24, 16:20 UTC: "Don't wait for me, keep pushing", in answer to the plan to publish both releases once the final test passes. The upgrade of the live stack is not part of it.
+- **Owner go:** 2026-12-24, 16:20 UTC: "Don't wait for me, keep pushing", in answer to the plan to publish both releases once the final test passes; and 17:45 UTC: "publish without the nano test". The upgrade of the live stack is not part of it.
 - **Paired with** Cerea 0.97.0 in its own deploy files. Cerea 0.98.0 pins this release; see [its evidence](2026-12-24-release-cerea-0.98.0-evidence.md).
 
 ## What is in it
@@ -31,7 +31,7 @@
 
 ## Not verified
 
-- **A real model on this commit.** Mistral 5 Nano ran on an earlier main; the run on the final code was not done, because the model was not running.
+- **A real model on this commit.** Mistral 5 Nano ran on an earlier main; the run on the final code was not done, because the model was not running. The owner chose to publish without it.
 - Speech with a real provider or a real Kokoro, and its timeout.
 - The upgrade of Pystino on its own, without Cerea.
 - The setup script on macOS.
@@ -48,5 +48,5 @@ Delete speech models and Kokoro providers, then run the downgrade step in the ch
 
 ## Still to do
 
-1. The real-model run on Cerea's release code, which uses this gateway. The release waits for it.
-2. Merge #147, wait for `main`'s CI, tag, and check that the images can be read without a login.
+1. Wait for `main`'s CI on `a1e2b8bc`, the merge of #147.
+2. Tag, and check that the images can be read without a login.

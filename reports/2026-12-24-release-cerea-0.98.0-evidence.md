@@ -1,10 +1,10 @@
 # Release evidence: Cerea 0.98.0
 
 - **Date:** written 2026-12-24, before the tag. **Not released yet:** see "Still to do".
-- **Release pull request:** [#887](https://github.com/paoloviviani/Cerea/pull/887), last commit `fa2862a82`.
-- **Tested commits:** the full test used images of `06c63e81f`, the same code as main `a96b0527f`. #887 adds one fix to galopin in two commits, the version and pins, and the notes; what that touches was tested again on an image of `fa2862a82`. Results of earlier images are listed with their commit.
+- **Release pull request:** [#887](https://github.com/paoloviviani/Cerea/pull/887), last commit `481219820`.
+- **Tested commits:** the full test used images of `06c63e81f`, the same code as main `a96b0527f`. #887 adds one fix to galopin in two commits, the version and pins, and the notes; what that touches was tested again on an image of `fa2862a82`. `481219820` came after it and changes how a restored file version is dated; see "Still to do". Results of earlier images are listed with their commit.
 - **Gateway used:** Pystino main `bcf53475`, released first as [0.48.0](2026-12-24-release-pystino-0.48.0-evidence.md).
-- **Owner go:** 2026-12-24, 16:20 UTC: "Don't wait for me, keep pushing", in answer to the plan to publish both releases once the final test passes. The upgrade of the live stack is not part of it.
+- **Owner go:** 2026-12-24, 16:20 UTC: "Don't wait for me, keep pushing", in answer to the plan to publish both releases once the final test passes; and 17:45 UTC: "publish without the nano test". The upgrade of the live stack is not part of it.
 
 ## What is in it
 
@@ -35,10 +35,11 @@ Fixed in #883 unless it says otherwise:
 - A model that called a tool of a computer's connector before loading it was not told what to do.
 - A WebP picture without transparency made the whole Word file fail. The fix is in #884.
 - A coding session stopped while it asked for an approval went on saying "Needs you", with a card that did nothing. 0.97.0 has this too. The fix is in #887.
+- A file version restored in the same millisecond as the newest one was recorded, or on a server whose clock is behind, was not the current one, and "Delete older versions" could delete it. One CI run failed on this, and it was reproduced in 3 of 300 tries. The fix is in #887, with a test that fails without it.
 
 ## Verified
 
-### On the image of the release code (`fa2862a82`)
+### On the image of `fa2862a82`, the release code but for its last commit
 
 - **Stop while a session asks for an approval,** with the real opencode, goose and Vibe: the card goes, the session is idle, and a late answer is refused. With goose this was also run for an approval that galopin itself asks for. Stop in the middle of an answer, going on afterwards, and delete also passed. The fix was reviewed twice.
 - **13 agent cases with a scripted model,** all passed.
@@ -86,7 +87,7 @@ Fixed in #883 unless it says otherwise:
 
 ## Not verified
 
-- **A real model on the release code.** Mistral 5 Nano passed the 13 cases on `6293e5d1b`, before #877, #881, #882, #884 and #885. The run on the final code was started, but the model was not running. The release waits for it.
+- **A real model on the release code.** Mistral 5 Nano passed the 13 cases on `6293e5d1b`, before #877, #881, #882, #884 and #885. The run on the final code was started, but the model was not running. The owner chose to publish without it.
 - **Several pictures of one page in a Word file,** asked for in a later message, with a real model.
 - **gVisor** with the server's sandbox, and diagrams, slides as PDF and the Office preview and editor through the new API: the test stack had no renderer.
 - **Sign-in through a real GitLab.** To be checked before any upgrade of a live stack.
@@ -101,6 +102,7 @@ Fixed in #883 unless it says otherwise:
 
 ## Known problems
 
+- While the newest version of a file carries a time in the future, because a server's clock was ahead, a version saved next does not become the current one until that time has passed.
 - Stop, pressed in the same instant as galopin raises an approval of its own in a goose or Vibe session, can still leave a dead card. The review found it with a stress test, about once in 2,000 tries made for it.
 - The test data logs one error at every start, on 0.97.0 too: `person_key_rekey_merge_without_target`. It comes from a made-up user of an earlier test.
 - In a browser, keys typed in the instant a terminal appears can be lost. 0.97.0 has this too.
@@ -128,7 +130,7 @@ Cerea 0.97.0 with Pystino 0.47.0, after the steps in the release notes: speech m
 
 ## Still to do
 
-1. The real-model run on the release code.
+1. CI on `481219820`, and a short test on its image.
 2. Release Pystino 0.48.0. The contract check of #887 fails until its images are published; all other checks have to be green before the merge.
 3. Merge #887, then run `release.sh 0.98.0`.
 4. Before any upgrade of a live stack: a sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.
