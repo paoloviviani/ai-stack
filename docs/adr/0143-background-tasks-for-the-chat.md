@@ -99,3 +99,12 @@ Owner, 2026-12-22. Built in Cerea PR [819](https://github.com/paoloviviani/Cerea
 - **A working one is refused.** A task is cancelled first; a sub-agent ends with its turn.
 - **Stored as marks on the conversation** for sub-agents, because their list comes from the messages; tasks carry their own archive date.
 - **No new setting.**
+
+## Amendment 2026-12-24: the chat tidies its own helpers
+
+Asked for by the owner, 2026-12-23. Built in Cerea PR [873](https://github.com/paoloviviani/Cerea/pull/873), merged, not released yet. The choices below were made while building it.
+
+- **One tool, `helpers`,** lists, archives, restores and deletes the chat's sub-agents and background tasks, with the rules of the panel: a working one is refused.
+- **"Clean up" archives,** because that can be undone. The model is told to delete only when the user asks to delete. There is no approval card.
+- **Archiving everything skips a task that needs the user or was interrupted;** it is archived only when it is named.
+- **Nothing is deleted when nobody is watching:** a scheduled run, or a turn the chat starts by itself, can archive but not delete.
