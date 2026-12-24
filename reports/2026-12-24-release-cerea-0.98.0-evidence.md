@@ -1,8 +1,8 @@
 # Release evidence: Cerea 0.98.0
 
 - **Date:** written 2026-12-24, before the tag. **Not released yet:** see "Still to do".
-- **Release pull request:** [#887](https://github.com/paoloviviani/Cerea/pull/887), last commit `481219820`.
-- **Tested commits:** the full test used images of `06c63e81f`, the same code as main `a96b0527f`. #887 adds one fix to galopin in two commits, the version and pins, and the notes; what that touches was tested again on an image of `fa2862a82`. `481219820` came after it and changes how a restored file version is dated; that, sign-in and a coding session were tested on its own image. Results of earlier images are listed with their commit.
+- **Release pull request:** [#887](https://github.com/paoloviviani/Cerea/pull/887), last commit `b159010a3`.
+- **Tested commits:** the full test used images of `06c63e81f`, the same code as main `a96b0527f`. #887 adds one fix to galopin in two commits, the version and pins, and the notes; what that touches was tested again on an image of `fa2862a82`. `481219820` came after it and changes how a restored file version is dated; that, sign-in and a coding session were tested on its own image. `b159010a3` changes only a test helper. Results of earlier images are listed with their commit.
 - **Gateway used:** Pystino main `bcf53475`, released first as [0.48.0](2026-12-24-release-pystino-0.48.0-evidence.md).
 - **Owner go:** 2026-12-24, 16:20 UTC: "Don't wait for me, keep pushing", in answer to the plan to publish both releases once the final test passes; and 17:45 UTC: "publish without the nano test". The upgrade of the live stack is not part of it.
 
@@ -39,13 +39,13 @@ Fixed in #883 unless it says otherwise:
 
 ## Verified
 
-### On the image of the last commit (`481219820`)
+### On the image of the last product change (`481219820`)
 
 - **A restored file version:** a Word file with three versions, the second made current again; "Delete older versions" keeps it with the same bytes.
 - **Sign-in, refresh and sign-out** with Keycloak on another address and with a stand-in that refuses escaped client credentials, as GitLab does. With Valkey stopped, sign-in to chat and console and sign-out only.
 - **A full coding session** on a paired computer, as below.
 
-### On the image of `fa2862a82`, the release code but for its last commit
+### On the image of `fa2862a82`, the release code but for its last two commits
 
 - **Stop while a session asks for an approval,** with the real opencode, goose and Vibe: the card goes, the session is idle, and a late answer is refused. With goose this was also run for an approval that galopin itself asks for. Stop in the middle of an answer, going on afterwards, and delete also passed. The fix was reviewed twice.
 - **13 agent cases with a scripted model,** all passed.
@@ -134,9 +134,11 @@ Fixed in #883 unless it says otherwise:
 
 Cerea 0.97.0 with Pystino 0.47.0, after the steps in the release notes: speech models and Kokoro providers are deleted first, then the gateway's downgrade step runs with the new version still in place. It was run on the same data, in both directions.
 
+## CI of the release pull request
+
+Green on `b159010a3` except the macOS jobs, with the full browser suite and the contract check against the published Pystino 0.48.0. On the commit before it, one browser test failed because the test itself blocked while it built galopin; `b159010a3` fixes that. The three macOS jobs got no machine and were cancelled. On `481219820` the desktop app was built and its package checked on a Mac for both architectures; the macOS smoke test ran on neither commit.
+
 ## Still to do
 
-1. CI on `481219820`.
-2. Release Pystino 0.48.0. The contract check of #887 fails until its images are published; all other checks have to be green before the merge.
-3. Merge #887, then run `release.sh 0.98.0`.
-4. Before any upgrade of a live stack: a sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.
+1. Run `release.sh 0.98.0` on `ce1c89682`, the merge of #887. It waits for `main`'s own CI.
+2. Before any upgrade of a live stack: a sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.

@@ -1,6 +1,7 @@
 # Release evidence: Pystino 0.48.0
 
-- **Date:** written 2026-12-24, before the tag. **Not released yet:** see "Still to do".
+- **Date:** 2026-12-24. Written before the tag; "The release itself" was added afterwards.
+- **Status:** released on 2026-12-24.
 - **Tested commit:** main `bcf53475`, on a built image. The release pull request, [#147](https://github.com/paoloviviani/Pystino/pull/147) (`a769a5c17`), adds the version, the pins of the deploy files and the notes, and no other code.
 - **Owner go:** 2026-12-24, 16:20 UTC: "Don't wait for me, keep pushing", in answer to the plan to publish both releases once the final test passes; and 17:45 UTC: "publish without the nano test". The upgrade of the live stack is not part of it.
 - **Paired with** Cerea 0.97.0 in its own deploy files. Cerea 0.98.0 pins this release; see [its evidence](2026-12-24-release-cerea-0.98.0-evidence.md).
@@ -46,7 +47,8 @@
 
 Delete speech models and Kokoro providers, then run the downgrade step in the changelog, then start 0.47.0. Prices per million characters are lost.
 
-## Still to do
+## The release itself
 
-1. Wait for `main`'s CI on `a1e2b8bc`, the merge of #147.
-2. Tag, and check that the images can be read without a login.
+Another Claude session ran the release. As it reported, `main`'s CI was green before the tag, the image and stack runs on the tag passed, and the gateway and redaction images can be read without a login.
+
+Checked here: the tag `v0.48.0` points at `a1e2b8bc`, the merge of #147, and Cerea's contract check passed against the published gateway image. The [GitHub release](https://github.com/paoloviviani/Pystino/releases/tag/v0.48.0) is published.
