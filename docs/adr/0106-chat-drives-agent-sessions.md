@@ -145,8 +145,8 @@ Owner decision, 2026-12-23.
 
 Known limits:
 
-- Only the tool's instructions make "the user asked" a condition of `agent_delete`. The limit that the code enforces is which sessions it can reach.
+- Only the tool's instructions make "the user asked" a condition of `agent_delete`. The limits that the code enforces are which sessions it can reach and, since Cerea #878, that the user sent the turn (see below).
 - Since Cerea PR [873](https://github.com/paoloviviani/Cerea/pull/873) (2026-12-24) the instructions also say that sessions are not the chat's helpers, and not to delete one when the user's words could mean something else, but to use `helpers` or, without that tool, to ask in one line first. When the user clearly means the chat's sessions, it still does not ask which.
-- `agent_delete` is not refused in a scheduled run or in a turn the chat starts by itself (read in the code, not tested).
+- Owner, 2026-12-24: `agent_delete` refuses in a scheduled run and in a turn the chat starts by itself, also when that turn continues after an approval ([Cerea #878](https://github.com/paoloviviani/Cerea/pull/878)). Not covered: once the user answers, on the web page, a question that a connector or the assistant asks in such a turn, it counts as the user's.
 - "Deleted" is said only when the engine confirmed it. An engine that refuses or cannot delete leaves the session in place, and the chat says so. With a galopin older than this change, a delete on an engine other than opencode is reported as not confirmed, and a session in an archived workspace can be taken as already gone.
 - On an engine that cannot list its sessions, a session that galopin no longer tracks after a restart cannot be deleted from Cerea.
