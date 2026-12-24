@@ -85,7 +85,7 @@ effects. Five points, all agreed with the user:
 - No "always allow across chats" grant exists beyond the setting itself —
   the setting IS the standing grant. Nothing to audit beyond it.
 
-## Amendment (2026-12-24): pictures a read page lists
+## Amendment (2026-12-24): fewer cards for pages and pictures
 
 Owner's decision of 2026-12-24: as few cards as possible. `web_fetch` can get pictures, and nearly every
 page keeps them at addresses that the user did not write and a search did not return, so each page with
@@ -96,8 +96,16 @@ pictures opened a card.
   text. This holds in later messages too, for as long as Cerea keeps the page for that chat and its owner.
 - **It clears a picture only.** The request is one plain fetch: no browser and no other spelling of the
   address. If the answer is not a picture, its content is withheld and the address asks while the page is
-  kept; a sub-agent is refused it. A redirect is followed as in any fetch, but its target is not cleared
+  kept; a sub-agent is refused it, unless the reviewer allows it (Auto). A redirect is followed as in any fetch, but its target is not cleared
   for a fetch of its own. Links ask as before.
+- **Three more cases no longer ask** (owner, the same day): reading on in a page the chat was already
+  allowed to read, an address that an earlier search in the same chat returned, and an address the user
+  wrote without `https://`. The first two are kept on the conversation (the latest 500), written by the
+  search and fetch tools from their own results, never read back from a message. Only what a user wrote
+  counts as written by the user: a message the server writes, such as the notice that a background task
+  ended, does not. The match stays exact, but for a trailing slash. `http://` is read as `https://`.
+- **Sub-agents follow the chat's rule for page reads.** On Auto the reviewer decides, and what it does
+  not allow is refused without a card.
 - Unchanged: blocked private addresses, the size limit and the number of fetches per reply.
 - **The card says what it is for:** the site, the whole address and why the user is asked, instead of the
   tool's name.
