@@ -2,7 +2,7 @@
 
 - **Date:** written 2026-12-24, before the tag. **Not released yet:** see "Still to do".
 - **Release pull request:** [#887](https://github.com/paoloviviani/Cerea/pull/887), last commit `fa2862a82`.
-- **Tested commits:** the full test used images of `06c63e81f`, the same code as main `a96b0527f`. #887 adds one fix to galopin, the version and the notes; what that touches was tested again on an image of `fa2862a82`. Results of earlier images are listed with their commit.
+- **Tested commits:** the full test used images of `06c63e81f`, the same code as main `a96b0527f`. #887 adds one fix to galopin in two commits, the version and pins, and the notes; what that touches was tested again on an image of `fa2862a82`. Results of earlier images are listed with their commit.
 - **Gateway used:** Pystino main `bcf53475`, released first as [0.48.0](2026-12-24-release-pystino-0.48.0-evidence.md).
 - **Owner go:** 2026-12-24, 16:20 UTC: "Don't wait for me, keep pushing", in answer to the plan to publish both releases once the final test passes. The upgrade of the live stack is not part of it.
 
@@ -13,7 +13,7 @@
 | #849, #850, #856, #861, #862, #865, #866, #867, #874, #875, #876 | Coding agents and schedules in the public API (ADR 0169). The web interface uses it and follows its event feed. |
 | #871 | One list of chats and agent sessions in the sidebar. |
 | #872 | A chat stays on one target of a routed alias. Vibe does the same with the new Pystino. |
-| #868 | A Speech page that turns text into audio. |
+| #868, with #796 | A Speech page that turns text into audio. |
 | #860, #869, #870, #878 | The reviewer takes into account what the user asked for; permission modes cover all of opencode's agents and tools; turns nobody sent cannot delete sessions. |
 | #873 | The chat lists, archives and deletes its helpers. |
 | #863, #864, #857, #858, #859 | Fixes: a sign-in return sent twice, a session's model on its first open, files on a phone, a goose hang. |
@@ -40,30 +40,30 @@ Fixed in #883 unless it says otherwise:
 
 ### On the image of the release code (`fa2862a82`)
 
-- **Stop while a session asks for an approval,** with the real opencode, goose and Vibe: the card goes, the session is idle, and a late answer is refused. With goose this was also run for an approval that galopin itself asks for. Stop in the middle of an answer, going on afterwards, and delete also passed.
+- **Stop while a session asks for an approval,** with the real opencode, goose and Vibe: the card goes, the session is idle, and a late answer is refused. With goose this was also run for an approval that galopin itself asks for. Stop in the middle of an answer, going on afterwards, and delete also passed. The fix was reviewed twice.
 - **13 agent cases with a scripted model,** all passed.
 - **The unread mark,** in Chromium: a chat that went on by itself after an agent session, and one after a scheduled run, is marked when it was not open and is not marked when it was open. Reading it clears the mark.
-- **Sign-in, refresh and sign-out:** with Keycloak on another address, with a stand-in that refuses escaped client credentials, as GitLab does, and with Valkey stopped.
-- **A full coding session** on a paired computer with the released galopin's code: a connector call, a kept and shared file, an edit written back, an outdated edit refused.
+- **Sign-in, refresh and sign-out:** with Keycloak on another address, with a stand-in that refuses escaped client credentials, as GitLab does. With Valkey stopped, sign-in to chat and console and sign-out only.
+- **A full coding session** on a paired computer with the image's own galopin: a connector call, a kept and shared file, an edit written back, an outdated edit refused.
 
 ### On the image of `06c63e81f`, the same code as main
 
 - **Upgrade from the published 0.97.0 and Pystino 0.47.0, back, and forward again,** on the same data. Users stayed signed in, stored grants refreshed, and sign-in to chat and console and sign-out passed each time. No collection or table lost data, except that the number of sign-in sessions changed with the test's own sign-ins and sign-outs. Each start took 13 to 34 seconds.
-- **Sign-in** with a stand-in that refuses escaped client credentials, as GitLab does; with Valkey stopped; and a sign-in return sent twice.
+- **Sign-in** with a stand-in that refuses escaped client credentials, as GitLab does; with Valkey stopped (sign-in and sign-out only); and a sign-in return sent twice.
 - **Pictures:** placed in native documents, still there after a reload and an edit, and in the Word and PDF exports; pictures of a page the chat had read are fetched without a card; other addresses and blocked ones are not. A fetched WebP picture reaches a Word file.
-- **The public API:** 14 areas of documents, projects and the rest, called as the web interface's user. An app's token cannot confirm a computer with coding agents.
+- **The public API:** 14 areas of documents, projects and the rest, called with an app's token. That token cannot confirm a computer with coding agents.
 - **Computers,** with the real opencode, goose and Vibe, and with the galopin of 0.97.0: sessions, approvals, terminals and their exit codes, a deleted session, and the marks on the chat's row.
 - **Python in the server's sandbox** makes files and saves new versions. The sandbox ran with runc, not gVisor.
-- **The web interface** in Chromium: 22 pages on desktop and phone size, the Speech page, and "Delete older versions".
+- **The web interface** in Chromium: 16 different pages on desktop and phone size, the Speech page, and "Delete older versions".
 
 ### Earlier images: upgrade and way back (`6b564986c`)
 
-- From main back to the published 0.97.0 and Pystino 0.47.0, and forward again to main, on the same data. A first upgrade started from a local image of the 0.97.0 release branch. Users stayed signed in, stored grants refreshed, and chat and console sign-in and sign-out worked each time. No collection or table lost data. Starts took about 20 seconds.
+- From main back to the published 0.97.0 and Pystino 0.47.0, and forward again to main, on the same data. A first upgrade started from a local image of the 0.97.0 release branch. The first try of going back did not count, because the 0.97.0 images were missing on the test machine. Users stayed signed in, stored grants refreshed, and chat and console sign-in and sign-out worked. No collection or table lost data. Starts took about 20 seconds.
 - Going back needs the gateway's downgrade step first.
 
 ### Earlier images: `0566c6e51`
 
-- **Sign-in, refresh and sign-out** with Keycloak on another address, with a stand-in that refuses escaped client credentials, and with Valkey stopped.
+- **Sign-in, refresh and sign-out** with Keycloak on another address, with a stand-in that refuses escaped client credentials, and, for sign-in and sign-out only, with Valkey stopped.
 - **Identity provider unreachable** from a freshly started chat: every page gives a 503 page with a way to try again, and signing in lands on the page first asked for.
 - **A full coding session** on a paired computer: a connector call, a kept and shared file, an edit written back, an outdated edit refused.
 - **The chat's row** in Chromium, desktop and phone size: "Needs you", then "Working", then nothing; no dead mark after a delete.
@@ -101,6 +101,8 @@ Fixed in #883 unless it says otherwise:
 
 ## Known problems
 
+- Stop, pressed in the same instant as galopin raises an approval of its own in a goose or Vibe session, can still leave a dead card. The review found it with a stress test, about once in 2,000 tries made for it.
+- The test data logs one error at every start, on 0.97.0 too: `person_key_rekey_merge_without_target`. It comes from a made-up user of an earlier test.
 - In a browser, keys typed in the instant a terminal appears can be lost. 0.97.0 has this too.
 - The fourth chat that runs Python on the server within 20 minutes can be refused a sandbox, with the default limits.
 - A session whose sub-agent asks for an approval can still say "Needs you" after Stop.
