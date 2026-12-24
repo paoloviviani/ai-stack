@@ -134,8 +134,11 @@ Fixed in #883 unless it says otherwise:
 
 Cerea 0.97.0 with Pystino 0.47.0, after the steps in the release notes: speech models and Kokoro providers are deleted first, then the gateway's downgrade step runs with the new version still in place. It was run on the same data, in both directions.
 
+## CI of the release pull request
+
+Green on `b159010a3`, with the full browser suite and the contract check against the published Pystino 0.48.0. On the commit before it, one browser test failed because the test itself blocked while it built galopin; `b159010a3` fixes that. The macOS jobs got no machine and were cancelled, so nothing ran on a Mac.
+
 ## Still to do
 
-1. CI on `b159010a3`. On the commit before it, one browser test failed because the test itself blocked while it built galopin; that is what `b159010a3` fixes. The contract check passed against the published Pystino 0.48.0.
-2. Merge #887, then run `release.sh 0.98.0`.
-3. Before any upgrade of a live stack: a sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.
+1. Run `release.sh 0.98.0` on `ce1c89682`, the merge of #887. It waits for `main`'s own CI.
+2. Before any upgrade of a live stack: a sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.
