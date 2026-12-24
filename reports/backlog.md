@@ -2,7 +2,7 @@
 
 **State on 2026-12-23: Cerea 0.97.0 and Pystino 0.47.0 are released (2026-12-23).** The rows of this release were updated on that day. Reconciled in full on 2026-12-22 with merged PRs, open PRs, GitHub issue states and, for the rows that say "checked", the code on main. Every open issue in Cerea and Pystino has a row. What the live test stack runs is not recorded here. Closed rows are in `backlog-archive-2026-12-22.md` (this pass), `backlog-archive-2026-12-19.md`, `backlog-archive-2026-12-16.md`, `backlog-archive-2026-11-19.md` and `backlog-archive-2026-11-06.md`; older detail is in `backlog-notes-2026-11-06.md`. Update this file, don't keep lists in chat.
 
-**165 rows:** Open 47, Partly shipped 25, Mostly done 26, In progress 1, Planned 5, Owner decision 10, Watch 4, Parked 27, Later 1, Idea 19. Counted by the word that starts each status.
+**166 rows:** Open 47, Partly shipped 25, Mostly done 26, In progress 1, Planned 5, Owner decision 10, Watch 4, Parked 27, Later 1, Idea 20. Counted by the word that starts each status.
 
 **Status words:** Open, Planned (owner yes, not started or just started), In progress, Partly shipped or Mostly done (what is left is in the row), Owner decision, Parked (owner, date), Idea, Later (owner: not now), Watch (flake not reproduced), Done (merged; section 8 until it is released, then archived), "(verify)" = not conclusively checked.
 
@@ -154,6 +154,7 @@
 
 | ID | Item | Status | Next step |
 |---|---|---|---|
+| C395 | **Browser use in Safari on a Mac** (owner 2026-12-23, a curiosity, not a goal). Safari 27 and later has its own MCP server (`safaridriver --mcp`; the user turns on "Allow remote automation and external agents" in Safari's Developer settings). galopin could offer it as one more curated local connector, behind Cerea's browser approval gate. [Apple's page](https://developer.apple.com/documentation/safari-developer-tools/connecting-an-ai-agent-to-safari), read 2026-12-24; nothing tried. Not chosen: a community project also called safari-mcp, for its broad permissions, and a port of Cerea's own extension (C323), which relies on Chrome's debugger interface | Idea | Nothing to build. Open: whether the window it opens has the user's sign-ins (Apple's page doesn't say), and which of its 17 tools need approval, `evaluate_javascript` above all |
 | C392 | **Fallback for C391: a chat's sessions indented under it in the sidebar** ([desktop](2026-12-23-sidebar-fallback/mockup-desktop.webp), [phone](2026-12-23-sidebar-fallback/mockup-phone.webp), mock-ups with made-up data). The owner chose marks on the chat's row instead, because the chat's side panel and **Computers** already list its sessions, and asked to keep this idea in case the marks do not work well in use | Parked (owner, 2026-12-23) | Only if use shows a need. It would replace the marks; it is not a setting |
 | C217 | Browser use: record a successful task and offer "run it again" (replay with the same classification and approvals); agent scratchpad first | Idea | Owner decision |
 | C219 | Ideas from Coder Xum (2026-12-03, AGPL: ideas only, no code): git worktree per workspace/run (overlaps C150 and the scheduled-run worktree idea in MAINTAINING §7); best-of-N (same prompt in N isolated workspaces, compare); a per-host runtime matrix (local/SSH/cloud × none/worktree/container) | Idea | Owner decision |
