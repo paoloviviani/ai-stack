@@ -18,7 +18,7 @@
 | #879, #880 | Sign-in to Google's and Microsoft's MCP servers; `web_fetch` gets pictures. |
 | #883 (open) | The faults found in this test. |
 
-**Still to come, not tested here:** #877 (coding agents in the API), #881 (documents in the API), #882 (pictures in native documents), #884 (JPEG and WebP pictures in Word).
+**Still to come, not tested here:** #877 (coding agents in the API), #881 (documents in the API), #882 (pictures in native documents), #884 (a page's pictures listed first, and every JPEG accepted in Word files).
 
 ## Faults found in this test
 
@@ -26,7 +26,7 @@ Fixed in #883 unless it says otherwise:
 
 - A chat's row never said "Needs you" or "Working", and the session it had started got a row of its own.
 - With the identity provider unreachable since the chat started, a signed-out user got a bare error 500 on every page.
-- goose gives a deleted session's id to the next one: the new session showed the old transcript and got no answer. 0.97.0 has this too.
+- goose: a session started after deleting the newest one did not work.
 - goose offered no models until a first session had been created. 0.97.0 has this too.
 - The kit did not pass the speech settings to the chat and the gateway.
 - A model that called a tool of a computer's connector before loading it was not told what to do.
@@ -36,7 +36,7 @@ Fixed in #883 unless it says otherwise:
 
 ### Upgrade and way back (`6b564986c`)
 
-- From the published 0.97.0 and Pystino 0.47.0 to main, back to the published images, and forward again, on the same data. Users stayed signed in, stored grants refreshed, and chat and console sign-in and sign-out worked each time. No collection or table lost data. Starts took 18 to 23 seconds.
+- From main back to the published 0.97.0 and Pystino 0.47.0, and forward again to main, on the same data. A first upgrade started from a local image of the 0.97.0 release branch. Users stayed signed in, stored grants refreshed, and chat and console sign-in and sign-out worked each time. No collection or table lost data. Starts took about 20 seconds.
 - Going back needs the gateway's downgrade step first.
 
 ### On the image of `0566c6e51`
@@ -45,15 +45,15 @@ Fixed in #883 unless it says otherwise:
 - **Identity provider unreachable** from a freshly started chat: every page gives a 503 page with a way to try again, and signing in lands on the page first asked for.
 - **A full coding session** on a paired computer: a connector call, a kept and shared file, an edit written back, an outdated edit refused.
 - **The chat's row** in Chromium, desktop and phone size: "Needs you", then "Working", then nothing; no dead mark after a delete.
-- **goose** (real, 1.63.0): a reused id starts clean, also after a galopin restart, and the old chat cannot stop or delete the new session.
+- **goose** (real, 1.63.0): a session started after deleting the newest one works, also after a galopin restart.
 - **opencode** (real, 2.5.1): a session waiting for one that is deleted is told and goes on; a finished one's report still arrives.
 - **Deletes** on opencode and Vibe, idle, running and waiting for approval.
 
 ### On the image of `6293e5d1b`
 
-- **13 agent cases** with a scripted model, and the same 13 with a real model (Mistral 5 Nano) on a separate stack: all passed.
+- **13 agent cases** with a scripted model, all passed. The same 13 passed with a real model (Mistral 5 Nano) on a separate stack, as reported by the session that ran them.
 - **A sign-in return sent twice,** one after the other and at once: the user is signed in.
-- **Pictures:** with Nano, a public recipe page became a Word file with its main picture, identical to the one fetched. The file's structure was checked, not its look. PNG and JPEG also passed with a scripted model, and the preview draws both.
+- **Pictures:** with Nano, on that same stack, a public recipe page became a Word file with its main picture, identical to the one fetched. The file's structure was checked, not its look. PNG and JPEG also passed with a scripted model, and the preview draws both.
 - **OAuth connectors** with a mock server: a sign-in stored on the older image still works, and a new one can be made.
 
 ### On `6b564986c`
@@ -71,6 +71,7 @@ Fixed in #883 unless it says otherwise:
 - **Speech** with a real provider or Kokoro, from the Speech page.
 - **Safari, Firefox and a real phone;** galopin on macOS; the desktop app.
 - **The admin pages,** and creating a schedule by hand.
+- **The chat tidying its helpers** (#873) on a built image; it was tried with a real model when it was made.
 - **Archiving a session,** committees, and sessions started on another computer.
 - **Several chat replicas,** cloud environments, and a sandbox host on another machine.
 
@@ -80,6 +81,8 @@ Fixed in #883 unless it says otherwise:
 - goose and Vibe: the first message after the engine died in the middle of a command is not answered. 0.97.0 has this too.
 - On the Speech page, text over 10,000 characters is cut without a word.
 - On a phone, the table of shared links hides **Revoke**.
+- Focus is lost after Escape in a chat's row menu.
+- A session deleted outside Cerea leaves small records under its id.
 - A folder registered twice on a computer is listed twice, with all its sessions.
 - Fetching a picture from another address than its page's asks for approval.
 

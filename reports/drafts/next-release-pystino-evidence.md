@@ -16,7 +16,7 @@
 
 ## Verified
 
-- **Upgrade** from the published 0.47.0 and back, on the same data, with Cerea.
+- **Back to the published 0.47.0 and forward again,** on the same data, with Cerea.
 - **Going back with a speech model,** on the built image: the downgrade refuses, changes nothing and names what is left; the gateway starts again; after the model is deleted, the downgrade and a new upgrade work. The published 0.47.0 was started after a downgrade without speech data.
 - **Quotas on a routed alias:** 48 combinations of rules and quotas, which 0.47.0 fails. No mail is sent for quota refusals.
 - **The real Mistral Vibe 3.1.3:** six sessions of four turns each stayed on one target, and moved after a 503 or a used-up quota.
