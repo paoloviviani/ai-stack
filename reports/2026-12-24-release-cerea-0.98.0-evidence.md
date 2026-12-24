@@ -45,7 +45,7 @@ Fixed in #883 unless it says otherwise:
 - **Sign-in, refresh and sign-out** with Keycloak on another address and with a stand-in that refuses escaped client credentials, as GitLab does. With Valkey stopped, sign-in to chat and console and sign-out only.
 - **A full coding session** on a paired computer, as below.
 
-### On the image of `fa2862a82`, the release code but for its last commit
+### On the image of `fa2862a82`, the release code but for its last two commits
 
 - **Stop while a session asks for an approval,** with the real opencode, goose and Vibe: the card goes, the session is idle, and a late answer is refused. With goose this was also run for an approval that galopin itself asks for. Stop in the middle of an answer, going on afterwards, and delete also passed. The fix was reviewed twice.
 - **13 agent cases with a scripted model,** all passed.
@@ -136,7 +136,7 @@ Cerea 0.97.0 with Pystino 0.47.0, after the steps in the release notes: speech m
 
 ## CI of the release pull request
 
-Green on `b159010a3`, with the full browser suite and the contract check against the published Pystino 0.48.0. On the commit before it, one browser test failed because the test itself blocked while it built galopin; `b159010a3` fixes that. The macOS jobs got no machine and were cancelled, so nothing ran on a Mac.
+Green on `b159010a3` except the macOS jobs, with the full browser suite and the contract check against the published Pystino 0.48.0. On the commit before it, one browser test failed because the test itself blocked while it built galopin; `b159010a3` fixes that. The three macOS jobs got no machine and were cancelled. On `481219820` the desktop app was built and its package checked on a Mac for both architectures; the macOS smoke test ran on neither commit.
 
 ## Still to do
 
