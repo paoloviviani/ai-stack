@@ -1,0 +1,37 @@
+# ADR 0172: Sending a message while a chat is replying
+
+- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Not built yet.
+- **Backlog:** C402.
+- **Builds on:** ADR 0164 (one agent loop), ADR 0169 (public API), ADR 0171 (compaction reads the same history).
+
+## Context
+
+A chat takes no message while it replies: the web's Send is replaced by Stop, and `/api/v3` answers 409 `reply_running`. Agent sessions already take one, either folded into the running turn (opencode) or held until it ends (Mistral Vibe, goose).
+
+## Decision
+
+1. **Enter during a reply steers.** The model reads the message when its current round of tool calls ends. With no round left, the message is sent right after the reply. "Stop and send" is in the arrow beside Send, as in agent sessions.
+2. **A waiting message shows above the box**, where the user can edit or cancel it. Several waiting messages go as one, in order, with a blank line between them.
+3. **Stop does not send it.** It goes back into the box. The same happens when the reply fails.
+4. **The reply ends at that round, the message follows, and a new reply goes on.** Nothing is injected inside a reply. A steered chat is therefore an ordinary chat: branches, edits, retries, export and history replay need no new case.
+5. **Waiting messages are kept on the server**, so they are sent with the page closed and after a restart, and every open page and app shows them. The message ids are chosen before sending, so a repeat after a crash cannot send twice.
+6. **A message is sent as whoever wrote it**, with their sign-in, time zone and app abilities, not as the run it waited for (which may be a schedule's or another app's).
+7. **The public API has the same**: add, list and withdraw waiting messages, and an event when they change. `reply_running` stays for a plain send.
+8. **No new setting.**
+
+## Order of work
+
+1. Waiting messages: server, public API, web. Useful alone, and can ship alone.
+2. Steering: the loop ends the reply after a round when a message waits, and the model is told that the message came during its work.
+
+## Alternatives considered
+
+- **Inject the message into the running loop** (the hook sub-agents use). One unbroken reply, but the user's message would live inside the assistant's, and editing, retrying, branching, export and replay would each need a special case.
+- **Keep the queue in the browser.** Smaller, but lost with the page and absent from apps.
+- **Always wait for the end of the reply.** This is what remains if step 2 is not ready.
+
+## Consequences
+
+- A model that is only writing text cannot be steered; the message then waits for the end.
+- A helper or a wait inside a round delays the message until it ends. "Stop and send" is the way out.
+- Each steered part is a turn of its own, with its own limits, cost line and rate-limit count.

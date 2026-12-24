@@ -184,6 +184,7 @@ verified is marked as such in the ADR that depends on it.
 | [0167](0167-web-fetch-falls-back-to-playwright.md) | Web fetch falls back to the headless browser whenever one is deployed; the fetch-backend setting goes — accepted 2026-12-20; released in Cerea 0.95.0 |
 | [0168](0168-pdf-notes-and-forms.md) | PDFs in Cerea: a real viewer, then notes and form filling saved as versions, with the pdf.js already shipped — accepted 2026-12-22; step 1 released in Cerea 0.95.0, step 2 in Cerea 0.96.0 |
 | [0171](0171-automatic-compaction-of-long-chats.md) | Long chats are summarized automatically near the context limit, for the model only, at a percentage an administrator sets — accepted 2026-12-22; built in Cerea #822, not released |
+| [0172](0172-steering-chats.md) | A message sent while a chat replies is read at the next step, or after the reply; it waits on the server, where it can be edited or cancelled — accepted 2026-12-24; not built yet |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
