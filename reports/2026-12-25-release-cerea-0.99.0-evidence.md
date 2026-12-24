@@ -43,7 +43,7 @@ galopin is unchanged since 0.98.0.
 
 ### Reviews
 
-Each pull request had its own Opus review. The release pull request was reviewed as a whole, with the six merged pull requests together: no fault in the code, and corrections to the notes, which are in.
+The threads that made the six pull requests report a code review of each before its merge; only the reviews of #886 and #888 are recorded on GitHub. The release pull request was reviewed as a whole, with the six merged pull requests together: no fault in the code, and corrections to the notes, which are in.
 
 ## Known faults, not fixed
 
