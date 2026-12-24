@@ -101,11 +101,11 @@ pictures opened a card.
 - **Three more cases no longer ask** (owner, the same day): reading on in a page the chat was already
   allowed to read, an address that an earlier search in the same chat returned, and an address the user
   wrote without `https://`. The first two are kept on the conversation (the latest 500), written by the
-  search and fetch tools from their own results, never read back from a message. Only what a user wrote
-  counts as written by the user: a message the server writes, such as the notice that a background task
-  ended, does not. The match stays exact, but for a trailing slash. `http://` is read as `https://`.
-- **Sub-agents follow the chat's rule for page reads.** On Auto the reviewer decides, and what it does
-  not allow is refused without a card.
+  search and fetch tools from their own results, never read back from a message. The notice
+  the server writes when a background task ends does not count as written by the user. The match stays exact, but for a trailing slash. `http://` is read as `https://`.
+- **Sub-agents read without asking what the chat may.** For any other address, a standing permission lets
+  it through, on Auto the reviewer decides, and otherwise it is refused. A sub-agent's page read never
+  opens a card.
 - Unchanged: blocked private addresses, the size limit and the number of fetches per reply.
 - **The card says what it is for:** the site, the whole address and why the user is asked, instead of the
   tool's name.
