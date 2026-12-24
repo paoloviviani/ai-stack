@@ -102,7 +102,7 @@ Owner, 2026-12-22. Built in Cerea PR [819](https://github.com/paoloviviani/Cerea
 
 ## Amendment 2026-12-24: the chat tidies its own helpers
 
-Asked for by the owner, 2026-12-23. Built in Cerea PR [873](https://github.com/paoloviviani/Cerea/pull/873), merged, not released yet. The choices below were made while building it.
+Asked for by the owner, 2026-12-23. Built in Cerea PR [873](https://github.com/paoloviviani/Cerea/pull/873), released in Cerea 0.98.0. The choices below were made while building it.
 
 - **One tool, `helpers`,** lists, archives, restores and deletes the chat's sub-agents and background tasks, with the rules of the panel: a working one is refused.
 - **"Clean up" archives,** because that can be undone. The model is told to delete only when the user asks to delete. There is no approval card.
