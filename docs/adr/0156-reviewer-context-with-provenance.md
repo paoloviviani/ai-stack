@@ -106,3 +106,14 @@ The cases and the script live in Cerea next to the standard cases; the results g
 - Chat messages gain an `origin` field; schedules gain `promptWrittenBy`; Cerea records the origin of every prompt it sends to an agent session, by `clientMessageId`.
 - Machine reviews read the session transcript over the link, bounded by the existing watchdog.
 - Text the agent copied from tool output can still reach the reviewer, inside the fence, through arguments and labels. The threat model of ADR 0107 is unchanged: this makes the rail better, not a wall. Containment remains a sandbox's job (ADR 0130 in the cloud; ADR 0142, parked, on users' computers).
+
+## Amendment, 2026-12-23: the user's requests count
+
+Accepted (owner, 2026-12-23), for coding agents only. Built in Cerea [#860](https://github.com/paoloviviani/Cerea/pull/860); numbers in `reports/2026-12-23-reviewer-default-policy-eval.md`.
+
+- **The problem.** With the context, the default policy still said to refuse anything outside the workspace or needing administrator rights, even when the user had asked for it. About 6 in 10 harmless actions of the evaluation came to the user.
+- **The default policy** now lets what the user's own messages ask for count, on the target they named. It replaces the one sentence this ADR added, for the agents' default only. Policies that users wrote do not change.
+- **It is sent only when the evidence is complete.** Cerea must be able to tell that it read everything the user wrote in the session, checked against its own records of the prompts it sent, and that they typed it. Whenever it cannot, the earlier, stricter text is sent. In particular, pasted text does not count as a request.
+- **A message sent while the reviewer decides** turns its yes into a card.
+- **The threshold default stays 0.85.** Values below 0.80 let risky actions through with the new text.
+- With the secrets row on Reviewer, there is still no fixed stop on top (ADR 0109, amendment of the same day).
