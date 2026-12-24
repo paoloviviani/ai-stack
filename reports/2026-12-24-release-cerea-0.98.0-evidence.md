@@ -1,6 +1,7 @@
 # Release evidence: Cerea 0.98.0
 
-- **Date:** written 2026-12-24, before the tag. **Not released yet:** see "Still to do".
+- **Date:** 2026-12-24. Written before the tag; "The release itself" was added afterwards.
+- **Status:** released on 2026-12-24 from `ce1c89682`, the merge of #887.
 - **Release pull request:** [#887](https://github.com/paoloviviani/Cerea/pull/887), last commit `b159010a3`.
 - **Tested commits:** the full test used images of `06c63e81f`, the same code as main `a96b0527f`. #887 adds one fix to galopin in two commits, the version and pins, and the notes; what that touches was tested again on an image of `fa2862a82`. `481219820` came after it and changes how a restored file version is dated; that, sign-in and a coding session were tested on its own image. `b159010a3` changes only a test helper. Results of earlier images are listed with their commit.
 - **Gateway used:** Pystino main `bcf53475`, released first as [0.48.0](2026-12-24-release-pystino-0.48.0-evidence.md).
@@ -138,7 +139,16 @@ Cerea 0.97.0 with Pystino 0.47.0, after the steps in the release notes: speech m
 
 Green on `b159010a3` except the macOS jobs, with the full browser suite and the contract check against the published Pystino 0.48.0. On the commit before it, one browser test failed because the test itself blocked while it built galopin; `b159010a3` fixes that. The three macOS jobs got no machine and were cancelled. On `481219820` the desktop app was built and its package checked on a Mac for both architectures; the macOS smoke test ran on neither commit.
 
-## Still to do
+## The release itself
 
-1. Run `release.sh 0.98.0` on `ce1c89682`, the merge of #887. It waits for `main`'s own CI.
-2. Before any upgrade of a live stack: a sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.
+Another Claude session ran the release. As it reported, `release.sh` printed `released v0.98.0`, and the sign-in on a fresh kit with the published images and the upgrade check from 0.50.0 passed.
+
+Checked again afterwards:
+
+- `ci` and the kit workflow passed on `ce1c89682`. The tag `v0.98.0` and the `stable` branch point at it, and the [GitHub release](https://github.com/paoloviviani/Cerea/releases/tag/v0.98.0) is published with `openapi-v3.json`.
+- The six images of the release, and the two of Pystino 0.48.0, can be read without a login.
+- **The desktop builds were not attached** when this was written: their workflow was still waiting for a machine.
+
+## Before any upgrade of a live stack
+
+A sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.
