@@ -1,6 +1,7 @@
 # ADR 0151: Live view on agent machines: see with the agent's eyes
 
 - **Status:** Parked (owner, 2026-12-20 23:02 UTC: "Park live view now"). Before that: proposed, scope agreed and "yes please" to this ADR. The owner decisions listed at the end are still open. When resumed, the streaming choice is confirmed by measurement before the UI is final.
+- **Note, 2026-12-24:** galopin runs no browser of its own any more (ADR 0144, second amendment), so the "standard mode" under Context is gone. Decision 2 would bring back a Chromium that galopin runs: to be confirmed with the owner when this is resumed.
 - **Amends:**
   - ADR 0116 §6 item 2 (live view and takeover). The chat's live view is dropped. The agent-machine live view is the scope (owner UX decision of 2026-11-13: "like the agent terminal", no pause).
   - ADR 0144: the agent machine gets a second, separate browser for the user and the coding agent. The chat's gated `cerea-playwright` browser is unchanged.
