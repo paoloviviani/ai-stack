@@ -1,6 +1,6 @@
 # ADR 0173: Scheduled runs plan a later check, or stop their schedule
 
-- **Status:** Accepted (owner, 2026-12-25: scheduled actions "should be able to create/renew/stop themselves (e.g. if something was supposed to be finished and it's not, so a new check later is needed)", and "Same for agents schedules"). The limits below were chosen while designing. Built in Cerea #902, not merged yet; it waits for the 0.100.0 tag.
+- **Status:** Accepted (owner, 2026-12-25: scheduled actions "should be able to create/renew/stop themselves (e.g. if something was supposed to be finished and it's not, so a new check later is needed)", and "Same for agents schedules"). The limits below were chosen while designing. Built in Cerea #902 (merged 2026-12-25 after the 0.100.0 tag, not released).
 - **Backlog:** C410.
 - **Builds on:** ADR 0147 (chat tool permissions), ADR 0123 (Allow is allow), ADR 0156 (what the reviewer reads).
 
