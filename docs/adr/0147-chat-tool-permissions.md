@@ -7,7 +7,7 @@
 - **Keeps:**
   - ADR 0123 (Allow is allow);
   - the browser's own gate (ADR 0131, ADR 0144);
-  - the cards that always confirm (a schedule, acting on a coding session).
+  - the cards that always confirm (a schedule until the amendment of 2026-12-25, acting on a coding session).
 - **Scope:** the chat's tool calls: connectors (MCP), including sub-agents, background tasks and scheduled runs. The /code panel's agents keep Plan · Ask · Allow (ADR 0097, ADR 0109).
 
 ## Decision
@@ -56,3 +56,7 @@ The owner's words: "read only tools always approved by default, no exception, no
 ## Amendment 2026-12-20: the reviewer reads the user's own words (ADR 0156)
 
 §4's "never the conversation" changes: the reviewer also reads the user's own messages on the turn's branch (only those whose `origin` is `typed`, or `schedule` when a person wrote the schedule's prompt), the run's recent tool calls with source labels inside the untrusted fence, and a server-computed origin for each outbound target of the reviewed call. Tool results are never passed whole. For sub-agents and background tasks, the user's words are those of the conversation turn that started the run.
+
+## Amendment 2026-12-25: creating a schedule follows the chat's option
+
+Owner, 2026-12-25: "Can we also have schedule creation by chat subject to ask/allow? Now it's asking even under always allow". Creating a schedule is no longer a card that always confirms. On Ask it asks, on Allow it is made at once, on Auto the reviewer decides. There is still no "always allow" for this one tool, because a schedule outlives the turn that made it. A turn that nobody started and that is resumed later still asks. Built in Cerea #900 (merged 2026-12-25, not released). What a scheduled run may do to its own schedule is [ADR 0173](0173-scheduled-runs-manage-their-schedule.md).
