@@ -1,8 +1,9 @@
 # Release evidence: Cerea 0.99.0
 
-- **Date:** written in the night of 2026-12-24 to 25, before the tag. **Not released yet:** see "Still to do".
-- **Release pull request:** [#895](https://github.com/paoloviviani/Cerea/pull/895), last commit `74c9623a9`. It adds the version, the pins, the notes, two paragraphs of the deploy guide and one fix (below) to main `45046e0d2`.
-- **Tested commits:** an image of `74c9623a9`, the release code, and before it an image of main `a35d34a1d`, which had #886 and #888 but not #890, #892, #893 and the fix.
+- **Date:** written in the night of 2026-12-24 to 25, before the tag; "The release itself" was added afterwards.
+- **Status:** released on 2026-12-25 from `59923096d`, the merge of #895.
+- **Release pull request:** [#895](https://github.com/paoloviviani/Cerea/pull/895), last commit `e3ae58be3`. It adds the version, the pins, the notes, two paragraphs of the deploy guide and one fix (below) to main `45046e0d2`.
+- **Tested commits:** an image of `74c9623a9`; the two commits after it change one test and two sentences of the notes and the deploy guide. Before that, an image of main `a35d34a1d`, which had #886 and #888 but not #890, #892, #893 and the fix.
 - **Gateway used:** the published Pystino 0.48.0. Nothing in Pystino needed releasing, so the pin stays.
 - **Owner go:** 2026-12-24, 21:48 UTC: "If you can release tonight, don't wait for me". The upgrade of the live stack is not part of it.
 
@@ -64,7 +65,20 @@ Backlog C404. The ones users may meet: an open project page does not follow a ch
 - #886 changes the calls behind most pages. A fault that shows only with real data or a real service would be in the areas listed above as not verified. Going back to 0.98.0 is putting its kit files back and running `docker compose up -d`.
 - Behind an own reverse proxy that passes only listed paths, pages fail if `/chat/api/v3/` is not passed in full. The notes say so.
 
-## Still to do
+## The release itself
 
-1. CI on `74c9623a9`, then merge #895 and run `release.sh 0.99.0`.
-2. Before any upgrade of a live stack: a sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.
+The first CI run on `74c9623a9` failed one of 16,760 tests. The test dated its data 1 January 2026, and MongoDB expires that collection after a day, so its sweep could delete the data during the test. The failure was reproduced with a faster sweep, and the test now uses today's date. Cerea was not at fault.
+
+On `e3ae58be3` every check passed except the desktop build for Apple silicon, which got no machine. It passed on `74c9623a9` and again on `59923096d`; there the Intel build got no machine.
+
+Another Claude session ran the release. As it reported, `release.sh` printed `released v0.99.0`, and the sign-in on a fresh kit with the published images and the upgrade check from 0.50.0 passed. Its first run stopped before the fresh-kit test because port 80 was in use; it went on with other ports, on the same tag.
+
+Checked again afterwards:
+
+- `ci` and the kit workflow passed on `59923096d`. The tag `v0.99.0` and the `stable` branch point at it, and the [GitHub release](https://github.com/paoloviviani/Cerea/releases/tag/v0.99.0) is published with `openapi-v3.json`.
+- The six images of the release can be read without a login.
+- **The desktop builds were not attached** when this was written: their workflow was still waiting for a machine.
+
+## Before any upgrade of a live stack
+
+A sign-in through its real GitLab, and a sign-in to a Google or Microsoft connector.
