@@ -150,3 +150,11 @@ Known limits:
 - Owner, 2026-12-24: `agent_delete` refuses in a scheduled run and in a turn the chat starts by itself, also when that turn continues after an approval ([Cerea #878](https://github.com/paoloviviani/Cerea/pull/878)). Not covered: once the user answers, on the web page, a question that a connector or the assistant asks in such a turn, it counts as the user's.
 - "Deleted" is said only when the engine confirmed it. An engine that refuses or cannot delete leaves the session in place, and the chat says so. With a galopin older than this change, a delete on an engine other than opencode is reported as not confirmed, and a session in an archived workspace can be taken as already gone.
 - On an engine that cannot list its sessions, a session that galopin no longer tracks after a restart cannot be deleted from Cerea.
+
+## Amendment 2026-12-25: a computer may be named by its name
+
+Owner decision, 2026-12-25 ([Cerea #910](https://github.com/paoloviviani/Cerea/pull/910)).
+
+- The tools take a computer's name or its id. A wrong one is answered with the user's own computers. An id is never corrected, and a name that several computers share is refused with their ids.
+- The approval gate settles the computer before it asks, and the card's details show its name. A later rename, or another computer coming online, does not move an approved call. This also covers a start that names no computer because only one is online.
+- A computer that does not exist, was removed or only offers connectors is refused without a card.

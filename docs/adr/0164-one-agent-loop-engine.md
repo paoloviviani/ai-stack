@@ -105,3 +105,13 @@ The list went to the owner, who chose two changes, one pull request each. What w
 - **Half characters** are removed from the chat turn's tool results as well (#808).
 - **Error classification needed no change.** Errors that end the chat turn already go through the same `classifyGatewayError`, in the conversation route.
 - **Repeated calls stay different.** The chat turn refuses a call that has failed twice in a row with the same error, and stops using a tool that gave the same error twice. A sub-agent is nudged, once per run, when it makes the same call a third time, failed or not.
+
+## Amendment 2026-12-25 (what counts towards a turn's token limit)
+
+Owner decision, 2026-12-25: a long chat should not use up its turn after a few steps, and there is no new setting.
+
+`MAX_TURN_TOKENS` stays at 2.5 million, but it no longer counts the whole chat again on every round. Output and input that was not sent before count in full. Input the provider reports as read from its cache counts for a tenth, and other input that the previous call already carried for a quarter ([Cerea #910](https://github.com/paoloviviani/Cerea/pull/910)).
+
+- **Why:** a chat of 400,000 tokens reached the old limit after about six rounds, however little it had done.
+- **What bounds the cost now:** a turn can send at most about 10 million input tokens without a cache, and 25 million when all of it is read from the cache. A cached turn costs about what the old limit allowed where cached input is billed at a tenth; without a cache the worst case is four times the old one. The other limits (80 rounds, 20 minutes, a full context window) do not change.
+- **As before:** sub-agents' tokens are not counted here, and a provider that reports no usage never reaches this limit.
