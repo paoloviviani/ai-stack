@@ -119,12 +119,13 @@ def stopping(helper):
     cid=newchat("always-allow"); say=CH(30)+"Then list the words."
     if helper: say="Delegate this to a sub-agent with the delegate tool, and do not call next_clue yourself. Its task: "+say
     def on(t,u):
-        if not t.stopped and len(calls(t.t0))>=4: t.stop()
-    t=Turn(cid,say,on=on)
+        if u["type"]=="subAgent": state[u["uuid"]]=u["status"]
+        if not t.stopped and len(calls(t.t0))>=4: live.update(k for k,v in state.items() if v=="running"); t.stop()
+    live,state=set(),{}; t=Turn(cid,say,on=on)
     if not t.stopped: return "MODEL",f"never reached 4 calls, tools={t.tools[:5]}"
     ended=time.time()-t.stopped; n=len(calls(t.t0)); time.sleep(8); later=len(calls(t.t0)); app(later==n,"no call after the turn ended",(n,later)); after=len([x for x in calls(t.t0) if x["t"]>t.stopped+3]); app(after==0,"no call later than 3 s after Stop",after)
     app(t.end in("completed","interrupted") and not t.errors,"ended cleanly",(t.end,t.errors[:1])); app(ended<20,"ended soon after Stop",ended)
-    if helper: app(all(s["status"]=="stopped" for s in t.subs.values()),"helper stopped",[s["status"] for s in t.subs.values()])
+    if helper: app(live and all(t.subs[k]["status"]=="stopped" for k in live),"every helper running at Stop is stopped",[(s["status"],k in live) for k,s in t.subs.items()])
     b=Turn(cid,"Without calling any tool: reply with the single word ready."); healthy(b); return ("PASS" if "ready" in b.text.lower() else "MODEL"),f"calls at stop={n}, turn over {ended:.1f}s after Stop, next message answered {b.text[:30]!r}"
 case("stop")(lambda:stopping(False)); case("helper-stop")(lambda:stopping(True))
 def preload(cid):
