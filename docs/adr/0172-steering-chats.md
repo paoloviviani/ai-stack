@@ -1,6 +1,6 @@
 # ADR 0172: Sending a message while a chat is replying
 
-- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Not built yet.
+- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Built in Cerea #891 (waiting messages) and #897 (steering), both merged 2026-12-25, not released.
 - **Backlog:** C402.
 - **Builds on:** ADR 0164 (one agent loop), ADR 0169 (public API), ADR 0171 (compaction reads the same history).
 
@@ -13,7 +13,7 @@ A chat takes no message while it replies: the web's Send is replaced by Stop, an
 1. **Enter during a reply steers.** The model reads the message when its current round of tool calls ends. With no round left, the message is sent right after the reply. "Stop and send" is in the arrow beside Send, as in agent sessions.
 2. **A waiting message shows above the box**, where the user can edit or cancel it. Several waiting messages go as one, in order, with a blank line between them. Only consecutive messages of the same sign-in are joined; another's go in the turn after.
 3. **Stop does not send it.** It goes back into the box. The same happens when the reply fails. With no page open it stays on the server, marked as held, until one page or app takes it back.
-4. **The reply ends at that round, the message follows, and a new reply goes on.** Nothing is injected inside a reply. A steered chat is therefore an ordinary chat: branches, edits, retries, export and history replay need no new case.
+4. **The reply ends at that round, the message follows, and a new reply goes on.** Nothing is injected inside a reply. A steered chat is therefore an ordinary chat: branches, edits, retries and export need no new case. History replay and compaction (ADR 0171) each need a small one: a reply that ended early may hold only tool calls, so a shortened history names the tools it ran, and its last results count towards the size of the chat.
 5. **Waiting messages are kept on the server**, so they are sent with the page closed and after a restart, and every open page and app shows them. The message ids are chosen before sending, so a repeat after a crash cannot send twice.
 6. **A message is sent as whoever wrote it**, with their sign-in, time zone and app abilities, not as the run it waited for (which may be a schedule's or another app's).
 7. **The public API has the same**: add, list and withdraw waiting messages, and an event when they change. `reply_running` stays for a plain send.
@@ -37,3 +37,5 @@ A chat takes no message while it replies: the web's Send is replaced by Stop, an
 - A model that is only writing text cannot be steered; the message then waits for the end.
 - A helper or a wait inside a round delays the message until it ends. "Stop and send" is the way out.
 - Each steered part is a turn of its own, with its own limits, cost line and rate-limit count.
+- The reply ends early only for a message that can go. When its sender could not send at that moment (no usable sign-in, a message limit reached), the reply goes on and the message is tried after it. If it is refused then too, it goes back into the box.
+- The model is told, with the message, that it came while it was working. Whether a real model then carries on with its work has not been tried yet.
