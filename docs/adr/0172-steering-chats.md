@@ -1,6 +1,6 @@
 # ADR 0172: Sending a message while a chat is replying
 
-- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Built in Cerea #891 (waiting messages) and #897 (steering), both merged 2026-12-25, not released.
+- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Built in Cerea #891 (waiting messages) and #897 (steering), released in Cerea 0.100.0 (2026-12-25).
 - **Backlog:** C402.
 - **Builds on:** ADR 0164 (one agent loop), ADR 0169 (public API), ADR 0171 (compaction reads the same history).
 
@@ -39,3 +39,4 @@ A chat takes no message while it replies: the web's Send is replaced by Stop, an
 - Each steered part is a turn of its own, with its own limits, cost line and rate-limit count.
 - The reply ends early only for a message that can go. When its sender could not send at that moment (no usable sign-in, a message limit reached), the reply goes on and the message is tried after it. If it is refused then too, it goes back into the box.
 - The model is told, with the message, that it came while it was working. One real model, tried once on 2026-12-25, then carried on with its work, or stopped it when the message said so. Other models have not been tried.
+- Taking a message back gives its content to one caller only, so that two windows do not both put it in their box. The caller names its withdrawal (`take`), and can repeat it for ten minutes if the answer is lost. A withdrawal that arrives before its message leaves a marker, and the message is then refused (Cerea #903).

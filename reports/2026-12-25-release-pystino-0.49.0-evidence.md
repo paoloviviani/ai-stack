@@ -1,7 +1,7 @@
 # Release evidence: Pystino 0.49.0
 
-- **Date:** 2026-12-25, written before the tag.
-- **Status:** ready, waiting for the owner's go. Not tagged.
+- **Date:** 2026-12-25, written before the tag; the status was added afterwards.
+- **Status:** released on 2026-12-25 from `f590036dc`, the merge of #149. The owner's go: 2026-12-25, 11:13 UTC. `ci` passed on that commit; the image and `stack` runs on the tag passed, as the session that ran the release reported. Both images can be read without a login.
 - **Tested commit:** main `0fa3a7fd`, on a built image. The release pull request, [#149](https://github.com/paoloviviani/Pystino/pull/149), adds the version, the regenerated deploy files, the notes and one sentence of documentation, and no other code.
 - **Paired with** Cerea 0.99.0 in its own deploy files. Cerea 0.100.0 pins this release; see [its evidence](2026-12-25-release-cerea-0.100.0-evidence.md).
 
