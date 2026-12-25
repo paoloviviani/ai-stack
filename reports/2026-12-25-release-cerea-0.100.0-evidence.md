@@ -1,7 +1,8 @@
 # Release evidence: Cerea 0.100.0
 
-- **Date:** 2026-12-25, written before the tag.
-- **Status:** ready, waiting for the owner's go. Not tagged.
+- **Date:** 2026-12-25, written before the tag; "The release itself" was added afterwards.
+- **Status:** released on 2026-12-25 from `2616c7025`, the merge of #901.
+- **Owner go:** 2026-12-25, 11:13 UTC, for this release and Pystino 0.49.0. The upgrade of the live stack is not part of it.
 - **Release pull request:** [#901](https://github.com/paoloviviani/Cerea/pull/901), the version, the pins and the notes on top of the pull requests below, and no other code. After `162aa2ad9` only the notes changed.
 - **Tested commits:** images of `162aa2ad9`; of `efce3af94` (#898), which lacks only #900 and the version; and of main `d6aae77d0`, without #898, #899 and #900. The checks are listed by image.
 - **Gateway used:** Pystino main `0fa3a7fd`, the code of [0.49.0](2026-12-25-release-pystino-0.49.0-evidence.md).
@@ -73,6 +74,16 @@ Backlog C408. The ones users may meet: the first letters typed right after a new
 - Sending during a reply changes the most used screen. A fault that shows only with a real model's timing would appear there. Going back to 0.99.0 is putting its kit files back; a message still waiting is then not sent.
 - A computer without a screen, and Firefox and Safari, lose browser use, by decision.
 - An installation that used `TASK_MODEL` for titles must set `TITLE_MODEL`. The notes say so.
+
+## The release itself
+
+Another Claude session ran the release. As it reported, `release.sh` printed `released v0.100.0`, and the sign-in on a fresh kit with the published images and the upgrade check from 0.50.0 passed.
+
+Checked again afterwards:
+
+- Every workflow on `2616c7025` passed, the contract check on the release pull request ran against the published Pystino 0.49.0, and the merged code is the same as the pull request's last commit.
+- The tag `v0.100.0` and the `stable` branch point at `2616c7025`. The [GitHub release](https://github.com/paoloviviani/Cerea/releases/tag/v0.100.0) has `openapi-v3.json` and the desktop builds for Linux, Apple silicon and Intel. The builds were not opened.
+- The six images of the release can be read without a login.
 
 ## Before any upgrade of a live stack
 
