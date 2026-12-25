@@ -1,6 +1,6 @@
 # ADR 0172: Sending a message while a chat is replying
 
-- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Not built yet.
+- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Built in Cerea #891 (waiting messages) and #897 (steering), both merged 2026-12-25, not released.
 - **Backlog:** C402.
 - **Builds on:** ADR 0164 (one agent loop), ADR 0169 (public API), ADR 0171 (compaction reads the same history).
 
@@ -37,3 +37,5 @@ A chat takes no message while it replies: the web's Send is replaced by Stop, an
 - A model that is only writing text cannot be steered; the message then waits for the end.
 - A helper or a wait inside a round delays the message until it ends. "Stop and send" is the way out.
 - Each steered part is a turn of its own, with its own limits, cost line and rate-limit count.
+- The reply ends early only for a message that can go. When its sender could not send at that moment (no usable sign-in, a message limit reached), the reply goes on and the message follows it.
+- The model is told, with the message, that it came while it was working. Whether a real model then carries on with its work has not been tried yet.
