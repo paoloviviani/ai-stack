@@ -104,3 +104,11 @@ person who read the ADRs.
 - Still deliberately absent: chaining several detectors, per-group engine selection, and
   a detector that returns replacement text of its own. Each is a plausible next step and
   none is needed to make the seam real.
+
+## Amendment, 2026-12-25: a VAT number needs a VAT word
+
+About one in ten 11-digit numbers passes the check digit of an Italian VAT number,
+so file sizes were hidden as `IT_VAT_CODE`. The service now takes 11 digits as one only
+with a word such as "P.IVA", "partita IVA", "codice fiscale" or "VAT" near them, in
+their column header or field name, or in a list after one that counted. Accepted by the
+owner: a VAT number with none of these is not detected. No setting ([Pystino #150](https://github.com/paoloviviani/Pystino/pull/150)).
