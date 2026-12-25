@@ -108,3 +108,7 @@ Asked for by the owner, 2026-12-23. Built in Cerea PR [873](https://github.com/p
 - **"Clean up" archives,** because that can be undone. The model is told to delete only when the user asks to delete. There is no approval card.
 - **Archiving everything skips a task that needs the user or was interrupted;** it is archived only when it is named.
 - **Nothing is deleted when nobody is watching:** a scheduled run, or a turn the chat starts by itself, can archive but not delete, also when it continues after an approval (Cerea PR [878](https://github.com/paoloviviani/Cerea/pull/878)).
+
+## Amendment 2026-12-24: finished work folds under Completed
+
+Asked for by the owner, 2026-12-24. Built in Cerea PR [890](https://github.com/paoloviviani/Cerea/pull/890), released in Cerea 0.99.0. In **In this chat**, sub-agents and background tasks that are done sit in a **Completed** section, closed until clicked. Those that failed, were stopped, cancelled or interrupted, or need the user stay in view. No new setting.
