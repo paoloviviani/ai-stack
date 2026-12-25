@@ -108,7 +108,7 @@ The list went to the owner, who chose two changes, one pull request each. What w
 
 ## Amendment 2026-12-25 (what counts towards a turn's token limit)
 
-Owner decision, 2026-12-25: a long chat should not use up its turn after a few steps, and there is no new setting.
+Owner decision, 2026-12-25: a long chat should not use up its turn after a few steps, and there is no new setting. The weights below were chosen in the implementation, not by the owner.
 
 `MAX_TURN_TOKENS` stays at 2.5 million, but it no longer counts the whole chat again on every round. Output and input that was not sent before count in full. Input the provider reports as read from its cache counts for a tenth, and other input that the previous call already carried for a quarter ([Cerea #910](https://github.com/paoloviviani/Cerea/pull/910)).
 
