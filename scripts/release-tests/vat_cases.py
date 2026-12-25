@@ -1,4 +1,11 @@
-"""Which 11-digit numbers reach the upstream, through a running gateway."""
+"""Which 11-digit numbers reach the upstream, through a running gateway.
+
+VAT picks the policy's types: context (IT_VAT_CODE_IN_CONTEXT, the default) lets a number with
+no VAT word near it through; stock (IT_VAT_CODE, Presidio's own) and both hide every one here.
+
+Test stacks only: it writes a policy and a pipeline for everybody (removed at the end), a key and
+a model grant (left). Run it with Pystino's scripts/ on PYTHONPATH and the environment that
+scripts/test_redaction_live.py needs there; ENGINE=spacy or gliner with a model image."""
 import json, sys, random, os
 from live_session import GATEWAY, login, admin_credentials, user_credentials, grant_model
 import test_redaction_live as T
@@ -33,12 +40,13 @@ PASS={
  "size as tool argument":(A({"size":sizes[1],"offset":int(sizes[2])}),sizes[1:3]),
  "words that only look alike":(U(f"Private oliva archive, activation id {sizes[3]}, privati"),sizes[3:4]),
 }
+TYPES={"context":["IT_VAT_CODE_IN_CONTEXT"],"stock":["IT_VAT_CODE"],"both":["IT_VAT_CODE","IT_VAT_CODE_IN_CONTEXT"]}[os.getenv("VAT","context")]
 bad=0
 def main():
     global bad
     a=login(*admin_credentials()); m=login(*user_credentials()); grant_model(a,m,T.MODEL)
     import test_providers_live as P
-    formats=os.getenv("FORMATS","IBAN_CODE,EMAIL_ADDRESS,IT_VAT_CODE").split(","); eng=os.getenv("ENGINE") or None
+    formats=os.getenv("FORMATS","IBAN_CODE,EMAIL_ADDRESS").split(",")+TYPES; eng=os.getenv("ENGINE") or None
     orig=P.api
     def api(o,path,**k):
         b=k.get("json_body")
@@ -52,7 +60,9 @@ def main():
         if eng:
             st,b=T.post(f"{GATEWAY}/v1/chat/completions",{"model":T.MODEL,"messages":U("My colleague Giovanni Bianchi lives in Berlin."),"stream":False},auth)
             sent=json.dumps(T.get(f"{T.UPSTREAM}/_last_request")[1]); g="Giovanni Bianchi" not in sent; bad+=not g; print("ok  " if g else "BAD ","names are found, so the language model runs",eng)
-        for want,group in (("hidden",HIDE),("sent",PASS)):
+        if "IT_VAT_CODE" in TYPES:  # the text argument only
+            PASS["size as tool argument"]=(PASS["size as tool argument"][0],sizes[1:2])
+        for want,group in (("hidden",HIDE),("sent" if TYPES==["IT_VAT_CODE_IN_CONTEXT"] else "hidden",PASS)):
             for name,(msgs,nums) in group.items():
                 st,body=T.post(f"{GATEWAY}/v1/chat/completions",{"model":T.MODEL,"messages":msgs,"stream":False},auth)
                 if st!=200: print("ERR",name,st,str(body)[:200]); bad+=1; continue

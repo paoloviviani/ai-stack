@@ -112,3 +112,9 @@ so file sizes were hidden as `IT_VAT_CODE`. The service now takes 11 digits as o
 with a word such as "P.IVA", "partita IVA", "codice fiscale" or "VAT" near them, in
 their column header or field name, or in a list after one that counted. Accepted by the
 owner: a VAT number with none of these is not detected. No setting ([Pystino #150](https://github.com/paoloviviani/Pystino/pull/150)).
+
+**Changed the same day, before any release** (owner): the rule is a type of its own,
+`IT_VAT_CODE_IN_CONTEXT`, and `IT_VAT_CODE` is Presidio's recogniser again, unchanged. An
+administrator picks either or both; no policy is migrated ([Pystino #152](https://github.com/paoloviviani/Pystino/pull/152)).
+For phone numbers, which match by chance too, the owner chose to document Presidio's
+limits rather than add a rule that users cannot predict.
