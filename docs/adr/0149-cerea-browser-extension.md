@@ -1,6 +1,6 @@
 # ADR 0149: Cerea's browser extension, a thin pipe to Playwright MCP
 
-- **Status:** Accepted (owner, 2026-12-20: scope "B only"; "go ahead until the end with this, unless there is something critical that needs redesign"). Built in Cerea PR 793, released in Cerea 0.96.0; amended 2026-12-22 with what the build and its reviews changed.
+- **Status:** Accepted (owner, 2026-12-20: scope "B only"; "go ahead until the end with this, unless there is something critical that needs redesign"). Built in Cerea PR 793, released in Cerea 0.96.0; amended 2026-12-22 with what the build and its reviews changed, and 2026-12-24 (owner: "We should give the user a way to download the extension"): Cerea serves the extension as a zip (decision 15).
 - **Owner's words (2026-12-20):** "a cheap way to bring browser use to windows … have people install the extension, having the extension trigger a log in to cerea via browser, and then having the browser appear as connector. Even better would be to have cerea visible as a browser sidebar … (or maybe use tab groups)". "I would tend to accept maintaining a Chrome extension, but only if the main machinery is inherited from playwright MCP." On control: "tab group, that must however be created automatically at the extension opening". "Store listing is not relevant now, a manually loaded extension will do."
 - **Amends:** ADR 0144 (Playwright MCP as the browser engine): a second place where the engine's browser lives, and decision 2 (the ceiling lives in galopin) gains a server-side twin (decision 4 here). ADR 0116 option C (the user's real browser through an extension) is taken up in this form.
 - **Related:** ADR 0131 (classification and approvals), ADR 0102 (local MCP connectors), ADR 0089 (the machine link), ADR 0096 (capabilities), ADR 0138 (desktop app pairing), ADR 0143 (background tasks).
@@ -53,7 +53,7 @@ Spike 2 ran `@playwright/mcp` 0.0.87 unmodified in its extension mode (playwrigh
     What it does not stop: input already sent when a page changes cannot be recalled; a page may read the clipboard where the user has allowed that site to; and inside the group, page scripts run with the user's sign-ins (Playwright needs `Runtime.evaluate`), and the server can open a site in a new group tab. Every acting call still passes the gate, and the bar shows while attached. CI runs the pinned Playwright MCP through the pipe and the ceiling, so a bump that needs a new method fails before a release.
 13. **Side panel: Cerea's own web UI in a frame**, so there is no second chat UI. Cerea allows exactly the extension's one fixed ID (from its manifest key) in `frame-ancestors`, where browser use and local connectors are on, never a `chrome-extension:` wildcard. If this browser is not signed in to Cerea, the panel offers to open Cerea in a tab outside the group. The provider's sign-in never runs in the panel.
 14. **Browsers:** Chrome and Edge 125 or newer (Chromium) on Windows, macOS and Linux. Not Firefox (no `chrome.debugger`), Safari or phones.
-15. **Where it lives:** an `extension/` folder in the Cerea repository, Apache-2.0, versioned with Cerea's tags like `kit/`, loaded unpacked. Store listings are out of scope until the owner asks.
+15. **Where it lives:** an `extension/` folder in the Cerea repository, Apache-2.0, versioned with Cerea's tags like `kit/`, loaded unpacked. Users download it as a zip from their own Cerea, under Resources, Connectors (Cerea PR 893), so it matches the server's version. Store listings are out of scope until the owner asks.
 
 ## Consequences
 
@@ -65,4 +65,4 @@ Spike 2 ran `@playwright/mcp` 0.0.87 unmodified in its extension mode (playwrigh
 - `browser_drag` can time out on a page with a frame from another site; accepted. `browser_press_key` with a paste shortcut and a middle click are refused.
 - The temp folder of the Cerea server must allow executing files (the launcher runs from there).
 - Windows is not tested (no Windows machine); the build bets on Chrome's portability. There are no Windows users today.
-- The desktop app's browser and galopin's `browser enable` stay as they are.
+- The desktop app's browser stays as it is. galopin's own browser is removed (ADR 0144, amendment of 2026-12-24).

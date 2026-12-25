@@ -1,7 +1,8 @@
 # ADR 0144: Playwright MCP as a browser engine, with Cerea's gate in front
 
 - **Status:** Accepted (owner, 2026-12-17: "Three A" on the advisory's decisions). Released in Cerea 0.89.0 (2026-12-17; #681).
-- **Amended 2026-12-17 (owner):** Playwright replaces the `browse` loop outright in the same release. There is one engine; decisions 1, 2 and 8 below are superseded by the amendment at the end.
+- **Amended 2026-12-17 (owner):** Playwright replaces the `browse` loop outright in the same release. There is one engine; decisions 1, 2 and 8 below are superseded by the first amendment at the end.
+- **Amended 2026-12-24 (owner):** galopin runs no browser of its own. The engine stays, in the desktop app's browser and behind the browser extension (ADR 0149). See the second amendment at the end.
 - **Related:** ADR 0151 (parked, 2026-12-20): a second, separate galopin browser for agent machines and its live view; this ADR's browser and gate are unchanged.
 - **Amends:** ADR 0116 (browser use). ADR 0131 (classification and approvals) carries over unchanged as the gate's rules.
 - **Related:** ADR 0143 (background tasks), ADR 0117 (the desktop app's CDP bridge), ADR 0102 (local MCP connectors).
@@ -66,3 +67,13 @@ The owner decided not to ship two engines. Keeping our loop as the default bough
 - The `browse` sub-agent loop and the `cerea-browser` runtime are retired in the same release.
 - The release still waits for the owner's hands-on test on a desktop computer, as part of the release evidence.
 - Lost with the old loop: the 25-second hold while the user has taken over the browser, and its lower token cost.
+
+## Amendment, 2026-12-24: no browser of galopin's own
+
+Owner: "We don't need to maintain any old galopin browser. The only relevant one, shortly, is the one integrated in the electron app." The browser extension (ADR 0149) covers a user's own Chrome or Edge on every system, so a second browser that galopin installs and keeps is work without users. Built in Cerea PR 896.
+
+- **Removed:** galopin's own Chrome or downloaded Chromium with its own profile, with or without a window, and the move from the older `cerea-browser` runtime.
+- **Kept:** Playwright MCP at galopin's pin, its tool ceiling, the staging of files and `galopin browser` in connect mode, because the desktop app's browser runs on them; the server's gate, downloads and uploads.
+- **On update:** when galopin starts, it takes an entry that it wrote for its own browser out of `mcp.json` and deletes the browser that it had downloaded. Other connectors, a server the user wrote by hand and the folder with the sign-ins are left alone; `galopin browser disable --remove-profile` deletes that folder.
+- **Lost:** browser use on a computer without a screen, and for users of Firefox or Safari who do not use the desktop app. Uploads to pages, and downloads into the chat, work only in the desktop app (ADR 0149, decision 6).
+- **API:** no field or error code is removed. The windowless state is only sent by a galopin that is not updated yet.
