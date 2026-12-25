@@ -1,6 +1,6 @@
 # ADR 0138: The desktop app's "This computer" panel and the files connector
 
-- Status: Accepted (owner, 2026-12-12)
+- Status: Accepted (owner, 2026-12-12). The rule on a standalone browser (section 1) is changed by ADR 0144, amendment of 2026-12-24: the app replaces a browser that an older galopin set up without asking, and asks only for another profile's browser or the user's own entry.
 - Related: ADR 0097 (agent permission ceiling), 0099 (delegate report-back), 0102 (local connectors), 0115 (server sandbox), 0116 (browser runtime), 0137 (project knowledge space, KB write)
 
 ## Context

@@ -9,6 +9,7 @@
   built, with the one change above: empty egress allow-list by default with an opt-in starter list
   (`./configure --cloud-egress-allow starter`), the limits as built, gateway access on the owner's background
   grant for now (an environment's own gateway credential stays a follow-up), amd64 only.
+- Amended 2026-12-24 by ADR 0144: the image's Chromium comes from the coding agents' own pinned Playwright, no longer from `galopin browser setup`.
 - Related: ADR 0115 (server sandboxes), ADR 0121 (relayed coordination, owner-principal links), ADR 0097 and
   0107 (Plan · Ask · Allow), ADR 0116 (browser use), ADR 0093 (one IdP, no broker).
 
