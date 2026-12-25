@@ -158,3 +158,20 @@ Owner decision, 2026-12-25 ([Cerea #910](https://github.com/paoloviviani/Cerea/p
 - The tools take a computer's name or its id. A wrong one is answered with the user's own computers. An id is never corrected, and a name that several computers share is refused with their ids.
 - The approval gate settles the computer before it asks, and the card's details show its name. A later rename, or another computer coming online, does not move an approved call. This also covers a start that names no computer because only one is online.
 - A computer that does not exist, was removed or only offers connectors is refused without a card.
+
+## Amendment 2026-12-25: work left in the background counts
+
+Owner decision, 2026-12-25 ([Cerea #909](https://github.com/paoloviviani/Cerea/pull/909)).
+
+- **A session is at work while its subagents or its background commands run**, in every list, card and mark that shows its state; the open session itself says it in a line under its title. The chat that started it is woken only when they are done, and so are the "finished" notification and the end of a scheduled run.
+- **A command started as `persistent`** (opencode's word for one meant to outlive the task, such as a server) does not hold the session. The chat is woken when the turn ends, and the header says how many commands still run. An ordinary command older than 6 hours is treated the same way.
+- **`agent_stop` also ends the commands the session waits for**, not the persistent ones. The Stop button in the session view ends the turn only.
+- **`agent_send` to a session whose own command runs is allowed**: it is idle and takes a prompt.
+- **After a lost connection** the computer's session list, not the events, says what is at work. While the computer is offline, no end is told. If no complete list comes, a waiting end is told after 5 to 10 minutes connected.
+- This needs opencode 2.6.0 with `experimental.subagent_join`, which galopin turns on. No engine's system prompt is changed, and there is no setting.
+
+Known limits:
+
+- When a computer cannot list one of its folders and reconnects while the session is at work, that session's end can be told early, or not at all.
+- goose reports no background commands. Vibe can start background processes but does not report them to galopin, so its session shows finished when the turn ends.
+- A session deleted in galopin or opencode, not through Cerea, while its end was waiting can still be told as finished once.
