@@ -157,7 +157,7 @@ verified is marked as such in the ADR that depends on it.
 | [0140](0140-provider-bill-reconciliation.md) | Reconciling the ledger with the provider's bill — proposed; step 1 (the provider's request id on usage records) shipped in Pystino 0.43.0 |
 | [0141](0141-code-mode-connector-bridge.md) | Code mode: code in the server sandbox calls the conversation's tools — accepted, released in Cerea 0.92.0 |
 | [0142](0142-os-sandbox-for-agent-commands.md) | An OS sandbox for agent commands on users' computers — parked |
-| [0143](0143-background-tasks-for-the-chat.md) | Background tasks: sub-agents outlive the turn, report back and are resumed — accepted, released in Cerea 0.89.0; amended 2026-12-22 (limits, transcripts), released in Cerea 0.96.0; archive and delete merged, not released yet |
+| [0143](0143-background-tasks-for-the-chat.md) | Background tasks: sub-agents outlive the turn, report back and are resumed — accepted, released in Cerea 0.89.0; amended 2026-12-22 (limits, transcripts), released in Cerea 0.96.0; archive and delete released in Cerea 0.97.0 |
 | [0144](0144-playwright-mcp-browser-engine.md) | Playwright MCP as the browser engine, with Cerea's gate in front (amends 0116) — accepted, released in Cerea 0.89.0; amended 2026-12-24: galopin runs no browser of its own |
 | [0145](0145-pystino-as-an-upstream.md) | Pystino as an upstream of Pystino — accepted, released in Pystino 0.40.0 |
 | [0146](0146-streaming-transcription.md) | Streaming speech-to-text — accepted, released in Pystino 0.41.0 and Cerea 0.90.0 |
@@ -183,8 +183,8 @@ verified is marked as such in the ADR that depends on it.
 | [0166](0166-run-tools-as-mcp-server.md) | A run's tools as one MCP server, reached by every caller — accepted 2026-12-20; steps 1, 2 and 4 released in Cerea 0.95.0, step 3 in Cerea 0.96.0 |
 | [0167](0167-web-fetch-falls-back-to-playwright.md) | Web fetch falls back to the headless browser whenever one is deployed; the fetch-backend setting goes — accepted 2026-12-20; released in Cerea 0.95.0 |
 | [0168](0168-pdf-notes-and-forms.md) | PDFs in Cerea: a real viewer, then notes and form filling saved as versions, with the pdf.js already shipped — accepted 2026-12-22; step 1 released in Cerea 0.95.0, step 2 in Cerea 0.96.0 |
-| [0171](0171-automatic-compaction-of-long-chats.md) | Long chats are summarized automatically near the context limit, for the model only, at a percentage an administrator sets — accepted 2026-12-22; built in Cerea #822, not released |
-| [0172](0172-steering-chats.md) | A message sent while a chat replies is read at the next step, or after the reply; it waits on the server, where it can be edited or cancelled — accepted 2026-12-24; built in Cerea #891 and #897, not released |
+| [0171](0171-automatic-compaction-of-long-chats.md) | Long chats are summarized automatically near the context limit, for the model only, at a percentage an administrator sets — accepted 2026-12-22; released in Cerea 0.97.0 (#822) |
+| [0172](0172-steering-chats.md) | A message sent while a chat replies is read at the next step, or after the reply; it waits on the server, where it can be edited or cancelled — accepted 2026-12-24; released in Cerea 0.100.0 (#891, #897) |
 | [0173](0173-scheduled-runs-manage-their-schedule.md) | A scheduled run can plan one later check of its own schedule, or stop it, without a card and within fixed limits — accepted 2026-12-25; released in Cerea 0.101.0 (#902) |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`

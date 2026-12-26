@@ -79,7 +79,7 @@ Owner, 2026-12-22. Built in Cerea PR [782](https://github.com/paoloviviani/Cerea
   - 30 minutes;
   - 20 web pages, counted over both page-reading tools, where the whole turn used to share them (in
     0.96.0 each tool has its own 20; one count since Cerea PR
-    [799](https://github.com/paoloviviani/Cerea/pull/799), merged 2026-12-22, not released yet);
+    [799](https://github.com/paoloviviani/Cerea/pull/799), released in Cerea 0.97.0);
   - no token limit. Compaction, the model's context and the gateway's quotas still apply.
 - **Every count starts again** with each new run: once the sub-agent has reported and is continued, or when it is moved to the background. A pause for approval keeps the counts. At a limit it reports what it has.
 - **Web pages.** At its page limit a read tool is taken away. `web_fetch` does not fetch a page again that failed for good; a temporary failure gets one more try.
@@ -92,7 +92,7 @@ Owner, 2026-12-22. Built in Cerea PR [782](https://github.com/paoloviviani/Cerea
 
 ## Amendment 2026-12-22: archive and delete
 
-Owner, 2026-12-22. Built in Cerea PR [819](https://github.com/paoloviviani/Cerea/pull/819), merged, not released yet.
+Owner, 2026-12-22. Built in Cerea PR [819](https://github.com/paoloviviani/Cerea/pull/819), released in Cerea 0.97.0.
 
 - **Archive** takes a finished sub-agent or background task off the list in "In this chat". It stays under "Archived" in the same panel and can be brought back. A task that is continued comes back by itself.
 - **Delete** asks first, then removes the stored transcript. For a task moved from a sub-agent's card, that includes the transcript the card left. The chat's messages do not change: the card keeps its steps and answer and says that the transcript is deleted, and a task result the assistant already read stays in the message that read it.
