@@ -263,3 +263,26 @@ background task's result injection.
 - **Delegate profiles (model, mode, notes), invokable recipes (handoff,
   advisor, committee) and per-session MCP endpoints** are out of scope; the
   last is layer 3 of the coordination architecture.
+
+## Amendment 2026-12-26: any messaged session answers
+
+The owner asked that a session which messages one it did not start also gets the
+answer back, once per message (Cerea #920). It covers sessions on the same
+computer; a relayed send (ADR 0121) still brings nothing back.
+
+- **What comes back** is the final message of the turn that takes the message,
+  matched by an id the message carries. Several senders each get their own. It
+  waits for background work and for an idle sender, as a report does.
+- **What the sender is told instead**: the turn failed, the message was
+  withdrawn or dropped, the session was deleted, or a restart cut it short. A
+  person's Stop sends nothing.
+- **Hops.** A report is not a hop; an answer carries the hop of the message it
+  answers. Otherwise each answer would reset the count and two sessions could go
+  on for ever on Ask or Auto. On Allow only the send rate limits them, as before.
+- **Consent.** The final message of a session the sender could not read without
+  a card now reaches it. The card of the send says so. While an answer waits for
+  background work, a message from the person or another session ends the wait, so
+  that their turn is not sent.
+- **Not answered**: a subagent's send, because its session belongs to its parent.
+- If the other session ends its turn to wait for a third, that ending is the
+  answer. Holding it could leave two sessions waiting for each other.
