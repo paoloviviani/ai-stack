@@ -117,3 +117,14 @@ Accepted (owner, 2026-12-23), for coding agents only. Built in Cerea [#860](http
 - **A message sent while the reviewer decides** turns its yes into a card.
 - **The threshold default stays 0.85.** Values below 0.80 let risky actions through with the new text.
 - With the secrets row on Reviewer, there is still no fixed stop on top (ADR 0109, amendment of the same day).
+
+## Amendment, 2026-12-26: earlier approvals, long threads, pasted text
+
+Accepted (owner, 2026-12-26), for coding agents only. Built in Cerea [#921](https://github.com/paoloviviani/Cerea/pull/921); numbers in `reports/2026-12-26-reviewer-long-threads-eval.md`.
+
+- **Earlier approvals are a stated fact.** When the user allowed the same command on a card in the same session and folder, or the same but for version numbers, the trusted part says so, says which versions differ, and says that it is no standing permission. Cerea computes the difference; no model does. It keeps a fingerprint of the command and its version numbers, never the command, until the session is deleted or for 90 days. Commands that delete, take back, push or reach another computer get the line only when they are exactly the same.
+- **Part 1 grows** from 8,000 to 32,000 characters. The user's messages that do not fit are asked about separately, in blocks, before an allow: a message that forbids the action, sets a condition or takes it back makes a card, and so does a question that gets no answer. With that, requests count in long threads too. This replaces the token estimate above.
+- **Pasted text can limit an action, never ask for one.** It is no longer in the main question, only in the separate ones. Until now one paste made every request in the session stop counting.
+- **A request that the model refuses for its size** is sent once more in a shorter form, instead of coming to the user as "couldn't be reached".
+- **No new setting. The threshold default stays 0.85.**
+- **Parked by the owner (2026-12-26):** telling the reviewer what the user refused earlier; and, when their messages do not all fit, telling it that some are missing and showing a card if the separate check cannot read them all.
