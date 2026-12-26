@@ -186,3 +186,39 @@ Known limits:
 - **Pick-up** (owner decision, same day). The last chat to prompt a session is still the one woken. If
   it started the session, it is woken at every end; if it only sent a message, once for each message.
   Later ends give the ordinary notification.
+
+## Amendment 2026-12-26: a chat owns the sessions it started
+
+Owner decision, 2026-12-26 ([Cerea #922](https://github.com/paoloviviani/Cerea/pull/922)).
+
+A session that a chat started belongs to that chat, like its helpers. It stays a full session, on any
+engine, that the user can open and steer; writing in it does not change who owns it. What an owned
+session itself started on the same computer belongs to the chat too. A session the chat only sent a
+message to is never touched.
+
+- **Deleting the chat deletes its sessions**, also when several chats, a project with its chats or all
+  chats are deleted. The dialog lists them, with one checkbox for all of them, "Keep these sessions",
+  not ticked. If the list could not be read, it starts ticked. Files on the computer stay.
+- **The server deletes them, from a queue.** A computer that is offline has it done when it is back.
+  Until then the sessions are hidden. A refusal is retried for 24 hours of connected time; then the
+  session is left on the computer and shows again.
+- **A session another chat also uses goes too**, and the dialog says so. `agent_delete`, which asks
+  nobody, still refuses it. The sessions that a deleted one had started stay the chat's.
+- **Archiving the chat puts its sessions away** in Cerea's lists and unarchiving brings them back. The
+  computer is told nothing, because its archive deletes. A session that works or needs the user stays
+  visible.
+- **"Keep as its own session"** takes one out of its chat for good.
+- **The link lasts as long as the chat.** It used to expire 30 days after the last prompt; a migration
+  writes the expired ones again from the chats' own cards.
+- **Public API:** a delete takes `agents=delete` or `agents=keep`. Without it the sessions are kept,
+  because an app that does not know the parameter has not told its user.
+
+Known limits:
+
+- goose gives a deleted session's id out again. A session made under that id outside Cerea can be
+  listed as the chat's. After a delete was asked, a goose session that went on working while its
+  computer was away can be taken for a new one and kept.
+- On goose and Vibe, after galopin restarts, the sessions that a session started are no longer known
+  as such, and stay.
+- opencode deletes a session's subagents with it (tried on 2.6.0). Vibe and goose: not tried.
+- An older release started on the same database expires links after 30 days again.
