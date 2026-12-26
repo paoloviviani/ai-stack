@@ -183,4 +183,6 @@ Known limits:
 - The sidebar files a session under the chat that started it, and only that chat's row shows "Needs
   you" or "Working" for it. A session that a chat only sent a message to has a row of its own. The
   public API's `GET /agents/conversations` follows the same rule.
-- The pick-up is unchanged: the chat that last prompted the session is woken when it ends.
+- **Pick-up** (owner decision, same day). The last chat to prompt a session is still the one woken. If
+  it started the session, it is woken at every end; if it only sent a message, once for each message.
+  Later ends give the ordinary notification.
