@@ -175,3 +175,14 @@ Known limits:
 - When a computer cannot list one of its folders and reconnects while the session is at work, that session's end can be told early, or not at all.
 - goose reports no background commands. Vibe can start background processes but does not report them to galopin, so its session shows finished when the turn ends.
 - A session deleted in galopin or opencode, not through Cerea, while its end was waiting can still be told as finished once.
+
+## Amendment 2026-12-26: the sidebar follows the chat that started a session
+
+- A session's record keeps two chats: the one that **started** it, and the one that started or **last
+  prompted** it. A later prompt from another chat changes only the second.
+- The sidebar files a session under the chat that started it, and only that chat's row shows "Needs
+  you" or "Working" for it. A session that a chat only sent a message to has a row of its own. The
+  public API's `GET /agents/conversations` follows the same rule.
+- **Pick-up** (owner decision, same day). The last chat to prompt a session is still the one woken. If
+  it started the session, it is woken at every end; if it only sent a message, once for each message.
+  Later ends give the ordinary notification.
