@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.101.0
 
 - **Date:** 2026-12-25, written before the tag; the sidebar (#914) was added on 2026-12-26.
-- **Status:** not tagged yet. The owner's go: 2026-12-26, 08:04 UTC, to release once the new sidebar is in. The release commit is [#915](https://github.com/paoloviviani/Cerea/pull/915).
+- **Status:** released on 2026-12-26 from `197bf7ee`, the merge of [#915](https://github.com/paoloviviani/Cerea/pull/915). The owner's go: 2026-12-26, 08:04 UTC, to release once the new sidebar is in. `release.sh` printed `released v0.101.0`, and its test of a fresh kit and of an upgrade from v0.50.0 passed. The checks of #915 passed, macOS included, and the images were published from the tag.
 - **Tested commits:** images of main `ce9ff071` (#909) with Pystino `399503ac`; link marks, long chats and the computer's name on `99eb0161` with Pystino `1a813936`. #912 (main `6d9619ed`) and #914 (main `9c6684b7`) came after them and are listed apart.
 - **Paired with** [Pystino 0.50.0](2026-12-25-release-pystino-0.50.0-evidence.md), released on 2026-12-26.
 

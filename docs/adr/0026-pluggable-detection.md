@@ -115,6 +115,7 @@ owner: a VAT number with none of these is not detected. No setting ([Pystino #15
 
 **Changed the same day, before any release** (owner): the rule is a type of its own,
 `IT_VAT_CODE_IN_CONTEXT`, and `IT_VAT_CODE` is Presidio's recogniser again, unchanged. An
-administrator picks either or both; no policy is migrated ([Pystino #152](https://github.com/paoloviviani/Pystino/pull/152)).
+administrator picks either or both; no policy is migrated ([Pystino #152](https://github.com/paoloviviani/Pystino/pull/152)). Both types are
+released in Pystino 0.50.0 (2026-12-26).
 For phone numbers, which match by chance too, the owner chose to document Presidio's
 limits rather than add a rule that users cannot predict.
