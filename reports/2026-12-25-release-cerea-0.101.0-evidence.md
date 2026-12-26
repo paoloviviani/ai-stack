@@ -52,7 +52,7 @@ Only what #914 changed was tried again; it has no server code.
 - **A walk with a real computer,** 1280 pixels on a desktop and 390 on a phone, light and dark, 16 screenshots looked at: a computer waiting for confirmation, then online with its workspace and sessions without a reload; three of four sessions shown, with a link to all; the computer's menu; opening a session; the phone drawer; a new project made from the Projects page and shown in the sidebar; the computer going offline. The arrows of Projects and Computers work from the keyboard. No sideways scrolling on the phone.
 - **Review:** #914 had its own. Its last three commits, a message and two browser tests, were reviewed with the release commit: no fault found.
 
-Found in the walk or by reading the code, older than this release and left for later (backlog C419): the Computers page does not offer the update of an older galopin, only the list in the sidebar does; and when a read fails on a computer that is online, that list says "Offline" under a green dot. On a phone, a button on the Computers page is itself called "Open Computers"; it opens the sidebar.
+Found in the walk or by reading the code, older than this release and left for later (backlog C419): the update of an older galopin is offered only in the list in the sidebar, as in 0.100.0, and not on the new Computers page; and when a read fails on a computer that is online, that list says "Offline" under a green dot. On a phone, a button on the Computers page is itself called "Open Computers"; it opens the sidebar.
 
 ## Known, not fixed (backlog C417)
 
