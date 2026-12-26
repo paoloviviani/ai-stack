@@ -112,3 +112,5 @@ Asked for by the owner, 2026-12-23. Built in Cerea PR [873](https://github.com/p
 ## Amendment 2026-12-24: finished work folds under Completed
 
 Asked for by the owner, 2026-12-24. Built in Cerea PR [890](https://github.com/paoloviviani/Cerea/pull/890), released in Cerea 0.99.0. In **In this chat**, sub-agents and background tasks that are done sit in a **Completed** section, closed until clicked. Those that failed, were stopped, cancelled or interrupted, or need the user stay in view. No new setting.
+
+Since 2026-12-26, at the owner's request, a chat's finished agent sessions fold there too (Cerea PR [926](https://github.com/paoloviviani/Cerea/pull/926), unreleased). Finished means idle: the turn is over and nothing under it is running or waiting for the user. A stopped session reads Idle, so it folds. One that failed, or whose state is unknown, stays in view.
