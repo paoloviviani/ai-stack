@@ -1,6 +1,6 @@
 # ADR 0172: Sending a message while a chat is replying
 
-- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Built in Cerea #891 (waiting messages) and #897 (steering), released in Cerea 0.100.0 (2026-12-25).
+- **Status:** Accepted (owner, 2026-12-24: asked for "chat steering, or at least message" queueing "in chat", then "Yes, all four" to the choices in Decision 1 to 4). The remaining points were chosen while designing. Built in Cerea #891 (waiting messages) and #897 (steering), released in Cerea 0.100.0 (2026-12-25); taking a message back safely (#903) in 0.101.0.
 - **Backlog:** C402.
 - **Builds on:** ADR 0164 (one agent loop), ADR 0169 (public API), ADR 0171 (compaction reads the same history).
 

@@ -153,7 +153,7 @@ Known limits:
 
 ## Amendment 2026-12-25: a computer may be named by its name
 
-Owner decision, 2026-12-25 ([Cerea #910](https://github.com/paoloviviani/Cerea/pull/910)).
+Owner decision, 2026-12-25 ([Cerea #910](https://github.com/paoloviviani/Cerea/pull/910), released in 0.101.0).
 
 - The tools take a computer's name or its id. A wrong one is answered with the user's own computers. An id is never corrected, and a name that several computers share is refused with their ids.
 - The approval gate settles the computer before it asks, and the card's details show its name. A later rename, or another computer coming online, does not move an approved call. This also covers a start that names no computer because only one is online.
@@ -161,7 +161,7 @@ Owner decision, 2026-12-25 ([Cerea #910](https://github.com/paoloviviani/Cerea/p
 
 ## Amendment 2026-12-25: work left in the background counts
 
-Owner decision, 2026-12-25 ([Cerea #909](https://github.com/paoloviviani/Cerea/pull/909)).
+Owner decision, 2026-12-25 ([Cerea #909](https://github.com/paoloviviani/Cerea/pull/909), released in 0.101.0).
 
 - **A session is at work while its subagents or its background commands run**, in every list, card and mark that shows its state; the open session itself says it in a line under its title. The chat that started it is woken only when they are done, and so are the "finished" notification and the end of a scheduled run.
 - **A command started as `persistent`** (opencode's word for one meant to outlive the task, such as a server) does not hold the session. The chat is woken when the turn ends, and the header says how many commands still run. An ordinary command older than 6 hours is treated the same way.
