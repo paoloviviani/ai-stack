@@ -200,8 +200,8 @@ message to is never touched.
   chats are deleted. The dialog lists them, with one checkbox for all of them, "Keep these sessions",
   not ticked. If the list could not be read, it starts ticked. Files on the computer stay.
 - **The server deletes them, from a queue.** A computer that is offline has it done when it is back.
-  Until then the sessions are hidden. A refusal is retried for 24 hours of connected time; then the
-  session is left on the computer and shows again.
+  Until then the sessions are hidden. A failed delete is retried for 24 hours of connected time; then,
+  or at once if the engine cannot delete, the session is left on the computer and shows again.
 - **A session another chat also uses goes too**, and the dialog says so. `agent_delete`, which asks
   nobody, still refuses it. The sessions that a deleted one had started stay the chat's.
 - **Archiving the chat puts its sessions away** in Cerea's lists and unarchiving brings them back. The
