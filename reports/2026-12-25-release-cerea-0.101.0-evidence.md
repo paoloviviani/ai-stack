@@ -1,9 +1,9 @@
 # Release evidence: Cerea 0.101.0
 
-- **Date:** 2026-12-25, written before the tag.
-- **Status:** not released. Waits for the owner's go. The number 0.101.0 is proposed (new features since 0.100.0).
-- **Tested commits:** images of main `ce9ff071` (#909) with Pystino `399503ac`; link marks, long chats and the computer's name on `99eb0161` with Pystino `1a813936`. #912 (main `6d9619ed`) came after them and is listed apart.
-- **Paired with** [Pystino 0.50.0](2026-12-25-release-pystino-0.50.0-evidence.md), which is released first.
+- **Date:** 2026-12-25, written before the tag; the sidebar (#914) was added on 2026-12-26.
+- **Status:** not tagged yet. The owner's go: 2026-12-26, 08:04 UTC, to release once the new sidebar is in. The release commit is [#915](https://github.com/paoloviviani/Cerea/pull/915).
+- **Tested commits:** images of main `ce9ff071` (#909) with Pystino `399503ac`; link marks, long chats and the computer's name on `99eb0161` with Pystino `1a813936`. #912 (main `6d9619ed`) and #914 (main `9c6684b7`) came after them and are listed apart.
+- **Paired with** [Pystino 0.50.0](2026-12-25-release-pystino-0.50.0-evidence.md), released on 2026-12-26.
 
 ## What is in it
 
@@ -18,6 +18,7 @@
 | #903 | Taking back a waiting message is safe to repeat. |
 | #905 | Public API: addresses of the administration pages and the console. |
 | #912 | Small faults found in this test, see below. |
+| #914 | The sidebar has a row for each part, and Computers has a page of its own. Sidebar and menu text is 14 px on a desktop. |
 | #904, #907 | Notes, and a test that failed on some days. |
 
 ## Verified
@@ -43,6 +44,16 @@ A separate test stack, with a real model (`chat-multimodal`) unless noted.
 
 Reviewed separately; both remarks are fixed. On main `6d9619ed`, in Chromium with a scripted model: the sign is white in dark mode and black in light mode, and at 390 pixels an old chat that the sidebar had not loaded shows its title. What the stop tool answers is covered by its tests; it was not tried again with a real model.
 
+## The new sidebar (#914), on the release branch with main `9c6684b7`
+
+Only what #914 changed was tried again; it has no server code.
+
+- **Browser tests in Chromium:** 39 of 39 passed in the ten files on the sidebar, projects and computers. Four of them, and the walk below, used a real galopin and opencode 2.6.0 with a scripted model.
+- **A walk with a real computer,** 1280 pixels on a desktop and 390 on a phone, light and dark, 16 screenshots looked at: a computer waiting for confirmation, then online with its workspace and sessions without a reload; three of four sessions shown, with a link to all; the computer's menu; opening a session; the phone drawer; a new project made from the Projects page and shown in the sidebar; the computer going offline. The arrows of Projects and Computers work from the keyboard. No sideways scrolling on the phone.
+- **Review:** #914 had its own. Its last three commits, a message and two browser tests, were reviewed with the release commit: no fault found.
+
+Found in the walk or by reading the code, older than this release and left for later (backlog C419): the update of an older galopin is offered only in the list in the sidebar, as in 0.100.0, and not on the new Computers page; and when a read fails on a computer that is online, that list says "Offline" under a green dot. On a phone, a button on the Computers page is itself called "Open Computers"; it opens the sidebar.
+
 ## Known, not fixed (backlog C417)
 
 - Asked for "in 2 minutes", the model once made a schedule two hours late: the test had sent no time zone, and the tool's answer does not say how far away the first run is.
@@ -52,17 +63,18 @@ Reviewed separately; both remarks are fixed. On main `6d9619ed`, in Chromium wit
 
 ## Not verified
 
-- The real-model tests on the last commit: they ran on `ce9ff071`, and #912 is the only change after it.
+- The real-model tests on the last commit: they ran on `ce9ff071`, and #912 and #914 are the only changes after it.
 - The **Upgrade** button on a computer where galopin runs as a service.
 - Schedules of coding agents, and scheduled runs that may use tools needing approval, with a real model.
 - The new artifact version rules, beyond their own tests.
+- The new sidebar and Computers page with a cloud environment, with several computers at once, and on the test stack. The screenshots in the documentation still show the old sidebar.
 - Safari, Firefox, a real phone, and a Mac. The desktop build for Intel Macs got no machine in #909's checks.
 - A real GitLab sign-in on this version.
 
 ## Risks
 
 - **Cost of long chats.** Without a provider cache a turn may now read up to 10 million tokens, four times as many as before, and up to 25 million from a cache.
-- **`agent/LAST_CHANGED`** must be set by `scripts/release/galopin-last-changed.sh` in the release commit, or computers are not offered the new galopin. `release.sh` refuses to run without it.
+- **galopin must be updated** on computers for the background work of agents. The offer is in the sidebar's list of computers, which is closed until the user opens it; the release notes say so. An opencode that the user installed is left alone.
 
 ## Before any upgrade of a live stack
 
