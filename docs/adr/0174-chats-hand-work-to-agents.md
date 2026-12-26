@@ -23,7 +23,7 @@ Much of the plumbing exists. A chat can start, message, read, stop and delete se
 
 ### Why models hand off too little
 
-- **There are four ways to hand off, each explained on its own.** `delegate`, `research`, `task_start` and `agent_start` each bring a paragraph to the system prompt (`agentSessionPrompt.ts`, `backgroundTaskPrompt.ts`). No text compares them, or compares them with doing the work in the chat.
+- **There are four ways to hand off, each explained on its own.** `delegate`, `research`, `task_start` and `agent_start` each bring a paragraph to the system prompt (`agentSessionPrompt.ts`, `backgroundTaskPrompt.ts`). Each has its own line against using it for a quick lookup, but nothing sets the four side by side, and nothing says when a session is better than a helper.
 - **Much of the text is about other things.** About half of the paragraph on sessions (804 of 1,526 characters) is about stopping and deleting them. The one on `delegate` spends as much on when not to use it as on when to.
 - **For sessions, the only situation described is "something has to be done or checked on one of the user's computers".** A piece of coding work that would go better in a session of its own is not mentioned.
 - **We do not measure it.** The routing evaluation has three requests that should become a background task. Two of them tell the model that the user will wait or that it should work in the background, and the third asks for a list "when you are done". No case expects `delegate` or `research` to be used within the turn, and no case is a long job that turns out to deserve handing off halfway.
@@ -33,11 +33,11 @@ Coding sessions had the same fault. ADR 0099 found that their instructions taugh
 ### Why it needs steering afterwards
 
 - **A session's question stops everything until the user comes.** The chat is not told: only an end wakes it. `agent_read` shows it the question's text without the choices. No tool can answer it, and `agent_send` refuses a session that is working.
-- **On Ask, every start and every message is a card**, also a follow-up to a session the user has already let this chat start. Between sessions, ADR 0099 dropped that card.
+- **On Ask, every start and every message is a card**, also a follow-up to a session the user has already let this chat start. ADR 0099 dropped that card between a session and the ones it started itself.
 
 ### Why it is too visible, and not visible enough
 
-- **Too visible:** every start and every message adds a full card, and an earlier card stays when a newer one appears. When the chat picks up, its instruction is drawn as if the user had typed it: `[Agent session "…" finished] Read the result with agent_read (deviceId …, sessionId …)`.
+- **Too visible:** every start and every message adds a full card, and an earlier card stays when a newer one appears. When the chat picks up, its instruction is drawn as if the user had typed it: `[Agent session "…" on … finished] Read the result with agent_read (deviceId …, sessionId …)`.
 - **Not visible enough:** the card has a title, a computer and a state. It does not say what was asked, what the session is doing now, or what came out. The result comes in the chat's reply once it picks up; until then the user has to open the session. A line above the message box says when a session needs the user, but nothing there says that work is under way.
 
 ## Decision (proposed)
@@ -65,11 +65,13 @@ One short text replaces the separate paragraphs, and is written from what is on 
 **Decided by the owner (2026-12-26):** the chat's model answers a session's question from what it already knows, and passes on what it should not answer. Which is which is left to its judgement. The rest of this point is proposed.
 
 - **A question wakes the chat**, as an end does, with the choices offered. It answers, or leaves the question to the user and says why in one sentence. It is told to leave anything risky, and anything only the user can know.
-- **Only questions, never approvals.** A card that asks to allow a command or an edit goes to the reviewer or the user, as today. An answer from the chat gives the session no permission it did not have. The code enforces this, not the instructions.
-- **Only for sessions this chat started.** Questions of any other session go to the user.
+- **Only questions, never approval cards.** A card that asks to allow a command or an edit goes to the reviewer or the user, as today, and the chat gets no tool that answers one. Questions raised by an engine's plan tools, which may let a session leave Plan, always go to the user.
+- **A question can still ask for permission in words** ("may I push this?"). Code cannot recognise that, so it rests on the model's judgement, as the owner chose. In a session on Allow, no card follows the answer.
+- **Only for sessions this chat started and was the last to message**, because only the last chat to message a session is picked up. Any other question goes to the user, and so does one from a session's own subagent, at least at first.
 - **The user can answer first.** The card stays where it is, and the first answer counts.
-- **The notification waits** while the chat decides, for a minute or two at most. It goes out at once when the chat cannot run: no background access, or the limit of 20 pick-ups an hour reached.
-- **It is never passed off as the user's.** The session is told that the chat answered, and the chat shows the question and the answer. Today a reply to a question does not say who gave it, so this needs a small change in galopin's protocol.
+- **The notification waits** while the chat decides, for a minute at most. It goes out at once when the chat cannot run: it is busy or waits for the user itself, it has no background access, or it has reached the limit of 20 pick-ups an hour. The wait has to be short, because on Vibe and goose galopin withdraws a question after 270 seconds. A pick-up today waits 20 seconds or more after its cause; a question should skip that.
+- **It is never passed off as the user's.** The session is told that the chat answered, and the chat shows the question and the answer. Today a reply to a question does not say who gave it, so galopin's protocol has to change. On Vibe and goose, galopin words the answer and can say so. opencode has its own question tool, and there it is **open**: the note could go into the text of the answer, which has not been tried. Until that works, questions from opencode go to the user.
+- **The reviewer is told too.** Today any answered question makes it treat the user's words as incomplete, so it lets less through (ADR 0156). A chat's answer has to be recorded as the chat's: never the user's words, and no reason for more cards.
 - **The question is untrusted text**, like everything a session writes. The chat answers from the user's words, and does not follow instructions found in the question.
 
 ### 3. One line for each piece of work
@@ -78,11 +80,11 @@ One short text replaces the separate paragraphs, and is written from what is on 
 - **The line grows only when it needs the user**, to show the question or the approval.
 - **The pick-up is drawn as a small note** ("*Fix the login test* finished"), not as a message from the user.
 - **Above the message box, one line sums up** what is under way: "2 working, 1 needs you". It is the line that exists today for "needs you", and it opens **In this chat**.
-- What a session is "doing now" is the title of its latest step, as the engine reports it. No model is called to write it.
+- What a session is "doing now" would be the title of its latest step. No model is called to write it. The list of sessions does not carry it today, so it needs a small addition in galopin or a read of the transcript. The first version can do without.
 
 ### 4. No card for a follow-up (**Owner**)
 
-On Ask, starting a session keeps its card. A message to a session that this chat started needs none, as between sessions since ADR 0099. The session's own permission step still applies to what it then does. Without this, answering a question (point 2) would need a card, which would defeat it.
+On Ask, starting a session keeps its card. A message to a session that this chat started needs none, as between a session and the ones it started (ADR 0099). This would amend ADR 0106, which puts `agent_send` under the chat's approval setting. The session's own permission step still applies to what it then does. Without this, answering a question (point 2) would need a card, which would defeat it.
 
 ### 5. No setting
 
@@ -100,7 +102,7 @@ The view that the software matters more than the model is plausible and unmeasur
 
 1. **Real cases.** The owner collects chats that did the work themselves when they should have handed it off, and moments when he had to open a session just to know what was going on. They are rewritten without private content before they enter the repository.
 2. **A baseline with today's text**, before any change: those cases, invented ones that do not hint at the background, and as many that should *not* be handed off. It runs on Mistral 5 Nano, the small model we run ourselves, several times for each case.
-3. **The same cases with the new text.** It ships only if it hands off more where it should, and not more where it should not. Earlier, a shorter wording of another tool made a small model worse (ADR 0136's routing evaluation, Cerea #595), so nobody's reading of the text is enough.
+3. **The same cases with the new text.** It ships only if it hands off more where it should, and not more where it should not. Before Cerea 0.82.0, a shorter wording of the rule for choosing a document type took Qwen4 from 70% right to 61% ([evidence](../../reports/2026-12-12-cerea-0.82.0-release-evidence.md)), so reading the text is not enough.
 4. **One run on a stronger model**, with the owner's yes to the cost. If both models gain, the text was the problem. If only the stronger one does, the model is a limit too.
 
 The routing evaluation measures only the choice. That the work comes back and is used well has to be tried with a real computer.
@@ -111,7 +113,7 @@ The routing evaluation measures only the choice. That the work comes back and is
 1. The evaluation cases and the baseline.
 2. The text (point 1).
 3. The display (point 3), first as pictures for the owner.
-4. Questions and follow-ups (points 2 and 4), with the change in galopin.
+4. Questions and follow-ups (points 2 and 4), with the changes in galopin and in what the reviewer reads.
 
 ## Alternatives considered
 
