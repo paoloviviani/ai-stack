@@ -1,9 +1,9 @@
 # Release evidence: Pystino 0.50.0
 
-- **Date:** 2026-12-25, written before the tag.
-- **Status:** not released. Waits for the owner's go. The number 0.50.0 is proposed (new features since 0.49.0).
+- **Date:** 2026-12-25, written before the tag; the status was added afterwards.
+- **Status:** released on 2026-12-26 from `00aa9df9`, the merge of [#153](https://github.com/paoloviviani/Pystino/pull/153). The owner's go: 2026-12-26, 08:13 UTC. `ci` and `docs` on that commit and the `images` and `stack` runs on the tag passed.
 - **Tested commit:** `08c3fac1`, the last commit of #152; its merge, main `63b5f590`, has the same code. The model images were the ones built from main `1a813936` with the changed source of the redaction service put over them; packages and lock file are the same.
-- **Paired with** Cerea 0.101.0; see [its evidence](2026-12-25-release-cerea-0.101.0-evidence.md).
+- **Paired with** Cerea 0.100.0 in its own deploy files. Cerea 0.101.0 will pin this release; see [its evidence](2026-12-25-release-cerea-0.101.0-evidence.md). #153 adds the version, the regenerated deploy files and the notes, and no other code.
 
 ## What is in it
 
