@@ -19,7 +19,7 @@ The owner's complaints (2026-12-26):
 - it is both too visible and not visible enough: a whole session shows everything, and adds clutter;
 - it should just work, with nothing to set or tune. He thinks the software around the model matters here more than the model does.
 
-Much of the plumbing exists. A chat can start, message, read, stop and delete sessions. It picks up by itself when one ends, once the user has given it background access. Being merged for the next release: a chat owns the sessions it started ([Cerea #922](https://github.com/paoloviviani/Cerea/pull/922)), and finished ones fold away in the panel. The code explains a good part of what is left.
+Much of the plumbing exists. A chat can start, message, read, stop and delete sessions. It picks up by itself when one ends, once the user has given it background access. Since Cerea 0.102.0, a chat owns the sessions it started ([Cerea #922](https://github.com/paoloviviani/Cerea/pull/922)), and finished ones fold away in the panel. The code explains a good part of what is left.
 
 ### Why models hand off too little
 
