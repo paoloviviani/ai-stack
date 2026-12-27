@@ -1,7 +1,7 @@
 # Release evidence: Pystino 0.51.0
 
 - **Date:** 2026-12-27, written before the tag.
-- **Status:** in test. What is below is done; more changes join this release (owner, 2026-12-27), and it needs a new go.
+- **Status:** in test. What is below is done; more changes join this release; the owner gave the go for when all is merged and tested (2026-12-27, 00:58 UTC).
 - **Tested commit:** `8909be446`, the last commit of [#157](https://github.com/paoloviviani/Pystino/pull/157), for the decision models, the three recorded streams and the numbers in tool calls. The rest ran on earlier commits of the same pull request; what came after them changes only the reading of a decision model's answer, documentation and notes. It holds main (#154, #155, #156 and the documentation pictures of #158), the version, the regenerated deploy files, the notes, and the two fixes below.
 - **Paired with** Cerea 0.101.0 in its own deploy files. [Cerea 0.102.0](2026-12-27-release-cerea-0.102.0-evidence.md) pins this release.
 

@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.102.0
 
 - **Date:** 2026-12-27, written before the tag.
-- **Status:** in test, not ready; what is still open is marked PENDING. On 2026-12-27 the owner put the release off, to take in everything in flight; it needs a new go.
+- **Status:** in test, not ready; what is still open is marked PENDING. On 2026-12-27 the owner put the release off, to take in everything in flight, and gave the go to release once that is merged and tested (00:58 UTC).
 - **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; PENDING for the last one.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
