@@ -79,7 +79,8 @@ At 1440, 1024 and 390 pixels, in Chromium, and in WebKit where it can run.
 | E2 | A chat with web search, a document, a picture and a schedule | real | PENDING |
 | E3 | A coding session on each computer: edit, command, stop | real | PENDING |
 | E4 | The extension: connect, Use in my chats, one page read | real | PENDING |
-| E5 | Logs of all services, read for errors | | PENDING |
+| E5 | Two users created right after one another in the console can both sign in. Seen once while the stack was set up, on 0.102.0: the second could not until the sign-in service was restarted. Find the cause | | PENDING |
+| E6 | Logs of all services, read for errors | | PENDING |
 
 ## Risks known before the test
 
