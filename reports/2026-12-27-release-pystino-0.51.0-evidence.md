@@ -29,7 +29,7 @@ A separate stack, built from source, with Mistral 5 Nano (`mistral-5-nano`) thro
 - **Mistral (direct),** against a stand-in that refuses every field missing from Mistral's published schema (except `stream_options`): opencode and Vibe, two messages with a tool step each, and a chat in Cerea, with a rule that hides and restores a value; opencode and Vibe also without. No 422, reasoning shown as reasoning, no hidden value at the stand-in, the real ones in the tool and the answer.
 - **Discovery** against the same stand-in: kinds, windows, tools, reasoning and prices; the moderation model is not offered; a model already added does not change.
 - **Logs:** no unexpected errors.
-- **CI** of #157: PENDING for the last commit; green before it on `0a0472fb`.
+- **CI** of #157: green on `00cc7619`.
 - **Reviews:** #157 was reviewed by Opus apart from its author: the notes, each fix, and how they work together with #159 and #160. All findings that this release could cause are fixed.
 
 ## Found in the test and fixed in #157
