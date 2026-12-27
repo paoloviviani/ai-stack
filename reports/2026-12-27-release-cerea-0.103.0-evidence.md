@@ -1,8 +1,8 @@
 # Release evidence: Cerea 0.103.0
 
 - **Date:** started 2026-12-27.
-- **Status:** DRAFT. The release waits for the owner's go. Section D and the repeat on the final commit are PENDING.
-- **Tested commits:** `7d33e348` (#938 to #941) for sections A, B, C and E, where nothing else is said; #943, all of the release, for section D and a short repeat, PENDING.
+- **Status:** the owner gave the go on 2026-12-27, for the release only, once Pystino 0.51.1 is out (it is) and this round passes. PENDING: the open rows of section D.
+- **Tested commits:** `7d33e348` (#938 to #941) for sections A, B, C and E, where nothing else is said; `6f3a8328` (#943, all of the release) for a short repeat of A, B, C and E and the first half of section D; `97f057f1` for saving (D3). `6f3a8328` to `97f057f1` changes only texts, notes and the settings screens.
 - **Gateway:** Pystino 0.51.1, see [its evidence](2026-12-27-release-pystino-0.51.1-evidence.md).
 
 ## What is in it
@@ -14,7 +14,7 @@
 | [#940](https://github.com/paoloviviani/Cerea/pull/940) | A message sent while helpers work moves them to the background ([ADR 0143](../docs/adr/0143-background-tasks-for-the-chat.md), C443). |
 | [#941](https://github.com/paoloviviani/Cerea/pull/941) | Models and knowledge bases as plain rows. |
 | [#942](https://github.com/paoloviviani/Cerea/pull/942) | Connectors, skills, projects and schedules as plain rows. |
-| [#943](https://github.com/paoloviviani/Cerea/pull/943) | Version, pins, notes; texts that still named the old Agents screen. |
+| [#943](https://github.com/paoloviviani/Cerea/pull/943) | Version, pins, notes; texts that still named the old Agents screen; the settings screens say when a change was saved and when it was not. |
 
 ## Test plan
 
@@ -61,15 +61,15 @@ At 1440, 1024 and 390 pixels, in Chromium, and in WebKit where it can run.
 
 | # | Check | Result |
 |---|---|---|
-| D1 | Every screen: Back to chat is visible without scrolling and returns to the chat, or the coding session, one came from; also after a reload and from an old address | PENDING |
-| D2 | The arrow and the browser's Back go up one level, from every depth | PENDING |
-| D3 | Every switch and choice is kept after a reload, and shows Saved; with the server away it says that it was not saved | PENDING |
+| D1 | Every screen: Back to chat is visible without scrolling and returns to the chat, or the coding session, one came from; also after a reload and from an old address | Passed at `6f3a8328`: 40 screens in Chromium, WebKit and Firefox at the three sizes |
+| D2 | The arrow and the browser's Back go up one level, from every depth | Passed at `6f3a8328` in the same nine |
+| D3 | Every switch and choice is kept after a reload, and shows Saved; with the server away it says that it was not saved | Failed at `6f3a8328`: "Saved" missing on several screens, and Notifications and Apps from connectors did not say that a change was not saved. Fixed in #943. At `97f057f1` in Chromium at 1440: 53 changes kept, with "Saved"; with the server away the sentence is there. PENDING: the rest |
 | D4 | Typed text: Save, Discard, and the question when leaving with unsaved text | PENDING |
 | D5 | Two administrators on the same screen: neither overwrites the other | PENDING |
 | D6 | The two confirmations; cancelling changes nothing | PENDING |
-| D7 | Old addresses, tabs and anchors | PENDING |
+| D7 | Old addresses, tabs and anchors | 31 of 31 at `6f3a8328` in the same nine |
 | D8 | Rows for models, own models, knowledge bases, connectors, skills, projects and schedules: open, change, set as default, delete with a question; 390 pixels has no sideways scroll | PENDING |
-| D9 | Italian; dark; keyboard only | PENDING |
+| D9 | Italian; dark; keyboard only | Keyboard only: passed at `6f3a8328` in the three browsers at 1440 and 1024. PENDING: Italian and dark |
 
 ### E. Regressions
 
@@ -88,6 +88,9 @@ At 1440, 1024 and 390 pixels, in Chromium, and in WebKit where it can run.
 - **The note that wakes a chat is shown as a message of the user,** "[2 background tasks ended]", with ids meant for the model. This was so before; users will see it more often now.
 - **Granite Guardian is cautious** with messages between computers: harmless ones can still bring a card.
 
+- **Some settings keep a choice that was not saved on screen** (Appearance, Location, Chats, Memory): they say "Could not save it." and send it again when the page is left.
+- **Quick overlapping changes of which one fails** can leave a settings control on another value than the server's until a reload (read in the code; C444).
+
 ## Risks
 
 - **A call to another computer can now run without asking.** A session on Allow, or on Auto with the row on Runs, which is where it starts, can message a session on Allow there. The notes say so first, with the ways to keep a card.
@@ -96,7 +99,7 @@ At 1440, 1024 and 390 pixels, in Chromium, and in WebKit where it can run.
 
 ## Will not be covered here
 
-A real phone, a real Mac, and a sign-in through a real identity provider. Safari itself is not available; WebKit on Linux is the nearest.
+A real phone, a real Mac, and a sign-in through a real identity provider. Safari itself is not available; WebKit on Linux is the nearest, and its push notifications could not be tried: this build crashes when a page asks for them. goose and Vibe did not run with a real model in this round.
 
 ## Before any upgrade of a live stack
 
