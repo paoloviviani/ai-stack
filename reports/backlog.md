@@ -149,6 +149,7 @@
 | C69 | `chat-artifact-table.spec.ts:26` partial artifact on CSV download | Open (verify): cause unknown | Wait for another run |
 | C301 [#569](https://github.com/paoloviviani/Cerea/issues/569) | Flake: `liveDocument.spec` 'forced saves move the working copy only' on the S3 (RustFS) file-spec job: failed once in a full CI gate run, passed on rerun; suspect read-after-write timing on the S3 backend | Open (flake) | Reproduce, fix at the cause |
 | P70 | **The gateway's tests nearly fill their CI time limit**: 24.6 of 25 minutes on 2026-12-22, when a run was cancelled after all tests had passed. Of 22 successful runs on 2026-12-21 and 22, twelve took 18 to 22 minutes, six took 23.8 to 24.7, and four about 16. The 18 successful runs of the job on 2026-12-25 and 26 took 16 to 27 | Open (limit raised to 40 minutes in [Pystino #135](https://github.com/paoloviviani/Pystino/pull/135)) | Find what became slow, and split the job as Cerea does |
+| C438 | **The effort menu can close again just after it is clicked** (e2e, `code-machine-parity.spec.ts`, "effort: the pill names the real model", 2026-12-27, once): after the click on Effort, the levels were not shown and only the first menu was open. The same test passed on the next commit, and the menu's code had not changed | Watch | If it comes back, check whether the menu closes for users too (`ModelEffortPicker.svelte`), and fix it there |
 
 ## 7. Parked, later and ideas
 
