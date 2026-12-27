@@ -41,7 +41,7 @@ Vibe's shell tool passes on to every command it runs.
    and `--allow-free-models` are both on. This applies to every Vibe machine, including those
    without the flag: before, a key in the keyring was enough to turn it on.
 
-## Amendment (owner, 2026-12-27; Cerea PR [#930](https://github.com/paoloviviani/Cerea/pull/930), for 0.102.0)
+## Amendment (owner, 2026-12-27; Cerea PR [#930](https://github.com/paoloviviani/Cerea/pull/930), released in Cerea 0.102.0)
 
 This replaces Decisions 2 and 4.
 
@@ -53,7 +53,7 @@ This replaces Decisions 2 and 4.
   Mistral. Each search follows Cerea's "Fetch or search the web" rule, and Plan refuses it. A new
   flag, `--no-vibe-search` (`noVibeSearch` in `policy.json`, a checkbox in the pairing dialog),
   turns it off. Without own providers the search stays off.
-- "Allow free models" is removed (owner, 2026-12-27), in a pull request of its own for 0.102.0. On
+- "Allow free models" is removed (owner, 2026-12-27), in Cerea PR [#936](https://github.com/paoloviviani/Cerea/pull/936), released in Cerea 0.102.0. On
   its own it only offered opencode's hosted free models. Old enroll commands that name
   `--allow-free-models` still work, without effect. A computer paired with it keeps those models
   until it is paired again.

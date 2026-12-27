@@ -189,7 +189,7 @@ Known limits:
 
 ## Amendment 2026-12-26: a chat owns the sessions it started
 
-Owner decision, 2026-12-26 ([Cerea #922](https://github.com/paoloviviani/Cerea/pull/922)).
+Owner decision, 2026-12-26 ([Cerea #922](https://github.com/paoloviviani/Cerea/pull/922), released in Cerea 0.102.0).
 
 A session that a chat started belongs to that chat, like its helpers. It stays a full session, on any
 engine, that the user can open and steer; writing in it does not change who owns it. What an owned

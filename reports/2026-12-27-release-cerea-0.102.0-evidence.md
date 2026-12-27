@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.102.0
 
-- **Date:** 2026-12-27, written before the tag.
-- **Status:** tested, waiting for the tag. The owner gave the go for when all is merged and tested (2026-12-27, 00:58 UTC).
+- **Date:** 2026-12-27, written before the tag, updated after it.
+- **Status:** released on 2026-12-27 as `v0.102.0` (`ae32c8dc`), on the owner's go. The fresh-kit test and the upgrade check of the release script passed. Not live yet: a live upgrade needs its own go.
 - **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every planned change in, for the last round. The release commit is `9c471506d`: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
