@@ -1,0 +1,37 @@
+# ADR 0175: Settings, Resources and Administration are a list, with one topic per screen
+
+- **Status:** Accepted (2026-12-27, by the owner), for Cerea 0.103.0.
+- **Backlog:** C441.
+- **Builds on:** ADR 0022 (administration is an API; the pages are only its clients). It replaces the page layout of these three areas in Cerea, not their settings.
+
+## Context
+
+The owner found Resources and Administration hard to use, mostly on a phone: sections were difficult to tell apart, some parts had a Save button and others did not, and it was hard to find one's way. The code explained most of it:
+
+- a section's title had the size and weight of the labels under it;
+- one page mixed two ways of saving: some fields waited for a Save button halfway down, others saved by themselves;
+- Administration > Assistant stacked 12 unrelated sections, and on a phone nothing said what was further down.
+
+## Decision
+
+1. **One list, one topic per screen.** Each area opens on a grouped list. A row shows its name and its current value. On a phone the list and the topic are separate screens. From 1024 px the list is a menu on the left with the topic beside it.
+2. **The way back to the chat is on every screen.** "Back to chat" returns to the chat, or the agent session, the user came from. It is separate from the arrow that goes up to the list. The browser's Back goes up one level at a time, and an item opened inside a topic is a level too.
+3. **One rule for saving.** Switches and choices are saved when made, with a brief "Saved". Only typed text waits, for one bar with Discard and Save at the bottom. Leaving with unsaved text asks first.
+4. **Saving at once holds in Administration too,** where it applies to all users. Two changes ask first: letting chat tools run without asking, and ending "Never expire" for produced files, which deletes files.
+5. **Settings that only make sense together are saved together.** A reviewer is not switched on until it has a model; an embedding model is saved with its prefixes.
+6. **Two administrators at once.** A screen sends only the fields that were changed. Before typed text is saved, the screen checks that nobody has changed it since, and says so if they have.
+7. **Old addresses keep working,** with their tabs and anchors.
+
+Tools keeps its tabs: its pages are places to work, not settings. No setting was added or removed.
+
+## Options not taken
+
+- **Keep the long pages,** with one saving rule, larger titles and links to the sections. Less work, but the pages stay long, and on a phone length was the main problem.
+- **A Save button on every screen.** Consistent too, but a switch that looks on and is not saved is the mistake users made.
+
+## Consequences
+
+- A new setting is a row and a card in an existing topic, or a new topic in the list. A screen does not draw its own frame, title or Save button.
+- Reaching a setting by scrolling is gone; the list and its values take its place.
+- Administration's list reads the current values, so opening it makes about a dozen small requests. A value that cannot be read leaves its row without one.
+- Three areas share one frame, so a fault in it shows in all three.
