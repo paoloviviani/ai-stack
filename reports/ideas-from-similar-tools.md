@@ -10,8 +10,9 @@ How to read it:
 - The tools were read (documentation, changelog and parts of the code), not run,
   unless a section says so. What a feature does is what its makers describe.
 - "Today" compares with Cerea's `main` of 2026-12-27 (`c5dd752`) and Pystino's
-  of the same day. Check it again before using it.
-- Paths are in the tool's own repository, at the commit named in its section.
+  (`d4ca0874`). Check it again before using it.
+- Paths are in the tool's own repository, at the commit named in its section
+  where there is one. They were all still there on 2026-12-27.
 - For AGPL code: take the idea only, never the code. Cerea and Pystino are
   Apache-2.0.
 
@@ -41,8 +42,8 @@ and phone app for coding agents, for one user. Read 2026-12-27 at `52552ee`
 
 | # | Idea | Where | Today | Decision |
 |---|---|---|---|---|
-| 1 | **Several comments on a diff, sent together.** Comments on lines wait above the message box, with file and line, and go with the next message. | `web/js/components/diff-viewer.js` (AGPL) | **Ask about this** in Cerea quotes the selected lines into the message box. | Look-up only |
-| 2 | **"Second look".** Before an unattended run or a sub-agent that may have changed something finishes, it checks again the choices it had to guess at. One more model call; off by default. | `web/extensions/juggler-core/hooks/second-look-hook.js` (Apache-2.0) | None. Would suit schedules and sub-agents. | Look-up only |
+| 1 | **Several comments on a diff, sent together.** Comments on lines wait above the message box, with file and line, and go with the next message. | `web/js/components/composer-notes.js` and `diff-viewer.js` beside it (AGPL) | **Ask about this** in Cerea quotes the selected lines into the message box. | Look-up only |
+| 2 | **"Second look".** Before an unattended run or a sub-agent that may have changed something finishes, it checks again the choices it had to guess at. One more model call; off by default. | `web/extensions/juggler-core/hooks/second-look-hook.js` (Apache-2.0) | Nothing automatic. **Second opinion** has another agent check a session's work on request. | Look-up only |
 | 3 | **What fills the context.** The token meter shows how much goes to connectors, tools, instructions and the provider. | Changelog 0.8.6; code not read | Cerea's meter shows input, output, cache and the last compaction. | None |
 
 Its Git client is much richer than Cerea's; not proposed.
@@ -77,14 +78,14 @@ browser in [ADR 0116](../docs/adr/0116-browser-use.md).
 | # | Idea | Where | Today | Decision |
 |---|---|---|---|---|
 | 1 | **Changes Walkthrough.** A model groups a diff into steps, orders them so that each builds on the last, and explains each one. It gives no verdict, and says so when the diff is too big for the model. | `walkthrough.mdx`, `walkthrough/` (1.18.0) | None; Cerea shows the diff file by file. | None |
-| 2 | **Session goals.** After each turn a small model checks the work against the goal, and the session continues until it is done, blocked or out of budget. One notification at the end. A scheduled task can run as a goal. | `session-goals.mdx`, `session-goal/` (1.16.0) | None found. Close to Juggler 2, but repeated. | None |
+| 2 | **Session goals.** After each turn a small model checks the work against the goal, and the session continues until it is done, blocked or out of budget. One notification at the end. A scheduled task can run as a goal. | `session-goals.mdx`, `session-goal/` (1.16.0) | No automatic check against a goal. **Second opinion** works on request, and a scheduled run can plan another check. | None |
 | 3 | **Waiting without polling.** The agent subscribes to a pull request, ends its turn, and is woken when there is something to act on. | `pr-watch/`, `extension-waits/` | As Paseo 1. This is the version with readable, reusable code. | None |
 | 4 | **Leads.** One session directs a team: it hands out tasks, checks the results, and shows who works on what and what needs the user. | `leads.mdx`, `session-lead/` (2.8.0, 2.10.2) | Compare with ADR 0174 (C428). | None |
-| 5 | **Multi-run and Fusion.** The same prompt goes to several models, each in its own worktree if wanted; Fusion combines the best parts. | `multi-run.mdx`, `packages/ui/src/lib/multirun` | Cerea has worktrees, not the comparison. Same idea as best-of-N in C219. | See C219 |
+| 5 | **Multi-run and Fusion.** The same prompt goes to several models, each in its own worktree if wanted; Fusion combines the best parts. | `multi-run.mdx`, `packages/ui/src/lib/multirun` | Cerea's **Committee** asks two or three agents the same question, on different models if wanted. It does not run the same coding task in separate worktrees or combine the best parts (C219, best of N). | See C219 |
 | 6 | **Preview and point.** Finds dev servers that are running and opens them beside the chat, remote ones too. The user marks an element or draws on the page, and the agent gets the note and a screenshot. | `preview.mdx`, `desktop-browser.mdx`, `dev-servers/`, `dev-tunnel/` | None. For C105 and C120. | Both rows wait |
 | 7 | **Start from an issue or a pull request** on GitHub, GitLab, Gitea, Forgejo or Gerrit, and send failed checks or review comments to the agent. | `github.mdx`, `issues-and-prs.mdx` | None found. | None |
 | 8 | **Auto model.** Each prompt is sorted (trivial, research, implement, hard) and goes to the model chosen for that kind. | `auto-model-routing.mdx`, `routing/` | Pystino has routing and decision models; compare with those first. | None |
-| 9 | **Move a session to another machine**, with its uncommitted changes. | `move-session-to-machine.mdx` | None found. | None |
+| 9 | **Move a session to another machine**, with its uncommitted changes. | `move-session-to-machine.mdx` | **Fork from here** starts a new session on another computer with the chat attached, without the uncommitted changes. | None |
 | 10 | **Agent pages.** The agent asks a question on a small page, and can send it to a colleague by link and PIN; the answer comes back into the session. | `agent-pages.mdx`, `share-pages/` | Cerea asks the user in the chat; nobody else can answer. | None |
 
 ## gptme
@@ -112,15 +113,15 @@ interface. Read 2026-12-24 at `487db9d` (after 0.39.0). MIT.
 
 ## Tools by Anomaly
 
-By the makers of opencode. Read 2026-12-21.
+By the makers of opencode. Read 2026-12-21; the versions read were not noted.
 
 | Tool | Idea | Today | Decision |
 |---|---|---|---|
 | [browse](https://github.com/anomalyco/browse) (MIT) | The user shows a flow and it is recorded for reuse; a card hands the browser back for a sign-in; the user lends one tab. | Cerea keeps its own extension ([ADR 0149](../docs/adr/0149-cerea-browser-extension.md)), which asks before actions with real effects; browse has no approval per action. Recording is C217. | None |
-| [darkline](https://github.com/anomalyco/darkline) (MIT or Apache-2.0) | Compare and redact PDFs, export to Markdown. | Cerea's PDF notes and forms use pdf.js ([ADR 0168](../docs/adr/0168-pdf-notes-and-forms.md)). Its MCP server has 55 tools, too many to offer to a model as they are. | None |
-| [Hex](https://github.com/anomalyco/hex) (MIT) | Dictate into any app with a shortcut, with a local model. | Cerea dictates in its own message box. Its meeting transcripts could matter for C84. | None |
+| [darkline](https://github.com/anomalyco/darkline) (MIT or Apache-2.0) | Compare and redact PDFs, export to Markdown. | Cerea's PDF notes and forms use pdf.js ([ADR 0168](../docs/adr/0168-pdf-notes-and-forms.md)). darkline's MCP server has 55 tools, too many to offer to a model as they are. | None |
+| [Hex](https://github.com/anomalyco/hex) (MIT) | Dictate into any app with a shortcut, with a local model. | Cerea dictates in its own message box. Hex's meeting transcripts could matter for C84. | None |
 
-OpenAuth was read too and offers nothing Cerea or Pystino needs.
+[OpenAuth](https://github.com/anomalyco/openauth) was read too and offers nothing Cerea or Pystino needs.
 
 ## Unsloth desktop
 
@@ -129,8 +130,8 @@ Read 2026-12-22 at `990156d`. **AGPL-3.0**: ideas only.
 
 | Idea | Where | Today | Decision |
 |---|---|---|---|
-| **Open with**: hands Word a copy of a chat's file. | `studio/src-tauri/src/browser_open_with.rs` | [ADR 0170](../docs/adr/0170-open-in-word.md), proposed (C378). | Open in the ADR |
-| **Linked folders** as knowledge, scanned again every 30 seconds. | `studio/backend/` | None. | None |
+| **Open with**: opens a copy of a file from its browser panel in another app, such as Word. | `studio/src-tauri/src/browser_open_with.rs` | [ADR 0170](../docs/adr/0170-open-in-word.md), proposed (C378). | Open in the ADR |
+| **Linked folders** as knowledge, scanned again every 30 seconds. | `studio/backend/core/rag/folder_sync.py` | Cerea reads folders shared from the desktop app, and adds their files to a knowledge base on request, not on its own. | None |
 
 ## DeskDive
 
