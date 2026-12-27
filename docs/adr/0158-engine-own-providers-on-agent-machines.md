@@ -53,8 +53,10 @@ This replaces Decisions 2 and 4.
   Mistral. Each search follows Cerea's "Fetch or search the web" rule, and Plan refuses it. A new
   flag, `--no-vibe-search` (`noVibeSearch` in `policy.json`, a checkbox in the pairing dialog),
   turns it off. Without own providers the search stays off.
-- `--allow-free-models` alone still offers opencode's own hosted free models. Whether it stays is
-  the owner's decision, open.
+- "Allow free models" is removed (owner, 2026-12-27), in a pull request of its own for 0.102.0. On
+  its own it only offered opencode's hosted free models. Old enroll commands that name
+  `--allow-free-models` still work, without effect. A computer paired with it keeps those models
+  until it is paired again.
 - Vibe's models on the user's account are labelled as such, and have their own names when the
   gateway has a model with the same one.
 
