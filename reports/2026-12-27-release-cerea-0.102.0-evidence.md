@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-27, written before the tag.
 - **Status:** tested, waiting for the tag. The owner gave the go for when all is merged and tested (2026-12-27, 00:58 UTC).
-- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every product change in, for the last round. The release commit is `1c6d1106e`: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
+- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every product change in, for the last round. The release commit is `9c471506d`: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
 ## What is in it
@@ -58,6 +58,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
   - Pictures pasted while typing, with an upload of 3 seconds: no text lost.
   - One entry per computer, and what the remove dialog says: right, on a throwaway build that takes Linux for a Mac.
   - The upgrade compared 30 chats and 169 sessions: the same after each step.
+- **On `1c6d1106e`, against the released Pystino 0.51.0 in the contract check:** the fixes of the kit and of galopin's backups work on the test stack; the chat starts with cloud environments alone, and four upgrades in a row on the Vibe computer leave three backups and no message. `9c471506d` changes only a line of the notes after it.
 - **Mac builds** (Apple and Intel) and the desktop app's smoke test on a Mac runner pass on main, at #936.
 - **Logs:** no errors in the chat, gateway, redaction or document service.
 
