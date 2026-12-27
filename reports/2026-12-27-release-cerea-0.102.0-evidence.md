@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.102.0
 
 - **Date:** 2026-12-27, written before the tag.
-- **Status:** in test, not ready; what is still open is marked PENDING. The owner's go: 2026-12-26, 22:40 UTC, to release everything in the batch before the morning, once tested.
+- **Status:** in test, not ready; what is still open is marked PENDING. On 2026-12-27 the owner put the release off, to take in everything in flight; it needs a new go.
 - **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; PENDING for the last one.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
@@ -29,7 +29,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **13 agent cases:** 13 of 13 at the first run.
 - **A chat owns its sessions** (scripted model): on all three engines, checked in each engine's own store: deleted in 3 seconds, with opencode's subagent; kept on request, or when an older app deletes; a session only messaged stays; computers offline during the delete, gone once back and never shown in between; archive and back; "Keep as its own session". Also in Chromium with a real galopin: the dialog, delete, keep, archive, and a computer that goes offline.
 - **Which chat a session belongs to, and waking:** the chat that started one woke at both of its ends; the chat that only messaged one woke once per message. In a browser, only the first shows "Needs you".
-- **Answers between sessions,** opencode: 6 of 6 (answer, stopped by the user, failed, withdrawn, restart, background command). goose and Vibe: PENDING.
+- **Answers between sessions,** opencode: 6 of 6 (answer, stopped by the user, failed, withdrawn, restart, background command). goose and Vibe, with #931 (`53722a0d`): every case passed on both (idle, two messages queued behind one turn, two senders, a stop, asking again, a command in each of four turns, a repeated tool call id). A restart and a withdrawn message ran there with a scripted model only.
 - **Vibe 3.2.9:** a file edit accepted, a command declined, stop within 2 seconds, history after a restart, delete, and the summary prompt for Mistral 5, used under the name `mistral-5-nano`.
 - **Reasoning levels** with Nano, one turn with a command each: low, high and max on opencode and on Vibe, each sent as chosen and completed. Medium is no longer offered. With no level chosen, opencode sends none; Vibe sends low for a model named `mistral-5-nano`, by its own rule.
 - **The reviewer** with Granite Guardian 4.1 in real sessions on Auto, at 0.85, 19 requests: a command allowed on a card and run again with another version is announced as similar, a deletion or `ssh` only when exactly the same; pasted text asks for nothing; a request the model finds too long is sent shorter and answered. A limit the user typed early in a session with very long messages was missed; fixed, see below. The same case on the fixed version: PENDING.
