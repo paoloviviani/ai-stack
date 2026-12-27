@@ -173,10 +173,11 @@ so one Mac was listed as two computers. The owner chose that they share the app'
   Confirm, as after any such change. Nothing about the Confirm is relaxed.
 - That it is the same Mac is known from the files on it, in the same user's home. Cerea does not
   group computers by what they say of themselves: another paired computer could then pose as this one.
-- Only the account the app is signed in with may do it, asked of the identity provider, because the
-  app's shared folders belong to that pairing.
-- The app runs galopin. `galopin run`, `serve` and `service install` leave that pairing to it.
-- Where two entries exist already, the app offers to keep one (in the app's own releases).
+- Only the account the app is signed in with may do it, because the app's shared folders belong to
+  that pairing. The identity provider is asked, or the token read where it does not say.
+- The app runs galopin. `galopin run`, `serve` and `service install` leave that pairing to it,
+  unless they are given its file with `--creds`.
+- Where two entries exist already, the app is to offer to keep one. Not done yet (C433).
 - No new setting. Implemented in Cerea PR #934. Backlog C433.
 
 ## Consequences
