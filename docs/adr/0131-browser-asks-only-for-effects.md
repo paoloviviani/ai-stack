@@ -106,7 +106,7 @@ except in a search box or a form that states `method="get"`.
 **Backlog C180 is closed by ADR 0144.** The runtime that stopped a task with `approval_required` is
 retired. The gate shows a card instead, and a denial is a tool error the turn survives.
 
-## Amendment (2026-12-27, owner: "this is a bit too strict"; backlog C430)
+## Amendment (2026-12-27, owner: "this is a bit too strict"; backlog C432)
 
 A click on a date field on a flight search raised a card saying that the browser could not tell what
 it does. The page had renumbered its elements when a pop-up opened, the assistant used an old
