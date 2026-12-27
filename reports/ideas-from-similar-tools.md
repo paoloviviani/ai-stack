@@ -24,11 +24,14 @@ then one row per idea. If an idea already has a backlog row, link the row.
 | Subject | Where |
 |---|---|
 | Reviewing an agent's changes | Juggler 1, OpenChamber 1 |
-| Checking an unattended agent's work | Juggler 2, OpenChamber 2 |
-| Waking an agent when something happens | Paseo 1, OpenChamber 3, gptme 2 |
-| Agents directing other agents | Paseo 4, OpenChamber 4 and 5, Fluso 1 |
+| Checking an unattended agent's work | Juggler 2, OpenChamber 2, OpenResearch 2 and 3 |
+| Waking an agent when something happens | Paseo 1, OpenChamber 3, gptme 2, OpenResearch 1 |
+| Agents directing other agents | Paseo 4, OpenChamber 4 and 5, Fluso 1, OpenResearch 9 |
 | Previewing a web app on a remote machine | Paseo 3, OpenChamber 6, gptme 3 |
-| Context, usage and quotas | Juggler 3, Paseo 2, gptme 1, OpenChamber 8 |
+| Context, usage and quotas | Juggler 3, Paseo 2, gptme 1, OpenChamber 8, OpenResearch 7 and 8 |
+| Long jobs, clusters and Slurm | OpenResearch 1 and 2 |
+| Papers, LaTeX and figures | OpenResearch 4, 5 and 10 |
+| Giving an agent a secret | OpenResearch 6 |
 | Issues and pull requests | OpenChamber 7 |
 | Browser and desktop control | browse, DeskDive |
 | Files, PDF and dictation | Unsloth, darkline, Hex |
@@ -99,6 +102,34 @@ interface. Read 2026-12-24 at `487db9d` (after 0.39.0). MIT.
 | 2 | **Wake on a condition**: until a command succeeds, when it ends, on its output, or on a timer. | `gptme/tools/watch.py` | Schedules check again on a timer. | None |
 | 3 | **A running web app behind the server's sign-in**, in its own sandboxed origin. | `gptme/server/preview_proxy_api.py` | None. For C105 and C120. | Both rows wait |
 | 4 | **A rail to jump around long chats.** | `webui/src/components/ConversationMinimap.tsx` | Built in Cerea 0.99.0 (C401). | Done |
+
+## OpenResearch
+
+[alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch): a desktop
+app, web page and command line (`orx`) in which coding agents run experiments
+on a laptop, a cluster or rented GPUs, for one user. Read 2026-12-27 at
+`c4803af` (0.3.0): its instructions to agents, documentation, and parts of the
+code; nothing was run. **MIT.** Cerea compared at `7d33e34`. Skills named below
+are in `shipped-prompts/skills/`.
+
+| # | Idea | Where | Today | Decision |
+|---|---|---|---|---|
+| 1 | **Jobs that outlive the turn.** The agent submits a job (this machine, SSH, Slurm, Kubernetes and others) and ends its turn. The server watches the job with no model, keeps its log, and wakes the agent when it ends. A job can also send a message while it runs, by adding a line to a file (at most one every 10 minutes). A lost connection is never reported as a stopped job. | `crates/orx-host`, `crates/runs/src/notify.rs`, `crates/compute/src/jobs/slurm.rs`, `orx-compute` | An opencode command left in the background wakes its session when it ends, up to 6 hours. goose and Vibe report none. Nothing follows a Slurm job: a schedule has to check again on a timer. | None |
+| 2 | **Stop rules and a cheap watcher.** Rules checked with no model stop a job, or ask: a value that is not a number, no progress, cost over a limit, worse than the previous run. Beside them, a small model reads a digest of at most 16 KB when something changes, or every 30 minutes. It can raise a flag that wakes the agent, and cannot stop anything. | `crates/runs/src/rules.rs`, `crates/runs/src/watch/digest.rs`, `orx-experiment-runs` | None. Needs 1 first. | None |
+| 3 | **A fresh reviewer before the next step.** While an agent works alone towards a goal, each finished turn asks for a new reviewer. It gets the goal in the user's own words and the evidence, and is not told the agent's conclusions. The agent then goes on, or stops and says why. | `crates/chats/src/research.rs`, `orx-experiment-runs/references/review.md` | **Second opinion** works on request; its brief is written by the agent being checked. Close to OpenChamber 2 and Juggler 2. | None |
+| 4 | **Search of the scientific literature**: alphaXiv, OpenAlex, bioRxiv and PubMed, with a limited number of rounds, duplicates removed, and rules for citing (read a paper before relying on it, cite the page, quote only what was read). | `orx-lit-review`, `crates/account/src/papers.rs` | Web search and page reading, and a mark on links the chat never saw. No scientific source. alphaXiv has its own [connector](https://www.alphaxiv.org/docs/mcp), whose published sign-in details fit what Cerea supports; not tried. | None |
+| 5 | **LaTeX papers.** The PDF is built beside the source at each save. Overleaf is kept in step through its Git access; a file changed on both sides is put to the user. | `crates/projects/src/paper/overleaf.rs`, `latex.rs`, `orx-paper` | None: Cerea's documents export to Word and PDF, with LaTeX only for formulas. | None |
+| 6 | **A card that asks for a secret.** The agent names the variables it needs and why. The user types the values on a card; they go to the agent's shell, and the model is told that they were saved, not the values marked secret. | `crates/chats/src/env_request.rs`, `ui/src/components/EnvRequestCard.tsx` | No such card was found. The user sets the variable on the computer, or types it into the chat. | None |
+| 7 | **Wait for the allowance to come back.** When a subscription's limit is reached, messages wait and go on by themselves at the reset. | `crates/chats/src/usage_hold.rs` | Cerea says that the quota is used up; no waiting was found. | None |
+| 8 | **Change engine in the middle of a chat.** The new engine gets the user's own messages first, within a size limit, and references to read the rest. | `crates/chats/src/handoff.rs`, `switch.rs` | **Fork from here** starts a new session with the chat attached. | None |
+| 9 | **Swarm.** Many agents on one goal, with a shared board, a director, reviews between models, and limits on time and cost. | `crates/chats/src/swarm.rs`, `orx-swarm`, `orx-swarm-director` | Compare with ADR 0174 (C428). Costly, and made for experiments with one number to improve. | None |
+| 10 | **Figures checked by code** before they are handed over: overlapping or cut text, text too small, missing axis labels, fonts. | `orx-figures/assets/orx_figstyle.py` | Cerea's `charts` skill asks the model to inspect the figure; no script does it. | None |
+
+Not to copy: live Overleaf sync, which speaks Overleaf's internal protocol with
+the user's session cookie, taken from the browser on a Mac
+(`crates/projects/src/paper/live.rs`, `browser_cookies.rs`); and the `orx-feedback`
+skill, with which the agent sends reports to the makers without asking first (it
+can be turned off).
 
 ## Fluso
 
