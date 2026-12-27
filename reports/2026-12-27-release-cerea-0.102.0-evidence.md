@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-27, written before the tag.
 - **Status:** in test, not ready; what is still open is marked PENDING. On 2026-12-27 the owner put the release off, to take in everything in flight, and gave the go to release once that is merged and tested (00:58 UTC).
-- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; PENDING for the last one.
+- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every product change in, for the last round. The release commit is `fccf8fa7c`: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
 ## What is in it
@@ -19,7 +19,15 @@
 | #925 | A project's own opencode agent is found right after its folder opens. |
 | #916 | The Computers page offers the update of an older galopin. |
 | #913 | Public API: text of versions made on a deleted one. |
-| release PR | Version, pins, notes, and three faults found in this test. |
+| #930 | Vibe and goose closer to opencode: Plan holds, one permission selector, "Always allow" for the exact command, undo lists its files, reopened sessions keep their tools. |
+| #936 | "Allow free models" is gone; keeping an engine's own providers is enough. |
+| #932 | The browser asks less. |
+| #928 | The browser extension is easier to start with. |
+| #927 | The limit of cloud environments is the sandbox host's. |
+| #934 | A Mac with the Cerea app stays one computer; removing one says what stops working. |
+| #935 | A picture pasted into a document deletes no text. |
+| #937, #929 | New chat beside the logo; docs pictures. |
+| release PR | Version, pins, notes, and the faults found in these tests. |
 
 ## Verified
 
@@ -34,7 +42,17 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **Reasoning levels** with Nano, one turn with a command each: low, high and max on opencode and on Vibe, each sent as chosen and completed. Medium is no longer offered. With no level chosen, opencode sends none; Vibe sends low for a model named `mistral-5-nano`, by its own rule.
 - **The reviewer** with Granite Guardian 4.1 in real sessions on Auto, at 0.85, 27 requests in all: a command allowed on a card and run again with another version is announced as similar, a deletion or `ssh` only when exactly the same; pasted text asks for nothing; a request the model finds too long is sent shorter and answered. A limit the user typed early in a session with very long messages was missed; fixed, see below. The same case on the fixed version (`1102b7c99`) brought a card: once with Granite Guardian, whose main answer alone would have allowed it, and three times with a scripted reviewer.
 - **Folding,** in Chromium with a real galopin and opencode and a scripted model: three finished sessions folded; one that works comes back into view and folds again when done. 1440 pixels light, 390 pixels light.
-- **galopin's upgrade command** on all three computers; the second run leaves opencode alone. The **Upgrade** button: PENDING.
+- **galopin's upgrade command** on all three computers; the second run leaves opencode alone. The **Upgrade** button in the browser works.
+- **Last round, on `ca95046f2` with Pystino `00cc7619`:**
+  - Upgrade from 0.101.0 with 0.50.0, back, and forward again: passed, no errors in the logs.
+  - goose and Vibe, galopin restarted or a message withdrawn while an answer is due: the sender is told in both cases.
+  - Reasoning levels again on opencode and Vibe: as above.
+  - Plan on goose and Vibe, set by a chat, a schedule or the user: no file written and no command run, also after a restart of galopin.
+  - "Always allow" held only for the same line in the same folder and session, on all three engines. On Vibe, undo listed both files first. Sessions kept their tools when reopened.
+  - Free models: the command line behaves as the notes say; the dialog: PENDING.
+  - A long session on Auto in opencode with a scripted reviewer: a ban in the middle of a 15,500-character message brought a card; without the ban, none.
+  - Browser and app: PENDING.
+- **Mac builds** (Apple and Intel) and the desktop app's smoke test on a Mac runner pass on main, at #936.
 - **Logs:** no errors in the chat, gateway, redaction or document service.
 
 ## Found in the test and fixed
@@ -43,12 +61,16 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **Vibe 3.2.9 opened no session at all when a model with a small window was first in the list.** It needs a window of up to 24,000 tokens for its prompt, and up to 40,000 with a long AGENTS.md; galopin still told it the 13,334 that 3.1.3 needed. Measured on Vibe itself.
 - **One very long typed message switched off the check of all older messages** by the agents' reviewer, so an earlier limit was not read. Such a message is now checked in parts. What stays unchecked in a very long session is documented; the owner chose to show no card for it (2026-12-27, backlog C426).
 - **Updating galopin installed opencode again every time,** and would have replaced one newer than Cerea pins.
-- In Pystino: two faults, see its evidence.
+- **The first letter typed when renaming a chat by double click could get lost.** Seen once in 150 runs under load, and none in 150 after the fix.
+- **The upgrade of galopin could not fully delete old backups on a computer with Vibe,** and printed "Permission denied" while succeeding.
+- **The schedule history and galopin's help still said "Deny" for Plan.**
+- In Pystino: see its evidence.
 
-## Not verified
+## Not verified, and known
 
 - A real Mistral account in Vibe, and which allowance it uses.
 - goose's and Vibe's own subagents when their chat is deleted.
+- goose, after galopin restarts while it runs a command: it asks to run the command again, and a message sent before that ends fails and has to be sent again. This was so in 0.101.0 too; not fixed.
 - Safari, Firefox, a real phone, a Mac. The native Mac app does not know the new delete dialog: it keeps the sessions.
 - `/api/v3` revision 6 from an app.
 - A real GitLab sign-in on this version.
