@@ -1,0 +1,65 @@
+# Release evidence: Cerea 0.102.0
+
+- **Date:** 2026-12-27, written before the tag.
+- **Status:** PENDING. The owner's go: 2026-12-26, 22:40 UTC, to release everything in the batch before the morning, once tested.
+- **Tested commits:** main `1b1afceab` (#922) for the full round; PENDING for the last one.
+- **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
+
+## What is in it
+
+| PR | Summary |
+|---|---|
+| #922 | A chat owns the coding sessions it started: they are deleted and archived with it, unless the user keeps them. |
+| #918, #919 | Only the chat that started a session shows its state; a chat that only messaged one wakes once per message. |
+| #920, #931 | The answer of a messaged session comes back to the session that asked. |
+| #926 | Finished coding sessions fold under Completed. |
+| #921 | The agents' reviewer knows earlier approvals and reads long sessions. |
+| #917, #923 | Vibe 3.2.9; steps for one's own Mistral plan, and a new sign-in is followed. |
+| #924 | Vibe and opencode offer the reasoning levels the gateway declares. |
+| #925 | A project's own opencode agent is found right after its folder opens. |
+| #916 | The Computers page offers the update of an older galopin. |
+| #913 | Public API: text of versions made on a deleted one. |
+| release PR | Version, pins, notes, and two faults found in this test. |
+
+## Verified
+
+A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on three paired computers, and Mistral 5 Nano as the model unless noted.
+
+- **Upgrade from the published 0.101.0, back, and forward again,** on the same data: 24 seconds; sign-in, chats, sessions and files unchanged. Links between chats and sessions kept, also one past its 30 days.
+- **13 agent cases:** 13 of 13 at the first run.
+- **A chat owns its sessions** (scripted model): on all three engines, checked in each engine's own store: deleted in 3 seconds, with opencode's subagent; kept on request, or when an older app deletes; a session only messaged stays; computers offline during the delete, gone once back and never shown in between; archive and back; "Keep as its own session". Also in Chromium with a real galopin: the dialog, delete, keep, archive, and a computer that goes offline.
+- **Which chat a session belongs to, and waking:** the chat that started one woke at both of its ends; the chat that only messaged one woke once per message. In a browser, only the first shows "Needs you".
+- **Answers between sessions,** opencode: 6 of 6 (answer, stopped by the user, failed, withdrawn, restart, background command). goose and Vibe: PENDING.
+- **Vibe 3.2.9:** a file edit accepted, a command declined, stop within 2 seconds, history after a restart, delete, and the summary prompt for Mistral 5, used under the name `mistral-5-nano`.
+- **Reasoning levels** with Nano: PENDING.
+- **The reviewer** with Granite Guardian 4.1 in real sessions on Auto: PENDING.
+- **Folding,** in Chromium with a real galopin and opencode and a scripted model: three finished sessions folded; one that works comes back into view and folds again when done. 1440 pixels light, 390 pixels light.
+- **galopin's upgrade command** on all three computers; the second run leaves opencode alone. The **Upgrade** button: PENDING.
+- **Logs:** no errors in the chat, gateway, redaction or document service.
+
+## Found in the test and fixed
+
+- **On goose and Vibe the answer between sessions came back empty** (#931).
+- **Vibe 3.2.9 opened no session at all when a model with a small window was first in the list.** It needs a window of up to 24,000 tokens for its prompt, and up to 40,000 with a long AGENTS.md; galopin still told it the 13,334 that 3.1.3 needed. Measured on Vibe itself.
+- **Updating galopin installed opencode again every time,** and would have replaced one newer than Cerea pins.
+- In Pystino: two faults, see its evidence.
+
+## Not verified
+
+- A real Mistral account in Vibe, and which allowance it uses.
+- goose's and Vibe's own subagents when their chat is deleted.
+- Safari, Firefox, a real phone, a Mac. The native Mac app does not know the new delete dialog: it keeps the sessions.
+- `/api/v3` revision 6 from an app.
+- A real GitLab sign-in on this version.
+
+## Risks
+
+- **Deleting a chat now deletes work.** Sessions started long before the update are included. The dialog lists them, and files on the computer stay.
+- **Sessions of archived chats leave the lists** after the update. The notes say how to see them.
+- **Going back and updating again:** a session waiting for its computer to be deleted shows again in 0.101.0, and is deleted at the second update, also when it was used in between (backlog C431).
+- **galopin must be updated** on computers for most of this.
+- **The reviewer can cost up to about ten more small requests** for one action in a very long session.
+
+## Before any upgrade of a live stack
+
+A sign-in through its real GitLab, a sign-in to a Google or Microsoft connector, and the console's test of the decision model the reviewer uses.
