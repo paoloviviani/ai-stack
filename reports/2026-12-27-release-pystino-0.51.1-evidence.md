@@ -1,7 +1,7 @@
 # Release evidence: Pystino 0.51.1
 
 - **Date:** 2026-12-27, written before the tag.
-- **Status:** the owner has asked for this release (2026-12-27). PENDING: tag and images. Not live, and no live upgrade is planned with it.
+- **Status:** released 2026-12-27 on the owner's go: tag `v0.51.1` on `28b8861b`; the images `pystino-gateway:0.51.1` (`sha256:a8f4ed84…`) and `pystino-redaction:0.51.1-pattern` (`sha256:3ab37a25…`) pull without a login. The published images are built again from the tag; the tests below ran on candidates built from the same code. Not live, and no live upgrade is planned with it.
 - **Commit:** `28b8861b`, the merge of [#163](https://github.com/paoloviviani/Pystino/pull/163).
 - **Paired with** Cerea 0.102.0 in its own deploy files. Cerea 0.103.0 will pin this release.
 
