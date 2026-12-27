@@ -37,6 +37,8 @@ merge worse.
 - **[reports/backlog.md](reports/backlog.md)** — the backlog (one row per open item and
   open issue), with release evidence reports and archives beside it in
   [reports/](reports/).
+- **[reports/ideas-from-similar-tools.md](reports/ideas-from-similar-tools.md)** — features
+  seen in similar tools, kept to look up. Nothing in it is scheduled.
 - **[docs/architecture.md](docs/architecture.md)** — the topology across all
   three repositories.
 - **[docs/phase-2-plan.md](docs/phase-2-plan.md)** — what Phase 2 planned and
