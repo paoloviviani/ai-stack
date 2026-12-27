@@ -4,6 +4,7 @@
 - Status: **Accepted** 2026-10-22 by the owner, with the changes in "Owner decisions" below. Wire contract: Cerea `agent/PROTOCOL.md` §10 and its fixtures.
 - Amended: 2026-12-20, connectors-only computers pair at their first hello (see "Amendment" below; amends 0089 decision 4 for connectors-only computers).
 - Amended: 2026-12-23, use for agents is separate from connectors on a paired computer (see the second amendment below).
+- Amended: 2026-12-27, the Mac app and galopin in Terminal share one pairing (see the third amendment below).
 - Related: 0090 (machine powers: files and terminals), 0097 (agent permission architecture: the machine ceiling), the machine protocol (`agent/PROTOCOL.md`). A step towards a desktop app; this one is headless.
 
 ## Context
@@ -161,6 +162,22 @@ How it holds:
   that is off or lost, the remove dialog says to end it there too. Cerea PR #842.
 - No new setting. Implemented in Cerea PR #834 (remove from Connectors) and PR #836 (the two
   actions). Backlog C383.
+
+## Amendment (2026-12-27, owner): the Mac app and galopin in Terminal share one pairing
+
+The native Mac app keeps its own galopin pairing. `galopin enroll` in Terminal made a second one,
+so one Mac was listed as two computers. The owner chose that they share the app's pairing.
+
+- `galopin enroll`, on a Mac where galopin's own folder has no usable pairing, adds coding agents to
+  the app's. The machine id stays, so Cerea sees the same computer gain agents and asks for a
+  Confirm, as after any such change. Nothing about the Confirm is relaxed.
+- That it is the same Mac is known from the files on it, in the same user's home. Cerea does not
+  group computers by what they say of themselves: another paired computer could then pose as this one.
+- Only the account the app is signed in with may do it, asked of the identity provider, because the
+  app's shared folders belong to that pairing.
+- The app runs galopin. `galopin run`, `serve` and `service install` leave that pairing to it.
+- Where two entries exist already, the app offers to keep one (in the app's own releases).
+- No new setting. Implemented in Cerea PR #934. Backlog C433.
 
 ## Consequences
 
