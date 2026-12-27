@@ -3,7 +3,7 @@
 - **Date:** started 2026-12-27.
 - **Status:** DRAFT, and the test plan. Nothing here has been run yet, and there is no release go. Each line of the plan gets its result: passed, failed, or not run.
 - **Commit to test:** PENDING, main once the last two pull requests are in.
-- **Gateway:** Pystino 0.51.0, already released and unchanged.
+- **Gateway:** Pystino 0.51.1, see [its evidence](2026-12-27-release-pystino-0.51.1-evidence.md).
 
 ## What is in it
 

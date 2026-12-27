@@ -16,11 +16,22 @@ Only deployments with the bundled Authelia are concerned. Nothing changes in req
 
 ## Verified
 
-PENDING
+On a test stack with the real Authelia 4.39 and Cerea 0.102.0, at `800eb5db`, which is all of #163, unless noted.
+
+- **Upgrade from the published 0.51.0:** no database step (revision 0101 before and after); all users sign in and the seeded data is unchanged. Back and forward again at `bf3e3a37` (#162 merged).
+- **Two users in a row:** 6 of 6 sign in. With 0.51.0 it was 5 of 10: every second one was refused. After a password reset right after creating a user, only the new password works (at `72a3ad5b`).
+- **Names of deleted users:** created again and signed in, for a user deleted before or after their first sign-in, and for one deleted on 0.51.0.
+- **A user locked out on 0.51.0** is let in by `docker compose restart authelia`, not by the update alone. The notes say so.
+- **A chat answer and a coding session on each of two computers** through the gateway, with a scripted model. No warning or error in the gateway's log.
+- **Reviews** by Opus: #162 twice, and the whole release once. Their findings are fixed, except one that is older and unrelated, see below.
+- **CI** of #163: PENDING
 
 ## Not verified
 
-PENDING
+- A real model provider: nothing in requests to models changed since 0.51.0.
+- `scripts/` live checks against PostgreSQL and Valkey were not run; the test stack uses both.
+- The spaCy and GLiNER images built in full from the release commit.
+- Merging two users who both have a bundled login fails with an error and changes nothing. This was so before; not fixed.
 
 ## Risks
 
