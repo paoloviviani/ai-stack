@@ -19,7 +19,7 @@
 | #925 | A project's own opencode agent is found right after its folder opens. |
 | #916 | The Computers page offers the update of an older galopin. |
 | #913 | Public API: text of versions made on a deleted one. |
-| release PR | Version, pins, notes, and two faults found in this test. |
+| release PR | Version, pins, notes, and three faults found in this test. |
 
 ## Verified
 
@@ -31,8 +31,8 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **Which chat a session belongs to, and waking:** the chat that started one woke at both of its ends; the chat that only messaged one woke once per message. In a browser, only the first shows "Needs you".
 - **Answers between sessions,** opencode: 6 of 6 (answer, stopped by the user, failed, withdrawn, restart, background command). goose and Vibe: PENDING.
 - **Vibe 3.2.9:** a file edit accepted, a command declined, stop within 2 seconds, history after a restart, delete, and the summary prompt for Mistral 5, used under the name `mistral-5-nano`.
-- **Reasoning levels** with Nano: PENDING.
-- **The reviewer** with Granite Guardian 4.1 in real sessions on Auto: PENDING.
+- **Reasoning levels** with Nano, one turn with a command each: low, high and max on opencode and on Vibe, each sent as chosen and completed. Medium is no longer offered. With no level chosen, opencode sends none; Vibe sends low for a model named `mistral-5-nano`, by its own rule.
+- **The reviewer** with Granite Guardian 4.1 in real sessions on Auto, at 0.85, 19 requests: a command allowed on a card and run again with another version is announced as similar, a deletion or `ssh` only when exactly the same; pasted text asks for nothing; a request the model finds too long is sent shorter and answered. A limit the user typed early in a session with very long messages was missed; fixed, see below. The same case on the fixed version: PENDING.
 - **Folding,** in Chromium with a real galopin and opencode and a scripted model: three finished sessions folded; one that works comes back into view and folds again when done. 1440 pixels light, 390 pixels light.
 - **galopin's upgrade command** on all three computers; the second run leaves opencode alone. The **Upgrade** button: PENDING.
 - **Logs:** no errors in the chat, gateway, redaction or document service.
@@ -41,6 +41,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 
 - **On goose and Vibe the answer between sessions came back empty** (#931).
 - **Vibe 3.2.9 opened no session at all when a model with a small window was first in the list.** It needs a window of up to 24,000 tokens for its prompt, and up to 40,000 with a long AGENTS.md; galopin still told it the 13,334 that 3.1.3 needed. Measured on Vibe itself.
+- **One very long typed message switched off the check of all older messages** by the agents' reviewer, so an earlier limit was not read. Such a message is now checked in parts. What stays unchecked in a very long session is documented; the owner chose to show no card for it (2026-12-27, backlog C426).
 - **Updating galopin installed opencode again every time,** and would have replaced one newer than Cerea pins.
 - In Pystino: two faults, see its evidence.
 
@@ -58,6 +59,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **Sessions of archived chats leave the lists** after the update. The notes say how to see them.
 - **Going back and updating again:** a session waiting for its computer to be deleted shows again in 0.101.0, and is deleted at the second update, also when it was used in between (backlog C431).
 - **galopin must be updated** on computers for most of this.
+- **In a very long session the reviewer can miss an old limit:** when older messages need more than ten checks, none is checked and no card says so. Documented.
 - **The reviewer can cost up to about ten more small requests** for one action in a very long session.
 
 ## Before any upgrade of a live stack

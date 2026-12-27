@@ -30,12 +30,12 @@ A separate stack, built from source, with Mistral 5 Nano (`mistral-5-nano`) thro
 ## Found in the test and fixed in #157
 
 - **Streamed tool calls of Mistral 5 Nano arrived cut off when a rule had hidden a value and restored it.** Nano ends a call with two pieces in one frame, and the first was lost with the text held back. Only streamed chat completions were affected. 0.50.0 has the same fault: three recorded streams break in both, and are whole with the fix.
-- **What counts as the answer of a decision model** on an OpenAI-compatible provider is stricter: one word, yes or no, and nothing else. Details are kept privately. PENDING: the check with a real model.
+- **What counts as the answer of a decision model** on an OpenAI-compatible provider is stricter: one word, yes or no, and nothing else. Details are kept privately. Checked with Nano registered as a decision model on 59 standard cases: it allows none, as intended for a model that thinks first.
 
 ## Not verified
 
 - A real Claude conversation with thinking, open during the update (covered by tests with recorded shapes).
-- The new decision parsing on a raw answer of a running Granite Guardian. PENDING
+- The new decision parsing on a raw answer of a running Granite Guardian: the gateway of the test does not give raw answers. It is covered by tests with the shapes Granite is documented to answer. If it were wrong, there would be no verdict and the user would be asked.
 - The spaCy and GLiNER images built in full from the release commit.
 - Tool calls from a provider that sends no `index`: some frame shapes break when a value is restored, as before (backlog P76).
 
