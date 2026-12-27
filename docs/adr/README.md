@@ -187,6 +187,7 @@ verified is marked as such in the ADR that depends on it.
 | [0172](0172-steering-chats.md) | A message sent while a chat replies is read at the next step, or after the reply; it waits on the server, where it can be edited or cancelled — accepted 2026-12-24; released in Cerea 0.100.0 (#891, #897) |
 | [0173](0173-scheduled-runs-manage-their-schedule.md) | A scheduled run can plan one later check of its own schedule, or stop it, without a card and within fixed limits — accepted 2026-12-25; released in Cerea 0.101.0 (#902) |
 | [0174](0174-chats-hand-work-to-agents.md) | A chat hands work to helpers and agent sessions by one rule, answers its sessions' questions, and shows each piece of work as one line — proposed 2026-12-26; nothing built |
+| [0175](0175-settings-one-topic-per-screen.md) | Settings, Resources and Administration are a list with one topic per screen; choices save at once, typed text has one Save bar, and every screen leads back to the chat — accepted |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with

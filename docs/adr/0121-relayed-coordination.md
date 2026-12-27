@@ -1,6 +1,7 @@
 # ADR 0121: Relayed coordination across the owner's computers
 
 - Status: **accepted** (2026-11-21; built in Cerea PR #331; design for Cerea issue #281 with owner decisions of 2026-11-20 and 2026-11-21; Opus design and implementation reviews applied).
+- Amended 2026-12-27: calls follow the calling session's permissions instead of always asking (see the end; it replaces every "always a card" below).
 - Builds on: ADR 0097 (machine ceiling, Plan · Ask · Allow), ADR 0099 (delegate report-back), ADR 0106 (chat drives agents), ADR 0107 (decision function), `agent/PROTOCOL.md` §5 (machine calls), §6 ("Agent tools").
 
 ## Context
@@ -331,3 +332,26 @@ End-to-end (`tests/`, pattern of `tests/code-machine-parity.spec.ts`, two test m
 
 - The exact insertion point of the ticket write relative to `push/watch.ts` fan-out (the ask must be recorded before any push or reviewer routing).
 - The device field to use for "seen recently" in the unreachable-from-this-server check, to be confirmed against `codeDevices`.
+
+## Amendment 2026-12-27: calls follow the permissions of agent coordination
+
+Built in [Cerea #938](https://github.com/paoloviviani/Cerea/pull/938), for Cerea 0.103.0. Owner decision: a call to another computer follows the same permissions as agent coordination on one computer, and the switch says so. No new setting, and no exception for a message to a session on Allow (this replaces answer 2 above and the end-to-end cases 1 and 2).
+
+| Calling session | A read, message or start on another computer |
+| --- | --- |
+| Plan | refused |
+| Ask | a card, with no "always" |
+| Auto | the owner's **agents (coordination)** row: Runs, the reviewer, or a card |
+| Allow | runs |
+
+**Who decides.** Cerea. galopin raises the ask as before; Cerea holds it, writes the one-shot ticket, and settles it itself or shows the card.
+
+- The step is the stricter of what the computer reports and what Cerea recorded the owner choosing for that session. No record (none in 90 days, or chosen on the computer itself) is a card. A stricter choice counts even when the computer refuses it, and a deleted session has none. A session started by another on the same computer counts as on Allow only while its starter is, up to three links. A scheduled run counts only when the owner wrote both its step and its prompt.
+- The row is read from the owner's settings in Cerea, never from the computer.
+- The reviewer judges Cerea's own record of the call with the whole message or prompt; one it cannot read in full is a card. This replaces "a relayed ask is not given to the reviewer".
+- What allowed the call is checked again when the ticket is used.
+- Both computers must report the capability `relayedByRule`; with an older galopin on either side the card stays.
+
+**Unchanged:** the owner's switch, the policy on each computer, size, hop, depth and rate limits, new sessions starting on Ask, and the mark on arriving messages. The mark no longer says the person approved the message. New: at most 30 asks a minute from one computer are settled without a card.
+
+**Accepted trade-off.** The card was the owner's look at each call. Without it, a computer that is itself taken over can act as any of its sessions that the owner put on Allow, or on Auto with the row on Runs, and reach the owner's other computers within the limits. The switch, or the policy on a computer, closes this. On Runs the secrets row is not consulted for the text of a message.
