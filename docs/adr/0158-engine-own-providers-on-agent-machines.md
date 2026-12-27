@@ -41,6 +41,23 @@ Vibe's shell tool passes on to every command it runs.
    and `--allow-free-models` are both on. This applies to every Vibe machine, including those
    without the flag: before, a key in the keyring was enough to turn it on.
 
+## Amendment (owner, 2026-12-27; Cerea PR [#930](https://github.com/paoloviviani/Cerea/pull/930), for 0.102.0)
+
+This replaces Decisions 2 and 4.
+
+- **The flag is enough by itself**, on Vibe and on opencode: with `--allow-opencode-provider`, Cerea
+  offers and accepts the engine's own models. The owner: allowing own providers is already an
+  informed choice, so a second option adds nothing. `allowEngineProviders` is now recorded for
+  opencode too; for a computer paired earlier it is read from the opencode config galopin wrote.
+- **Vibe's web search is on with own providers**, for any model, once the user is signed in to
+  Mistral. Each search follows Cerea's "Fetch or search the web" rule, and Plan refuses it. A new
+  flag, `--no-vibe-search` (`noVibeSearch` in `policy.json`, a checkbox in the pairing dialog),
+  turns it off. Without own providers the search stays off.
+- `--allow-free-models` alone still offers opencode's own hosted free models. Whether it stays is
+  the owner's decision, open.
+- Vibe's models on the user's account are labelled as such, and have their own names when the
+  gateway has a model with the same one.
+
 ## Consequences
 
 - Usage on these models is billed to the user's own Mistral account and is not seen by Pystino's

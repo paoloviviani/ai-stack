@@ -1,6 +1,8 @@
 # ADR 0125: gateway model identity is one predicate, and the proxy's provider decides it
 
 - Status: **accepted** (2026-12-01; shipped in Cerea v0.67.12; moved from Cerea `docs/dev` at the owner's direction). Fix in 0.67.11/0.67.12. Amends the model-policy parts of ADR 0089 (the machine vetoes free models) and ADR 0097.
+- Amended 2026-12-27 by [ADR 0158](0158-engine-own-providers-on-agent-machines.md): a computer
+  that keeps the engine's own providers may also use their models, without `--allow-free-models`.
 - Builds on ADR 0089 (a machine enrolled without `--allow-free-models` may not drive a model that
   does not bill through Pystino) and ADR 0097 (one decision, the machine's own policy).
 
