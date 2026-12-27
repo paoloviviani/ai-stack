@@ -105,3 +105,35 @@ except in a search box or a form that states `method="get"`.
 
 **Backlog C180 is closed by ADR 0144.** The runtime that stopped a task with `approval_required` is
 retired. The gate shows a card instead, and a denial is a tool error the turn survives.
+
+## Amendment (2026-12-27, owner: "this is a bit too strict"; backlog C432)
+
+A click on a date field on a flight search raised a card saying that the browser could not tell what
+it does. The page had renumbered its elements when a pop-up opened, the assistant used an old
+reference, and the gate turned "not found" into a card. After an Allow, the click could only fail.
+
+1. **An element that is not there never asks.** When the gate's own read is answered with "not
+   found", a selector that matches nothing or several elements, or an open dialog, the call is
+   refused with a sentence of Cerea's and the assistant looks at the page again. Nothing runs. Any
+   other failed read still asks.
+2. **Four clicks run whatever their name says**, because by themselves they do nothing: the cursor in
+   a text field, opening a list, a tab in a tab list, and the minus of a passenger or guest counter.
+   Not when they submit a form, sit inside another control, hold one, or are a read-only or scripted
+   field; the name decides then.
+3. **Enter is judged by the field that really has the focus.** On a suggestion highlighted in a list
+   it is judged by the suggestion's words. It still asks in a form that submits.
+4. **Three Italian phrases stop asking**, with a short list of nouns: "Carica altri" (load more),
+   "Attiva/disattiva la sezione" (fold), "Ordina per prezzo" (sort).
+5. The card's title is in the user's language and shows plain quotes.
+6. **An element that is there but cannot be read keeps asking, on Allow too** (owner, 2026-12-27).
+   Running it when its name looks harmless, and asking the reviewer model first, were offered and not
+   chosen: either could let a "Continue" that places an order through, and the case is rare (none of
+   about 470 elements on 19 sites).
+
+Paying, sending, deleting, Post, Share, Reply, Accept, uploads and leaving for another site ask as
+before. Three separate reviews tried to get such an action past the new rules in a real browser; each
+way they found is closed and has a test, except the contrived ones below.
+
+**Residual risk.** A tab, list or field that a page wires to an action of its own, with nothing in the
+page saying so, runs. So does Enter on a suggestion whose verb is only in its description, its group's
+label or its style.
