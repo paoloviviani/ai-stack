@@ -114,3 +114,15 @@ Asked for by the owner, 2026-12-23. Built in Cerea PR [873](https://github.com/p
 Asked for by the owner, 2026-12-24. Built in Cerea PR [890](https://github.com/paoloviviani/Cerea/pull/890), released in Cerea 0.99.0. In **In this chat**, sub-agents and background tasks that are done sit in a **Completed** section, closed until clicked. Those that failed, were stopped, cancelled or interrupted, or need the user stay in view. No new setting.
 
 Since 2026-12-26, at the owner's request, a chat's finished agent sessions fold there too (Cerea PR [926](https://github.com/paoloviviani/Cerea/pull/926), released in Cerea 0.102.0). Finished means idle: the turn is over and nothing under it is running or waiting for the user. A stopped session reads Idle, so it folds. One that failed, or whose state is unknown, stays in view.
+
+## Amendment 2026-12-27: a message moves working sub-agents to the background
+
+Owner, 2026-12-27: "Continue in background is yet another knob", and "sending a message should automatically trigger continue in background"; then "Remove the button". Built in Cerea PR [940](https://github.com/paoloviviani/Cerea/pull/940), for Cerea 0.103.0. The cases below were settled while building it.
+
+- **Sending a message is the user's way to move them.** The reply then ends, the message is answered at once, and each result comes back to the chat as any task's does. The button is gone; the assistant can still start background work itself, and the API call behind the button stays for apps.
+- **All working sub-agents of the reply move, or none:** one left behind would hold the reply anyway. None moves when they do not all fit under the limit on running tasks, or when the user's background access could not carry them. The message then waits, as before, and the cards say why.
+- **An action is not made twice.** A model request or a read of Cerea's own is cut off and made again by the task. A round with a connector's call finishes first, which can delay the message by up to that call's time limit.
+- **Approvals.** A sub-agent that carries on after an approval can move too. One paused for an approval still holds the reply. After a move, a call that needs approval is refused in the task, which then needs the user (Decision 4 as built).
+- **A message taken back** after they moved changes nothing: they stay in the background.
+- **Timers are not changed:** a message still waits for them, unless the user ends the wait.
+- **No new setting.**
