@@ -21,6 +21,7 @@ The owner found Resources and Administration hard to use, mostly on a phone: sec
 5. **Settings that only make sense together are saved together.** A reviewer is not switched on until it has a model; an embedding model is saved with its prefixes.
 6. **Two administrators at once.** A screen sends only the fields that were changed. Before typed text is saved, the screen checks that nobody has changed it since, and says so if they have.
 7. **Old addresses keep working,** with their tabs and anchors.
+8. **Lists of items are plain rows** (added 2026-12-27, after the owner saw before and after pictures): models, knowledge bases, connectors, skills, projects and schedules. A row has the name, one line, a quieter line of facts where the list needs one, and a colour only for a problem. A switch may work from the row. Every other action and detail is on the item's own screen. This also covers Projects and Schedules, which are outside the three areas.
 
 Tools keeps its tabs: its pages are places to work, not settings. No setting was added or removed.
 
