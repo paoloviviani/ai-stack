@@ -10,8 +10,8 @@
 | PR | Summary |
 |---|---|
 | #154 | Numbers in the arguments of tool calls are screened, and come back as numbers. |
-| #155 | More kinds of conversation item are screened: tool results, documents, search results, citations, predictions, prompt variables. |
-| #156 | Repairs from the reviews of the two. |
+| #155 | More kinds of conversation item are screened: tool results, documents, search results, citations. |
+| #156 | Predictions and prompt variables are screened too; repairs from the reviews of the other two. |
 | #157 | Two faults found in this test, see below. |
 
 ## Verified
@@ -30,7 +30,7 @@ A separate stack, built from source, with Mistral 5 Nano (`mistral-5-nano`) thro
 ## Found in the test and fixed in #157
 
 - **Streamed tool calls of Mistral 5 Nano arrived cut off when a rule had hidden a value and restored it.** Nano ends a call with two pieces in one frame, and the first was lost with the text held back. Only streamed chat completions were affected. 0.50.0 has the same fault: three recorded streams break in both, and are whole with the fix.
-- **What counts as the answer of a decision model** on an OpenAI-compatible provider is stricter: one word, yes or no, and nothing else. Details are kept privately. Checked with Nano registered as a decision model on 59 standard cases: it allows none, as intended for a model that thinks first.
+- **What counts as the answer of a decision model** on an OpenAI-compatible provider is stricter: one word, yes or no, and nothing else. Checked with Nano registered as a decision model on 59 standard cases: it allows none, as intended for a model that thinks first.
 
 ## Not verified
 

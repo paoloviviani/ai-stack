@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-27, written before the tag.
 - **Status:** in test, not ready; what is still open is marked PENDING. The owner's go: 2026-12-26, 22:40 UTC, to release everything in the batch before the morning, once tested.
-- **Tested commits:** main `1b1afceab` (#922) for the full round; PENDING for the last one.
+- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; PENDING for the last one.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
 ## What is in it
@@ -25,7 +25,7 @@
 
 A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on three paired computers, and Mistral 5 Nano as the model unless noted.
 
-- **Upgrade from the published 0.101.0, back, and forward again,** on the same data: 24 seconds; sign-in, chats, sessions and files unchanged. Links between chats and sessions kept, also one past its 30 days.
+- **Upgrade from the published 0.101.0, back, and forward again,** on the same data: 24 seconds; sign-in, chats, sessions and files unchanged. At the upgrade, links between chats and sessions are kept, also one past its 30 days. After going back, what 0.101.0 did not record is filled in at the next message.
 - **13 agent cases:** 13 of 13 at the first run.
 - **A chat owns its sessions** (scripted model): on all three engines, checked in each engine's own store: deleted in 3 seconds, with opencode's subagent; kept on request, or when an older app deletes; a session only messaged stays; computers offline during the delete, gone once back and never shown in between; archive and back; "Keep as its own session". Also in Chromium with a real galopin: the dialog, delete, keep, archive, and a computer that goes offline.
 - **Which chat a session belongs to, and waking:** the chat that started one woke at both of its ends; the chat that only messaged one woke once per message. In a browser, only the first shows "Needs you".
@@ -59,7 +59,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **Sessions of archived chats leave the lists** after the update. The notes say how to see them.
 - **Going back and updating again:** a session waiting for its computer to be deleted shows again in 0.101.0, and is deleted at the second update, also when it was used in between (backlog C431).
 - **galopin must be updated** on computers for most of this.
-- **In a very long session the reviewer can miss an old limit:** when older messages need more than ten checks, none is checked and no card says so. Documented.
+- **In a very long session the reviewer can miss an old limit:** when older messages need more than ten checks, none is checked; the middle of a message over 16,000 characters, and what goes past about 64,000 characters or 200 messages, is not checked either. No card says so. Documented.
 - **The reviewer can cost up to about ten more small requests** for one action in a very long session.
 
 ## Before any upgrade of a live stack
