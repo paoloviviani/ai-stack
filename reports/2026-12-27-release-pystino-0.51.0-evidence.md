@@ -1,6 +1,6 @@
 # Release evidence: Pystino 0.51.0
 
-- **Date:** 2026-12-27, written before the tag.
+- **Date:** 2026-12-27, written before the tag, updated after it.
 - **Status:** released on 2026-12-27 as `v0.51.0` (`433c0d19`), on the owner's go. Not live yet: a live upgrade needs its own go.
 - **Tested commits:** all of [#157](https://github.com/paoloviviani/Pystino/pull/157), which holds main, the version, the regenerated deploy files, the notes and the fixes below. `0a0472fb` for the full round; `9d12da8c` for the fix found in it. `00cc7619` came after them: it makes the reading of a decision model's answer stricter still, and has its own tests; the upgrade from 0.50.0 and back, chat, opencode and Vibe with Nano, with and without a privacy rule, and the 59 judge cases (none allowed) passed on it before the release. The tag adds only a docs page to it.
 - **Paired with** Cerea 0.101.0 in its own deploy files. [Cerea 0.102.0](2026-12-27-release-cerea-0.102.0-evidence.md) pins this release.

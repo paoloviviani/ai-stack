@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-27, written before the tag.
 - **Status:** tested, waiting for the tag. The owner gave the go for when all is merged and tested (2026-12-27, 00:58 UTC).
-- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every product change in, for the last round. The release commit is `9c471506d`: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
+- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every planned change in, for the last round. The release commit is `9c471506d`: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
 ## What is in it
@@ -44,7 +44,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **Folding,** in Chromium with a real galopin and opencode and a scripted model: three finished sessions folded; one that works comes back into view and folds again when done. 1440 pixels light, 390 pixels light.
 - **galopin's upgrade command** on all three computers; the second run leaves opencode alone. The **Upgrade** button in the browser works.
 - **Last round, on `ca95046f2` with Pystino `00cc7619`:**
-  - Upgrade from 0.101.0 with 0.50.0, back, and forward again: passed, no errors in the logs.
+  - Upgrade from 0.101.0 with 0.50.0, back, and forward again: passed.
   - goose and Vibe (and opencode for the restart), galopin restarted or a message withdrawn while an answer is due: the sender is told in both cases.
   - Reasoning levels again on opencode and Vibe: as above.
   - Plan on goose and Vibe, set by a chat, a schedule or the user: no file written and no command run, also after a restart of galopin.
@@ -58,9 +58,9 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
   - Pictures pasted while typing, with an upload of 3 seconds: no text lost.
   - One entry per computer, and what the remove dialog says: right, on a throwaway build that takes Linux for a Mac.
   - The upgrade compared 30 chats and 169 sessions: the same after each step.
-- **On `1c6d1106e`, against the released Pystino 0.51.0 in the contract check:** the fixes of the kit and of galopin's backups work on the test stack; the chat starts with cloud environments alone, and four upgrades in a row on the Vibe computer leave three backups and no message. `9c471506d` changes only a line of the notes after it.
+- **On `1c6d1106e`, with Pystino `00cc7619`:** the fixes of the kit and of galopin's backups work on the test stack; the chat starts with cloud environments alone, and four upgrades in a row on the Vibe computer leave three backups and no message. The contract check in CI passed against the released Pystino 0.51.0. `9c471506d` changes only a line of the notes after it.
 - **Mac builds** (Apple and Intel) and the desktop app's smoke test on a Mac runner pass on main, at #936.
-- **Logs:** no errors in the chat, gateway, redaction or document service.
+- **Logs:** no errors in the chat, gateway, redaction or document service, beyond short connection drops around the test's own restarts. In the last round the chat's log covers only its last part.
 
 ## Found in the test and fixed
 
@@ -68,7 +68,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **Vibe 3.2.9 opened no session at all when a model with a small window was first in the list.** It needs a window of up to 24,000 tokens for its prompt, and up to 40,000 with a long AGENTS.md; galopin still told it the 13,334 that 3.1.3 needed. Measured on Vibe itself.
 - **One very long typed message switched off the check of all older messages** by the agents' reviewer, so an earlier limit was not read. Such a message is now checked in parts. What stays unchecked in a very long session is documented; the owner chose to show no card for it (2026-12-27, backlog C426).
 - **Updating galopin installed opencode again every time,** and would have replaced one newer than Cerea pins.
-- **The first letter typed when renaming a chat by double click could get lost.** Seen once in 150 runs under load, and none in 150 after the fix.
+- **The first letter typed when renaming a chat by double click could get lost.** Seen once in 150 runs under load, and none in 150 after the fix. A later guard, for a page opening that is interrupted, has only the browser tests.
 - **The upgrade of galopin could not fully delete old backups on a computer with Vibe,** and printed "Permission denied" while succeeding.
 - **Cloud environments without code execution kept the chat from starting** on a host where the group of Docker's socket is not 999; in 0.101.0 too. Fixed in the kit's `configure`.
 - **The schedule history and galopin's help still said "Deny" for Plan.**
@@ -78,9 +78,10 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 
 - A real Mistral account in Vibe, and which allowance it uses.
 - goose's and Vibe's own subagents when their chat is deleted.
-- goose, after galopin restarts while it runs a command: it asks to run the command again, and a message sent before that ends fails and has to be sent again. This was so in 0.101.0 too; not fixed.
+- goose, after galopin restarts while it runs a command: it asks to run the command again, and a message sent before that ends fails and has to be sent again. This was so in 0.101.0 too; not fixed (backlog C440).
 - Reading flights from Google Flights: it gave an error after the search.
 - A session started in a cloud environment in the last round.
+- The word Plan in the schedule history and in galopin's help on the test stack; covered by tests or read.
 - Safari, Firefox, a real phone, a real Mac. The native Mac app does not know the new delete dialog: it keeps the sessions.
 - `/api/v3` revision 6 from an app.
 - A real GitLab sign-in on this version.
