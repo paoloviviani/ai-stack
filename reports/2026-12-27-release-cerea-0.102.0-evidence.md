@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-27, written before the tag.
 - **Status:** in test, not ready; what is still open is marked PENDING. On 2026-12-27 the owner put the release off, to take in everything in flight, and gave the go to release once that is merged and tested (00:58 UTC).
-- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every product change in, for the last round. The release commit is `fccf8fa7c`: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
+- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every product change in, for the last round. The release commit is PENDING: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
 ## What is in it
@@ -49,9 +49,11 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
   - Reasoning levels again on opencode and Vibe: as above.
   - Plan on goose and Vibe, set by a chat, a schedule or the user: no file written and no command run, also after a restart of galopin.
   - "Always allow" held only for the same line in the same folder and session, on all three engines. On Vibe, undo listed both files first. Sessions kept their tools when reopened.
-  - Free models: the command line behaves as the notes say; the dialog: PENDING.
+  - Free models: the command line and the pairing dialog behave as the notes say. Sessions of all three engines show one permission selector.
   - A long session on Auto in opencode with a scripted reviewer: a ban in the middle of a 15,500-character message brought a card; without the ban, none.
-  - Browser and app: PENDING.
+  - Sidebar: logo, New chat and its arrow on one line at four screen sizes; a chat renamed by double click and typed at once 12 times, no letter lost.
+  - Limit of cloud environments: with 1 on the sandbox host and 4 in Cerea, Cerea shows 1.
+  - Extension, browsing, pictures in documents, one entry per computer: PENDING.
 - **Mac builds** (Apple and Intel) and the desktop app's smoke test on a Mac runner pass on main, at #936.
 - **Logs:** no errors in the chat, gateway, redaction or document service.
 
@@ -63,6 +65,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **Updating galopin installed opencode again every time,** and would have replaced one newer than Cerea pins.
 - **The first letter typed when renaming a chat by double click could get lost.** Seen once in 150 runs under load, and none in 150 after the fix.
 - **The upgrade of galopin could not fully delete old backups on a computer with Vibe,** and printed "Permission denied" while succeeding.
+- **Cloud environments without code execution kept the chat from starting** on a host where the group of Docker's socket is not 999; in 0.101.0 too. Fixed in the kit's `configure`.
 - **The schedule history and galopin's help still said "Deny" for Plan.**
 - In Pystino: see its evidence.
 
