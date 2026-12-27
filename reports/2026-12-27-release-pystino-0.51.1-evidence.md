@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-27, written before the tag.
 - **Status:** the owner has asked for this release (2026-12-27). PENDING: tag and images. Not live, and no live upgrade is planned with it.
-- **Commit:** PENDING, the merge of [#163](https://github.com/paoloviviani/Pystino/pull/163).
+- **Commit:** `28b8861b`, the merge of [#163](https://github.com/paoloviviani/Pystino/pull/163).
 - **Paired with** Cerea 0.102.0 in its own deploy files. Cerea 0.103.0 will pin this release.
 
 ## What is in it
@@ -29,7 +29,7 @@ On a test stack with the real Authelia 4.39 and Cerea 0.102.0. The first four po
 - **Start, sign-in and answers:** a chat answer and a coding session on each of two computers with a scripted model at `800eb5db`; at `19cd9994` the start, three sign-ins and a chat answer. No warning or error in the gateway's log.
 - **With Mistral 5 Nano** at `800eb5db`: the agent cases and chats of the Cerea 0.103.0 test ran through it without a fault.
 - **Reviews** by Opus: #162 twice, #164 once, and the release without #164 once. Their findings are fixed, except one that is older and unrelated, see below.
-- **CI** of #163: PENDING
+- **CI** of #163: green on `19cd9994`; the merge has the same files.
 
 ## Not verified
 
