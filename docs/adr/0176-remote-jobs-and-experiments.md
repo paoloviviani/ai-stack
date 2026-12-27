@@ -12,15 +12,17 @@
 
 ## Words
 
-Used strictly in this ADR. The first nine exist in Cerea today. "Local folder" means a folder on a computer, whether it is a workspace or a shared folder.
+Used strictly in this ADR. Those marked (new) do not exist in Cerea today.
 
 | Word | Meaning |
 |---|---|
 | **Chat** | A conversation with the assistant. It lives on the server and belongs to one user. |
 | **Project** | A group of chats that share instructions, notes, files and knowledge. It can be shared with other users. **It has no folder.** |
-| **Computer** | A machine a user paired with Cerea through galopin. It belongs to one user. |
+| **Computer** | A machine a user paired with Cerea through **galopin**, the program that runs there and connects out to Cerea. It belongs to one user. |
 | **Workspace** | A folder on a computer. **It is not a project**, even when it holds a repository. |
 | **Shared folder** | A folder on a computer that the user shares from the desktop app. The assistant can read it from any chat, and change it if the user allows that. |
+| **Local folder** (new) | Either of the two above, when a chat works in it. |
+| **Connector** | A service whose tools the assistant can use. A **local connector** runs on the user's computer. |
 | **Coding session** | A coding agent working in a workspace. |
 | **Cloud environment** | A container on the operator's server that appears as one more computer. |
 | **Artifact** | Something the assistant made in a chat, such as a document or a page, kept with its versions. |
@@ -49,7 +51,7 @@ There are two questions in it, and they can be answered separately.
 
 ### Where do the files of a chat live?
 
-Today a chat can read the user's shared folders, all of them and from every chat, and can start coding sessions in any workspace. No chat is tied to one folder.
+Today a chat can read the user's shared folders and active workspaces, all of them and from every chat, where the connector for files on that computer is on. It can start coding sessions in any workspace. No chat is tied to one folder.
 
 | | **1. A selector: "Work in a local folder"** | **2. Transparent: the chat asks when it needs to** |
 |---|---|---|
@@ -57,11 +59,11 @@ Today a chat can read the user's shared folders, all of them and from every chat
 | **What the user sees** | The folder, always, at the top of the chat. | An ordinary chat that gains a folder halfway. |
 | **Computer off, or the chat opened on the web or a phone** | The computer can still be reached while it is on. When it is off, the chat says that there is no local access and names the tools that are missing. The rest goes on. | The same once a folder is in use. Before that, the question can only offer to wait or to go on without. |
 | **For** | Clear and predictable. The model knows from the first message where it is. | Nothing to learn or to decide in advance. |
-| **Against** | One more choice before the first message. A user who did not make it has to add the folder later. | It rests on the model asking at the right moment. One more question, and the owner already finds that Cerea asks too often. |
+| **Against** | One more choice before the first message. A user who did not make it has to add the folder later. | It rests on the model asking at the right moment. One more question in the middle of the work. |
 
 - **They can be combined:** the selector sets the folder, and a chat without one can offer to add it when the work calls for it. Both would end in the same state, a chat with one folder, so the first does not exclude the second.
 - **Much of it exists:** shared folders, local connectors, and a coding agent's files shown as artifacts, with a copy kept for when the computer is off. New would be the tie between one chat and one folder, and telling the user in the chat what is missing.
-- **It narrows, too.** A chat tied to a folder should work in that folder only, and not in every shared one.
+- **It narrows, too.** A chat tied to a folder should work in that folder only, and not in the other shared folders or workspaces.
 
 ### Where do knowledge and results live?
 
@@ -70,9 +72,8 @@ Today a chat can read the user's shared folders, all of them and from every chat
 | **A. The project is the home, and a workspace is linked to it** (the link of ADR 0118, parked) | Experiments are in the project, whoever started them, also from a coding session. | One more thing to understand: the link. Project content reaches a member's computer, and agents write to the project, which ADR 0118 excluded. |
 | **B. Two homes, with a hand-over** (today) | Nothing new to learn. | Users carry results across themselves. |
 | **C. The chat is the bridge** | A chat belongs to a project and can be tied to a folder. It connects the two, and so do the coding sessions it starts. No separate link. Each member of a shared project uses their own folder. | Sessions started without a chat stay outside. |
-| **D. Every project gets a folder on the server** | Chat and agents work on the same files. | A file system to store, share and synchronise. Code still lives in Git and on computers, so it adds a third home. |
 
-**Not decided.** The owner's idea of a chat tied to a folder leads to C, which this draft had missed. It looks like the smallest step: it answers both questions with one thing the user can see, and A can still be added for sessions started without a chat. Whichever is chosen, membership of the project is checked on every use.
+**Not decided.** A chat tied to a folder would make C possible. A and C can be combined, with A for the sessions started without a chat. Whichever is chosen, membership of the project is checked on every use.
 
 **A job needs no folder at all.** Its script and small inputs can come from the chat, and run in a directory of their own on the cluster. So remote jobs do not have to wait for this choice.
 
@@ -81,7 +82,7 @@ Today a chat can read the user's shared folders, all of them and from every chat
 With a chat tied to a folder:
 
 - a local LaTeX connector compiles in that folder, without a model, and the document is relayed into the chat as an artifact, with code and preview. Figures, bibliography and several files work, because they are simply in the folder;
-- the last PDF is kept, as with files that coding agents show, so a chat opened with the computer off still shows it, marked out of date if the source has changed. It says that compiling is not available;
+- the last PDF is kept, as with files that coding agents show, so a chat opened with the computer off still shows it, with the time it was compiled. Cerea cannot know what changed since, and says that compiling is not available;
 - compiling runs without shell escape and with restricted file access, or a document could run commands or copy a private file into the PDF.
 
 A chat without a folder could still write a LaTeX file, without a preview. Whether single files deserve one is left until the choice above is made.
@@ -99,7 +100,7 @@ A chat without a folder could still write a LaTeX file, without a preview. Wheth
 | **Second factor or short-lived certificate** | The user signs in as usual, and it works for as long as that lasts | Not practical, except with a credential that lasts |
 | **Computer off** | The job goes on, and the news comes later | Followed all the same |
 | **Who can use it** | Users with a computer paired | Everybody |
-| **If broken into** | One user's access | The access of every user who stored a credential |
+| **If Cerea is broken into** | The computers connected at that time, within what each allows | Every stored credential, with computers on or off |
 
 **The computer** needs one check: as a background service, galopin may not see the user's ssh agent.
 
@@ -108,7 +109,7 @@ A chat without a folder could still write a LaTeX file, without a preview. Wheth
 - **The credential** is entered in **Resources**, as for a connector. The assistant sees the cluster's name and never the credential. Cerea offers to make a new ssh key, whose public half the user registers. A user can enter an existing key instead. One line on the screen says that a private key kept on a server is a liability. It never takes a one-time code.
 - **Storage:** one record for each user and cluster, encrypted as connector sign-ins are (AES-256-GCM), but with an encryption key of its own and not `CHAT_SECRET_KEY`. Never shared with a project and never sent back to the browser.
 - **A separate service** opens the credentials and talks to the clusters. Sandboxes and cloud environments cannot reach it. How it checks by itself that the user really asked is open, and it decides how much the separation is worth.
-- **The operator turns it on** and says which hosts it may reach. Off by default.
+- **The operator turns it on** and says which hosts it may reach. Off by default. A cluster's host key is confirmed when it is added, and if it changes, Cerea stops using it until the user confirms again.
 
 **What hiding the credential does not do.** A job runs with everything the user's account can do on the cluster, and its output comes back to the model. Only the approval, where one is asked, and the account's own quota limit it.
 
@@ -116,8 +117,8 @@ A chat without a folder could still write a LaTeX file, without a preview. Wheth
 
 ### 2. The tool
 
-- **Five actions:** submit a job, list jobs, read a job's state and log, fetch a small result file, cancel a job. **No open shell on the cluster** in the first version.
-- **Submitting follows the chat's approval setting**, like any acting tool, with one exception: **a turn the chat starts by itself always asks before it submits**, also on Allow. Such a turn has just read a job's log, which may carry instructions planted by others. The card shows the cluster, the resources, the time limit and the whole script. Reading does not ask. Cancelling asks, except for a job this chat submitted.
+- **Five actions:** submit a job, list jobs, read a job's state and log, fetch a small result file, cancel a job. Fetching is limited to the job's own directory, without following links; any other path asks. **No open shell on the cluster** in the first version.
+- **Submitting follows the chat's approval setting**, like any acting tool, with one exception: **a turn the chat starts by itself always asks before it submits**, also on Allow. Such a turn has just read a job's log, which may carry instructions planted by others. **Open:** the log stays in the conversation, so on Allow a later turn could still act on it without a card. Asking always, once a chat has read a job's output, would close that and add cards. The card shows the cluster, the resources, the time limit and the whole script. Reading does not ask. Cancelling asks, except for a job this chat submitted.
 - **The job is followed without a model,** by galopin or by the server, depending on the way in. It asks the cluster at a modest pace, keeps the end of the log, and wakes the chat when the job ends, with the existing limit of 20 wake-ups an hour. Waking needs the user's background access; without it, the result waits in the chat.
 - **When access runs out, the job is not marked as failed.** It shows "Needs sign-in" with the last known state. Cerea stops trying, so that the cluster does not lock the account, and says so once. After sign-in it asks Slurm's accounting what happened meanwhile.
 - **Where it shows:** under **Background work** in the chat that started it.
@@ -151,6 +152,7 @@ Raised by the author of this draft and by an independent review with another mod
 - **Support for the APIs of particular facilities in Cerea.** Rejected by the owner: at most plugins, written by others.
 - **An ssh key inside a cloud environment.** Rejected: ADR 0130 treats whatever such a container holds as held by an attacker.
 - **A connector outside Cerea** (an MCP server for clusters). An operator can do this today without us, but it cannot wake the chat or record facts in a project.
+- **A folder on the server for every project.** Set aside: a project is a chat concept and has no folder, and it would add a third place for files.
 - **A record file in the workspace.** Rejected: a project has no folder, other members would not see it, and chats without a computer could not use it.
 
 ## Not in this ADR
@@ -162,6 +164,6 @@ Stopping jobs automatically on bad results, choosing the cheapest cluster, and a
 Nothing is waiting on these.
 
 1. A chat tied to a folder: by a selector, by asking during the chat, or both?
-2. The chat as the bridge between project and folder (C), a link between project and workspace (A), or both?
+2. The chat as the bridge between project and local folder (C), a link between project and workspace (A), or both?
 3. Remote jobs: through the user's computer, from the server, or both, and which first?
 4. Experiments: is a switch on the project right, and should members see each other's shared experiments?
