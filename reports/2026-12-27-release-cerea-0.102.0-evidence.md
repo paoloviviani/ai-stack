@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.102.0
 
 - **Date:** 2026-12-27, written before the tag.
-- **Status:** PENDING. The owner's go: 2026-12-26, 22:40 UTC, to release everything in the batch before the morning, once tested.
+- **Status:** in test, not ready; what is still open is marked PENDING. The owner's go: 2026-12-26, 22:40 UTC, to release everything in the batch before the morning, once tested.
 - **Tested commits:** main `1b1afceab` (#922) for the full round; PENDING for the last one.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
