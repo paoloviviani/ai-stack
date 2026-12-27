@@ -125,6 +125,10 @@ reference, and the gate turned "not found" into a card. After an Allow, the clic
 4. **Three Italian phrases stop asking**, with a short list of nouns: "Carica altri" (load more),
    "Attiva/disattiva la sezione" (fold), "Ordina per prezzo" (sort).
 5. The card's title is in the user's language and shows plain quotes.
+6. **An element that is there but cannot be read keeps asking, on Allow too** (owner, 2026-12-27).
+   Running it when its name looks harmless, and asking the reviewer model first, were offered and not
+   chosen: either could let a "Continue" that places an order through, and the case is rare (none of
+   about 470 elements on 19 sites).
 
 Paying, sending, deleting, Post, Share, Reply, Accept, uploads and leaving for another site ask as
 before. Three separate reviews tried to get such an action past the new rules in a real browser; each
