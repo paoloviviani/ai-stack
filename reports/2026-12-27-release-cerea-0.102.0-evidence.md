@@ -1,8 +1,8 @@
 # Release evidence: Cerea 0.102.0
 
 - **Date:** 2026-12-27, written before the tag.
-- **Status:** in test, not ready; what is still open is marked PENDING. On 2026-12-27 the owner put the release off, to take in everything in flight, and gave the go to release once that is merged and tested (00:58 UTC).
-- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every product change in, for the last round. The release commit is PENDING: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
+- **Status:** tested, waiting for the tag. The owner gave the go for when all is merged and tested (2026-12-27, 00:58 UTC).
+- **Tested commits:** main `1b1afceab` (#922) for the full round; `5dd78fa0d` (main with #923 to #926, and this pull request's fixes) for galopin and the reasoning levels; `d527ea056` for the folding; `ca95046f2`, with every product change in, for the last round. The release commit is `1c6d1106e`: after the last round's commit it has the pictures of the docs (#929) and the small fixes named below.
 - **Paired with** [Pystino 0.51.0](2026-12-27-release-pystino-0.51.0-evidence.md).
 
 ## What is in it
@@ -45,7 +45,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - **galopin's upgrade command** on all three computers; the second run leaves opencode alone. The **Upgrade** button in the browser works.
 - **Last round, on `ca95046f2` with Pystino `00cc7619`:**
   - Upgrade from 0.101.0 with 0.50.0, back, and forward again: passed, no errors in the logs.
-  - goose and Vibe, galopin restarted or a message withdrawn while an answer is due: the sender is told in both cases.
+  - goose and Vibe (and opencode for the restart), galopin restarted or a message withdrawn while an answer is due: the sender is told in both cases.
   - Reasoning levels again on opencode and Vibe: as above.
   - Plan on goose and Vibe, set by a chat, a schedule or the user: no file written and no command run, also after a restart of galopin.
   - "Always allow" held only for the same line in the same folder and session, on all three engines. On Vibe, undo listed both files first. Sessions kept their tools when reopened.
@@ -53,7 +53,11 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
   - A long session on Auto in opencode with a scripted reviewer: a ban in the middle of a 15,500-character message brought a card; without the ban, none.
   - Sidebar: logo, New chat and its arrow on one line at four screen sizes; a chat renamed by double click and typed at once 12 times, no letter lost.
   - Limit of cloud environments: with 1 on the sandbox host and 4 in Cerea, Cerea shows 1.
-  - Extension, browsing, pictures in documents, one entry per computer: PENDING.
+  - Extension in a new browser profile: the address works without `/chat`, one sign-in, "Use in my chats" on, Nano answers in the side panel. Chrome's own site permission was granted beforehand.
+  - Browsing on Allow with Nano through the extension: passengers, places, dates and Search on Google Flights without a card. Google answered with an error, so no flights were read. On a test page, paying, sending and deleting each brought a card.
+  - Pictures pasted while typing, with an upload of 3 seconds: no text lost.
+  - One entry per computer, and what the remove dialog says: right, on a throwaway build that takes Linux for a Mac.
+  - The upgrade compared 30 chats and 169 sessions: the same after each step.
 - **Mac builds** (Apple and Intel) and the desktop app's smoke test on a Mac runner pass on main, at #936.
 - **Logs:** no errors in the chat, gateway, redaction or document service.
 
@@ -74,7 +78,9 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 - A real Mistral account in Vibe, and which allowance it uses.
 - goose's and Vibe's own subagents when their chat is deleted.
 - goose, after galopin restarts while it runs a command: it asks to run the command again, and a message sent before that ends fails and has to be sent again. This was so in 0.101.0 too; not fixed.
-- Safari, Firefox, a real phone, a Mac. The native Mac app does not know the new delete dialog: it keeps the sessions.
+- Reading flights from Google Flights: it gave an error after the search.
+- A session started in a cloud environment in the last round.
+- Safari, Firefox, a real phone, a real Mac. The native Mac app does not know the new delete dialog: it keeps the sessions.
 - `/api/v3` revision 6 from an app.
 - A real GitLab sign-in on this version.
 
@@ -82,7 +88,7 @@ A separate test stack with real opencode 2.6.0, goose 1.63.0 and Vibe 3.2.9 on t
 
 - **Deleting a chat now deletes work.** Sessions started long before the update are included. The dialog lists them, and files on the computer stay.
 - **Sessions of archived chats leave the lists** after the update. The notes say how to see them.
-- **Going back and updating again:** a session waiting for its computer to be deleted shows again in 0.101.0, and is deleted at the second update, also when it was used in between (backlog C431).
+- **Going back and updating again:** a session started while on 0.101.0 is not linked to its chat. A session waiting for its computer to be deleted shows again in 0.101.0, and is deleted at the second update, also when it was used in between (backlog C431).
 - **galopin must be updated** on computers for most of this.
 - **In a very long session the reviewer can miss an old limit:** when older messages need more than ten checks, none is checked; the middle of a message over 16,000 characters, and what goes past about 64,000 characters or 200 messages, is not checked either. No card says so. Documented.
 - **The reviewer can cost up to about ten more small requests** for one action in a very long session.
