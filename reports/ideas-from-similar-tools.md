@@ -150,10 +150,10 @@ the [backlog](backlog.md).
 | Tool | Subject | Where |
 |---|---|---|
 | Coder Xum (AGPL) | Worktree per run, best of N, runtimes per host | C219 |
-| oh-my-pi, Microsoft FreeHand | Other coding engines | C253, C254 |
-| SurfSense | Notebook-style sources, one-click outputs, file library | C260, C262, C263 |
+| oh-my-pi, Microsoft FreeHand | Other coding engines | C254; C253 ([dropped](backlog-archive-2026-12-27.md) 2026-12-27) |
+| SurfSense | Notebook-style sources, one-click outputs, file library | C260; C262 and C263 ([dropped](backlog-archive-2026-12-27.md) 2026-12-27) |
 | Safari's MCP server, WebMCP, Stagehand | Browser use | C395, C167, C307 |
-| unkernel | Linux in the browser | C161 |
+| unkernel | Linux in the browser | C161 ([dropped](backlog-archive-2026-12-27.md) 2026-12-27) |
 | Open Design | Design work | C17 |
 | Docxodus, Casual Office, OpenDocument.core | Office editors | C359, C360, C363, C266 |
 | goose, opencode | Session sharing | [report](2026-11-06-session-sharing-goose-opencode.md) |
