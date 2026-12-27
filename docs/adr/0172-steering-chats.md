@@ -43,4 +43,4 @@ A chat takes no message while it replies: the web's Send is replaced by Stop, an
 
 ## Amendment 2026-12-27: sub-agents no longer delay a message
 
-Owner, 2026-12-27. A message sent while sub-agents work moves them to the background, so the round ends and the message is read at once (Cerea PR [940](https://github.com/paoloviviani/Cerea/pull/940), for Cerea 0.103.0; rules in [ADR 0143](0143-background-tasks-for-the-chat.md), amendment of the same day). This replaces the second consequence above for sub-agents. A timer still delays it. Messages added through the public API do the same.
+Owner, 2026-12-27. A message sent while sub-agents work moves them to the background, so the round ends and the message is read at once (Cerea PR [940](https://github.com/paoloviviani/Cerea/pull/940), released in Cerea 0.103.0; rules in [ADR 0143](0143-background-tasks-for-the-chat.md), amendment of the same day). This replaces the second consequence above for sub-agents. A timer still delays it. Messages added through the public API do the same.

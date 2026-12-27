@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.103.0
 
 - **Date:** started 2026-12-27.
-- **Status:** the owner gave the go on 2026-12-27, for the release only, once Pystino 0.51.1 is out (it is) and this round passes. It passed: no fault found that should hold the release. Not live.
+- **Status:** released 2026-12-27 on the owner's go: tag `v0.103.0` on `1a9e051e`, the merge of #943. The round found no fault that should hold the release. The release script's fresh-kit test and upgrade check passed. Not live: a live upgrade needs its own go.
 - **Tested commits:** `7d33e348` (#938 to #941) for sections A, B, C and E, where nothing else is said; `6f3a8328` (#943, all of the release) for a short repeat of A, B, C and E and the first half of section D; `97f057f1` and `b7ecd379`, the head of #943, for the rest of it. What changed after `6f3a8328` is in the settings screens, plus the names of these screens in texts, notes and one message of galopin.
 - **Gateway:** Pystino 0.51.1, see [its evidence](2026-12-27-release-pystino-0.51.1-evidence.md).
 
