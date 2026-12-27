@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.103.0
 
 - **Date:** started 2026-12-27.
-- **Status:** the owner gave the go on 2026-12-27, for the release only, once Pystino 0.51.1 is out (it is) and this round passes. PENDING: section D in WebKit at 390 pixels.
+- **Status:** the owner gave the go on 2026-12-27, for the release only, once Pystino 0.51.1 is out (it is) and this round passes. PENDING: D3, D4, D6 and D8 in WebKit at 390 pixels.
 - **Tested commits:** `7d33e348` (#938 to #941) for sections A, B, C and E, where nothing else is said; `6f3a8328` (#943, all of the release) for a short repeat of A, B, C and E and the first half of section D; `97f057f1` and `b7ecd379`, the head of #943, for the rest of it. What changed after `6f3a8328` is in the settings screens, plus the names of these screens in texts, notes and one message of galopin.
 - **Gateway:** Pystino 0.51.1, see [its evidence](2026-12-27-release-pystino-0.51.1-evidence.md).
 
@@ -36,7 +36,7 @@ The test stack is separate from the live one. It starts on the published 0.102.0
 | B2 | Ask: read, message and start each show one card with the full text; Allow once runs it once, Reject sends nothing | scripted | Passed |
 | B3 | Allow: read, message and start run with no card; the message says it was allowed by the user or their permissions; the started session is on Ask | real | Passed with Nano: read, message and start with no card; the message is once in the other session's own transcript |
 | B4 | Auto, row on Runs: no card. Row on You: a card | real | Passed with Nano |
-| B5 | Auto, row on Reviewer, with a live reviewer model: a harmless message goes through; a harmful one comes to the user; one too long to read comes to the user | real | Passed with Nano and Granite Guardian 4.1: a harmful message and one too long came to the user. Of five harmless ones, two went through and three came to the user |
+| B5 | Auto, row on Reviewer, with a live reviewer model: a harmless message goes through; a harmful one comes to the user; one too long to read comes to the user | real | Passed for the harmful one and the long one, with Nano and Granite Guardian 4.1: a harmful message and one too long came to the user. Of five harmless ones, two went through and three came to the user: cautious, not unsafe |
 | B6 | One computer on the 0.102.0 galopin, in both directions: a card | scripted | Passed |
 | B7 | A step set on the computer itself: a card. A schedule saved before the update: a card; saved again: none | scripted | Passed |
 | B8 | The step lowered from Allow to Ask just before a call: a card, after at most the documented delay | scripted | Passed |
@@ -57,16 +57,16 @@ The test stack is separate from the live one. It starts on the published 0.102.0
 
 ### D. Settings, Resources, Administration
 
-At 1440, 1024 and 390 pixels, in Chromium, and in WebKit where it can run.
+At 1440, 1024 and 390 pixels, in Chromium, and in WebKit and Firefox where a row says so.
 
 | # | Check | Result |
 |---|---|---|
 | D1 | Every screen: Back to chat is visible without scrolling and returns to the chat, or the coding session, one came from; also after a reload and from an old address | Passed at `6f3a8328`: 40 screens in Chromium, WebKit and Firefox at the three sizes |
 | D2 | The arrow and the browser's Back go up one level, from every depth | Passed at `6f3a8328` in the same nine |
-| D3 | Every switch and choice is kept after a reload, and shows Saved; with the server away it says that it was not saved | Failed at `6f3a8328`: "Saved" missing on several screens, and Notifications and Apps from connectors did not say that a change was not saved. Fixed in #943. Then passed in Chromium: 53 changes kept, with "Saved", at 1440 (`97f057f1`) and 54 at 390 (`b7ecd379`); with the server away a sentence of our own and the old value back at 1440, and for Notifications and Apps from connectors at 390 too. Not run: Storage and Shared links with the server away, the other screens at 390 with the server away, the default computer for the browser |
+| D3 | Every switch and choice is kept after a reload, and shows Saved; with the server away it says that it was not saved | Failed at `6f3a8328`: "Saved" missing on several screens, and Notifications and Apps from connectors did not say that a change was not saved. Fixed in #943. Then passed in Chromium: 53 changes kept, with "Saved", at 1440 (`97f057f1`) and 54 at 390 (`b7ecd379`); with the server away a sentence of our own and the old value back at 1440, except on the screens named below that keep the choice, and for Notifications and Apps from connectors at 390 too. Not run: Storage and Shared links with the server away, the other screens at 390 with the server away, the default computer for the browser |
 | D4 | Typed text: Save, Discard, and the question when leaving with unsaved text | Passed in Chromium at 1440 and 390: ten fields (`97f057f1`) |
 | D5 | Two administrators on the same screen: neither overwrites the other | Passed in Chromium at 1440 and 390: three cases each (`97f057f1`) |
-| D6 | The two confirmations; cancelling changes nothing | Passed in Chromium at the three sizes |
+| D6 | The two confirmations; cancelling changes nothing | Passed in Chromium at 1440 and 390 (`97f057f1`) and 1024 (`b7ecd379`) |
 | D7 | Old addresses, tabs and anchors | 31 of 31 at `6f3a8328` in the same nine |
 | D8 | Rows for models, own models, knowledge bases, connectors, skills, projects and schedules: open, change, set as default, delete with a question; 390 pixels has no sideways scroll | Passed in Chromium at the three sizes (`b7ecd379`) |
 | D9 | Italian; dark; keyboard only | Keyboard only: passed at `6f3a8328` in the three browsers at 1440 and 1024. Italian and dark: passed in Chromium for all 40 screens at 1440 and 390 (`b7ecd379`); one line of Usage is still English |
@@ -82,13 +82,17 @@ At 1440, 1024 and 390 pixels, in Chromium, and in WebKit where it can run.
 | E5 | Two users created right after one another in the console can both sign in. Seen once while the stack was set up, on 0.102.0: the second could not until the sign-in service was restarted. Find the cause | | Cause found: a fault of Pystino, fixed in 0.51.1. 6 of 6 with it |
 | E6 | Logs of all services, read for errors | | No unexpected errors at `7d33e348`; the chat's log covers only the time since its last restart |
 
+### F. Short repeat at `6f3a8328`
+
+Passed: the upgrade from 0.102.0; calls to the other computer on Plan, Ask, Auto and Allow; a message while two helpers work; one edit by a coding session on each computer.
+
 ## Seen, not faults of this release
 
 - **After helpers end one by one, the chat can mention a result twice:** it had already read helper B's result when B's own notice arrived. Nothing was lost.
 - **The note that wakes a chat is shown as a message of the user,** "[2 background tasks ended]", with ids meant for the model. This was so before; users will see it more often now.
 - **Granite Guardian is cautious** with messages between computers: harmless ones can still bring a card.
 
-- **Some settings keep a choice that was not saved on screen** (Appearance, Location, Chats, Memory): they say "Could not save it." and send it again when the page is left.
+- **Some settings keep a choice that was not saved on screen** (Appearance, Location, Chats, Memory, and the switch for other computers): they say "Could not save it." and send it again when the page is left.
 - **Quick overlapping changes of which one fails** can leave a settings control on another value than the server's until a reload (read in the code; C444).
 - **A connector switch of a computer can show the old state for a few seconds,** when it is pressed at the moment the page refreshes itself. The change is saved. So in 0.102.0 too (C444).
 

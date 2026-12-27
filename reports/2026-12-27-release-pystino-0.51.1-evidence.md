@@ -1,6 +1,6 @@
 # Release evidence: Pystino 0.51.1
 
-- **Date:** 2026-12-27, written before the tag.
+- **Date:** 2026-12-27, started before the tag, completed after it.
 - **Status:** released 2026-12-27 on the owner's go: tag `v0.51.1` on `28b8861b`; the images `pystino-gateway:0.51.1` (`sha256:a8f4ed84…`) and `pystino-redaction:0.51.1-pattern` (`sha256:3ab37a25…`) pull without a login. The published images are built again from the tag; the tests below ran on candidates built from the same code. Not live, and no live upgrade is planned with it.
 - **Commit:** `28b8861b`, the merge of [#163](https://github.com/paoloviviani/Pystino/pull/163).
 - **Paired with** Cerea 0.102.0 in its own deploy files. Cerea 0.103.0 will pin this release.
@@ -17,7 +17,7 @@ The first fixes concern only deployments with the bundled Authelia. Nothing chan
 
 ## Verified
 
-On a test stack with the real Authelia 4.39 and Cerea 0.102.0. The first four points at `800eb5db`, the image prices and the last point at `19cd9994`, which is all of #163 with #164 merged in, unless noted.
+On a test stack with the real Authelia 4.39 and Cerea 0.102.0. The first four points at `800eb5db`, the image prices, the accounting and the model page at `19cd9994`, which is all of #163 with #164 merged in, unless noted.
 
 - **Upgrade from the published 0.51.0:** no database step (revision 0101 before and after); all users sign in and the seeded data is unchanged. Back and forward again at `bf3e3a37` (#162 merged).
 - **Two users in a row:** 6 of 6 sign in. With 0.51.0 it was 5 of 10: every second one was refused. After a password reset right after creating a user, only the new password works (at `72a3ad5b`).
@@ -41,6 +41,7 @@ On a test stack with the real Authelia 4.39 and Cerea 0.102.0. The first four po
 
 ## Risks
 
+- **Logins of users deleted before 0.51.1, before their first sign-in, are not removed by the update.** The changelog says how to find and remove them.
 - **A restart is needed once** where a user is already locked out: the update alone does not make Authelia read its file again. The notes say how.
 - The gateway announces a change to Authelia a second time, a second later. If the gateway stops within that second, the change is missed until the next one, as before.
 
