@@ -117,7 +117,7 @@ Since 2026-12-26, at the owner's request, a chat's finished agent sessions fold 
 
 ## Amendment 2026-12-27: a message moves working sub-agents to the background
 
-Owner, 2026-12-27: "Continue in background is yet another knob", and "sending a message should automatically trigger continue in background"; then "Remove the button". Built in Cerea PR [940](https://github.com/paoloviviani/Cerea/pull/940), for Cerea 0.103.0. The cases below were settled while building it.
+Owner, 2026-12-27: "Continue in background is yet another knob", and "sending a message should automatically trigger continue in background"; then "Remove the button". Built in Cerea PR [940](https://github.com/paoloviviani/Cerea/pull/940), released in Cerea 0.103.0. The cases below were settled while building it.
 
 - **Sending a message is the user's way to move them.** The reply then ends, the message is answered at once, and each result comes back to the chat as any task's does. The button is gone; the assistant can still start background work itself, and the API call behind the button stays for apps.
 - **All working sub-agents of the reply move, or none:** one left behind would hold the reply anyway. None moves when they do not all fit under the limit on running tasks, when the user's background access could not carry them, or when the message could not be sent now (a message limit). The message then waits, as before, and the cards say why.

@@ -1,6 +1,6 @@
 # ADR 0175: Settings, Resources and Administration are a list, with one topic per screen
 
-- **Status:** Accepted (2026-12-27, by the owner), for Cerea 0.103.0.
+- **Status:** Accepted (2026-12-27, by the owner), released in Cerea 0.103.0.
 - **Backlog:** C441.
 - **Builds on:** ADR 0022 (administration is an API; the pages are only its clients). It replaces the page layout of these three areas in Cerea, not their settings.
 

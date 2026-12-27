@@ -335,7 +335,7 @@ End-to-end (`tests/`, pattern of `tests/code-machine-parity.spec.ts`, two test m
 
 ## Amendment 2026-12-27: calls follow the permissions of agent coordination
 
-Built in [Cerea #938](https://github.com/paoloviviani/Cerea/pull/938), for Cerea 0.103.0. Owner decision: a call to another computer follows the same permissions as agent coordination on one computer, and the switch says so. No new setting, and no exception for a message to a session on Allow (this replaces answer 2 above and the end-to-end cases 1 and 2).
+Built in [Cerea #938](https://github.com/paoloviviani/Cerea/pull/938), released in Cerea 0.103.0. Owner decision: a call to another computer follows the same permissions as agent coordination on one computer, and the switch says so. No new setting, and no exception for a message to a session on Allow (this replaces answer 2 above and the end-to-end cases 1 and 2).
 
 | Calling session | A read, message or start on another computer |
 | --- | --- |
