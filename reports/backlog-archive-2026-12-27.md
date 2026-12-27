@@ -15,3 +15,17 @@ Rows closed out of `backlog.md` on 2026-12-27 after a check against release tags
 | P52 | **Spend reconciliation against provider bills** (owner 2026-12-18; draft `reports/drafts/2026-12-18-provider-billing-apis.md`). Owner decision 2026-12-18: first step only, store the provider's own request id on every usage record (nullable column, no new setting or key; send Melious `request_id` in the body). The full reconciler (billing keys, `reconciliation_checks` table, opt-in setting) stays a later decision | Merged into C295. Step 1, the provider's own request id on every usage record, is in Pystino 0.43.0 (#102) |
 | C179 | Desktop nav-guard tests: pin at the chain level that a stale chain whose from is the IdP cannot hop to the IdP after the excursion expires, and that hops within a live excursion don't extend it (both are only pinned at the guard level today, navGuard.test.ts) | Merged into C178: the same pull request |
 | C25 | Audit of sliding-panel and leaky tests | Merged into C129 |
+
+## Dropped by the owner
+
+Parked or optional rows the owner chose to drop on 2026-12-27, not work that was done.
+
+| ID | Item | Status |
+|---|---|---|
+| C253 | Engine candidate: oh-my-pi (`omp`, can1357/oh-my-pi, MIT, fork of Pi) — native ACP, reads MCP servers from project config, LSP, subagents, browser tool. Proposed: half-day spike through galopin's ACP backend (diffs, history, usage, connectors, permissions/floor), then decide like goose (ADR 0110). Pi itself: C81/G18. | Dropped (owner 2026-12-27). |
+| C262 | **Studio outputs** (SurfSense review): one-click briefing doc / FAQ / timeline / comparison table (later audio overview) saved beside the sources as artifacts, reusable as sources; plus a per-format "what the agent can do with this file" hint on attach. Depends on C260. | Dropped (owner 2026-12-27). |
+| C263 | **Files library with retention per file**: one Tools → Files page across kinds (search, filters, storage total), retention per entry (keep / 7·30·90 days / delete now), optional admin ceiling, chat attachments read-only. Owner 2026-12-06: the per-tool Recent lists as they are now are fine. | Dropped (owner 2026-12-27). |
+| P31 | Classifier provider allowlist: classifiers may use only models of providers an admin ticks (empty by default), replacing PR #61's "Allow remote classifiers" switch; fail closed for a stored classifier on a provider no longer allowed | Dropped (owner 2026-12-27). Pystino PR #61 closed unmerged; its branch `feat/local-classifiers` is kept. |
+| C161 | Evaluate unkernel (github.com/pithings/unkernel) as a browser-side "full Linux" code runner next to Pyodide: Linux 7.x compiled to wasm with an arm64 user-mode emulator, unmodified Alpine/Debian binaries (Python, Node, apk), runs on the user's device; about 10 MB download to a shell on a phone (per its docs), prompt in ~0.3 s, CPU-heavy work well behind native. Cautions: young (one main author, Nov 2026), no security claims or seccomp, JSPI browsers only (Chrome/Edge 137+, Firefox 153+, Safari 27+; Pyodide stays as fallback), networking via a Wisp proxy we would host (egress under privacy rules), kernel GPL-2.0 (ship as a separate module with source; SDK MIT). Spike: run the `scripts/pyodide_*_check` document checks under it, compare speed, size, breakage | Dropped (owner 2026-12-27). |
+| C46 | OSM maps skill caveat | Dropped (owner 2026-12-27). |
+| C32 [#32](https://github.com/paoloviviani/Cerea/issues/32) | Client harness noise (`wrapDynamicImport`) | Dropped (owner 2026-12-27). Issue #32 closed as not planned. |
