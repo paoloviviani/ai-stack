@@ -28,8 +28,8 @@
 
 ## Seen, not faults of this release
 
-- **Past-chat search needs a search (embedding) model set up for the deployment.** On the first try nothing was indexed and the search found nothing, for both users: the scratch stack had none, and the server logged "No search model is set up". After setting one, all of the above worked. A deployment without one cannot search past chats at all.
-- **Nano refuses to "remember" a codeword** it takes for a secret; the message still counts as a past chat and is found. The test used plain facts for the search.
+- **Past-chat search needs a search (embedding) model set up for the deployment.** On the first try nothing was indexed and the member's search found nothing (the owner's was not tried then): the scratch stack had none, and the server logged "No search model is set up". After setting one, all of the above worked. A deployment without one cannot search past chats at all.
+- **Nano refuses to "remember" a codeword** it takes for a secret; the message is still indexed as a past chat (finding it by search was not tried). The test used plain facts for the search.
 - **Nano needs the shared folder named** in the request; with "the folder" alone it did not take it as the shared one (seen by the thread that built it).
 
 ## Not verified
