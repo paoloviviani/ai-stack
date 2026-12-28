@@ -189,7 +189,7 @@ verified is marked as such in the ADR that depends on it.
 | [0174](0174-chats-hand-work-to-agents.md) | A chat hands work to helpers and agent sessions by one rule, answers its sessions' questions, and shows each piece of work as one line — proposed 2026-12-26; nothing built |
 | [0175](0175-settings-one-topic-per-screen.md) | Settings, Resources and Administration are a list with one topic per screen; choices save at once, typed text has one Save bar, and every screen leads back to the chat — accepted, released in Cerea 0.103.0 |
 | [0176](0176-remote-jobs.md) | Remote jobs from a chat: Slurm over ssh, through the user's computer or from the server; the chat is woken when a job ends; the user's own JupyterHub as another place to run — proposed 2026-12-27, to be reviewed; nothing built |
-| [0177](0177-chat-in-a-folder.md) | A chat works in one folder on the user's computer: any type of file saved back, undo, the computer off, and LaTeX compiled there — proposed 2026-12-28, to be reviewed; nothing built |
+| [0177](0177-chat-in-a-folder.md) | A chat works in one folder on the user's computer: any type of file saved back, undo, the computer off, and LaTeX compiled there — step 1 (saving and Undo) accepted and built 2026-12-28; the rest proposed, to be reviewed |
 | [0178](0178-long-work-in-one-reply.md) | Long work in one reply: summaries between tool rounds, generous limits, long tool results kept in a file; extends 0164 and 0171 — proposed 2026-12-28, to be reviewed; nothing built |
 | [0179](0179-experiments-in-a-project.md) | Experiments recorded in a project, with a skill and a tool turned on per project — proposed 2026-12-28, to be reviewed; nothing built |
 

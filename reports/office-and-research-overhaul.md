@@ -1,6 +1,6 @@
 # The big office work and scientific research overhaul
 
-- **Status:** a vision to review, first written on 2026-12-28. **Nothing here is built, and nothing starts before the owner says so.** The four ADRs under it are all Proposed.
+- **Status:** a vision to review, first written on 2026-12-28. **Only step 1 of the order below is built** (saving any file back, with Undo); nothing else starts before the owner says so. The rest of the four ADRs under it is Proposed.
 - **What this page is for:** the whole picture in one place: the goal, how the parts feel to a user, the order, and links. The details and the reasons are in the ADRs.
 - **How to read it:** what the owner has said is listed under [What the owner has said](#what-the-owner-has-said). Everything else is a proposal.
 
@@ -13,7 +13,7 @@ Two examples that should work from start to end:
 - **Office:** "Go through the 40 contracts in this folder, list the renewal dates in a spreadsheet, and correct the template." The chat reads all of them without stopping halfway. The spreadsheet and the corrected Word file are in the folder at the end, and the old template can be brought back.
 - **Research:** "Run this simulation on the cluster with three step sizes, and put the result in the paper." The chat submits the jobs, comes back when they end, records what was tried and what was learned, changes the LaTeX source in the folder, and shows the new PDF.
 
-Neither works today. An Office file changed in the chat has to be put back in the folder by hand, one long answer stops at fixed limits, nothing follows a job on a cluster, and nothing records an experiment.
+Neither worked in Cerea 0.103.0, which this page starts from. An Office file changed in the chat had to be put back in the folder by hand (since built, see the order below). Still open: one long answer stops at fixed limits, nothing follows a job on a cluster, and nothing records an experiment.
 
 ## The parts
 
@@ -58,7 +58,7 @@ The look at OpenResearch ([ideas from similar tools](ideas-from-similar-tools.md
 
 ## Order (proposed)
 
-1. **Save any type of file back into a shared folder** (C449, ADR 0177 step 1). It helps on its own, whatever is decided about the menu.
+1. **Save any type of file back into a shared folder** (C449, ADR 0177 step 1). Built on 2026-12-28 with Undo ([Cerea #946](https://github.com/paoloviviani/Cerea/pull/946), [Cerea #948](https://github.com/paoloviviani/Cerea/pull/948)), at the owner's go; the rest of this page still waits for one.
 2. **Long work in one reply** (ADR 0178). It is independent of the folder, so it can go beside 1.
 3. **The chat tied to a folder** (ADR 0177 step 2), then **compiling LaTeX** (step 3).
 4. **Remote jobs** (ADR 0176), after secrets management (C148), which the owner wants first. The JupyterHub connector (C450) has no priority yet.
