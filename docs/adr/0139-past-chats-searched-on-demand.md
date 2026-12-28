@@ -53,3 +53,12 @@ Owner, the same day; in 0.86.0. Files and knowledge bases keep their automatic r
 - **A `search_knowledge` tool**, the first piece of C277. It searches the same files and bases, with the same access rules, so the model can search again with other words or name a base. It shares its search helper with `search_past_chats`.
 - **Not done yet:** a relevance floor on passages. With hybrid (rank-fusion) scores, it needs checking before it is used.
 - **Still later in C277:** outline and full-document reading.
+
+## Amendment 2026-12-28: each user's own chats
+
+Owner, 2026-12-28 ("Yes please, fix chat sharing now"). For the Cerea release after 0.103.0.
+
+- In a shared project, `search_past_chats` searches **only the chats of the user who asks**. Before, it searched the chats of every member.
+- A transcript in the project's space is read only by the user whose chat it is. The author comes from the conversation at each read, so chats already indexed follow the rule, with no migration or reindex.
+- What a member wants the others to find goes in a project note or a project file. Nothing new is added for this, and there is no new setting.
+- The project's settings and the docs say so.

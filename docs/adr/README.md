@@ -153,7 +153,7 @@ verified is marked as such in the ADR that depends on it.
 | [0136](0136-native-documents.md) | Native documents (Markdown artifact edited with Milkdown Crepe, exports for every feature), the model picks the body, Gotenberg as PDF engine (amends 0103, 0111) — accepted, released 0.79.0 |
 | [0137](0137-project-knowledge-space.md) | One searchable space per project (project files with pins, past chats), linked knowledge bases, assistant file tools; iterative search deferred — accepted |
 | [0138](0138-desktop-computer-panel-and-files-connector.md) | The desktop app's "This computer" panel and the files connector — accepted |
-| [0139](0139-past-chats-searched-on-demand.md) | A project's past chats are searched on demand, not injected — accepted, released in Cerea 0.86.0 |
+| [0139](0139-past-chats-searched-on-demand.md) | A project's past chats are searched on demand, not injected — accepted, released in Cerea 0.86.0; amended 2026-12-28 (each user's own chats) |
 | [0140](0140-provider-bill-reconciliation.md) | Reconciling the ledger with the provider's bill — proposed; step 1 (the provider's request id on usage records) shipped in Pystino 0.43.0 |
 | [0141](0141-code-mode-connector-bridge.md) | Code mode: code in the server sandbox calls the conversation's tools — accepted, released in Cerea 0.92.0 |
 | [0142](0142-os-sandbox-for-agent-commands.md) | An OS sandbox for agent commands on users' computers — parked |
