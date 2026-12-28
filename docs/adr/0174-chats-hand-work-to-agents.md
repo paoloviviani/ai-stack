@@ -153,7 +153,7 @@ A **thread** is a full chat with a parent: the chat that started it.
 - what happens when the limit is reached, for a schedule, a wake-up and a thread, and what the user sees;
 - how many replies at once the model has to serve, and how an operator can find out what theirs can.
 
-The numbers are measured, not guessed. No new setting is decided.
+Also proposed: the numbers are measured, not guessed. No new setting is decided.
 
 ### Still open
 
