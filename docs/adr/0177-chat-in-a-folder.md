@@ -12,7 +12,7 @@
 
 ## Context
 
-Office and knowledge work happens in folders on a user's computer. Today, in folders the user shared from the desktop app, the chat can list, search and read files, and create, edit and move them where the user turned on **Allow changes**. No coding agent is needed. Four things are missing:
+Office and knowledge work happens in folders on a user's computer. Today, in folders the user shared from the desktop app, the chat can list, search and read files, and create, edit and move them where the user turned on **Allow changes**. No coding agent is needed. Active workspaces can only be read, unless the same folder is also shared with **Allow changes**. Four things are missing:
 
 - **It saves only text.** `write_file` and `edit_file` take text, up to 1 MB. The chat can read a Word file from the folder and edit it, but the result stays in the chat, and the user downloads it and replaces the file by hand.
 - **No undo.** Replacing a file loses what was there.
@@ -21,11 +21,11 @@ Office and knowledge work happens in folders on a user's computer. Today, in fol
 
 ## Who acts in the folder
 
-**The owner's view** (2026-12-28): a chat in a folder is mostly useful for knowledge and office work, on the plain desktop app, where no coding agent is installed. For that work the owner prefers giving the chat's model tools to act in the folder over shipping opencode with the app and delegating to it. opencode stays for code, where it is very good.
+**The owner's view** (2026-12-28): a chat in a folder is mostly useful for knowledge and office work, on the plain desktop app, where no coding agent is installed. For that work the owner prefers giving the chat's model tools to act in the folder over shipping opencode with the app and delegating to it. opencode stays for code, where it is very good. Office work has to be supported too. This is a preference on a draft, not a go to build.
 
 **Reasons for it** (proposed):
 
-- Cerea's tools for Word, Excel, PowerPoint and PDF files are in the chat. An opencode session works through a shell and text edits, and would have to call back to Cerea to change such files.
+- Cerea's tools for Word, Excel, PowerPoint and PDF files are in the chat. An opencode session can already get the text of such files from Cerea, but it works through a shell and text edits, and would have to call back to Cerea to change them.
 - Delegating makes two contexts: the agent does not know what was said in the chat, and the user gets its summary.
 - It would be one more engine to install and update on every computer.
 
@@ -37,7 +37,7 @@ This step stands alone. It works in shared folders as they are today, before any
 
 1. **`write_file` also takes a file of the chat,** of any type. The model names the file and the destination, and never handles the bytes.
 2. **Only where Allow changes is on,** and with the chat's approval setting, as for text today. The card says which file is replaced, and in which folder.
-3. **It refuses to replace a file that changed since the chat read it.** Every read has to return the file's revision; `read_document` does not today. The check belongs in the tool, not in the model's good memory. On a refusal the chat reads the file again, or saves beside it under another name if the user prefers.
+3. **It refuses to replace a file that changed since the chat read it.** Today `write_file` checks this only when the model passes the revision it read, and `read_document` and `read_image` return none. Every read has to return it, and the check has to be made by code, without relying on the model to pass it. On a refusal the chat reads the file again, or saves beside it under another name if the user prefers.
 4. **One size limit** for reading, passing and saving. Today they are 30 MB, 8 MB and 1 MB.
 5. **A save is reported as it happened.** A file that is open in another program may refuse to be replaced, or the program may later save its older copy over ours. To be tried with Word on Windows and on a Mac, and in a folder kept in step by a cloud drive.
 
@@ -61,6 +61,7 @@ Where the previous version is kept is **open**:
 |---|---|---|
 | **What the user does** | Chooses a folder when starting the chat. The chat stays there. | Nothing at first. When local work is needed, a question names the computer and the folder. |
 | **What the user sees** | The folder, always, at the top of the chat. | An ordinary chat that gains a folder halfway. |
+| **Computer off** | The chat says that there is no local access, and which tools are missing. | The same once a folder is in use. Before that, the question can only offer to wait or to go on without. |
 | **For** | Clear and predictable. The model knows from the first message where it is. | Nothing to learn or to decide in advance. |
 | **Against** | One more choice before the first message. A user who did not make it has to add the folder later. | It rests on the model asking at the right moment. One more question in the middle of the work. |
 
@@ -84,7 +85,7 @@ The folder is reachable from the web or a phone as long as the computer is on. W
 
 ## Step 3: fixed actions, with LaTeX first (proposed)
 
-**No general shell in the chat.** With one, the chat becomes a coding agent, with all its permission questions, for users less able to judge them. Instead, the folder can offer **fixed actions**: each does one thing, is written by us, and takes a file and nothing else to run. For anything freer, Python runs in Cerea's sandbox on copies of the files.
+**No general shell in the chat.** With one, the chat becomes a coding agent, with all its permission questions, for users less able to judge them. Instead, the folder can offer **fixed actions**: each does one thing, is written by us, and accepts only a file, never a command. For anything freer, Python runs in Cerea's sandbox on copies of the files.
 
 **The first is compiling a LaTeX document,** with the LaTeX installed on the user's computer:
 
@@ -105,7 +106,7 @@ The folder is reachable from the web or a phone as long as the computer is on. W
 
 ## Folders that hold a repository
 
-The same menu could serve both kinds of work, with a coding agent offered when the folder holds a repository. The chat's own tools stay available for its documents. This touches ADR 0174 (chats hand work to agents, proposed) and is **open**.
+The same menu could serve both kinds of work, with a coding agent offered when the folder holds a repository. The chat's own tools stay available for its documents. This touches ADR 0174 (chats hand work to agents, proposed) and is **open**. So is whether the chat may change files in a workspace, which it can only read today, and whether the menu lists workspaces at all.
 
 ## Alternatives considered
 

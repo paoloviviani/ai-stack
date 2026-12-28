@@ -30,10 +30,10 @@ This is one way it could feel, to react to. The open choices are marked.
 
 1. **Starting.** Near the message box there is a menu, **Work in a folder**, with the folders the user has shared from their computers. Choosing one ties the chat to it. A chat without a folder works as today. *Open: this menu, a question from the chat when it needs a folder, or both (ADR 0177).*
 2. **Always knowing where.** The folder and the computer stay visible at the top of the chat, with whether the computer can be reached. When it cannot, the chat says so and says what it cannot do. The rest goes on.
-3. **Files.** The assistant opens files from the folder, and the user sees them beside the chat with the viewers and editors that Cerea already has. Changes are saved back to the folder. Each change can be undone.
+3. **Files.** The assistant opens files from the folder, and the user sees them beside the chat with the viewers and editors that Cerea already has. Changes are saved back to the folder. A replaced file can be brought back.
 4. **Long requests.** The user sees the steps as today. When the context fills up, the chat summarizes its earlier steps and carries on, with one quiet line that says so.
 5. **Things that take hours.** A job shows under **Background work** in the chat, beside helpers and coding sessions. When it ends, the chat wakes up and reports. No separate place to look at.
-6. **What stays.** In a project where **Experiments** is on, the facts of each run are recorded without anybody writing them down. The next chat of the project can look them up.
+6. **What stays.** In a project where **Experiments** is on, the facts of each run are recorded without anybody writing them down. The user's next chat in the project can look them up, and so can other members once the user shares them.
 
 **What keeps it one thing:**
 
@@ -88,7 +88,7 @@ Used strictly on this page and in the four ADRs. Those marked (new) do not exist
 | **Computer** | A machine a user paired with Cerea through **galopin**, the program that runs there and connects out to Cerea. It belongs to one user. |
 | **Workspace** | A folder on a computer where coding agents work. **It is not a project**, even when it holds a repository. |
 | **Shared folder** | A folder on a computer that the user shares from the desktop app. The assistant can read it from any chat, and change it if the user turned on **Allow changes**. |
-| **The chat's folder** (new) | The one shared folder or workspace that a chat is tied to. |
+| **The chat's folder** (new) | The one shared folder that a chat is tied to. Whether it can also be a workspace is open (ADR 0177). |
 | **Connector** | A service whose tools the assistant can use. A **local connector** runs on the user's computer. |
 | **Coding session** | A coding agent working in a workspace. |
 | **Cloud environment** | A container on the operator's server that appears as one more computer. |
@@ -100,7 +100,8 @@ Used strictly on this page and in the four ADRs. Those marked (new) do not exist
 
 ## Not part of this
 
-- A coding agent shipped with the desktop app for office work, and a general shell in the chat (ADR 0177).
+- Not proposed: a coding agent shipped with the desktop app for office work (the owner prefers tools in the chat), and a general shell in the chat (ADR 0177).
 - An integration with Overleaf, or with the interfaces of particular computing facilities.
 - Opening a chat's file in Word and saving it back to the chat. That is [ADR 0170](../docs/adr/0170-open-in-word.md) (C378), which stays separate. The two meet in one place: a file in the chat's folder is already on the computer, so Word can open it there directly.
-- A link between a workspace and a project ([ADR 0118](../docs/adr/0118-project-context-for-agents.md), parked). ADR 0179 says where it would matter.
+
+**Still open, not excluded:** a link between a workspace and a project ([ADR 0118](../docs/adr/0118-project-context-for-agents.md), parked). It is question 1 of ADR 0179.
