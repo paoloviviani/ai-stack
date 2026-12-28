@@ -65,6 +65,20 @@ On a computer paired with Vibe that keeps its own providers, the terminal offers
 models and web search, with the key from the keyring only. The choice belongs to the paired engine: own
 providers kept on an opencode computer do not reach `launch vibe`, nor the other way round.
 
+**Amendment of 2026-12-28, second** (owner: "I need to use my plan on chat test, full stop"; Cerea PR
+[#959](https://github.com/paoloviviani/Cerea/pull/959), for the release after 0.104.0). This replaces "keyring only" for computers that have none.
+
+- **A Linux computer with no usable system keyring keeps the sign-in in files**, `~/.vibe/oidc_tokens.json`
+  for an account and `~/.vibe/.env` for an API key, mode 600: where the user's own Vibe keeps it there.
+  Agent sessions, `galopin launch vibe` and the user's Vibe share it, across restarts.
+- **Accepted risk:** commands the agent runs are the user's own processes and can read those files. The
+  file tools cannot, a command that names `~/.vibe` asks on Ask and Auto, and the sign-in is never in the
+  environment of the commands.
+- **Computers with a keyring stay on it.** A locked keyring that holds a sign-in is not answered with a
+  second one in a file.
+- **The own models and Vibe's search are offered only with a sign-in.** galopin looks for its existence
+  without reading a keyring secret, and otherwise says why they are missing and how to sign in.
+
 ## Consequences
 
 - Usage on these models is billed to the user's own Mistral account and is not seen by Pystino's
