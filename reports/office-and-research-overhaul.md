@@ -1,0 +1,106 @@
+# The big office work and scientific research overhaul
+
+- **Status:** a vision to review, first written on 2026-12-28. **Nothing here is built, and nothing starts before the owner says so.** The four ADRs under it are all Proposed.
+- **What this page is for:** the whole picture in one place: the goal, how the parts feel to a user, the order, and links. The details and the reasons are in the ADRs.
+- **How to read it:** what the owner has said is listed under [What the owner has said](#what-the-owner-has-said). Everything else is a proposal.
+
+## Goal
+
+A user can do a whole piece of office or research work from one chat, on their own files, without carrying files or results around by hand.
+
+Two examples that should work from start to end:
+
+- **Office:** "Go through the 40 contracts in this folder, list the renewal dates in a spreadsheet, and correct the template." The chat reads all of them without stopping halfway. The spreadsheet and the corrected Word file are in the folder at the end, and the old template can be brought back.
+- **Research:** "Run this simulation on the cluster with three step sizes, and put the result in the paper." The chat submits the jobs, comes back when they end, records what was tried and what was learned, changes the LaTeX source in the folder, and shows the new PDF.
+
+Neither works today. An Office file changed in the chat has to be put back in the folder by hand, one long answer stops at fixed limits, nothing follows a job on a cluster, and nothing records an experiment.
+
+## The parts
+
+| Part | What the user gets | ADR | Backlog |
+|---|---|---|---|
+| **1. A chat in a folder** | The chat works in one folder on the user's computer, and saves any type of file there. LaTeX compiles there. | [0177](../docs/adr/0177-chat-in-a-folder.md) | [C449](backlog.md) (saving files), C445 (the rest) |
+| **2. Long work in one reply** | One request can take many steps, and the answer does not stop halfway. | [0178](../docs/adr/0178-long-work-in-one-reply.md) | C446, C447, C448 |
+| **3. Remote jobs** | The chat submits a Slurm job over ssh, and is woken when it ends. | [0176](../docs/adr/0176-remote-jobs.md) | C445 |
+| **4. Experiments in a project** | A project remembers what was tried, how, and what was learned. | [0179](../docs/adr/0179-experiments-in-a-project.md) | C445 |
+
+## The experience, across all parts
+
+This is one way it could feel, to react to. The open choices are marked.
+
+1. **Starting.** Near the message box there is a menu, **Work in a folder**, with the folders the user has shared from their computers. Choosing one ties the chat to it. A chat without a folder works as today. *Open: this menu, a question from the chat when it needs a folder, or both (ADR 0177).*
+2. **Always knowing where.** The folder and the computer stay visible at the top of the chat, with whether the computer can be reached. When it cannot, the chat says so and says what it cannot do. The rest goes on.
+3. **Files.** The assistant opens files from the folder, and the user sees them beside the chat with the viewers and editors that Cerea already has. Changes are saved back to the folder. Each change can be undone.
+4. **Long requests.** The user sees the steps as today. When the context fills up, the chat summarizes its earlier steps and carries on, with one quiet line that says so.
+5. **Things that take hours.** A job shows under **Background work** in the chat, beside helpers and coding sessions. When it ends, the chat wakes up and reports. No separate place to look at.
+6. **What stays.** In a project where **Experiments** is on, the facts of each run are recorded without anybody writing them down. The next chat of the project can look them up.
+
+**What keeps it one thing:**
+
+- **The chat is the place.** No new mode for office work or for research, and no second app. The parts add abilities to the same chat.
+- **Each part works alone.** A job needs no folder, a folder needs no project, and an experiment needs no folder.
+- **One permission setting.** Ask and Allow mean the same for files, compiling and jobs. The exceptions are few and are named in the ADRs.
+- **A user who does office work never meets the research parts.** Clusters appear only after one was added, and experiments only in projects where they are on.
+
+### How the research ideas fit
+
+The look at OpenResearch ([ideas from similar tools](ideas-from-similar-tools.md#openresearch)) gave ten ideas. This is where each one goes:
+
+| Idea (its number there) | Here |
+|---|---|
+| Jobs that outlive the turn (1) | Part 3 |
+| LaTeX papers (5) | Part 1, as the first fixed action in a folder. Without Overleaf. |
+| Its memory of experiments (not in the numbered list) | Part 4 |
+| Stop rules and a cheap watcher (2) | Later. It needs part 3 first. |
+| Search of the scientific literature (4) | Not in a part. A long literature review needs part 2; a source of papers can come from a connector. |
+| Figures checked by code (10) | Not in a part. Could be a small improvement to the `charts` skill at any time. |
+| A fresh reviewer (3), a card for secrets (6), waiting for an allowance (7), changing engine (8), swarm (9) | Not part of this. They stay in the list of ideas. |
+
+## Order (proposed)
+
+1. **Save any type of file back into a shared folder** (C449, ADR 0177 step 1). It helps on its own, whatever is decided about the menu.
+2. **Long work in one reply** (ADR 0178). It is independent of the folder, so it can go beside 1.
+3. **The chat tied to a folder** (ADR 0177 step 2), then **compiling LaTeX** (step 3).
+4. **Remote jobs** (ADR 0176).
+5. **Experiments** (ADR 0179). They can record work without a cluster, but are most useful after 4.
+
+Steps 1 to 3 are the office work, and they already carry the paper and the literature review. Steps 4 and 5 can follow without holding them up.
+
+## What the owner has said
+
+- **The scope and the title** of this page (2026-12-28): saving files back, the menu for a chat in a folder and its experience, how it plays with the OpenResearch ideas, and C446 to C448, as one large project.
+- **One page for the vision, with separate ADRs** (2026-12-28).
+- **Priorities** (2026-12-28): C449 very high; C446, C447 and C448 high. The limits are generous and do not depend on the kind of work.
+- **Who acts in the folder** (2026-12-28): for knowledge and office work on the plain desktop app, the owner prefers giving the chat's model the tools over shipping opencode and delegating to it. opencode stays for code.
+- **Clusters** (2026-12-27): Cerea is a product. It supports Slurm over ssh and nothing specific to one facility, at most with a plugin surface for others. A server-side way to reach clusters is not ruled out.
+- **Experiments** (2026-12-27): a skill and a tool, enabled in chosen projects.
+- **LaTeX** (2026-12-27): a real artifact with code and preview, rendered by the LaTeX on the user's computer. No Overleaf integration in Cerea.
+- **A project is a chat concept and has no folder** (2026-12-27). Bringing chat and coding agents together is the real difficulty.
+
+## Words
+
+Used strictly on this page and in the four ADRs. Those marked (new) do not exist in Cerea today.
+
+| Word | Meaning |
+|---|---|
+| **Chat** | A conversation with the assistant. It lives on the server and belongs to one user. |
+| **Project** | A group of chats that share instructions, notes, files and knowledge. It can be shared with other users. **It has no folder.** |
+| **Computer** | A machine a user paired with Cerea through **galopin**, the program that runs there and connects out to Cerea. It belongs to one user. |
+| **Workspace** | A folder on a computer where coding agents work. **It is not a project**, even when it holds a repository. |
+| **Shared folder** | A folder on a computer that the user shares from the desktop app. The assistant can read it from any chat, and change it if the user turned on **Allow changes**. |
+| **The chat's folder** (new) | The one shared folder or workspace that a chat is tied to. |
+| **Connector** | A service whose tools the assistant can use. A **local connector** runs on the user's computer. |
+| **Coding session** | A coding agent working in a workspace. |
+| **Cloud environment** | A container on the operator's server that appears as one more computer. |
+| **Artifact** | Something the assistant made in a chat, such as a document or a page, kept with its versions. |
+| **Skill** | Instructions the assistant loads when a request matches. |
+| **Cluster** (new) | A remote system that runs jobs. It is not a computer in the sense above, and no galopin runs on it. |
+| **Job** (new) | One piece of work submitted to a cluster, with the cluster's own id. |
+| **Experiment** (new) | A question, the runs made to answer it, and what was learned. It belongs to a project. |
+
+## Not part of this
+
+- A coding agent shipped with the desktop app for office work, and a general shell in the chat (ADR 0177).
+- An integration with Overleaf, or with the interfaces of particular computing facilities.
+- Opening a chat's file in Word and saving it back to the chat. That is [ADR 0170](../docs/adr/0170-open-in-word.md) (C378), which stays separate. The two meet in one place: a file in the chat's folder is already on the computer, so Word can open it there directly.
+- A link between a workspace and a project ([ADR 0118](../docs/adr/0118-project-context-for-agents.md), parked). ADR 0179 says where it would matter.
