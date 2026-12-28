@@ -98,7 +98,7 @@ interface. Read 2026-12-24 at `487db9d` (after 0.39.0). MIT.
 
 | # | Idea | Where | Today | Decision |
 |---|---|---|---|---|
-| 1 | **Recall after compaction.** The model can fetch an old tool result that compaction removed. | `gptme/tools/recall.py` | After Cerea's compaction ([ADR 0171](../docs/adr/0171-automatic-compaction-of-long-chats.md)) the model no longer has the old messages. | None |
+| 1 | **Recall after compaction.** The model can fetch an old tool result that compaction removed. | `gptme/tools/recall.py` | After Cerea's compaction ([ADR 0171](../docs/adr/0171-automatic-compaction-of-long-chats.md)) the model no longer has the old messages. | Part of C448 in the [backlog](backlog.md) |
 | 2 | **Wake on a condition**: until a command succeeds, when it ends, on its output, or on a timer. | `gptme/tools/watch.py` | Schedules check again on a timer. | None |
 | 3 | **A running web app behind the server's sign-in**, in its own sandboxed origin. | `gptme/server/preview_proxy_api.py` | None. For C105 and C120. | Both rows wait |
 | 4 | **A rail to jump around long chats.** | `webui/src/components/ConversationMinimap.tsx` | Built in Cerea 0.99.0 (C401). | Done |
