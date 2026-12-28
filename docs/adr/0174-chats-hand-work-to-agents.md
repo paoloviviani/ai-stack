@@ -105,11 +105,12 @@ A **thread** is a full chat with a parent: the chat that started it.
 **What the owner wants:**
 
 - **Threads are full chats, and there are no background tasks any more.** A chat can also exist only as a thread of the chat that started it.
-- **Both ways of working at once.** Any chat can start threads. Users who like one main chat work from one; the others keep a flat list. There is no mode to choose and nothing to opt out of.
+- **Both ways of working at once.** Any chat can start threads. Users who like one main chat work from one; the others keep a flat list. There is no mode to choose and nothing to opt out of. A main chat is just a chat, with nothing special about it. Pinning a chat to the top of the list would be nice to have, and is not part of this work.
 - **One level.** A chat starts threads, and a thread starts none.
 - **Quick helpers become threads when the user sends a message.** Today a message moves working ones to the background; then they turn into threads instead, so nothing is lost and the message is answered at once.
 - **In a thread, the message waits.** A thread's own helpers cannot become threads, because that would be a second level. A message the user sends there while they work is queued until they are done.
 - **A parent is not the user.** What it writes in a thread is marked as coming from a chat. It never counts as the user's words or approval.
+- **Capacity is handled carefully and documented** (see [Capacity](#capacity)).
 - **Python with nobody watching** runs in the server sandbox only.
 - **Old background tasks** need not stay readable: keeping them may be redundant.
 - **Where threads show:** the **In this chat** panel of the parent may be enough. In the sidebar they would add much clutter.
@@ -133,7 +134,7 @@ A **thread** is a full chat with a parent: the chat that started it.
 | 3 | **Asking the user from a thread.** The tool for it exists and already makes a chat wait for the answer, but it is withheld from every reply that runs without the user. A woken chat can already wait on an approval card. For threads, the tool has to be offered there too, and the user notified. | Small |
 | 4 | **Approvals for a thread's helpers.** In a reply that runs without the user, a helper's call that needs approval is refused, where in other replies it asks on the chat's card. | Small to medium |
 | 5 | **Keeping threads out of everything that lists chats:** the sidebar, the chats page, search, project pages, past-chat search, the count of chats, the API and the Mac app. More than a hundred source files read the chats; most look up one chat by its id and need no change, but each has to be checked. | Medium to large |
-| 6 | **Room to run.** One server process runs at most 4 replies without the user at once, for all users together, schedules included. This is a safety cap, a fixed number in the code, and not a technical limit: over it, a schedule skips its run and a wake-up tries again 15 seconds later. Raising it is trivial. The work is a fair share for each user, as the limit of 3 tasks per user gives today, and finding out how many replies at once the model can serve. | Small to medium |
+| 6 | **Room to run.** One server process runs at most 4 replies without the user at once, for all users together, schedules included. This is a safety cap, a fixed number in the code, and not a technical limit: over it, a schedule skips its run and a wake-up tries again 15 seconds later. Raising it is trivial. The work is a fair share for each user, as the limit of 3 tasks per user gives today, and finding out how many replies at once the model can serve. See [Capacity](#capacity). | Small to medium |
 | 7 | **Turning a working helper into a thread,** with what it did so far. A helper keeps its own list of messages, not a chat, and has fewer tools than a chat. | Medium |
 | 8 | **Removing background tasks** from the server, the panel, the notifications and the API. The Mac app uses the public API, where tasks are listed; it is still marked as preview, so this change is allowed. | Medium |
 | 9 | **The reviewer in a thread.** It judges a call by the user's own words. A thread that only its parent wrote in has none, so the user's words in the parent have to come along, marked as such. Helpers get them today. | Small to medium |
@@ -143,11 +144,21 @@ A **thread** is a full chat with a parent: the chat that started it.
 
 **Limits of one reply matter more.** A thread's turn has the limits of a chat's reply (80 rounds of tools, 20 minutes, 2.5 million weighted tokens), where a run of a background task has 100 calls and 30 minutes. [ADR 0178](0178-long-work-in-one-reply.md) (proposed) would raise them.
 
+### Capacity
+
+**A requirement of this work (owner, 2026-12-28):** it is handled carefully and documented. Proposed: threads are not released before the documentation for operators says
+
+- how many replies can run without the user at once, and that this counts for each server process;
+- how the room is shared, so that one user's threads do not hold up everybody else's schedules and wake-ups;
+- what happens when the limit is reached, for a schedule, a wake-up and a thread, and what the user sees;
+- how many replies at once the model has to serve, and how an operator can find out what theirs can.
+
+The numbers are measured, not guessed. No new setting is decided.
+
 ### Still open
 
 - **When a thread is finished.** A task has an end; a chat only has replies. Proposed, as for agent sessions: the parent is woken when a reply ends with nothing under it still working or waiting for the user.
 - **When the user writes in a thread:** whether that wakes the parent, and what the parent is told.
-- **Pinning** a main chat, so that it stays on top of the list. Chats cannot be pinned today. It is optional; proposed: leave it out of a first version.
 
 ### What it changes in accepted ADRs
 
