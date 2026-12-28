@@ -21,7 +21,7 @@ Neither works today. An Office file changed in the chat has to be put back in th
 |---|---|---|---|
 | **1. A chat in a folder** | The chat works in one folder on the user's computer, and saves any type of file there. LaTeX compiles there. | [0177](../docs/adr/0177-chat-in-a-folder.md) | [C449](backlog.md) (saving files), C445 (the rest) |
 | **2. Long work in one reply** | One request can take many steps, and the answer does not stop halfway. | [0178](../docs/adr/0178-long-work-in-one-reply.md) | C446, C447, C448 |
-| **3. Remote jobs** | The chat submits a Slurm job over ssh, and is woken when it ends. | [0176](../docs/adr/0176-remote-jobs.md) | C445 |
+| **3. Remote jobs** | The chat submits a Slurm job over ssh, and is woken when it ends. The chat also manages the user's servers on their own JupyterHub and runs code there. | [0176](../docs/adr/0176-remote-jobs.md) | C445, C450 (JupyterHub) |
 | **4. Experiments in a project** | A project remembers what was tried, how, and what was learned. | [0179](../docs/adr/0179-experiments-in-a-project.md) | C445 |
 
 ## The experience, across all parts
@@ -61,7 +61,7 @@ The look at OpenResearch ([ideas from similar tools](ideas-from-similar-tools.md
 1. **Save any type of file back into a shared folder** (C449, ADR 0177 step 1). It helps on its own, whatever is decided about the menu.
 2. **Long work in one reply** (ADR 0178). It is independent of the folder, so it can go beside 1.
 3. **The chat tied to a folder** (ADR 0177 step 2), then **compiling LaTeX** (step 3).
-4. **Remote jobs** (ADR 0176).
+4. **Remote jobs** (ADR 0176), after secrets management (C148), which the owner wants first. The JupyterHub connector (C450) has no priority yet.
 5. **Experiments** (ADR 0179). They can record work without a cluster, but are most useful after 4.
 
 Steps 1 to 3 are the office work, and they already carry the paper and the literature review. Steps 4 and 5 can follow without holding them up.
@@ -73,6 +73,8 @@ Steps 1 to 3 are the office work, and they already carry the paper and the liter
 - **Priorities** (2026-12-28): C449 very high; C446, C447 and C448 high. The limits are generous and do not depend on the kind of work.
 - **Who acts in the folder** (2026-12-28): for knowledge and office work on the plain desktop app, the owner prefers giving the chat's model the tools over shipping opencode and delegating to it. opencode stays for code.
 - **Clusters** (2026-12-27): Cerea is a product. It supports Slurm over ssh and nothing specific to one facility, at most with a plugin surface for others. A server-side way to reach clusters is not ruled out.
+- **Secrets and shared projects** (2026-12-28): secrets management comes before remote jobs and the rest of the compute work. Settings of a place to run may be shared in a project; credentials are not, and each member brings their own.
+- **JupyterHub** (2026-12-28): users reach their own servers on a hub, also where no MCP server is installed, and can start and stop them. It is one of the places to run in Experiments. Hosting a hub is out of scope.
 - **Experiments** (2026-12-27): a skill and a tool, enabled in chosen projects.
 - **LaTeX** (2026-12-27): a real artifact with code and preview, rendered by the LaTeX on the user's computer. No Overleaf integration in Cerea.
 - **A project is a chat concept and has no folder** (2026-12-27). Bringing chat and coding agents together is the real difficulty.
@@ -96,11 +98,13 @@ Used strictly on this page and in the four ADRs. Those marked (new) do not exist
 | **Skill** | Instructions the assistant loads when a request matches. |
 | **Cluster** (new) | A remote system that runs jobs. It is not a computer in the sense above, and no galopin runs on it. |
 | **Job** (new) | One piece of work submitted to a cluster, with the cluster's own id. |
+| **Place to run** (new) | Where code of an experiment runs: a cluster, a server on the user's JupyterHub, and possibly others. |
 | **Experiment** (new) | A question, the runs made to answer it, and what was learned. It belongs to a project. |
 
 ## Not part of this
 
 - Not proposed: a coding agent shipped with the desktop app for office work (the owner prefers tools in the chat), and a general shell in the chat (ADR 0177).
+- Hosting a JupyterHub.
 - An integration with Overleaf, or with the interfaces of particular computing facilities.
 - Opening a chat's file in Word and saving it back to the chat. That is [ADR 0170](../docs/adr/0170-open-in-word.md) (C378), which stays separate. The two meet in one place: a file in the chat's folder is already on the computer, so Word can open it there directly.
 

@@ -53,4 +53,4 @@ Nothing is waiting on these.
 1. The chat as the bridge between project and folder (C), a link between project and workspace (A), or both?
 2. Is a switch on the project right?
 3. Should members see each other's shared experiments?
-4. Which runs count besides remote jobs: a Python run in the sandbox, a command in a coding session?
+4. Which runs count besides remote jobs: a Python run in the sandbox, a command in a coding session, code run in the user's own JupyterHub? The owner wants JupyterHub to be one of the places to run (2026-12-28; [ADR 0176, section 3](0176-remote-jobs.md#3-another-place-to-run-the-users-own-jupyterhub), C450).
