@@ -71,11 +71,11 @@ Today a chat can read the user's shared folders and active workspaces, all of th
 
 **Reasons for it** (proposed):
 
-- Cerea's tools for Word, Excel, PowerPoint and PDF files are in the chat. A coding agent works through a shell and text edits, and would have to call back to Cerea for them.
+- Cerea's tools for creating and editing Word, Excel, PowerPoint and PDF files are in the chat. An opencode session can already get the text of such files from Cerea, but it works through a shell and text edits, and would have to call back to Cerea to change them.
 - Delegating makes two contexts: the agent does not know what was said in the chat, and the user gets its summary.
 - It would be one more engine to install and update on every computer.
 
-**What exists** (read in the code of Cerea 0.103.0, not run): in shared folders the chat can already list, search, read, create, edit and move files, without a coding agent. **The main gap:** it saves only text there, so an Office file edited in the chat has to be put back by hand. That is backlog C449, very high priority for the owner, and useful whatever is decided about the selector.
+**What exists** (read in the code of Cerea 0.103.0, not run): in shared folders the chat can already list, search and read files, and create, edit and move them where the user turned on **Allow changes**, without a coding agent. **The main gap:** it saves only text there, so an Office file edited in the chat has to be put back by hand. That is backlog C449, very high priority for the owner, and useful whatever is decided about the selector.
 
 **Cautions** (proposed, not decided by the owner):
 
