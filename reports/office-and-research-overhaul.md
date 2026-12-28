@@ -111,4 +111,4 @@ Used strictly on this page and in the four ADRs. Those marked (new) do not exist
 **Still open, not excluded:**
 
 - A link between a workspace and a project ([ADR 0118](../docs/adr/0118-project-context-for-agents.md), parked). It is question 1 of ADR 0179.
-- The entry point of a project: the flat list of chats, as today, or one main chat that hands work to threads. Users may not like a single entry point, so we may want to let them opt out (owner, 2026-12-28). It is point 1 under "Not decided" in [ADR 0174](../docs/adr/0174-chats-hand-work-to-agents.md).
+- The entry point of a project: the flat list of chats, as today, or one main chat that hands work to threads. Users may not like a single entry point, so we may want to let them opt out (owner, 2026-12-28). It is point 1 under "Not decided" in [ADR 0174](../docs/adr/0174-chats-hand-work-to-agents.md), which also lists [what a main chat would still need](../docs/adr/0174-chats-hand-work-to-agents.md#what-a-main-chat-would-still-need).
