@@ -65,13 +65,13 @@ Everything below is proposed, apart from what the owner has said.
 
 ## 3. Another place to run: the user's own JupyterHub
 
-**What the owner wants** (2026-12-28): Cerea users reach their own servers on a JupyterHub, also where the hub has no MCP server installed. They can manage those servers (start and stop them), and not only run code inside one. It is one of the places to run in Experiments ([ADR 0179](0179-experiments-in-a-project.md)). **Hosting a hub is out of scope.** This is on the plan and the backlog (C450), without a priority or a go to build.
+**What the owner wants** (2026-12-28): Cerea users reach their own servers on a JupyterHub, also where the hub has no MCP server installed, through one hosted with Cerea. They can manage those servers (start and stop them), and not only run code inside one. It is one of the places to run in Experiments ([ADR 0179](0179-experiments-in-a-project.md)). **Hosting a hub is out of scope.** This is on the plan and the backlog (C450), without a priority or a go to build.
 
 **What exists** (code read on 2026-12-28, nothing run). No ready-made project was found that does all of it:
 
 | Project | What fits | What does not |
 |---|---|---|
-| [datalayer/jupyter-mcp-server](https://github.com/datalayer/jupyter-mcp-server) (BSD-3-Clause, `cf7ecf1`) | Runs code from outside the hub, in a user's running server. | Does not start or stop servers. Holds one address and one token per process, so one process cannot serve several users. |
+| [datalayer/jupyter-mcp-server](https://github.com/datalayer/jupyter-mcp-server) (BSD-3-Clause, `cf7ecf1`) | Runs code from outside the hub, in a user's running server. | Does not start or stop servers. Its notebook tools need an extra package in the user's server. The address and the notebook state are shared by the whole process, so its documentation asks for one process per user. |
 | [maniaclab/af-jupyterhub-mcp](https://github.com/maniaclab/af-jupyterhub-mcp) (Apache-2.0, `a94a5d4`) | Creates, lists, stops and deletes a user's named servers through the hub's own API, with the user's token on each call. | Its notebook tools need jupyter-mcp-server inside the user's image. Its images, sites and resource options are made for one facility. |
 
 **Proposed, not decided by the owner:** one small MCP server of our own, hosted with Cerea as an optional service. It takes the second project's design for managing servers and signing in, and the first one's way of running code from outside. It keeps nothing between users: each call carries the user's own token, and the model never sees it.
@@ -80,6 +80,7 @@ Everything below is proposed, apart from what the owner has said.
 
 - **Sign-in:** a token the user creates on the hub and pastes, or OAuth, which needs the hub's administrator to register Cerea.
 - **The address:** who sets it, the operator or the user, and which addresses are refused when a user can choose. Otherwise it could be used to reach the operator's internal network.
+- **Which servers:** a user's default server, named servers (which a hub may not offer), or both.
 - **Start options** (image, memory, GPU) differ on every hub. Begin with the hub's defaults.
 - **Lost output:** when the connection drops, what the code printed can be lost. Long runs have to write to files.
 - **Approvals:** proposed as in section 2: starting a server, stopping it and running code follow the chat's setting, and reading does not ask. Deleting a server always asks.
