@@ -100,7 +100,7 @@ Nobody chooses how much a chat hands off. A chat where nothing deserves it behav
 
 Recorded at the owner's request (2026-12-28), as a help for point 1 above. **It does not decide that there will be a main chat, and nothing is approved for building.** Read in Cerea's main branch at `4da51b0`; nothing was run.
 
-**Much is there already.** Any chat can start background tasks and agent sessions, send them follow-ups, read them, stop them, and be woken when they end. So chats that start other chats are not needed for a first version: background tasks and agent sessions can be the threads.
+**Much is there already.** Any chat can start background tasks and agent sessions, send them follow-ups, read them and stop them. It is woken when they end, once the user has given it background access. So chats that start other chats are not needed for a first version: background tasks and agent sessions can be the threads.
 
 **Missing for a first version:**
 
@@ -108,17 +108,19 @@ Recorded at the owner's request (2026-12-28), as a help for point 1 above. **It 
 |---|---|---|
 | 1 | **An entry point.** Nothing marks a chat as the main one of its project, puts it on top, or lets users opt out. | Small |
 | 2 | **Writing in a thread.** The user can open a background task, read its transcript and stop it, but cannot send it a message; only the chat can (`task_send`). The chat would also have to learn what the user told the task. In an agent session the user can already write. | Small to medium |
-| 3 | **Questions and approvals from below.** In a background task, a call that needs an approval is refused. The task ends as "needs the user", and the chat then has to make the call itself or tell the user. A task cannot ask a question either. An agent session's question does not wake the chat, and the chat cannot answer it (point 2 of the decision above). | Medium |
+| 3 | **Questions and approvals from below.** In a background task, a call that needs the user's approval is refused. The task ends as "needs the user", and the chat has to get the approval on a card of its own before it can continue the task. A task cannot ask a question either. An agent session's question does not wake the chat, and the chat cannot answer it (point 2 of the decision above). | Medium |
 | 4 | **Tasks that can do more.** A background task has web search, page reading and the chat's connectors, and nothing else. It cannot make or edit documents, run Python, search the project's knowledge, start helpers or agent sessions, or see the conversation. One run ends after 100 tool calls or 30 minutes. That is enough for research, and not for a thread that writes a report. | Not estimated; it depends on which tools are added |
 | 5 | **Handing off without being told.** The tools are there, and models do not use them enough. This is the biggest unknown, and it is measured first (see [How we will know](#how-we-will-know)). | Unknown |
 
 **Missing for long use:**
 
-- **Limits.** By default a user can have 3 background tasks running at once. A chat is woken at most 20 times an hour, and lists its 50 newest tasks.
+- **Limits.** By default a user can have 3 background tasks running at once. A chat is woken at most 20 times an hour, and sees its 25 newest tasks (the panel shows 50).
 - **An overview of the project.** Where past chats are indexed, the main chat can search the user's other chats. It cannot list them or see their state.
 - **A long memory.** The main chat has to stay useful after months of summaries (ADR 0171).
 
 **Where threads show.** Proposed: only in the **In this chat** panel, where background tasks and agent sessions already are, and not in the sidebar. The owner is not sure that they belong in the sidebar: the panel may be enough, and they would add much clutter (2026-12-28). Not a final decision. It fits what a task is today: it lives inside the chat that started it.
+
+Today the sidebar shows no background tasks. The row of a chat says "Working" or "Needs you" for the agent sessions it started, and the sessions are also listed under **Computers**. The proposal adds no rows and leaves these as they are.
 
 ## How we will know
 
