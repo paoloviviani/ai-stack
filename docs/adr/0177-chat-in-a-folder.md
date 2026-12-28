@@ -12,7 +12,7 @@
 
 ## Context
 
-Office and knowledge work happens in folders on a user's computer. Today, in folders the user shared from the desktop app, the chat can list, search and read files, and create, edit and move them where the user turned on **Allow changes**. No coding agent is needed. Active workspaces can only be read, unless the same folder is also shared with **Allow changes**. Four things are missing:
+Office and knowledge work happens in folders on a user's computer. In Cerea 0.103.0, in folders the user shared from the desktop app, the chat can list, search and read files, and create, edit and move them where the user turned on **Allow changes**. No coding agent is needed. Active workspaces can only be read, unless the same folder is also shared with **Allow changes**. Four things are missing:
 
 - **It saves only text.** `write_file` and `edit_file` take text, up to 1 MB. The chat can read a Word file from the folder and edit it, but the result stays in the chat, and the user downloads it and replaces the file by hand.
 - **No undo.** Replacing a file loses what was there.
