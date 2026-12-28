@@ -58,7 +58,7 @@ The look at OpenResearch ([ideas from similar tools](ideas-from-similar-tools.md
 
 ## Order (proposed)
 
-1. **Save any type of file back into a shared folder** (C449, ADR 0177 step 1). It helps on its own, whatever is decided about the menu.
+1. **Save any type of file back into a shared folder** (C449, ADR 0177 step 1). Built on 2026-12-28 with Undo ([Cerea #946](https://github.com/paoloviviani/Cerea/pull/946), [Cerea #948](https://github.com/paoloviviani/Cerea/pull/948)), at the owner's go; the rest of this page still waits for one.
 2. **Long work in one reply** (ADR 0178). It is independent of the folder, so it can go beside 1.
 3. **The chat tied to a folder** (ADR 0177 step 2), then **compiling LaTeX** (step 3).
 4. **Remote jobs** (ADR 0176), after secrets management (C148), which the owner wants first. The JupyterHub connector (C450) has no priority yet.

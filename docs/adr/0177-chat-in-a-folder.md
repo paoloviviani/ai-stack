@@ -1,13 +1,13 @@
 # ADR 0177: A chat in a folder
 
-- **Status:** Proposed, **to be reviewed** (2026-12-28). A draft that records options. Nothing here is approved for building, and nothing starts before the owner says so.
+- **Status:** **Step 1 accepted and built** (owner 2026-12-28; [Cerea #946](https://github.com/paoloviviani/Cerea/pull/946), and Undo in [Cerea #948](https://github.com/paoloviviani/Cerea/pull/948)). The rest is proposed, **to be reviewed**: a draft that records options, not approved for building.
 - **Backlog:** C449 (save any type of file back; very high priority for the owner) and C445 (the rest).
 - **Part of:** [The big office work and scientific research overhaul](../../reports/office-and-research-overhaul.md), which also defines the words used here.
 - **Builds on:**
   - ADR 0102: connectors on the user's own computer;
   - ADR 0135: versions of a file are snapshots, and a save never overwrites one;
   - ADR 0170 (proposed): a chat file opened in Word.
-- **Based on:** reading Cerea 0.103.0 (`1a9e051`). **Nothing was run.**
+- **Based on:** reading Cerea 0.103.0 (`1a9e051`). **Nothing was run** for the draft. What step 1 became is in its own section.
 - **Taken from:** the first drafts of ADR 0176, which held this text until 2026-12-28.
 
 ## Context
@@ -29,7 +29,17 @@ Office and knowledge work happens in folders on a user's computer. Today, in fol
 - Delegating makes two contexts: the agent does not know what was said in the chat, and the user gets its summary.
 - It would be one more engine to install and update on every computer.
 
-## Step 1: save any type of file back (proposed)
+## Step 1: save any type of file back (built)
+
+**As built** ([Cerea #946](https://github.com/paoloviviani/Cerea/pull/946), [Cerea #948](https://github.com/paoloviviani/Cerea/pull/948)); the plan it came from is kept below:
+
+- `write_file` takes any file of the chat by reference, up to 30 MB, the same limit as for reading documents. Cerea sends the bytes; the model never handles them. Pictures are still read up to 8 MB, and `edit_file` still takes text up to 1 MB.
+- Cerea keeps the revision of each file the chat read or saved, and sends it with the next save. A file that changed since is not replaced. This also holds for calls after an approval and for helpers. A file the chat never read can be replaced when the model asks to overwrite it.
+- A galopin from before this change saves only text up to 1 MB. For anything else the chat says that the computer has to be updated, and nothing is written.
+- The approval card names the file and the destination under **Show details**, as for every connector.
+- **Not tried:** Word with the file open, macOS, Windows, and folders kept in step by a cloud drive.
+
+**The plan:**
 
 This step stands alone. It works in shared folders as they are today, before any menu exists.
 
@@ -43,15 +53,17 @@ This step stands alone. It works in shared folders as they are today, before any
 
 ### Undo
 
-**Proposed:** before any replacement, of text too, the previous version is kept, and the chat offers **Undo** on that change. Undo refuses in the same way when the file changed again since. The assistant still cannot delete files.
+**Decided by the owner on 2026-12-28** and built in [Cerea #948](https://github.com/paoloviviani/Cerea/pull/948): a small version, with no list of versions and no setting.
 
-Where the previous version is kept is **open**:
+- Before a file is replaced, by a save or a text edit, galopin keeps it in its own data folder on that computer, never in the user's folder. If the copy cannot be made, the file is not replaced.
+- Copies stay for 30 days and up to 1 GB per computer; the oldest go first. A file over 50 MB is replaced without a copy, and the result says so.
+- The chat shows one **Undo** on that change. It refuses when the file changed again since, and when the folder no longer allows changes. Consecutive changes can be undone one after the other, the newest first.
+- After an undo, the chat has to read the file again before it can save over it.
+- New files, moves and renames have no Undo: they never replace a file. The assistant still cannot delete files.
+- Only the user can undo. The model has no tool for it.
+- galopin's own folder is never part of a shared folder.
 
-| | **On the computer** (proposed) | **In the chat** |
-|---|---|---|
-| **How** | galopin keeps it in its own data folder, not in the user's folder | As a version of the file in the chat (ADR 0135) |
-| **For** | Files stay on the computer, large ones too. Nothing appears in the user's folder. | Works with the versions users already know. Can be opened when the computer is off. |
-| **Against** | Needs a limit on size and age. Can be opened only while the computer is on. | Every replaced file is copied to the server, also those the chat had only partly read. |
+**Why on the computer and not as a version in the chat:** files stay where they are, large ones too, and nothing is copied to the server that the chat had only partly read. The price is that Undo needs the computer on.
 
 ## Step 2: tie a chat to one folder
 
@@ -102,7 +114,7 @@ The folder is reachable from the web or a phone as long as the computer is on. W
 
 - **Mixing sources is the risk.** A chat that reads the folder and also the web or email can be tricked by an instruction hidden in either into sending a file out. Tying the chat to one folder limits the damage and does not remove it.
 - **So sending out needs care, also on Allow.** One option: once a chat has read its folder, actions that send content to somebody else ask every time. That costs more cards. **Open.**
-- **Undo covers mistakes in the folder,** which is why it comes with step 1 and not later.
+- **Undo covers mistakes in the folder,** which is why it came with step 1 and not later.
 
 ## Folders that hold a repository
 
@@ -121,6 +133,6 @@ The same menu could serve both kinds of work, with a coding agent offered when t
 Nothing is waiting on these.
 
 1. The folder: by a menu, by asking during the chat, or both?
-2. The previous versions: on the computer, or in the chat?
+2. ~~The previous versions: on the computer, or in the chat?~~ Decided on 2026-12-28: on the computer, see Undo.
 3. Sending content out, once the chat has read the folder: ask every time, or follow the chat's setting?
 4. Folders with a repository: the same menu, with the agent as an option?
