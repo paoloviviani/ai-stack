@@ -1,6 +1,6 @@
 # ADR 0175: Settings, Resources and Administration are a list, with one topic per screen
 
-- **Status:** Accepted (2026-12-27, by the owner), released in Cerea 0.103.0.
+- **Status:** Accepted (2026-12-27, by the owner), released in Cerea 0.103.0. Amended 2026-12-28: Tools too.
 - **Backlog:** C441.
 - **Builds on:** ADR 0022 (administration is an API; the pages are only its clients). It replaces the page layout of these three areas in Cerea, not their settings.
 
@@ -23,7 +23,7 @@ The owner found Resources and Administration hard to use, mostly on a phone: sec
 7. **Old addresses keep working,** with their tabs and anchors.
 8. **Lists of items are plain rows** (added 2026-12-27, after the owner saw before and after pictures): models, knowledge bases, connectors, skills, projects and schedules. A row has the name, one line, a quieter line of facts where the list needs one, and a short state where there is something to know. Colour marks a problem, and the default model. A switch may work from the row. Every other action on one item, and its details, are on the item's own screen; Projects can also select several and delete them together. This also covers Projects and Schedules, which are outside the three areas.
 
-Tools keeps its tabs: its pages are places to work, not settings. No setting was added or removed.
+Tools kept its tabs in 0.103.0; see the amendment. No setting was added or removed.
 
 ## Options not taken
 
@@ -35,4 +35,10 @@ Tools keeps its tabs: its pages are places to work, not settings. No setting was
 - A new setting is a row and a card in an existing topic, or a new topic in the list. A screen does not draw its own frame, title or Save button.
 - Reaching a setting by scrolling is gone; the list and its values take its place.
 - Administration's list reads the current values, so opening it makes about a dozen small requests. A value that cannot be read leaves its row without one.
-- Three areas share one frame, so a fault in it shows in all three.
+- Three areas (four since the amendment) share one frame, so a fault in it shows in all of them.
+
+## Amendment (2026-12-28): Tools has the same structure
+
+The owner asked for Tools to follow Resources. Tools (Schedules, Document extraction, Transcription, Speech) opens on the list on a phone, has it as the left menu from 1024 px, and has "Back to chat" on every screen. A schedule's page and its editor are one level below Schedules, and unsaved typing in the editor asks before it is lost. An item that has an address of its own, as a schedule has, uses the browser's history as it is; the others keep their entry in it.
+
+[Cerea #944](https://github.com/paoloviviani/Cerea/pull/944), for the release after 0.103.0. The tab strip and the phone's section switcher had no other user and are removed.
