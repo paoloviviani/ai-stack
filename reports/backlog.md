@@ -9,13 +9,14 @@
 **What matters most** (judged from owner notes and risk; not an order of work agreed with the owner):
 
 1. The small faults found by the release tests of Cerea 0.103.0 (C444), 0.102.0 (C431, C435, C440), 0.101.0 (C417), 0.100.0 (C408), 0.99.0 (C404), 0.98.0 (C399) and 0.97.0 (C388), an artifact that a waiting answer loses (C412), and P67 and P80 in Pystino.
-2. C239: the Android freeze when a cloud environment is deleted; fixed on suspicion in 0.89.0, and issue #646 waits for the owner to confirm on Android.
-3. C361: PDF notes and forms, released in Cerea 0.96.0; still to try in Firefox, Safari, on a phone and with real Acrobat forms.
-4. C277: iterative retrieval for project knowledge; the owner wants to work on it soon (evaluation first).
-5. C287: re-run the code mode evaluation on the model now in use.
-6. P56: one paid Eden AI call to check the reported cost before relying on pass-through billing.
-7. C295: provider bill reconciliation, waiting for the owner (ADR 0140).
-8. C149: engine pin bumps (goose 1.64.0 is ready).
+2. C446: summarize inside a long answer, so that it carries on when the context window fills; high priority for the owner (2026-12-28), not to be started before the owner says so.
+3. C239: the Android freeze when a cloud environment is deleted; fixed on suspicion in 0.89.0, and issue #646 waits for the owner to confirm on Android.
+4. C361: PDF notes and forms, released in Cerea 0.96.0; still to try in Firefox, Safari, on a phone and with real Acrobat forms.
+5. C277: iterative retrieval for project knowledge; the owner wants to work on it soon (evaluation first).
+6. C287: re-run the code mode evaluation on the model now in use.
+7. P56: one paid Eden AI call to check the reported cost before relying on pass-through billing.
+8. C295: provider bill reconciliation, waiting for the owner (ADR 0140).
+9. C149: engine pin bumps (goose 1.64.0 is ready).
 
 ## 0. Being worked on, and next
 
@@ -78,6 +79,7 @@
 | C373 | **"Continue" on a failed reply sends the files that the user attached for the next message** (found reading the code for [Cerea #809](https://github.com/paoloviviani/Cerea/pull/809), not reproduced). They go out with the automatic prompt and leave the message box | Open (bug, minor) | Let the automatic prompt take no files, as retry and edit do since that pull request |
 | C374 | **On a phone, Back can seem to do nothing in the side panel** (found while testing [Cerea #799](https://github.com/paoloviviani/Cerea/pull/799), reproduced in Chromium as a phone): open an older version of an HTML artifact from its card, press Back (the current version shows), press Back again: the panel stays, because the browser holds one more history entry. The likely cause, not confirmed, is the preview frame loading the other version, which adds an entry of its own | Open (bug) | Confirm the cause; then replace the frame instead of navigating it |
 | C412 | **An answer that waited for the user loses the artifacts it had made** (found 2026-12-25 in the review of C411, by reading the code and checking the history it gets). When an answer writes an artifact, stops for an approval or a question, and goes on, its artifact tool leaves out the answer's own stored message, so an update or a read says that the artifact does not exist | Open, a bug | Start the resumed answer with the artifacts already in its stored text; write the failing test first |
+| C446 | **Summarize inside a long answer, between tool rounds** (owner 2026-12-28: high priority, not to be started yet). Today the chat summarizes only whole past messages, before a reply starts (C380, [ADR 0171](../docs/adr/0171-automatic-compaction-of-long-chats.md); `textGeneration/compaction/`). When one answer fills the context window by itself (many tool calls, many pages read), its tool phase ends at 95% of the usable window and the user has to write "continue" ([ADR 0164](../docs/adr/0164-one-agent-loop-engine.md); `agentLoop/budgets.ts`, `agentLoop/turnPolicy.ts`). Goal: summarize the earlier rounds and carry on in the same answer. To reuse: `compaction/summarize.ts` and the size estimates. New: a cut between rounds inside one reply, stored so that "continue" and approvals still work, with the user's request kept word for word and each tool call kept with its result. Reference, from reading the code of opencode 2.6.0 (nothing run): `packages/core/src/session/compaction.ts` and `runner/llm.ts` check the size before every model call and usually write the summary ahead in the background | Open, high priority (checked in the code of Cerea 0.103.0; nothing designed or built) | Wait for the owner's go, then a design. Open choices for the owner: whether the limits of 80 rounds, 20 minutes and 2.5M weighted tokens for one answer change with it; whether the model can reopen old tool results (the "Recall after compaction" idea in [ideas-from-similar-tools.md](ideas-from-similar-tools.md)) |
 
 ## 3. Agents, galopin and desktop
 
