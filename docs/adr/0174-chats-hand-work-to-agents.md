@@ -92,35 +92,67 @@ Nobody chooses how much a chat hands off. A chat where nothing deserves it behav
 
 ## Not decided
 
-1. **Any chat, or one main chat for each project (Owner).** Proposed: any chat, and no new kind of chat. Ownership (#922) already works that way, and points 1 to 4 are needed in both cases. A main chat could come later on top of them. The owner was sceptical of that structure and is no longer sure. To keep in mind if a main chat comes (owner, 2026-12-28): users may not like a single entry point, so we may want to let them opt out and keep the flat list of chats. Neither the main chat nor the way to opt out is decided. What it would take is under [What a main chat would still need](#what-a-main-chat-would-still-need).
+1. **The details of threads.** See [Still open](#still-open). *Any chat, or one main chat for each project*, which stood here, is settled: both work at once ([Threads are chats](#threads-are-chats)).
 2. **How far to go (Owner).** Each step below is useful alone, and the work can stop after any of them.
 3. **Fewer tools.** `delegate` with `background` does what `task_start` does. Merging them might help the model choose, but it touches stored chats and the public API. To be looked at only if the new text is not enough.
 
-## What a main chat would still need
+## Threads are chats
 
-Recorded at the owner's request (2026-12-28), as a help for point 1 above. **It does not decide that there will be a main chat, and nothing is approved for building.** Read in Cerea's main branch at `4da51b0`; nothing was run.
+**The preferred direction (owner, 2026-12-28). Nothing is approved for building.** It replaces an earlier idea in this ADR, that background tasks could be the threads. A background task has only web search, page reading and the chat's connectors, and the user cannot write in it. The claims about today's code come from reading Cerea's main branch at `4da51b0`; nothing was run.
 
-**Much is there already.** Any chat can start background tasks and agent sessions, send them follow-ups, read them and stop them. It is woken when they end, once the user has given it background access. So chats that start other chats are not needed for a first version: background tasks and agent sessions can be the threads.
+A **thread** is a full chat with a parent: the chat that started it.
 
-**Missing for a first version:**
+**What the owner wants:**
 
-| | What is missing | Size (estimate) |
+- **Threads are full chats, and there are no background tasks any more.** A chat can exist only as a thread of the chat above it.
+- **Both ways of working at once.** Any chat can start threads. Users who like one main chat pin one and work from there; the others keep a flat list. There is no mode to choose and nothing to opt out of.
+- **One level.** A chat starts threads, and a thread starts none. It can still use quick helpers and agent sessions.
+- **Quick helpers become threads when the user sends a message.** Helpers that work inside one reply stay as they are. Today a message moves working ones to the background; then they turn into threads instead, so nothing is lost and the message is answered at once.
+- **A parent is not the user.** What it writes in a thread is marked as coming from a chat. It never counts as the user's words or approval.
+- **Python with nobody watching** runs in the server sandbox only.
+- **Old background tasks** need not stay readable: keeping them may be redundant.
+- **Where threads show:** the **In this chat** panel of the parent may be enough. In the sidebar they would add much clutter.
+
+**Proposed on top of that:**
+
+- **The limit of one level is in code,** not in the instructions. It keeps the cost and the wake-ups in hand, and it is always clear who reports to whom.
+- **In the panel only.** The parent's row in the sidebar says "Working" or "Needs you" for its threads, as it does today for agent sessions.
+- **The rules of agent sessions apply:** a thread is archived and deleted with its parent, and **Keep as its own chat** makes it a normal chat.
+- **Old background tasks are dropped** with the change. A result the chat has read stays in its messages. One it has not read is lost, and a task still running ends. The release notes say so.
+
+### What exists, and what has to be built
+
+**Exists:** schedules and wake-ups already run full chat turns on the server without the user, and a card for an approval waits there until the user answers. A chat already owns the agent sessions it started. Each message already records who wrote it, and the reviewer trusts only what the user typed or scheduled (ADR 0156), so "from a chat" is one more value.
+
+| | What has to be built | Size (estimate) |
 |---|---|---|
-| 1 | **An entry point.** Nothing marks a chat as the main one of its project, puts it on top, or lets users opt out. | Small |
-| 2 | **Writing in a thread.** The user can open a background task, read its transcript and stop it, but cannot send it a message; only the chat can (`task_send`). The chat would also have to learn what the user told the task. In an agent session the user can already write. | Small to medium |
-| 3 | **Questions and approvals from below.** In a background task, a call that needs the user's approval is refused. The task ends as "needs the user", and the chat has to get the approval on a card of its own before it can continue the task. A task cannot ask a question either. An agent session's question does not wake the chat, and the chat cannot answer it (point 2 of the decision above). | Medium |
-| 4 | **Tasks that can do more.** A background task has web search, page reading and the chat's connectors, and nothing else. It cannot make or edit documents, run Python, search the project's knowledge, start helpers or agent sessions, or see the conversation. One run ends after 100 tool calls or 30 minutes. That is enough for research, and not for a thread that writes a report. | Not estimated; it depends on which tools are added |
-| 5 | **Handing off without being told.** The tools are there, and models do not use them enough. This is the biggest unknown, and it is measured first (see [How we will know](#how-we-will-know)). | Unknown |
+| 1 | **A parent on each chat,** with archive, delete and **Keep as its own chat**. | Medium |
+| 2 | **Tools** to start, message, read and stop a thread, and waking the parent. | Medium |
+| 3 | **Asking the user from a thread.** In a turn that runs without the user, the assistant has no tool to ask a question, and a helper's call that needs approval is refused. Only the chat's own calls can wait on a card. | Medium |
+| 4 | **Keeping threads out of everything that lists chats:** the sidebar, the chats page, search, project pages, past-chat search, the count of chats, the API and the Mac app. More than a hundred source files read the chats; most look up one chat by its id and need no change, but each has to be checked. | Medium to large |
+| 5 | **Room to run.** One server process runs at most 4 turns without the user at once, for all users together, schedules included. Threads need more, with a fair share for each user, as the limit of 3 tasks per user gives today. | Medium |
+| 6 | **Turning a working helper into a thread,** with what it did so far. A helper keeps its own list of messages, not a chat, and has fewer tools than a chat. | Medium |
+| 7 | **Removing background tasks** from the server, the panel, the notifications and the API. The Mac app uses the public API, where tasks are listed; it is still marked as preview, so this change is allowed. | Medium |
+| 8 | **Handing off without being told.** Models do not use the tools enough. This is still the biggest unknown, and it is measured first (see [How we will know](#how-we-will-know)). | Unknown |
 
-**Missing for long use:**
+**Limits of one reply matter more.** A thread's turn has the limits of a chat's reply (80 rounds of tools, 20 minutes), where a background task has 100 calls and 30 minutes. [ADR 0178](0178-long-work-in-one-reply.md) would lift them.
 
-- **Limits.** By default a user can have 3 background tasks running at once. A chat is woken at most 20 times an hour, and sees its 25 newest tasks (the panel shows 50).
-- **An overview of the project.** Where past chats are indexed, the main chat can search the user's other chats. It cannot list them or see their state.
-- **A long memory.** The main chat has to stay useful after months of summaries (ADR 0171).
+### Still open
 
-**Where threads show.** Proposed: only in the **In this chat** panel, where background tasks and agent sessions already are, and not in the sidebar. The owner is not sure that they belong in the sidebar: the panel may be enough, and they would add much clutter (2026-12-28). Not a final decision. It fits what a task is today: it lives inside the chat that started it.
+- **Helpers of a thread, when the user writes in that thread.** They cannot become threads, because that would be a second level. The message could wait for them, or they could stop and report what they have.
+- **When a thread is finished.** A task has an end; a chat only has replies. Proposed, as for agent sessions: the parent is woken when a reply ends with nothing under it still working or waiting for the user.
+- **When the user writes in a thread:** whether that wakes the parent, and what the parent is told.
+- **A pinned chat.** Whether pinning is needed at all, and how it looks.
 
-Today the sidebar shows no background tasks. The row of a chat says "Working" or "Needs you" for the agent sessions it started, and the sessions are also listed under **Computers**. The proposal adds no rows and leaves these as they are.
+### What it changes in accepted ADRs
+
+If this is accepted:
+
+- **ADR 0143** (background tasks) is superseded for the tasks themselves: decisions 1 to 8, and the amendment of 2026-12-27 that moves working helpers to the background, which then makes threads of them. Its rules for helpers inside a reply stay: limits, transcripts, archive and delete.
+- **ADR 0106** (wake-ups): a thread's end wakes its parent too, under the same limit of 20 an hour.
+- **ADR 0156** (the reviewer): one more kind of author, "a chat", which is not trusted as the user.
+- **ADR 0169** (public API): threads take the place of tasks.
+- **In this ADR,** "background task" in points 1 and 3 of the decision then reads "thread".
 
 ## How we will know
 
