@@ -92,7 +92,7 @@ Nobody chooses how much a chat hands off. A chat where nothing deserves it behav
 
 ## Not decided
 
-1. **Any chat, or one main chat for each project (Owner).** Proposed: any chat, and no new kind of chat. Ownership (#922) already works that way, and points 1 to 4 are needed in both cases. A main chat could come later on top of them. The owner was sceptical of that structure and is no longer sure.
+1. **Any chat, or one main chat for each project (Owner).** Proposed: any chat, and no new kind of chat. Ownership (#922) already works that way, and points 1 to 4 are needed in both cases. A main chat could come later on top of them. The owner was sceptical of that structure and is no longer sure. To keep in mind if a main chat comes (owner, 2026-12-28): users may not like a single entry point, so we may want to let them opt out and keep the flat list of chats. Neither the main chat nor the way to opt out is decided.
 2. **How far to go (Owner).** Each step below is useful alone, and the work can stop after any of them.
 3. **Fewer tools.** `delegate` with `background` does what `task_start` does. Merging them might help the model choose, but it touches stored chats and the public API. To be looked at only if the new text is not enough.
 

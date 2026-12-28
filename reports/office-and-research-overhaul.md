@@ -108,4 +108,7 @@ Used strictly on this page and in the four ADRs. Those marked (new) do not exist
 - An integration with Overleaf, or with the interfaces of particular computing facilities.
 - Opening a chat's file in Word and saving it back to the chat. That is [ADR 0170](../docs/adr/0170-open-in-word.md) (C378), which stays separate. The two meet in one place: a file in the chat's folder is already on the computer, so Word can open it there directly.
 
-**Still open, not excluded:** a link between a workspace and a project ([ADR 0118](../docs/adr/0118-project-context-for-agents.md), parked). It is question 1 of ADR 0179.
+**Still open, not excluded:**
+
+- A link between a workspace and a project ([ADR 0118](../docs/adr/0118-project-context-for-agents.md), parked). It is question 1 of ADR 0179.
+- The entry point of a project: the flat list of chats, as today, or one main chat that hands work to threads. Users may not like a single entry point, so we may want to let them opt out (owner, 2026-12-28). It is point 1 under "Not decided" in [ADR 0174](../docs/adr/0174-chats-hand-work-to-agents.md).
