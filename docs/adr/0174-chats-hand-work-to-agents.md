@@ -108,6 +108,7 @@ A **thread** is a full chat with a parent: the chat that started it.
 - **Both ways of working at once.** Any chat can start threads. Users who like one main chat work from one; the others keep a flat list. There is no mode to choose and nothing to opt out of.
 - **One level.** A chat starts threads, and a thread starts none.
 - **Quick helpers become threads when the user sends a message.** Today a message moves working ones to the background; then they turn into threads instead, so nothing is lost and the message is answered at once.
+- **In a thread, the message waits.** A thread's own helpers cannot become threads, because that would be a second level. A message the user sends there while they work is queued until they are done.
 - **A parent is not the user.** What it writes in a thread is marked as coming from a chat. It never counts as the user's words or approval.
 - **Python with nobody watching** runs in the server sandbox only.
 - **Old background tasks** need not stay readable: keeping them may be redundant.
@@ -143,7 +144,6 @@ A **thread** is a full chat with a parent: the chat that started it.
 
 ### Still open
 
-- **Helpers of a thread, when the user writes in that thread.** They cannot become threads, because that would be a second level. The message could wait for them, or they could stop and report what they have.
 - **When a thread is finished.** A task has an end; a chat only has replies. Proposed, as for agent sessions: the parent is woken when a reply ends with nothing under it still working or waiting for the user.
 - **When the user writes in a thread:** whether that wakes the parent, and what the parent is told.
 - **Pinning.** Chats cannot be pinned today. Whether a main chat needs it, and how it looks.
