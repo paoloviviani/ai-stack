@@ -60,6 +60,11 @@ This replaces Decisions 2 and 4.
 - Vibe's models on the user's account are labelled as such, and have their own names when the
   gateway has a model with the same one.
 
+**Amendment of 2026-12-28** (owner; Cerea PR [#951](https://github.com/paoloviviani/Cerea/pull/951), for the release after 0.104.0): `galopin launch vibe` follows the same choice.
+On a computer paired with Vibe that keeps its own providers, the terminal offers the same Mistral
+models and web search, with the key from the keyring only. The choice belongs to the paired engine: own
+providers kept on an opencode computer do not reach `launch vibe`, nor the other way round.
+
 ## Consequences
 
 - Usage on these models is billed to the user's own Mistral account and is not seen by Pystino's
