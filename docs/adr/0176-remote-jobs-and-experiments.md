@@ -1,7 +1,7 @@
 # ADR 0176: Local folders, remote jobs and experiments in chats
 
-- **Status:** Proposed, **to be reviewed** (2026-12-27, revised the same day with the owner's remarks). A draft that records options. Nothing here is agreed or approved for building, and the owner wants time to think before choosing.
-- **Backlog:** C445. The server-side way touches C148 (secret manager).
+- **Status:** Proposed, **to be reviewed** (2026-12-27, revised on 2026-12-27 and 2026-12-28 with the owner's remarks). A draft that records options. Nothing here is agreed or approved for building, and the owner wants time to think before choosing.
+- **Backlog:** C445. Saving any type of file back into a shared folder is C449. The server-side way touches C148 (secret manager).
 - **Builds on:**
   - ADR 0064: connector sign-ins, kept encrypted on the server;
   - ADR 0102: connectors on the user's own computer;
@@ -47,7 +47,7 @@ OpenResearch solves the first two on one user's laptop. It stores the job's id, 
 
 Cerea has two homes for work. A **project** lives on the server, can be shared and holds knowledge. A **workspace** lives on one user's computer and holds files. A chat can start a coding session, but the session does not know the project. An experiment needs both: its question and its result belong with the project, its code often sits in a folder. A paper does too. The owner calls this the real difficulty, and notes that Claude's chat, Cowork and Code face it as well.
 
-There are two questions in it, and they can be answered separately.
+There are two questions in it, and they can be answered separately. A third, who acts in the folder, follows from the first.
 
 ### Where do the files of a chat live?
 
@@ -64,6 +64,24 @@ Today a chat can read the user's shared folders and active workspaces, all of th
 - **They can be combined:** the selector sets the folder, and a chat without one can offer to add it when the work calls for it. Both would end in the same state, a chat with one folder, so the first does not exclude the second.
 - **Much of it exists:** shared folders, local connectors, and a coding agent's files shown as artifacts, with a copy kept for when the computer is off. New would be the tie between one chat and one folder, and telling the user in the chat what is missing.
 - **It narrows, too.** A chat tied to a folder should work in that folder only, and not in the other shared folders or workspaces.
+
+### Who acts in the folder: the chat, or a coding agent?
+
+**The owner's view** (2026-12-28): a chat tied to a folder is mostly useful for knowledge and office work, on the plain desktop app, where no coding agent is installed. For that work the owner prefers giving the chat's model tools to act in the folder over shipping opencode with the app and delegating to it. opencode stays for code, where it is very good. Office work has to be supported too. This is a preference on a draft, not a go to build.
+
+**Reasons for it** (proposed):
+
+- Cerea's tools for Word, Excel, PowerPoint and PDF files are in the chat. A coding agent works through a shell and text edits, and would have to call back to Cerea for them.
+- Delegating makes two contexts: the agent does not know what was said in the chat, and the user gets its summary.
+- It would be one more engine to install and update on every computer.
+
+**What exists** (read in the code of Cerea 0.103.0, not run): in shared folders the chat can already list, search, read, create, edit and move files, without a coding agent. **The main gap:** it saves only text there, so an Office file edited in the chat has to be put back by hand. That is backlog C449, very high priority for the owner, and useful whatever is decided about the selector.
+
+**Cautions** (proposed, not decided by the owner):
+
+- **No general shell in the chat.** With one, the chat becomes a coding agent, with all its permission questions, for users less able to judge them. Instead: fixed actions, such as compiling a LaTeX document, and Python in Cerea's sandbox on copies of the files.
+- **Mixing sources is the risk.** A chat that reads the folder and also the web or email can be tricked by a hidden instruction into sending a file out. Tying the chat to one folder limits the damage and does not remove it, so sending things out needs care, also on Allow.
+- **The same selector could serve both,** with the coding agent offered when the folder holds a repository.
 
 ### Where do knowledge and results live?
 
