@@ -222,3 +222,29 @@ Known limits:
   as such, and stay.
 - opencode deletes a session's subagents with it (tried on 2.6.0). Vibe and goose: not tried.
 - An older release started on the same database expires links after 30 days again.
+
+## Amendment 2026-12-29: the chat hears of an end in about 2 seconds
+
+Owner decision, 2026-12-29 ([Cerea #972](https://github.com/paoloviviani/Cerea/pull/972)). The chat used to be
+woken 20 to 30 seconds after a session ended: a fixed 20-second pause, then up to 10 seconds until the
+queue was looked at. While the chat was replying, it was looked at again every 15 seconds.
+
+- **2 seconds after the end** when no other session or background task that the chat will be told of is at
+  work. The computer is asked again before the turn runs, so a session that starts again at once is dropped.
+- **20 seconds while others work**, so that ends close together still make one turn. The last one to end
+  brings the turn forward to 2 seconds after it. A session that waits for the user does not count as at
+  work. The limit of 60 seconds after the first end stays.
+- **The turn starts when it is due, and as soon as the chat's reply ends**, after any message the user has
+  waiting. After a Stop, or when the reply only waits for the user, it is looked at every 15 seconds.
+- **The 10-second look at the queue stays** for a restart. The limit of 20 turns per chat per hour stays, and
+  there is no new setting.
+
+Measured with a simulated computer, from the end of the session to the start of the chat's turn (10 ends):
+26.0 seconds on average before, 2.0 after.
+
+Known limits:
+
+- Which sessions are at work is known in the server process that holds the computer's connection. A
+  background task that ends in another process is grouped less.
+- A session whose last background command ended during its turn, with no further report, is still told
+  10 seconds later.
