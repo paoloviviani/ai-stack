@@ -2,6 +2,7 @@
 
 - Date: 2026-09-24
 - Status: **accepted**. The decisions were taken by the user on 2026-09-24. They are recorded as D1–D14 in the plan, all as recommended. F1 (the read-only explorer) is implemented and merged (Cerea `980a5fe1`, 2026-09-25). T1 (the terminal) is next. T1 does not ship before this ADR is merged.
+- Amended: 2026-12-28, browsing and saving files are no longer a per-computer choice (section at the end).
 - Amends: 0089, its consequence "What C4 becomes", for machines enrolled with terminal or file-write powers.
 - Related: 0089 (galopin, the machine agent, and its wire protocol), 0084 (the bundled IdPs whose `auth_time` the step-up rule reads).
 - Wire spec: Cerea `agent/PROTOCOL.md`, sections "Machine powers: files and terminals" and "Binary frames".
@@ -85,3 +86,16 @@ Both are machine powers, not agent powers. They answer the owner's own actions a
   - Go tests for the environment scrub (asserted by running `env` in the PTY), ring offsets and reattach, credit flow control, and the two-lane scheduler (a session event is never stuck behind terminal output), plus a fuzz test on the binary header;
   - vitest for ticket single use, expiry and binding, the Origin refusal, the step-up redirect, and `codeAudit` holding no content;
   - real-machine Playwright for open, type, reattach after reload, the veto state and coexistence with a running agent turn, at root and under `/chat`.
+
+## Amendment, 2026-12-28: files are always open to the computer's own user
+
+Owner decision: on their own computers, users can always browse and edit the folders their agents work in. There is no setting for it on the computer.
+
+- galopin's `files` and `fileWrite` policies are removed. `--no-files`, `--no-file-write` and `--allow-file-write` are accepted and do nothing. An "off" stored by an older galopin is ignored, with a note on the computer.
+- For files, the double veto becomes one: the deployment switches (`CODE_FILES_ENABLED`, `CODE_FILE_WRITE_ENABLED`) stay. Terminals keep both.
+- Unchanged: confinement to the workspace, the hidden secret files, the audit on both sides, terminals, shared folders, and what agents may do. A computer paired with `--connectors-only` offers no agent folders, and is now the only way to keep a computer's folders out of Cerea.
+- galopin's own files are not changed through the file operations.
+- **Consequence:** the statement above for "a machine enrolled with `--allow-file-write`" now holds for every computer that runs coding agents. It includes git commits, which run the repository's hooks, also where terminals are off.
+- An older galopin that reports "off" is still respected until it is updated.
+
+Built in [Cerea #954](https://github.com/paoloviviani/Cerea/pull/954).
