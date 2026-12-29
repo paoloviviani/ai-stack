@@ -2,7 +2,7 @@
 
 - **Date:** started 2026-12-29.
 - **Status:** **draft, not released, not tagged.** The version number (0.105.0 by the usual numbering) and the final list are set when the release PR is made. The owner said on 2026-12-28 "release after this new batch, including the desktop app". No upgrade of the live stack is part of it.
-- **Tested commit:** the head of [#954](https://github.com/paoloviviani/Cerea/pull/954) (`448382b8`), which holds the whole batch in one branch on top of main `cedcf18c`, built into an image and a galopin binary on a scratch stack with Nano as the model. #954's own CI was still running when these tests were done. The release commit will be tested again where its content differs.
+- **Tested commits:** the head of [#954](https://github.com/paoloviviani/Cerea/pull/954) (`448382b8`), which holds the whole batch in one branch on top of main `cedcf18c`, built into an image and a galopin binary on a scratch stack with Nano as the model. #954's own CI was still running when these tests were done. The fix [#963](https://github.com/paoloviviani/Cerea/pull/963) (`970555e3`) was tested on its own head, below. The release commit will be tested again where its content differs.
 - **Gateway:** Pystino 0.51.2 (no change since).
 
 ## What is in it
@@ -27,14 +27,21 @@
 | **A model with only Max input tokens set (1,000,000) and no context window, in a Vibe session** | **Pass.** The context panel shows 16,375 / 256,000 tokens. |
 | **Vibe and goose sessions, with galopin built from the head: cards for a command, a page fetch and an MCP tool** | **Pass for the cards.** Each engine raised a card with the right title and arguments for a shell command, a page fetch (goose ran `curl` and loaded a skill, each with a card) and a connector list and call. The answers for the command and the page were correct. |
 
-## Open
+## A fault found by these tests, and its fix
 
-- **A file the agent shows is not drawn as a card.** For both Vibe and goose the `show_user` call succeeds and the transcript's result holds the shown-file record, the computer reports `showUser` and `files` and allows files, but the web page keeps a plain tool row (the raw record when expanded) and the Artifacts tab says "Nothing shown yet", also when the session is opened from the sessions list. The cause is not found; the author of #956 is looking. The test is to be repeated with opencode as the comparison and with a galopin that reports a release version (the build used reported 0.1.0).
-- **The MCP call itself did not return.** The agents said no connector was switched on for the session, which is a per-session choice in the web page; the test is to be repeated with it switched on there, as a user would.
+- **Fault:** a file an agent shows (galopin's `show_user`) was not drawn as a card, and did not appear under Artifacts, when it opens as code or text, slides, Mermaid or React; HTML files worked. It happens on every engine and dates from Cerea 0.95.0, so **0.95.0 to 0.104.0 have it**. Only the web page was wrong; galopin was not. The first test, on #954's head, showed it on Vibe and goose (the shown-file record was in the transcript, but the web kept a plain tool row and "Nothing shown yet").
+- **Fix:** [#963](https://github.com/paoloviviani/Cerea/pull/963) (`970555e3`, #954's head plus the fix). It is part of this release. Main must hold both #954 and #963, with the content tested, before the tag.
+
+## Tests on #963's head (`970555e3`), with Nano, on a fresh stack
+
+| Case | Result |
+|---|---|
+| **The shown-file card on Vibe, goose and opencode** (a text file `notes.txt`, an HTML page and a Mermaid `flow.mmd`, each made and shown by the agent) | **Pass.** On all three engines: a card for each file in the conversation, a row for each under Artifacts, both still there after a page reload, and clicking the HTML card shows the page in the panel. Not tried: a Markdown file as slides; the content of the `notes.txt` card after a click. goose asks for approval on `show_user` (known; goes to the backlog). |
+| **An MCP tool through a connector switched on in the browser** (Resources, Connectors for agents, per computer) | **Pass on Vibe and goose.** Cards for the connector list, the call and the connector's own "Agent action", and both agents returned the word the test connector gives (`birch`; the connector logged the calls). One Vibe session started right after the switch did not see the connector; a new session about a minute later did, which suggests a short delay before a computer learns of a switch (seen once, not investigated). The switch is the user's list under Resources, not a per-session setting: a session can only narrow it. |
 
 ## Not verified
 
-- A real Mistral account, a real Mac, Safari. The Mac arm64 desktop build of #956 was not run (no runner). #954's CI was not finished when these tests ran.
+- A real Mistral account, a real Mac, Safari, a Markdown file shown as slides. The Mac arm64 desktop build of #956 was not run (no runner). #954's CI was not finished when these tests ran.
 - The release script's fresh-kit test and its upgrade check from the oldest supported release; they run at release, before `stable` moves.
 
 ## Risks
