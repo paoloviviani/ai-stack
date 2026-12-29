@@ -270,5 +270,6 @@ to a session a chat starts.
 Known limits:
 
 - A session that did not take its model stays on the computer, empty.
-- A schedule that runs a coding agent on Vibe or goose has no such check: it can still run on another model
-  when the engine refuses the chosen one (read in the code, not reproduced).
+- Schedules got the same check for new sessions in [Cerea #979](https://github.com/paoloviviani/Cerea/pull/979).
+- On Vibe and goose, a session reopened after the engine or galopin restarts does not get its model set again
+  (read in the code, not reproduced).
