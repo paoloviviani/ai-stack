@@ -50,7 +50,7 @@ Before the round, Nano was patched so that replies without a limit no longer sto
 ## Not verified
 
 - A real Mistral account (#966; the Vibe own-models parts of #973), a Mac, Safari: not available here.
-- The Intel Mac job of #971 and both Mac desktop builds of #973 were cancelled for lack of runners in their own CI: **not run** unless the release PR's CI covers them (to be recorded).
+- The Intel Mac job of #971 and both Mac desktop builds of #973 were cancelled for lack of runners in their own CI. The release PR's CI ran them: the Linux, macOS (x64 and arm64) desktop builds and the macOS smoke test passed (the smoke job had been cancelled once for lack of a runner and passed on a re-run). All other checks of the release PR passed.
 - The default profile cases listed as not run above.
 - goose in this round.
 - The reviewer with a model: the #971 cases never reach it; whether a real decision model answers a command that is not a plain read was not run here.
