@@ -5,6 +5,7 @@
 - Amended: 2026-12-20, connectors-only computers pair at their first hello (see "Amendment" below; amends 0089 decision 4 for connectors-only computers).
 - Amended: 2026-12-23, use for agents is separate from connectors on a paired computer (see the second amendment below).
 - Amended: 2026-12-27, the Mac app and galopin in Terminal share one pairing (see the third amendment below).
+- Amended: 2026-12-28, a coding-agent computer needs no Confirm when the user's own Cerea started the pairing (see the fourth amendment below; amends 0089 decision 4).
 - Related: 0090 (machine powers: files and terminals), 0097 (agent permission architecture: the machine ceiling), the machine protocol (`agent/PROTOCOL.md`). A step towards a desktop app; this one is headless.
 
 ## Context
@@ -179,6 +180,32 @@ so one Mac was listed as two computers. The owner chose that they share the app'
   unless they are given its file with `--creds`.
 - Where two entries exist already, the app is to offer to keep one. Not done yet (C433).
 - No new setting. Implemented in Cerea PR #934. Backlog C433.
+
+## Amendment (2026-12-28, owner): no Confirm when the user's own Cerea started the pairing
+
+The owner found the Confirm redundant for a computer he had just paired himself. It is kept only
+for a pairing that Cerea cannot tie to the user.
+
+- **What the Confirm is for.** Someone can start a pairing on their own computer and send the user
+  the sign-in link. The computer would then appear as the user's. So the proof that replaces the
+  click has to come from the user's signed-in Cerea, never from what galopin says about itself.
+- **A pairing code is that proof.** Cerea makes one for a signed-in user, from the web interface
+  ("Pair a computer") or from an app the user has signed in, such as the Mac app. It needs the right
+  to coding agents and the same recent sign-in as a Confirm. galopin presents it when it first
+  connects, and the computer is then paired with no click.
+- **Its limits.** It is 256 random bits, works once and for 15 minutes, and only for a computer
+  signed in as the same user. Cerea keeps only its hash. Unused codes end when the user removes a
+  computer, or when the sign-in that made them ends. galopin takes it from an environment variable,
+  not from the command line, and deletes it once it has been used.
+- **What a code cannot do.** It does not bring back a removed computer, does not turn on agents
+  that the user switched off, and a computer's own sign-in cannot make one.
+- **Everything else still waits for the click**: a pairing with no code, an expired or used one, an
+  older galopin, or an older Cerea.
+- **An app still cannot confirm a computer that is waiting.** It may start a pairing, because the
+  page where the user lets an app in already says that it can run commands on their computers. A
+  computer that an app paired stays after the app is removed, and is removed on its own.
+- The desktop app built on Electron is unchanged.
+- No new setting. Implemented in Cerea PR #958. Backlog C455.
 
 ## Consequences
 
