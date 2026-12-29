@@ -1,7 +1,7 @@
 # Release evidence: Cerea, the batch after 0.104.0 (draft)
 
 - **Date:** started 2026-12-29.
-- **Status:** **draft, not released, not tagged.** The version number (0.105.0 by the usual numbering) and the final list are set when the release PR is made. The owner said on 2026-12-28 "release after this new batch, including the desktop app". No upgrade of the live stack is part of it.
+- **Status:** **draft, not released, not tagged.** Waiting for #963 to be on main with the content tested. The version number (0.105.0 by the usual numbering) and the final list are set when the release PR is made. The owner said on 2026-12-28 "release after this new batch, including the desktop app". No upgrade of the live stack is part of it.
 - **Tested commits:** the head of [#954](https://github.com/paoloviviani/Cerea/pull/954) (`448382b8`), which holds the whole batch in one branch on top of main `cedcf18c`, built into an image and a galopin binary on a scratch stack with Nano as the model. #954's own CI was still running when these tests were done. The fix [#963](https://github.com/paoloviviani/Cerea/pull/963) (`970555e3`) was tested on its own head, below. The release commit will be tested again where its content differs.
 - **Gateway:** Pystino 0.51.2 (no change since).
 
@@ -38,6 +38,12 @@
 |---|---|
 | **The shown-file card on Vibe, goose and opencode** (a text file `notes.txt`, an HTML page and a Mermaid `flow.mmd`, each made and shown by the agent) | **Pass.** On all three engines: a card for each file in the conversation, a row for each under Artifacts, both still there after a page reload, and clicking the HTML card shows the page in the panel. Not tried: a Markdown file as slides; the content of the `notes.txt` card after a click. goose asks for approval on `show_user` (known; goes to the backlog). |
 | **An MCP tool through a connector switched on in the browser** (Resources, Connectors for agents, per computer) | **Pass on Vibe and goose.** Cards for the connector list, the call and the connector's own "Agent action", and both agents returned the word the test connector gives (`birch`; the connector logged the calls). One Vibe session started right after the switch did not see the connector; a new session about a minute later did, which suggests a short delay before a computer learns of a switch (seen once, not investigated). The switch is the user's list under Resources, not a per-session setting: a session can only narrow it. |
+
+## Known observations (not investigated, not blocking)
+
+- **A connector switched on just before a session starts may not be visible to it.** Seen once on Vibe: a session started right after the switch under Resources, Connectors for agents did not see the connector; a new session about a minute later did. goose, tested right after the same switch, saw it at once. It points to a short delay before a computer learns of the switch; this was not looked into.
+- **goose asks for approval on `show_user`** (known; backlog).
+- **galopin's text says a pairing code works if galopin starts within 10 minutes; the code itself lives 15.**
 
 ## Not verified
 
