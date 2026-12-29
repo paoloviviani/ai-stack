@@ -72,8 +72,9 @@ Built in [Cerea #841](https://github.com/paoloviviani/Cerea/pull/841).
 ## Amendment 2026-12-29: schedules have the one selector too (owner)
 
 A schedule's Plan, Ask or Auto also picks opencode's agent, as in the session composer: Plan runs `plan`, the others
-`build`. `build` and `plan` are never offered beside it; only the user's own opencode agents are. A schedule stored
+`build`. `build` and `plan` are never offered beside it; only the user's own opencode agents are, or, on another engine, its
+modes while the schedule sits in an unusual one. A schedule stored
 with `plan` runs on Plan whatever step was stored with it, and so does an opencode one stored without an agent that
 starts a new session each run. One saved with `plan` and Auto could run commands through the reviewer before; it no
-longer does. Saving or moving an old schedule never makes it looser unless the user picks a step.
-Cerea #983, backlog C475.
+longer does. Saving or moving an old schedule never makes it looser unless the user picks a step or an agent.
+[Cerea #983](https://github.com/paoloviviani/Cerea/pull/983), backlog C475.
