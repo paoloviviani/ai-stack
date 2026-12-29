@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.106.0
 
 - **Date:** started 2026-12-29.
-- **Status:** tests done; **not yet released** (this line is updated when the release script has run).
+- **Status:** released: tag `v0.106.0` on `471de1e3f`, `released v0.106.0` printed 2026-12-29 (the release script's fresh-kit test printed `E2E_OK`, its upgrade check from v0.50.0 printed `UPGRADE_OK`, desktop builds attached). The live stack was not touched.
 - **Tested commit:** `280715d48` on main. The version (0.106.0, a minor one: it holds new behaviour as well as fixes) and the final list are set when the release PR is made. The owner said on 2026-12-29 "Yes, don't wait for me" to releasing Cerea and then the Mac app once the last two PRs are merged and the tests pass. No upgrade of the live stack is part of it.
 - **Gateway:** Pystino 0.51.2, unchanged; no Pystino release is needed.
 
