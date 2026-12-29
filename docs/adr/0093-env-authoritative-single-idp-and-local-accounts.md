@@ -2,7 +2,7 @@
 
 - Date: 2026-09-25
 - Status: **accepted** (2026-09-25). It implements the user's eight decisions of 2026-09-25, and the top orchestrator confirmed the design.
-- Supersedes: 0051's "rows belong to the console" (the provider row becomes a projection of the environment); 0056's `link_local_by_email` (replaced by `OIDC_LINK_BY_EMAIL`, which links across issuers); 0088's `admin_source` per provider row (replaced by the env admin rules); the plan's Proposal A and its self-service password change, which are not built.
+- Supersedes: 0051's "rows belong to the console" (the provider row becomes a projection of the environment); 0056's `link_local_by_email` (replaced by `OIDC_LINK_BY_EMAIL`, which links across issuers); 0088's `admin_source` per provider row (replaced by the env admin rules); the plan's Proposal A and its self-service password change, which are not built (the password change was built later, see the amendment of 2026-12-29).
 - Amended by: 0161 (2026-12-20; the re-key is built, the alias row is not, so a merge still moves rows): the chat's half of a merge (decision 6, "The chat merges its own records when it next sees the target"; design report §7.2) becomes an alias row in Cerea, and Cerea keys per-user rows on the gateway user id instead of moving them. Moving rows becomes optional background compaction.
 - Amends: 0048 (group mappings live only in the global policy); 0069 (admin can come from env rules, with provenance `env`); 0091 (`./configure` owns the IdP, the SMTP settings and the break-glass).
 - Related: 0040 (the `/v1` audience), 0057 (membership provenance), 0089 and 0090 (galopin enrollment).
@@ -128,7 +128,7 @@ The user decided on 2026-09-25. What follows implements those eight decisions pl
 ## Rejected
 
 - **A runtime or candidate IdP switch (Proposal A).** It puts IdP configuration on a runtime path in two apps for a switch done once. The review advised against it and the user decided against it.
-- **A self-service password-change endpoint.** It would be a second, unthrottled verifier (R4). Authelia's own reset flow, with SMTP, covers it.
+- **A self-service password-change endpoint.** (Reversed on 2026-12-29, see the amendment.) It would be a second, unthrottled verifier (R4). Authelia's own reset flow, with SMTP, covers it.
 - **A session-bound "link my account" flow.** The user chose link-by-email plus admin merge.
 - **The chat mirroring each link and merge by its own email match.** That means two matchers with two normalisations, which is R2's failure. The chat asks the gateway instead.
 
@@ -144,3 +144,21 @@ The user decided that the bundled Authelia offers **no two-factor authentication
 - The bundled Authelia stays `one_factor`, with TOTP and WebAuthn explicitly disabled and Duo never configured, so no enrolment page is reachable.
 - Deployments that need MFA use an external IdP such as Keycloak (TOTP or WebAuthn there), configured through `.env` under decision 1. The documentation says so beside the one-IdP rule.
 - R12 is closed by this statement, not by a feature.
+
+## Amendment (2026-12-29): users change their own password in the console
+
+The owner decided that the console must offer it. This reverses the rejection above: without a mail server, only an administrator could replace a password, and Authelia cannot force a change after a one-time password.
+
+**What it does.** With the bundled Authelia, a signed-in user with console access changes their password by giving the current one (`POST /api/me/password`, **Change password…** in the account menu). It adds no setting. It isn't offered with an external provider.
+
+**How the reasons for the rejection are met (R4):**
+- **Wrong attempts.** The endpoint is still a second verifier, and Authelia's own regulation doesn't see it. It has its own limit: 5 wrong passwords per user in 15 minutes. They are counted as `password.change_failed` rows in `identity_events`, so every worker process shares the count. A row lock allows one attempt at a time per user, so parallel guesses can't all pass (on PostgreSQL; SQLite has no such lock).
+- **Whose login.** The login is the one bound in the directory mirror (decision 7), never the editable `users.username`.
+- **Concurrent writes.** The check and the write happen under one hold of the users file's lock.
+- **Formats.** The first administrator's digest is SHA512-crypt when `./configure` writes it, and the bootstrap also accepts PBKDF2 and argon2, so all three are verified. The new password is always argon2id, with at least 10 characters.
+
+**Other sign-ins** stay by default. The dialog has an unticked option, "Sign out everywhere else" (the owner's choice), which stamps `sessions_valid_after` as a disable does (decision 8): other console sessions and the chat end, and computers must be paired again. API keys stay.
+
+**A sign-in older than the cut-off no longer counts.** The console callback and the chat's login compare the ID token's `auth_time` with `sessions_valid_after`, and ask for the password again with `prompt=login` when the sign-in is older. This also covers the browser sign-ins of a user who is disabled and enabled again. The chat's side is tested against a mock provider only.
+
+**What stays open.** An access token that Authelia already issued is accepted on `/v1` until it expires, within an hour, and a program holding a refresh token can renew it. From reading the code, not tried, that includes the chat's own token for scheduled chats, so they keep running. Someone who suspects misuse should ask an administrator to disable the user; that holds while the user stays disabled. Pystino's documentation lists the limits for operators. In the chat, with an external provider that sends `auth_time` but ignores `prompt=login`, such a user is refused until they sign out there; the console applies the check to the bundled Authelia only.
