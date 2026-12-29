@@ -82,6 +82,21 @@ Linux computers with no usable keyring.
   without reading a keyring secret, and otherwise says why they are missing and how to sign in.
   On Linux only a Secret Service keyring can be checked: with another kind, the own models are not offered.
 
+**Amendment of 2026-12-29** (owner: "the static list is a pain"; own models and their discovery
+belong to Vibe on par with opencode; Cerea PR [#966](https://github.com/paoloviviani/Cerea/pull/966), for the release after 0.105.0).
+
+- **The Mistral models are the ones Mistral lists for the account's plan**, not four fixed ones. galopin
+  asks with Vibe's own code, at start, every 30 minutes and on `galopin models refresh`. When the list
+  cannot be read the last one is used; the former four are only the fallback when there is none.
+  Vibe's own catalog stays off in galopin's config: it would list a model under the gateway's id
+  without saying who is billed.
+- **The other providers of the user's own Vibe config** (`~/.vibe/config.toml`) are kept too, each
+  model as `provider/alias`. galopin's config holds a command that prints the provider's key, from
+  `~/.vibe/.env` or the keyring, not the key. So "never reads a key from a `.env` file" in Decision 3
+  no longer holds for these providers; that the key is not in the environment of commands does.
+  Changes to the built-in `mistral` provider are not taken over.
+- **The gateway's model keeps a shared id**, its settings and its bill; the user's becomes `own-account-<id>`.
+
 ## Consequences
 
 - Usage on these models is billed to the user's own Mistral account and is not seen by Pystino's
