@@ -260,10 +260,15 @@ to a session a chat starts.
   amendment of 2026-12-14. New sessions from the Computers page and schedules are unchanged.
 - **The profile may name a model of the user's own provider,** if the computer may use it.
 - **A profile's model that the computer does not offer starts nothing,** and the chat asks which to use, as
-  for the user's default model (amendment of 2026-12-23). The same when the profiles cannot be read.
-- **A session never runs on another model than the one chosen.** Vibe and goose set the model after the
+  for the user's default model (amendment of 2026-12-23). When the
+  profiles cannot be read, nothing starts either, and the chat says so.
+- **A session a chat starts gets no prompt on another model than the one chosen.** Vibe and goose set the model after the
   session is created, and galopin only logged a failure. Cerea now asks again, and sends no prompt when the
   engine refuses.
 - There is no new setting. A computer without profiles, or with a galopin older than them, behaves as before.
 
-Known limit: a session that did not take its model stays on the computer, empty.
+Known limits:
+
+- A session that did not take its model stays on the computer, empty.
+- A schedule that runs a coding agent on Vibe or goose has no such check: it can still run on another model
+  when the engine refuses the chosen one (read in the code, not reproduced).
