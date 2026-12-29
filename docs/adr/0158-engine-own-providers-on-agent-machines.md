@@ -95,7 +95,7 @@ belong to Vibe on par with opencode; Cerea PR [#966](https://github.com/paoloviv
   `~/.vibe/.env` or the keyring, not the key. So "never reads a key from a `.env` file" in Decision 3
   no longer holds for these providers; that the key is not in the environment of commands does.
   Changes to the built-in `mistral` provider are not taken over.
-- **The gateway's model keeps a shared id**, its settings and its bill; the user's gets another id.
+- **The gateway's model keeps a shared id**, its settings and its bill; the user's becomes `own-account-<id>`.
 
 ## Consequences
 
