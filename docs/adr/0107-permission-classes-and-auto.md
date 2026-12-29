@@ -48,7 +48,7 @@ These defaults reproduce today's behaviour exactly for anyone not on Auto.
 returns the machine's policy to the defaults. Raising a limit stays at the machine (re-enroll); `galopin
 policy set` still only tightens. `--permission-max` / `--permission-rule` stay one release as aliases
 (mapped onto classes, printed by `policy show`). The **file editor is on by default** (was
-`--allow-file-write`; `--no-file-write` turns it off). **Dropped:** the skip flag and its policy keys.
+`--allow-file-write`; `--no-file-write` turns it off). (Since 2026-12-28 it cannot be turned off per computer: [ADR 0090](0090-machine-file-explorer-and-terminal.md), amendment.) **Dropped:** the skip flag and its policy keys.
 
 **Migration** of existing `policy.json` on load: each class takes the most cautious value among the old
 keys it replaces (tighten-only, no re-enroll); per-key own `allow` rules carry over only when all members of
