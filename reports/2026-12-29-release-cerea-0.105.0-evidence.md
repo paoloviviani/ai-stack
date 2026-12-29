@@ -1,7 +1,7 @@
-# Release evidence: Cerea, the batch after 0.104.0 (draft)
+# Release evidence: Cerea 0.105.0
 
 - **Date:** started 2026-12-29.
-- **Status:** **draft, not released, not tagged.** #954 is merged (`71336321`); waiting for #963 (still open) to be on main with the content tested. The version number (0.105.0 by the usual numbering) and the final list are set when the release PR is made. The owner said on 2026-12-28 "release after this new batch, including the desktop app". No upgrade of the live stack is part of it.
+- **Status:** ready for the release script on 2026-12-29; **not tagged yet**: this text is updated with the tag when the script prints `released`. The owner said on 2026-12-28 "release after this new batch, including the desktop app". #954 and #963 are merged (main `0772dc50`, the same content as the `970555e3` that was tested); the release commit is [#964](https://github.com/paoloviviani/Cerea/pull/964), version 0.105.0, which adds only the version, pins, galopin marker and the changelog entry. No upgrade of the live stack is part of it.
 - **Tested commits:** the head of [#954](https://github.com/paoloviviani/Cerea/pull/954) (`448382b8`), which holds the whole batch in one branch on top of main `cedcf18c`, built into an image and a galopin binary on a scratch stack with Nano as the model. #954's own CI was still running when these tests were done. The fix [#963](https://github.com/paoloviviani/Cerea/pull/963) (`970555e3`) was tested on its own head, below. The release commit will be tested again where its content differs.
 - **Gateway:** Pystino 0.51.2 (no change since).
 
