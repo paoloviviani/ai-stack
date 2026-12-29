@@ -142,7 +142,7 @@ compared at `0807fd58` (0.105.0), the native Mac app at `4ec962f`.
 
 | # | Idea | Where | Today | Decision |
 |---|---|---|---|---|
-| 1 | **A command as a tool, with no MCP server to write.** The user names one program, its exact arguments and typed inputs (`pandoc {file} -o {output}`), and the assistant gets a tool that runs only that. No shell, so no pipes or wildcards; a time limit; everything it started is stopped with it. | `Models/ToolDefinition.swift`, `Services/ToolArgumentResolver.swift`, `Services/ProcessRunner.swift` | A chat reaches a program on the user's computer only through an MCP server listed in `mcp.json`. For C445 ([ADR 0177](../docs/adr/0177-chat-in-a-folder.md)): LaTeX or a script in a folder, without a general shell in the chat. | None |
+| 1 | **A command as a tool, with no MCP server to write.** The user names one program, its exact arguments and typed inputs (`pandoc {file} -o {output}`), and the assistant gets a tool that runs only that. No shell, so no pipes or wildcards; a time limit; everything it started is stopped with it. | `Models/ToolDefinition.swift`, `Services/ToolArgumentResolver.swift`, `Services/ProcessRunner.swift` | A chat reaches a program on the user's computer only through an MCP server listed in `mcp.json`. [ADR 0177](../docs/adr/0177-chat-in-a-folder.md) (C445) proposes fixed actions written by us, LaTeX first; commands that the user defines would go further. | None |
 | 2 | **Bring in the MCP servers other apps already have.** It reads the settings of Claude Desktop and its extensions, Claude Code, Codex, Cursor, VS Code, Zed, opencode and others, lists what it finds, and starts nothing until the user imports it. Keys written in plain text in a header are refused. | `Services/MCPConfigLocator.swift`, `Services/LocalMCPScanner.swift`, `Services/ClaudeExtension.swift` | The user writes `mcp.json` by hand, or points galopin at one file in Claude's format (`--mcp-config`). | None |
 | 3 | **A saved file keeps its Finder tags, comments, access rules and creation date.** | `Services/NativeToolExecutor.swift` | When a chat replaces a file in a shared folder (C449), galopin keeps its permissions only. | None |
 | 4 | **Long calls go on in the background** through MCP's Tasks extension: after 20 seconds the caller gets a handle and collects the result later. | `Services/ToolCallTasks.swift` | Cerea has no support for Tasks. A connector call ends after 2 minutes without a sign of progress (`MCP_TOOL_TIMEOUT_MS`). For C445. | None |
@@ -152,7 +152,7 @@ To remember for the native Mac app: MacRemote froze at full CPU when several
 switches changed at once while Screen Sharing, a dictation app or an agent was
 reading the screen (its issue 14, fixed in 1.3.1). Its fix changes each switch
 just after the window is drawn (`Views/DesignSystem/DeferredSwitch.swift`). The
-native app uses the same system switches; the freeze has not been seen there.
+native app uses the same system switches; no such freeze has been reported there.
 
 Usable today without building anything, but not tried: the same author's
 [RemCTL](https://github.com/viticci/remctl) (Apple Reminders, MIT) has its own MCP
