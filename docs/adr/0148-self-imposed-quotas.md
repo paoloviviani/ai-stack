@@ -45,6 +45,6 @@ Owner decision (2026-12-29), on the proposal and code of Marco Edoardo Santimari
 4. **Losing the capability** keeps the quotas. The user can still see and delete them, and they apply again when the capability returns.
 5. **Deleting.** An own provider or model with an active quota on it is refused with the names of the quotas, as for administrators. One that an administrator switched off limits nothing and goes with the row. Erasing a user, or merging them into another, deletes their quotas on their own providers first.
 6. **A session's own token takes no quota.** Only keys the user made do: the token is a key row that is deleted with the session, and the quota would be left behind.
-7. **Cost quotas** use the user's own prices, or what the provider reports when it is billed that way (with the exceptions in backlog P83). A model with neither costs zero, so a cost quota on it is never reached.
+7. **Cost quotas** use the user's own prices, or what the provider reports when it is billed that way. A model with neither costs zero, so a cost quota on it is never reached.
 
 No migration and no new setting. A request to an own model costs one more database read, the same number as a request to a deployment model.
