@@ -1,7 +1,7 @@
 # Release evidence: Pystino 0.52.0
 
 - **Date:** 2026-12-29.
-- **Status:** tests done; **not yet released** (this line is updated when the images are published). The owner said on 2026-12-29 "fix these, release and then stop", which covers Pystino first, then Cerea pinned to it, then the Mac app. The live stack is not part of it.
+- **Status:** released 2026-12-30: tag `v0.52.0` on `4b4ba05` (the release commit on main, CI green), the `images` and `stack` workflows succeeded, `pystino-gateway:0.52.0` and `pystino-redaction:0.52.0-pattern` pull with no login, the GitHub release is out. The owner said on 2026-12-29 "fix these, release and then stop", which covers Pystino first, then Cerea pinned to it, then the Mac app. The live stack is not part of it. Not live.
 - **Tested commit:** main `e606f4d2` (PRs 169 to 173). Version 0.52.0 (a minor one: new features as well as fixes). Paired with Cerea 0.106.0.
 
 ## What is in it
