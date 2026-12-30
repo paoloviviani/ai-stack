@@ -1,0 +1,43 @@
+# Release evidence: Cerea 0.107.0
+
+- **Date:** 2026-12-30.
+- **Status:** tests done; **not yet released**. The owner said on 2026-12-29 "fix these, release and then stop", which covers Pystino first (released as 0.52.0), then Cerea pinned to it, then the Mac app. The live stack is not part of it. The version (0.107.0, a minor one) and the final list are set when the release PR is made.
+- **Tested commit:** `2d698b542`, the head of the last open PR (#984) and everything on main before it. Main must hold the same content when the tag is made; this is checked before tagging.
+- **Gateway:** Pystino 0.52.0 (released the same day, [evidence](2026-12-29-release-pystino-0.52.0-evidence.md)); the Cerea pin moves to it.
+
+## What is in it
+
+| PR | Summary |
+|---|---|
+| #978 | Dark theme padding fix (from a contributor; merged with the owner's yes). |
+| #979 | Shorter text under Fetching a URL on the Web admin page. |
+| #980 | A schedule could run a coding agent on another model without saying so (Vibe, goose): now the prompt is not sent and the run is marked failed. |
+| #981 | Pairing a computer again with opencode kept its old engine: the command names the engine. galopin checks the options chosen together with the existing ones, and one more fix in galopin (the release notes only say to update galopin; details are in the private security reports). |
+| #982 | "Sign out everywhere else" lasts in the chat: a signed-out browser is asked for the password again. |
+| #983 | Schedules of a coding agent have one choice: Plan, Ask or Auto; a schedule saved with agent mode `plan` runs on Plan. |
+| #984 | A schedule that reuses a Vibe session works after galopin restarts. |
+
+## Test round (scratch stack: the candidate image, Pystino 0.52.0, Nano; real opencode 2.6.0 and Vibe 3.2.9 computers with the galopin of the commit)
+
+| Case | Result |
+|---|---|
+| **#982** | **Passed** (bundled sign-in provider). After "Sign out everywhere else" from the first browser: its own console and chat stayed signed in; the second browser's console answered 401 at once; its chat answered 200 inside the first minute and 401 after it; the chat's sign-in sent it back for a new sign-in, and a browser then showed the provider's password form. |
+| **#981, the command** | **Passed.** The Pair a computer dialog shows `--engine opencode` in both the install and the enroll parts. |
+| **#981, pairing again** | **Passed.** A computer paired with Vibe, paired again with `--engine opencode` and started, offers opencode (the pairing made a second entry, as expected). galopin said it kept the machine's settings except the options passed. Not run: a real sign-in, and the galopin options checks beyond its own tests. |
+| **#983** | **Passed for the server.** A coding-agent schedule saved with mode `build` and Auto ran "with Allow permissions" in a real opencode session (Nano) and made its file. A schedule saved with mode `plan` ran on Plan and made no file. Not run: the editor in a browser (the editor's saved values were read in its code: it saves `build` for Ask and Auto, `plan` for Plan). A schedule made through the API with no mode on opencode runs on Plan; the editor does not send that. |
+| **#984** | **Passed.** A schedule reusing a Vibe session with a named model ran; galopin was restarted; the next run was sent, not failed. (The author's reproduction of the fault used the real Vibe with a stand-in model.) |
+| **Sign-in exchange with the built image** | Same answer as before (400 from the provider's side of the callback). |
+| **Chat log** | No error-level line during the round. |
+
+## Not verified
+
+- A sign-in provider set up like the live one (only the bundled one ran), a real sign-in for #981.
+- The schedule editor, the Computers page and the pairing dialog on a phone or in Safari.
+- #978 on screen (dark theme padding), the Mac builds of the desktop app (the release PR's CI covers them).
+- Anything in #979 beyond its text.
+- The live stack: not part of this release.
+
+## Risks
+
+- #983: schedules saved with agent mode `plan` run read-only; the changelog tells users to check their schedules.
+- #981 and #984 need an updated galopin on the computers; the notes say so.
