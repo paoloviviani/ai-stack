@@ -2,8 +2,8 @@
 
 - **Date:** 2026-12-30.
 - **Status:** tests done; **not yet released**. The owner said on 2026-12-29 "fix these, release and then stop", which covers Pystino first (released as 0.52.0), then Cerea pinned to it, then the Mac app. The live stack is not part of it. The version (0.107.0, a minor one) and the final list are set when the release PR is made.
-- **Tested commit:** `2d698b542`, the head of the last open PR (#984) and everything on main before it. Main must hold the same content when the tag is made; this is checked before tagging.
-- **Gateway:** Pystino 0.52.0 (released the same day, [evidence](2026-12-29-release-pystino-0.52.0-evidence.md)); the Cerea pin moves to it.
+- **Tested commit:** `2d698b542`, the head of the last open PR (#984) with everything on main before it. Main after #984 is `8bbdd440e`, and `git diff` between the two is empty: the same content. The PR #984 checks were green on the tested commit, except the Intel Mac build, cancelled there for lack of a runner (it passed on the PR's previous head); the release PR's CI covers the Mac builds.
+- **Gateway:** Pystino 0.52.0 (released 2026-12-30, [evidence](2026-12-29-release-pystino-0.52.0-evidence.md)); the Cerea pin moves to it, and `deploy/ci/pystino-contract.env` too.
 
 ## What is in it
 
@@ -16,6 +16,7 @@
 | #982 | "Sign out everywhere else" lasts in the chat: a signed-out browser is asked for the password again. |
 | #983 | Schedules of a coding agent have one choice: Plan, Ask or Auto; a schedule saved with agent mode `plan` runs on Plan. |
 | #984 | A schedule that reuses a Vibe session works after galopin restarts. |
+| Pystino 0.52.0 | Pinned by this release: users change their own password in the console, quotas on users' own providers, costs reported in any currency, OpenRouter requests recorded. Tested in [its own report](2026-12-29-release-pystino-0.52.0-evidence.md). The kit README now says so. |
 
 ## Test round (scratch stack: the candidate image, Pystino 0.52.0, Nano; real opencode 2.6.0 and Vibe 3.2.9 computers with the galopin of the commit)
 
@@ -37,7 +38,12 @@
 - Anything in #979 beyond its text.
 - The live stack: not part of this release.
 
+## Upgrade note found during the release
+
+The images `cerea-sandbox-python` and `galopin-hosted` of a release are not pulled by `docker compose pull`, because no compose service uses them as its image: the sandbox manager pulls the Python image on the first sandbox after an update (about 220 MB, 10 minutes allowed). The changelog now says so, with the optional `docker pull`. Read from the live configuration without any change: both 0.106.0 tags exist in the registry, and `galopin-hosted` is not used while cloud environments are off.
+
 ## Risks
 
 - #983: schedules saved with agent mode `plan` run read-only; the changelog tells users to check their schedules.
 - #981 and #984 need an updated galopin on the computers; the notes say so.
+- With Pystino 0.52.0, a cost quota on a provider billed at its reported cost may be reached sooner than before, and the costs recorded for new requests change.
