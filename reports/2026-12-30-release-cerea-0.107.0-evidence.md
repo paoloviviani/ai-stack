@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-30.
 - **Status:** tests done; **not yet released**. The owner said on 2026-12-29 "fix these, release and then stop", which covers Pystino first (released as 0.52.0), then Cerea pinned to it, then the Mac app. The live stack is not part of it. The version (0.107.0, a minor one) and the final list are set when the release PR is made.
-- **Tested commit:** `2d698b542`, the head of the last open PR (#984) with everything on main before it. Main after #984 is `8bbdd440e`, and `git diff` between the two is empty: the same content. The PR #984 checks were green on the tested commit, except the Intel Mac build, cancelled there for lack of a runner (it passed on the PR's previous head); the release PR's CI covers the Mac builds.
+- **Tested commit:** `2d698b542`, the head of the last open PR (#984) with everything on main before it. Main after #984 is `8bbdd440e`, and `git diff` between the two is empty: the same content. #986 was added afterwards (main `785a39eb2`): main differs from the tested commit by #986 only (`ops.go` of galopin's ACP backend, its tests, one changelog line), which was tested separately (below). The PR #984 checks were green on the tested commit, except the Intel Mac build, cancelled there for lack of a runner (it passed on the PR's previous head); the release PR's CI covers the Mac builds.
 - **Gateway:** Pystino 0.52.0 (released 2026-12-30, [evidence](2026-12-29-release-pystino-0.52.0-evidence.md)); the Cerea pin moves to it, and `deploy/ci/pystino-contract.env` too.
 
 ## What is in it
@@ -15,7 +15,7 @@
 | #981 | Pairing a computer again with opencode kept its old engine: the command names the engine. galopin checks the options chosen together with the existing ones, and one more fix in galopin (the release notes only say to update galopin; details are in the private security reports). |
 | #982 | "Sign out everywhere else" lasts in the chat: a signed-out browser is asked for the password again. |
 | #983 | Schedules of a coding agent have one choice: Plan, Ask or Auto; a schedule saved with agent mode `plan` runs on Plan. |
-| #984 | A schedule that reuses a Vibe session works after galopin restarts. |
+| #984, #986 | A schedule that reuses a Vibe session works after galopin restarts: #984 for a schedule without a mode, #986 for one saved on Ask or Auto (as the editor saves it). These need the new galopin on that computer. |
 | Pystino 0.52.0 | Pinned by this release: users change their own password in the console, quotas on users' own providers, costs reported in any currency, OpenRouter requests recorded. Tested in [its own report](2026-12-29-release-pystino-0.52.0-evidence.md). The kit README now says so. |
 
 ## Test round (scratch stack: the candidate image, Pystino 0.52.0, Nano; real opencode 2.6.0 and Vibe 3.2.9 computers with the galopin of the commit)
@@ -26,7 +26,8 @@
 | **#981, the command** | **Passed.** The Pair a computer dialog shows `--engine opencode` in both the install and the enroll parts. |
 | **#981, pairing again** | **Passed.** A computer paired with Vibe, paired again with `--engine opencode` and started, offers opencode (the pairing made a second entry, as expected). galopin said it kept the machine's settings except the options passed. Not run: a real sign-in, and the galopin options checks beyond its own tests. |
 | **#983** | **Passed for the server.** A coding-agent schedule saved with mode `build` and Auto ran "with Allow permissions" in a real opencode session (Nano) and made its file. A schedule saved with mode `plan` ran on Plan and made no file. Not run: the editor in a browser (the editor's saved values were read in its code: it saves `build` for Ask and Auto, `plan` for Plan). A schedule made through the API with no mode on opencode runs on Plan; the editor does not send that. |
-| **#984** | **Passed.** A schedule reusing a Vibe session with a named model ran; galopin was restarted; the next run was sent, not failed. (The author's reproduction of the fault used the real Vibe with a stand-in model.) |
+| **#984** | **Passed.** A schedule reusing a Vibe session with a named model ran; galopin was restarted; the next run was sent, not failed. (That schedule had no mode in its step; with a mode saved on Ask or Auto the fault was still there: see #986.) |
+| **#986, Vibe schedule as the editor saves it** | **Passed.** Two schedules reusing a Vibe session, with mode `ask` in the step, one on Ask and one on Auto: with galopin built from #986's head both ran before and after a galopin restart (status `sent`). Control with the galopin of the tested commit after the same restart: both failed (`session/set_mode: Session not found`). Scratch stack with the published Cerea 0.106.0 and Pystino 0.52.0; Nano as the model. Not run: the editor in a browser, goose. #986's own checks passed except the macOS smoke job, cancelled for lack of a runner (it had passed on #984); the release PR's CI covers it. |
 | **Sign-in exchange with the built image** | Same answer as before (400 from the provider's side of the callback). |
 | **Chat log** | No error-level line during the round. |
 
