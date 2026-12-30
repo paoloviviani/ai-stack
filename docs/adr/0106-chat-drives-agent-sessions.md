@@ -272,5 +272,6 @@ Known limits:
 - A session that did not take its model stays on the computer, empty.
 - Schedules got the same check for new sessions in [Cerea #979](https://github.com/paoloviviani/Cerea/pull/979).
 - A session reused after a restart keeps its model (tried with a real Vibe and goose). On Vibe, its model
-  could not be set after galopin restarted until somebody opened the session; galopin opens it first since
-  [Cerea #984](https://github.com/paoloviviani/Cerea/pull/984).
+  and mode could not be set after galopin restarted until somebody opened the session; galopin opens it first
+  since [Cerea #984](https://github.com/paoloviviani/Cerea/pull/984) and
+  [#986](https://github.com/paoloviviani/Cerea/pull/986).
