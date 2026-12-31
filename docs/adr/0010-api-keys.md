@@ -90,7 +90,7 @@ The owner decided that a deployment may let users see their API keys again. `GAT
 - Typing the password in the console was rejected: it works for the bundled Authelia only, and one mechanism for every provider is easier to keep right.
 - Each showing writes `api_key.show` to `identity_events`, with the key's prefix, before the key is returned.
 
-**When a copy is deleted.** On revocation and expiry, when the flag is turned off (at the next start), and when an administrator's action could let someone else sign in as the user: a merge, a password reset, a new or linked sign-in, break-glass. The key keeps working. Database backups keep the copies they hold.
+**When a copy is deleted.** On revocation and expiry, when the flag is turned off (at the next start), when an administrator's action could let someone else sign in as the user (a merge, a password reset, a new login, break-glass), and when another sign-in is attached to an existing account. The key keeps working. Database backups keep the copies they hold.
 
 **What stays open.** An administrator who has set a user's password can sign in as that user until it is changed, and could be shown keys created before then. An administrator of the identity provider can sign in as anyone.
 
