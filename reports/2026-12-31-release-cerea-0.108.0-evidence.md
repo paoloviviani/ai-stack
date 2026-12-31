@@ -2,8 +2,8 @@
 
 - **Date:** 2026-12-31.
 - **Status:** test round done; **not released, not tagged**. The owner said on 2026-12-31 "complete this redesign sweep, and then release at once, without waiting for me". The live stack is not part of it. The version (0.108.0, a minor one) and the final list are set when the release PR is made.
-- **Tested commit:** the head of PR #994 (`60f6f2160`), which holds the last settings changes, the fixed Auto policy and two fixes in galopin; its base is current main (`bebb9efed`). Main must hold the same content when the tag is made; this is checked before tagging.
-- **Gateway:** Pystino 0.53.0 (release PR open, tested in [its report](2026-12-31-release-pystino-0.53.0-evidence.md); tagged only after this round found no Pystino fault, and it found none).
+- **Tested commit:** `60f6f2160`, the head of PR #994 at the time (the last settings changes, the fixed Auto policy and two fixes in galopin; base current main). #994 was merged as main `e49f49264` after its head moved to `7e720ab`; the difference between the tested commit and that main is one test file (`RelayedCoordination.svelte.test.ts`, 2 lines), so nothing was repeated. All checks of #994 were green on its final head.
+- **Gateway:** Pystino 0.53.0, released 2026-12-31 after this round found no Pystino fault ([its report](2026-12-31-release-pystino-0.53.0-evidence.md)); the release PR pins it.
 
 ## What is in it
 
@@ -29,10 +29,14 @@ The settings redesign (the Settings and Resources pages, the web app's and the M
 - **Backlog:** the rows P85 (own password), P88 (one web search choice per group), P89 (API keys shown again) and C453/C455 say "Merged": they move to "Released in …" with the release. The rows for the settings redesign and the Auto policy are set from the settings thread's list (to be checked against the release).
 - **ADRs:** ADR 0180 (any supported agent on a computer) is Accepted, nothing built, and stays out of this release: correct. The ADRs for the Auto policy and web search per group: to be checked against the final list.
 - **GitHub issues:** to be compared with the backlog after the final list; not done yet.
-- **Not current yet (known):** this report must be updated with the settings thread's full list of behaviour changes and docs, which comes with its merge commit.
+- **Settings thread's list:** it states the docs are current and names the pairing dialog's picture as changing with a later PR: not checked by me beyond the wording scan above. Searched in the docs, the kit notes, the English interface strings and the code for the old names (Never auto review, Other computers, Show hidden values, Paste text directly, How replies appear, Background access for schedules, Who may search, Which backend each group, reviewer model): only code comments still say "Never auto review requests", and no interface string says "Other computers".
+- **Release notes:** a read-first list at the top of the 0.108.0 section covers Auto's one policy (without an approval model commands and secrets ask, harmless listings too; file tools can still open credential files with no card, as with the old defaults), CI file edits and `.git` writes, agents reaching other computers, the administrator's document reader, hidden values stored for every user, the four removed settings, web search per group, the new galopin, API revision 9, and the way back (Pystino's downgrade step first).
+- **Backlog and issues after the release:** rows P85, P88, P89, C453, C455 and the settings and Auto-policy rows move to "Released in 0.108.0 / Pystino 0.53.0"; GitHub issues are compared with the backlog then.
 
 ## Not verified
 
+- A real approval model deciding a safe and a risky command: the only decision model on this host is the live gateway's, which the scratch stack cannot reach. The approval service's and the decision table's automatic tests in the release PR's CI cover it.
+- A real galopin with a live approval model, connector sign-in from the desktop app, Safari (not tried by the settings thread either).
 - A sign-in provider like the live one (only the bundled one), Safari, a phone, a Mac.
 - The settings and resources pages in detail (screens were not walked through), the Mac app's menus.
 - A real web search with the per-group choice (Pystino's report).
