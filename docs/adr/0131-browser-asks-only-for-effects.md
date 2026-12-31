@@ -150,11 +150,9 @@ typing into an open page never asked, so a page could reach the same end in two 
 download, uploads, scripts, and everything else above. The card's sentence now says "It sends a form to
 another site."
 
-**The administrator's deny list** is now the only limit on where the browser goes, so it covers more:
-
-- the host a link or form leads to within the same site too (a listed subdomain), a listed site's
-  frame, and an address written without `https://`;
-- a link found where the click lands, when the assistant clicked something around it.
+**The administrator's deny list** is now the only limit on where the browser goes. It is held against
+the address the browser will really open, and against every host a link, form or frame involves,
+within the same site too.
 
 **What a click lands on counts.** The gate reads the point the browser will click, not only the element
 the assistant named. A link or a block around a submit button is judged as that button. A link whose
