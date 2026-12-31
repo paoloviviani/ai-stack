@@ -86,7 +86,7 @@ event. Not on `/v1/responses` or `/v1/messages` yet.
 Cerea had a setting, off by default, to list the actual values in the turn details of an answer. The owner removed it and kept its "on" behaviour for everybody. Cerea now always sends `x-pystino-redaction-values: 1` with the user's own sign-in, and stores the values with the answer.
 
 - **Stored per answer:** up to 500 values and 16 KB, a value over 200 characters shortened. They are deleted with the chat.
-- **Left out** of Markdown and data exports and of shared chats. The web interface gets them; an app signed in through the public API does not.
+- **Left out** of Markdown and data exports. Shared artifacts never contain them. The web interface gets them; an app signed in through the public API does not.
 - **Values from assistant instructions that the administrator hides from users** are dropped before anything is sent or stored.
 - **Consequence:** personal data that was hidden from the provider is now listed beside each answer in Cerea's database, for all users. It is already there in the messages and tool results it came from. Pystino still keeps no values.
 
