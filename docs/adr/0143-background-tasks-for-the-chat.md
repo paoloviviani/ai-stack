@@ -1,6 +1,6 @@
 # ADR 0143: Background tasks: the chat's sub-agents can outlive the turn, report back and be resumed
 
-- **Status:** Accepted (owner, 2026-12-16: "I like it and I agree with all your ideas", with resumable tasks added; "full steam"). Released in Cerea 0.89.0 (2026-12-17). The amendment of 2026-12-22 is released in Cerea 0.96.0.
+- **Status:** Accepted (owner, 2026-12-16: "I like it and I agree with all your ideas", with resumable tasks added; "full steam"). Released in Cerea 0.89.0 (2026-12-17). The amendment of 2026-12-22 is released in Cerea 0.96.0. **To be superseded by [ADR 0174](0174-chats-hand-work-to-agents.md#sub-chats)** once sub-chats are built (direction accepted 2026-12-30); until then it describes what Cerea does.
 - **Related:**
   - ADR 0099 (delegates report back);
   - ADR 0106 and its amendments (the chat drives agent sessions; wake-on-session-end, cap 20 per chat per hour);
