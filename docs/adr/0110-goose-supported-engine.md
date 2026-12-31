@@ -3,6 +3,7 @@
 - Status: accepted (owner, 2026-11-06)
 - Builds on: ADR 0108 (engine-independent diffs, history, gateway cost, connectors; ACP spike PR #122),
   ADR 0109 (no machine limits; session words; fixed floor).
+- Changed by [ADR 0180](0180-any-supported-agent-on-a-computer.md) (accepted 2026-12-31, not built yet): a computer can offer several agents.
 
 ## Decision
 
