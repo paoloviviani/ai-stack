@@ -184,3 +184,7 @@ A command that only listed which `AGENTS.md` files exist, three of them above th
 - **Wildcards.** `*` and `?` in the last part of a path, for the listing programs, `du`, `cat`, `head`, `tail`, `wc` and `grep`. The machine lists the folder and judges every name that matches, hidden names included, as if the agent had written it; one that starts with a dash, or fails, refuses the command. Not `**`, brackets or braces.
 
 Left out on purpose: `cd name` without `./`, and any other variable. The review of this change also tightened older parts of the rule. The reviewer's instructions and threshold are unchanged; its evaluation set has the command, and a twin that goes on to print saved logins. No new setting.
+
+## Amendment 2026-12-31: one fixed policy for Auto (owner)
+
+The per-class choices, the threshold and the policy text of §2, and the choice of Secret rules on the outside-access row, are gone: Auto has one policy for everybody. Writes to CI configuration leave the static escalate list for agents; `.git`, the agent's own configuration and repeated actions stay on it. Secret rules now apply when there is no approval model or it does not answer. The reviewer is called "approval model" in the interface. Rules and consequences: [ADR 0109, amendment of 2026-12-31](0109-one-person-one-selector.md).

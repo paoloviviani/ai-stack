@@ -2,6 +2,7 @@
 
 - Date: 2026-09-24
 - Status: **accepted**. The decisions were taken by the user on 2026-09-24. They are recorded as D1–D14 in the plan, all as recommended. F1 (the read-only explorer) is implemented and merged (Cerea `980a5fe1`, 2026-09-25). T1 (the terminal) is next. T1 does not ship before this ADR is merged.
+- Changed by [ADR 0180](0180-any-supported-agent-on-a-computer.md) (accepted 2026-12-31, not built yet): the built-in secret list no longer hides files from the user, and still keeps them from reaching a model by themselves.
 - Amended: 2026-12-28, browsing and saving files are no longer a per-computer choice (section at the end).
 - Amends: 0089, its consequence "What C4 becomes", for machines enrolled with terminal or file-write powers.
 - Related: 0089 (galopin, the machine agent, and its wire protocol), 0084 (the bundled IdPs whose `auth_time` the step-up rule reads).

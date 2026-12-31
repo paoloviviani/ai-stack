@@ -42,3 +42,15 @@ Tools kept its tabs in 0.103.0; see the amendment. No setting was added or remov
 The owner asked for Tools to follow Resources. Tools (Schedules, Document extraction, Transcription, Speech) opens on the list on a phone, has it as the left menu from 1024 px, and has "Back to chat" on every screen. A schedule's page and its editor are one level below Schedules, and unsaved typing in the editor asks before it is lost. An item that has an address of its own, as a schedule has, uses the browser's history as it is; the others keep their entry in it.
 
 [Cerea #944](https://github.com/paoloviviani/Cerea/pull/944), for the release after 0.103.0. The tab strip and the phone's section switcher had no other user and are removed.
+
+## Amendment (2026-12-31): fewer settings, and pages by what the user looks for (owner)
+
+The owner went through every screen and removed what they called unnecessary knobs.
+
+- **Settings > Chats** lost how replies appear, pasting text directly, hidden values ([ADR 0112](0112-redaction-visibility.md)), background access for schedules (always there now; a schedule says when it is missing) and the choice of document reader.
+- **The document reader is the administrator's.** "Default reader" moved from Administration > Knowledge to the Models group, and works with knowledge off. A choice appears only for users whose own provider serves a reader, which Pystino does not offer yet. Knowledge bases follow the same rule; the Extraction tool keeps its full choice. A stored choice of an administrator's reader counts as the default, and files already read stay as they are.
+- **Resources > Connectors is two pages,** Remote connectors and Local connectors.
+- **"What Auto may do", "Reviewer" and "Reviewer policy" are one page,** Approval model ([ADR 0109](0109-one-person-one-selector.md)). "Other computers" is Agent coordination permissions.
+- **Old addresses keep working.** API clients that still send a removed setting are not refused; the setting is ignored (API revision 9).
+
+[Cerea #988](https://github.com/paoloviviani/Cerea/pull/988) and [#994](https://github.com/paoloviviani/Cerea/pull/994), backlog C480, for the release after 0.107.0.

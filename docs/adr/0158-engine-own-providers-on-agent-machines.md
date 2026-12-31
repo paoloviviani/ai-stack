@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (owner, 2026-12-20: "Build the opt-in now"; "The opt in should work exactly how open code use free models/own provider works"). Built in Cerea PR [#738](https://github.com/paoloviviani/Cerea/pull/738) (merged 2026-12-21, released in Cerea 0.95.0).
 - **Builds on:** ADR 0089 (only gateway models unless the machine allows free models) and ADR 0125 (gateway identity is one predicate). **Related:** backlog C314 (engine manifests).
+- Changed by [ADR 0180](0180-any-supported-agent-on-a-computer.md) (accepted 2026-12-31, not built yet): the administrator decides whether own providers may be kept, and the option becomes "Force Pystino models".
 
 ## Context
 

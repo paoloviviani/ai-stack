@@ -123,10 +123,10 @@ verified is marked as such in the ADR that depends on it.
 | [0106](0106-chat-drives-agent-sessions.md) | The chat drives coding-agent sessions; a project has a per-user agent profile |
 | [0107](0107-permission-classes-and-auto.md) | Permission classes on the machine, who answers in Cerea, and Auto with a decision-model reviewer |
 | [0108](0108-engine-independent-agent-features.md) | Engine-independent coding-agent features in galopin and Cerea |
-| [0109](0109-one-person-one-selector.md) | One person, one selector — no machine limits; auto-approval per user |
+| [0109](0109-one-person-one-selector.md) | One person, one selector — no machine limits; auto-approval per user; since 2026-12-31 Auto has one fixed policy and the only choice is the approval model |
 | [0110](0110-goose-supported-engine.md) | Goose as an officially supported engine (opt-in, beside opencode) |
 | [0111](0111-slides-artifact.md) | Slides artifact (reveal.js in the preview sandbox) |
-| [0112](0112-redaction-visibility.md) | Redaction visibility for users (own rules, a log without values, a per-response summary) |
+| [0112](0112-redaction-visibility.md) | Redaction visibility for users (own rules, a log without values, a per-response summary); since 2026-12-31 Cerea lists the hidden values for every user |
 | [0113](0113-privacy-pipeline.md) | Privacy routing in Pystino (per-request rules by kind, detector profiles, no state between requests) |
 | [0114](0114-privacy-rules-model-v2.md) | Privacy rules model v2 (two kinds, rules "When policies + conditions -> mode", claim order) |
 | [0115](0115-server-sandboxes.md) | Server-side sandboxes: one sandbox manager, two workload classes (code execution and hosted machines). Amended 2026-12-20: the exec daemon is deliberately not a Jupyter kernel |
@@ -192,6 +192,7 @@ verified is marked as such in the ADR that depends on it.
 | [0177](0177-chat-in-a-folder.md) | A chat works in one folder on the user's computer: any type of file saved back, undo, the computer off, and LaTeX compiled there — step 1 (saving and Undo) accepted and built 2026-12-28; the rest proposed, to be reviewed |
 | [0178](0178-long-work-in-one-reply.md) | Long work in one reply: summaries between tool rounds, generous limits, long tool results kept in a file; extends 0164 and 0171 — proposed 2026-12-28, to be reviewed; nothing built |
 | [0179](0179-experiments-in-a-project.md) | Experiments recorded in a project, with a skill and a tool turned on per project — proposed 2026-12-28, to be reviewed; nothing built |
+| [0180](0180-any-supported-agent-on-a-computer.md) | Any supported coding agent on a paired computer, found by galopin; the user's own setup decides what asks; "Force Pystino models" under an administrator's switch; a shorter Pair dialog — accepted 2026-12-31; nothing built; changes 0158, 0109 and 0110 |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
