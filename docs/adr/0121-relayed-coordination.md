@@ -355,3 +355,5 @@ Built in [Cerea #938](https://github.com/paoloviviani/Cerea/pull/938), released 
 **Unchanged:** the owner's switch, the policy on each computer, size, hop, depth and rate limits, new sessions starting on Ask, and the mark on arriving messages. The mark no longer says the person approved the message. New: at most 30 asks a minute from one computer are settled without a card.
 
 **Accepted trade-off.** The card was the owner's look at each call. Without it, a computer that is itself taken over can act as any of its sessions that the owner put on Allow, or on Auto with the row on Runs, and reach the owner's other computers within the limits. The switch, or the policy on a computer, closes this. On Runs the secrets row is not consulted for the text of a message.
+
+**Amended 2026-12-31 (owner):** Auto has one fixed policy, so on Auto these calls run and no model judges them; the table's Auto row and the lines above on the row and the reviewer no longer apply. See [ADR 0109](0109-one-person-one-selector.md).

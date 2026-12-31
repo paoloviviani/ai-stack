@@ -23,7 +23,7 @@ else is chosen by the user in the GUI.
 2. **Fixed floor, in code, not configurable:** galopin's own state/config is always refused; in Auto, writes to
    `.git/**`, CI config and credential/secret paths always come to the user (static escalate list); loop alerts
    stay a card; the reviewer's fixed frame and trailer stay. (Credential/secret paths: changed by the amendment of
-   2026-12-23.)
+   2026-12-23. CI configuration: changed by the amendment of 2026-12-31.)
 3. **Optional local deny (advanced, hidden):** `galopin enroll ... --deny CLASS` (repeatable) and
    `galopin policy set --deny`, refuse-only, stored locally, never set over the link. Not in the Pair dialog. For
    an owner who does not fully trust the Cerea server.
@@ -79,3 +79,30 @@ with `plan` runs on Plan whatever step was stored with it, and so does an openco
 starts a new session each run. One saved with `plan` and Auto could run commands through the reviewer before; it no
 longer does. Saving or moving an old schedule never makes it looser unless the user picks a step or an agent.
 [Cerea #983](https://github.com/paoloviviani/Cerea/pull/983), backlog C475.
+
+## Amendment 2026-12-31: Auto has one fixed policy (owner)
+
+The owner found the settings of Auto too complex and chose one policy for everybody. It replaces decision 4 and the CI part of decision 2 above, the rows and defaults of the amendment of 2026-11-06, and the choices in the amendment of 2026-12-23.
+
+| Kind of action | With an approval model | Without one |
+| --- | --- | --- |
+| edits, web, agents (coordination), tools | run | run |
+| commands | approval model | user |
+| outside access | approval model | Secret rules |
+| secrets | approval model | user |
+| repeated actions, `.git` (editing tools), the agent's own configuration | user | user |
+
+What galopin sees reaching its own files is refused, as before; only an action that names them comes to the user.
+
+- **"Reviewer" is called "approval model"** in the interface and the docs. Code, API fields, stored values and this record's older text keep the old word.
+- **One choice is left: the model.** "None" means off. The rows, the threshold (fixed at 0.85), the user's own policy text and the separate switch are gone. Stored values are ignored, not migrated, and a user whose switch was off stays off. The administrator's switch, the kill switch and "never use the approval model" for one computer stay.
+- **"Without one"** means none chosen, switched off by the administrator or the kill switch, or a computer that never uses it. The owner named commands and outside access for this case; that secrets come to the user is our reading.
+- **When the model does not answer one request,** commands and secrets go to the user. Outside access follows Secret rules: galopin decides the ask again under those rules before it accepts the reply (capability `outsideByRule`). An older galopin, a limit reached and "too long to judge" always give the user the card. Failures are counted per user and model, so one user's broken model changes nothing for others.
+- **Edits to CI files run on Auto,** as any edit. A command that touches CI files is judged as any command. Whoever can change a CI file can run code in the pipeline; the owner accepted this.
+- **`.git` is stricter.** A write with the editing tools that reaches any `.git` folder asks on Ask and Auto, also in a safe directory, from a worktree into the main repository, or through a link, and the approval model cannot allow it. A command that writes there is judged as any command.
+- **Relayed calls** to the user's other computers run on Auto and are no longer judged. Calls to another workspace on the same computer still raise a card on Ask and Auto.
+- **Sessions already on Auto** get the policy when their computer connects, when the model, a switch or a computer's opt-out changes, and before Cerea sends them a message. If it cannot be applied, the message is not sent. Until an offline computer reconnects, its sessions keep the old map.
+- **Consequences.** Without an approval model, the file tools open credential files with no card, as the defaults did before: Secret rules stop a secret from leaving, not from being read. With one, the model is the only check on a secret leaving the computer. Users who had chosen **You** for a kind that now runs lose those cards.
+- Chat tools' approval settings (Administration) are separate and unchanged. Ask, Plan and Allow change only in the `.git` rule on Ask.
+
+Built in [Cerea #994](https://github.com/paoloviviani/Cerea/pull/994), backlog C480.
