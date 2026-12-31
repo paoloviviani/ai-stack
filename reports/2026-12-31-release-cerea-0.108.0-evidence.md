@@ -1,7 +1,7 @@
 # Release evidence: Cerea 0.108.0
 
 - **Date:** 2026-12-31.
-- **Status:** test round done; **not released, not tagged**. The owner said on 2026-12-31 "complete this redesign sweep, and then release at once, without waiting for me". The live stack is not part of it. The version (0.108.0, a minor one) and the final list are set when the release PR is made.
+- **Status:** released 2026-12-31: tag `v0.108.0` on `40506a475` (the merge of release PR #995, CI green on its final head), `stable` moved, `released v0.108.0` printed by the release script; anonymous pull OK, the fresh-kit test printed `E2E_OK`, the upgrade check from v0.50.0 printed `UPGRADE_OK`, the API file attached, the tag's desktop run green (Linux, macOS x64 and arm64, smoke). The owner: "complete this redesign sweep, and then release at once, without waiting for me". The live stack is not part of it and was not touched (Cerea 0.107.0, Pystino 0.52.0).
 - **Tested commit:** `60f6f2160`, the head of PR #994 at the time (the last settings changes, the fixed Auto policy and two fixes in galopin; base current main). #994 was merged as main `e49f49264` after its head moved to `7e720ab`; the difference between the tested commit and that main is one test file (`RelayedCoordination.svelte.test.ts`, 2 lines), so nothing was repeated. All checks of #994 were green on its final head.
 - **Gateway:** Pystino 0.53.0, released 2026-12-31 after this round found no Pystino fault ([its report](2026-12-31-release-pystino-0.53.0-evidence.md)); the release PR pins it.
 
