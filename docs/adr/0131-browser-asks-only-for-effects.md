@@ -137,3 +137,35 @@ way they found is closed and has a test, except the contrived ones below.
 **Residual risk.** A tab, list or field that a page wires to an action of its own, with nothing in the
 page saying so, runs. So does Enter on a suggestion whose verb is only in its description, its group's
 label or its style.
+
+## Amendment (2026-12-31, owner: "this shouldn't ask"; backlog C481)
+
+**Opening another site never asks.** A link, an address the assistant opens and a new tab run, whatever
+the address holds, in every approval mode and in scheduled chats. "Leaving the site" is no longer on the
+list of what asks. The owner chose this over asking when the assistant itself had written text into the
+address. That check would have been weak: a chat's first address, any address on the current site and
+typing into an open page never asked, so a page could reach the same end in two steps.
+
+**What still asks:** a form sent to another site (GET or POST, a search included), a link marked as a
+download, uploads, scripts, and everything else above. The card's sentence now says "It sends a form to
+another site."
+
+**The administrator's deny list** is now the only limit on where the browser goes, so it covers more:
+
+- the host a link or form leads to within the same site too (a listed subdomain), a listed site's
+  frame, and an address written without `https://`;
+- a link found where the click lands, when the assistant clicked something around it.
+
+**What a click lands on counts.** The gate reads the point the browser will click, not only the element
+the assistant named. A link or a block around a submit button is judged as that button. A link whose
+page library sends it as a POST, PUT, PATCH or DELETE (`data-method`, `data-turbo-method`) asks like a
+form, and Alt with a click on a link asks as a download.
+
+**Residual risk.**
+
+- A page can trick the assistant into carrying something from the chat to another site, in an address
+  or typed into a page, with no card. The user guide says so.
+- A page or link that answers with a file, without being marked as a download, downloads it unasked.
+- The deny list checks the address asked for. A site that redirects to a listed one opens it; the next
+  action there is refused.
+- A link or button whose own script sends a form runs unless its name or form says so, as before.
