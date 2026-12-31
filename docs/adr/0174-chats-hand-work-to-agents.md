@@ -91,7 +91,7 @@ On Ask, starting a session keeps its card. A message to a session that this chat
 
 ### 5. No setting
 
-Nobody chooses how much a chat hands off. A chat where nothing deserves it behaves as today.
+Nobody chooses how much a chat hands off. The default model for sub-chats is the one choice (owner, 2026-12-31), and it does not change when work is handed off. A chat where nothing deserves it behaves as today.
 
 ## Not decided
 
@@ -113,6 +113,7 @@ A **sub-chat** is a full chat with a parent: the chat that started it. It takes 
 - **They show only in the side panel of the parent,** collapsed when completed, and in no list of chats.
 - **One level** (2026-12-28). A sub-chat starts no sub-chats.
 - **A parent is not the user** (2026-12-28). What it writes in a sub-chat is marked as coming from a chat, and never counts as the user's words or approval.
+- **Sub-chats have their own default model** (2026-12-31), chosen by the user in Resources > Models, beside the default for new chats. It is built together with sub-chats, not before.
 - **No mode to choose** (2026-12-28). Any chat can start sub-chats. A main chat is just a chat that somebody works from.
 - **Python with nobody watching** runs in the server sandbox only (2026-12-28).
 - **Old background tasks** need not stay readable (2026-12-28).
@@ -132,7 +133,7 @@ Everything from here to the end of the section is **proposed**, unless it says o
 - **These two replace eight:** `delegate`, `research`, `task_start`, `task_send`, `task_read`, `task_cancel`, `tasks` and `helpers`.
 - **Several in parallel** are several calls in one step, as with `delegate` today.
 - **There is no "in the background" argument.** The wait costs nothing (next section), and the user ends it by writing.
-- **The model of a sub-chat is the parent's,** unless the user asked for another one.
+- **The model of a sub-chat,** in this order: the one the user asked for in the chat; the user's default for sub-chats; the parent's model, when no default is chosen or the user can no longer use it. A follow-up keeps the sub-chat's model.
 - **The rules for tidying stay** as they are for helpers (ADR 0143): a working one is refused, and a reply that runs without the user can archive but not delete.
 - **The administrator's switch** for sub-agents becomes the switch for sub-chats.
 
@@ -209,9 +210,9 @@ Sub-chats are not released before the documentation for operators says how many 
 
 **This is the main cost of dropping helpers.** An ordinary chat sends up to 49,800 characters of instructions and tool definitions with every request, about 12,000 tokens (the limit in `promptBudget.spec.ts`; connectors, memory and projects come on top). A helper sends a few hundred characters of instructions and only its web and connector tools. A small lookup would then pay for a full chat on every step.
 
-- **Taken over from the parent:** project and its knowledge, model, connectors, approval setting and background access. **Not** the conversation: the task has to say everything, as today.
+- **Taken over from the parent:** project and its knowledge, connectors, approval setting and background access; the model too, unless another one is chosen ([The tools](#the-tools)). **Not** the conversation: the task has to say everything, as today.
 - **A short start:** the tools for the web, connectors, knowledge and files at once, and the instructions for documents, artifacts and Python only when the sub-chat needs them, as connectors already load on demand (ADR 0104).
-- **To be measured against that:** starting with exactly the parent's instructions and tools. Where the model server caches the start of a request, that part would cost little, and there is nothing extra to maintain. It still fills the context window.
+- **To be measured against that:** starting with exactly the parent's instructions and tools. Where the model server caches the start of a request, that part would cost little if the sub-chat runs on the parent's model, and there is nothing extra to maintain. It still fills the context window.
 - **Shorter texts can make a small model worse,** as Cerea 0.81.0 showed for documents, so neither is chosen without the evaluation.
 - **No plan for schedules:** a sub-chat creates none, because its chat is in no list.
 - **Agent sessions:** a sub-chat can start them. They belong to it, and their ends wake it, not the parent.
@@ -241,7 +242,8 @@ Sub-chats are not released before the documentation for operators says how many 
 | 9 | **The panel and the lines** in the conversation. | Medium |
 | 10 | **Files between parent and sub-chat,** in both directions. Files are looked up by chat today, so a sub-chat finds none of the parent's. | Not estimated |
 | 11 | **Removing helpers and background tasks:** their loop, storage, transcripts, approvals, panel, notifications and API routes. The public API is still marked as preview, so this change is allowed; the Mac app has to change with it. | Medium to large |
-| 12 | **Handing off without being told.** Still the biggest unknown, and measured first (see [How we will know](#how-we-will-know)). | Unknown |
+| 12 | **The default model for sub-chats** in Resources > Models, on the web and in the Mac app, and in the API. | Small |
+| 13 | **Handing off without being told.** Still the biggest unknown, and measured first (see [How we will know](#how-we-will-know)). | Unknown |
 
 **At the upgrade,** helpers and tasks that are working end, and results the chat has not read are lost. Cards in old messages keep their steps and answers. The stored transcripts of helpers go with the tasks. The release notes say so.
 
