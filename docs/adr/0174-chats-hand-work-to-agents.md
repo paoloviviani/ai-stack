@@ -127,7 +127,7 @@ Everything from here to the end of the section is **proposed**, unless it says o
 
 | Tool | What it does |
 |---|---|
-| **Hand off** | A title and a task. It starts a sub-chat, and its result is the sub-chat's answer. With the id of an existing sub-chat, it sends that one a follow-up instead, and waits in the same way. |
+| **Hand off** | A title and a task. It starts a sub-chat, and its result is the sub-chat's answer. With the id of an existing sub-chat, it sends that one a follow-up instead, and waits in the same way. If that sub-chat is still working or waits on a card, the follow-up is queued there like a message from the user (ADR 0172), marked as the parent's. |
 | **Manage** | Lists, reads, stops, archives, restores and deletes this chat's sub-chats. |
 
 - **These two replace eight:** `delegate`, `research`, `task_start`, `task_send`, `task_read`, `task_cancel`, `tasks` and `helpers`.
@@ -155,16 +155,21 @@ Everything from here to the end of the section is **proposed**, unless it says o
 
 **Why 10 minutes ("runs long").** The wait costs nothing, so the limit is only there for the user: it is when a partial answer is worth more than a complete one later. A short limit cuts answers in two, and a small model may present the first half badly. A long limit leaves the user looking at a reply that says nothing. It is a fixed number, counted from the start of the wait, and time spent queuing or waiting for an approval counts. The baseline runs record how long real hand-offs take, and the number is set from that.
 
+**A step can hold more than hand-offs.** When the parent also made a call that needs approval, asked the user something or runs code in the same step, that call holds the reply as today, also after the wait for the sub-chats is over. A message then waits for the user's answer, as it does now.
+
+**Without background access,** or where the operator has switched off work that runs without the user, sub-chats still work: like a parked reply that continues today, they run on the user's own sign-in while it lasts. What is lost is the wake-up. A result that arrives after the wait then marks the chat unread, notifies the user, and is given to the parent with its next reply. That needs its own path, because replies run by the server use the background grant today. Helpers work without that grant now, so sub-chats must not start to require it.
+
 **Each result is delivered once,** in the waiting reply or by a wake-up, never both. Whoever takes it marks it in one step in the database.
 
-**Two traps found in the code:**
+**Three traps found in the code:**
 
 - **A parked reply gets fresh limits each time it continues** (80 rounds, 20 minutes, 2.5 million weighted tokens). A chat that keeps handing off could go on without end. The limit of 10 hand-offs in one reply, which helpers have today, must therefore be counted over the whole reply, follow-ups included.
+- **A reply that continues takes no server slot.** Only schedules and wake-ups count towards the 100 ([Capacity](#capacity)). Parents that continue, and sub-chats that continue after an approval, would run outside the limit, so they have to be counted too.
 - **A chat that waits on a card is not "busy" for the wake-ups.** `conversationBusy` looks only for a reply that is being generated. An agent session that ends while the parent waits could then start a second reply under the unfinished one. Waiting for sub-chats has to count as busy, for wake-ups and for schedules that write in the same chat.
 
 ### When a sub-chat has ended
 
-- **It has ended when its reply is over and nothing under it is working or waiting for the user.** This is the rule for agent sessions. Its last reply is the result.
+- **It has ended when its reply is over and nothing under it is working or waiting for the user.** This is the rule for agent sessions. Its last reply is the result. A wake-up of the sub-chat that is queued or running, and a message that waits there, count as work: after an agent session ends, its chat is woken 2 to 60 seconds later, and in that gap the last reply is still the old one. If that wake-up cannot run (the hourly limit, no access), the sub-chat has ended, and its result says that the session's result was not read.
 - **The result is data, not instructions,** as with helpers today: a sub-chat may have read untrusted pages.
 - **A sub-chat that failed, was stopped, hit a limit or was cut short by a restart says so** in its result. The parent can continue it with a follow-up.
 - **The user can write in a sub-chat at any time.** While the parent waits, that extends the work, and the parent gets the last reply. After the result was delivered, a reply to the user's own message does not wake the parent; its next reply is told in one line that the user went on there. Otherwise, a user who works in the sub-chat would set off a reply in the parent each time.
@@ -178,7 +183,7 @@ Everything from here to the end of the section is **proposed**, unless it says o
 | Tool calls | 100 | 80 rounds, each of which can hold several calls |
 | Time | 30 minutes | 20 minutes of tool use, 30 minutes for the whole reply (the operator's `CHAT_TURN_MAX_MINUTES`) |
 | Tokens | No limit | 2.5 million, weighted |
-| Web pages | 20 for both page-reading tools together | Those of a chat's reply: 20 with `web_fetch` |
+| Web pages | 20 for both page-reading tools together | Those of a chat's reply: 20 with `web_fetch`, and 20 with the structured reader |
 | At once | 3 in a reply, plus 3 background tasks for each user | 6 for each user, over all chats |
 | In one reply | 10 started | 10 started or continued |
 
@@ -190,7 +195,7 @@ Everything from here to the end of the section is **proposed**, unless it says o
 **A requirement of this work (owner, 2026-12-28).** The limit of 4 replies without the user, which stood here, has been 100 for each server process since Cerea 0.105.0 ([Cerea #961](https://github.com/paoloviviani/Cerea/pull/961)). It covers schedules and wake-ups, and would cover sub-chats. The model server is now what limits them.
 
 - **A sub-chat takes a slot only while it generates.** One that waits for an approval, and a parent that waits, take none.
-- **Six at once for each user, over all chats.** That is what one chat can reach today: 3 helpers and 3 background tasks. It keeps one user from filling the 100 slots and holding up everybody's schedules. The operator's setting for background tasks (`BACKGROUND_TASKS_MAX_PER_USER`, 3 by default) takes this role, so there is no additional setting.
+- **Six at once for each user, over all chats.** That is what one chat can reach today: 3 helpers and 3 background tasks. It keeps one user from filling the 100 slots and holding up everybody's schedules. The operator's setting for background tasks (`BACKGROUND_TASKS_MAX_PER_USER`) takes this role, so there is no additional setting. Its default goes from 3 to 6. A value the operator has set is kept and then counts sub-chats, which the release notes say.
 - **More than that queue** instead of being refused, oldest first, and the panel shows them as waiting to start. A refusal makes the model try again or do the work itself.
 - **When all 100 slots are taken,** a sub-chat waits and tries again, as a wake-up does.
 
@@ -201,7 +206,7 @@ Sub-chats are not released before the documentation for operators says how many 
 - **A sub-chat follows the parent's approval setting.** An approval parks the sub-chat's own reply, as in any woken chat. Today a helper's approval parks the parent's reply; this is no longer needed.
 - **The card shows in the parent,** on the line of the sub-chat that asks, and in the sub-chat itself. It is one card, and the first answer counts. Several sub-chats can ask at the same time.
 - **Allow for this chat covers the parent and all its sub-chats,** as it covers all helpers today. A sub-chat kept as its own chat takes a copy of what was allowed.
-- **The parent keeps waiting while a card is open,** up to the 10 minutes. If the user answers in time, everything still ends in one reply. After that the card stays, and the parent's row in the sidebar says "Needs you".
+- **The parent keeps waiting while a card is open,** up to the 10 minutes. If the user answers in time, everything still ends in one reply. After that the card stays, and the parent's row in the sidebar says "Needs you". A card nobody answers is refused after an hour, as today (the default), and the sub-chat goes on without that call.
 - **Nobody there to approve:** a sub-chat started by a scheduled run follows that run's rule. On Ask, a call that needs approval is refused.
 - **A sub-chat does not ask the user questions while it works for its parent.** It ends its reply with what it needs to know. The parent answers with a follow-up from what it knows, or asks the user. This is the owner's rule for agent sessions (point 2), and the parent is the one who has the context. When the user writes in the sub-chat, it can ask them like any chat.
 - **The reviewer (Auto)** gets the user's words from the parent, marked as said there, and the words the user typed in the sub-chat. The task that the parent wrote is marked as written by a model, as a helper's is today (ADR 0156).
@@ -213,17 +218,17 @@ Sub-chats are not released before the documentation for operators says how many 
 - **Taken over from the parent:** project and its knowledge, connectors, approval setting and background access; the model too, unless another one is chosen ([The tools](#the-tools)). **Not** the conversation: the task has to say everything, as today.
 - **A short start:** the tools for the web, connectors, knowledge and files at once, and the instructions for documents, artifacts and Python only when the sub-chat needs them, as connectors already load on demand (ADR 0104).
 - **To be measured against that:** starting with exactly the parent's instructions and tools. Where the model server caches the start of a request, that part would cost little if the sub-chat runs on the parent's model, and there is nothing extra to maintain. It still fills the context window.
-- **Shorter texts can make a small model worse,** as Cerea 0.81.0 showed for documents, so neither is chosen without the evaluation.
+- **Shorter texts can make a small model worse,** as a shorter wording for documents showed before Cerea 0.82.0, so neither is chosen without the evaluation.
 - **No plan for schedules:** a sub-chat creates none, because its chat is in no list.
 - **Agent sessions:** a sub-chat can start them. They belong to it, and their ends wake it, not the parent.
 - **The browser** serves one task at a time on a computer. Today the helpers of a reply share the reply's hold on it. Sub-chats would each need their own, so two of them cannot browse on the same computer at once; the second one is told so.
 
 ### Where they show
 
-- **In the conversation,** one line for each sub-chat, where it was started (point 3).
+- **In the conversation,** one line for each sub-chat, where it was started (point 3), with its approval card when it has one. This is a proposed addition to the panel, which the owner decided on.
 - **In the In this chat panel,** with a state, and folded under **Completed** when done. One that failed or needs the user stays in view.
 - **It opens beside the parent,** as a chat in which the user can write.
-- **Nowhere else:** not in the sidebar, the chats page, search, project pages, past-chat search or the count of chats. The parent's row in the sidebar says "Working" or "Needs you" for them.
+- **In no list of chats:** not in the sidebar, the chats page, search, project pages, past-chat search or the count of chats. The parent's row in the sidebar says "Working" or "Needs you" for them.
 - **The rules of agent sessions apply:** archived and deleted with the parent, and **Keep as its own chat** makes one a normal chat, which can then start sub-chats itself.
 - **The same on the web and in the Mac app.**
 
@@ -233,8 +238,8 @@ Sub-chats are not released before the documentation for operators says how many 
 |---|---|---|
 | 1 | **A parent on each chat,** with archive, delete, **Keep as its own chat**, and what is taken over from the parent. | Medium |
 | 2 | **The two tools,** running a sub-chat's reply on the server, the limit for each user and the queue. | Medium |
-| 3 | **The wait:** parking on sub-chats, the four ways it ends, delivering each result once, and the two traps above. | Medium |
-| 4 | **Waking the parent** for what ended after the wait, also after a restart. The queue for agent sessions and tasks exists. | Small |
+| 3 | **The wait:** parking on sub-chats, the four ways it ends, delivering each result once, and the three traps above. | Medium |
+| 4 | **Waking the parent** for what ended after the wait, also after a restart, and the path for users without background access. The queue for agent sessions and tasks exists. | Small to medium |
 | 5 | **Approvals:** a sub-chat's card shown and answered in the parent, and permissions shared with it. | Medium |
 | 6 | **Keeping sub-chats out of everything that lists chats,** in the web, the API and the Mac app. About 120 source files read the chats; most look up one chat by its id, but each has to be checked. | Medium to large |
 | 7 | **The short start,** and measuring it. | Medium |
@@ -252,6 +257,7 @@ Sub-chats are not released before the documentation for operators says how many 
 Nothing changes until this is built. Then:
 
 - **ADR 0143** (background tasks) is superseded as a whole. Three of its rules live on here: wake-ups for work that ends after the reply, archive and delete, and folding under **Completed**.
+- **ADR 0144** (the browser): sub-chats do not share their parent's hold on the browser, as helpers do.
 - **ADR 0147** (tool permissions): the parts on sub-agents and background tasks. Approvals of a helper through the parent's reply (C317) go.
 - **ADR 0164** (one agent loop): the loop stays, with one policy instead of two.
 - **ADR 0172** (messages during a reply): the amendment of 2026-12-27 falls away. A message ends the wait instead of moving helpers.
