@@ -496,3 +496,7 @@ One small thing the live script found, recorded because it cost a round trip:
 so `{document_url: ...}` alone is a 400 (`document.type: Field required`). It
 is passed through rather than reinterpreted, which is right, but it means a
 client cannot infer it from the field it filled in.
+
+## Amendment 2026-12-31: the reader is the administrator's choice (owner)
+
+Users and knowledge bases no longer choose among the administrator's readers; see [ADR 0175, amendment of 2026-12-31](0175-settings-one-topic-per-screen.md). A model of an administrator's own provider can no longer be the default reader or the default embedding model, because it works only for its owner.
