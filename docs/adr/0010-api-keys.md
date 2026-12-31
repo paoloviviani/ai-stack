@@ -1,6 +1,6 @@
 # 0010 — API key format, hashing and revocation
 
-- Status: accepted
+- Status: accepted; amended 2026-12-31 (users can see a key again, behind a flag)
 - Date: 2026-08-14
 
 ## Context
@@ -75,3 +75,23 @@ just generate a support request.
   OpenAI-compatible clients omit the scheme. The `api-key` header is also accepted.
 - The caller's key is **never** forwarded upstream; the upstream gets its own
   credentials. Tested.
+
+## Amendment (2026-12-31): users can see their own keys again, behind a flag
+
+The owner decided that a deployment may let users see their API keys again. `GATEWAY_SHOW_API_KEYS` (off by default) turns it on. With it off, everything above holds, "returned exactly once" included.
+
+**What it stores.** A key created while the flag is on is also kept encrypted with `GATEWAY_SECRET_KEY` ([ADR 0027](0027-inference-providers.md)'s scheme, rotation included), in `api_keys.secret_encrypted`. The SHA-256 hash is still the only thing that authenticates a request. Older keys, keys the gateway mints for its clients and seeded keys have no copy. The gateway refuses to start with the flag on and no encryption key.
+
+**What it costs.** Without the flag, the database and the encryption key together give no usable key. With it, they give every stored one. A stolen database alone still gives none.
+
+**Who can see a key.** Its owner only, from a console session, after signing in again at the identity provider:
+- The gateway asks with `prompt=login` and accepts only an ID token whose `auth_time` falls within that attempt. A provider that sends no `auth_time` can't be used for this: the key is not shown.
+- The proof is bound to one user and one key and lasts two minutes.
+- Typing the password in the console was rejected: it works for the bundled Authelia only, and one mechanism for every provider is easier to keep right.
+- Each showing writes `api_key.show` to `identity_events`, with the key's prefix, before the key is returned.
+
+**When a copy is deleted.** On revocation and expiry, when the flag is turned off (at the next start), and when an administrator's action could let someone else sign in as the user: a merge, a password reset, a new or linked sign-in, break-glass. The key keeps working. Database backups keep the copies they hold.
+
+**What stays open.** An administrator who has set a user's password can sign in as that user until it is changed, and could be shown keys created before then. An administrator of the identity provider can sign in as anyone.
+
+Tried on a real stack with the bundled Authelia. Not tried with an external provider; GitLab's source sends `auth_time` and honours `prompt=login`, and Microsoft Entra lists `auth_time` as an optional claim that has to be turned on.

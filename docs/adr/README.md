@@ -28,7 +28,7 @@ verified is marked as such in the ADR that depends on it.
 | [0007](0007-sse-streaming.md) | The SSE architecture: event boundaries, forced usage, disconnect |
 | [0008](0008-accounting-model.md) | The accounting model, and never reporting zero |
 | [0009](0009-quota-model.md) | Quota rules, rolling windows, reserve-then-settle, overrun policy |
-| [0010](0010-api-keys.md) | API key format, SHA-256 rather than a slow KDF, revocation |
+| [0010](0010-api-keys.md) | API key format, SHA-256 rather than a slow KDF, revocation. Amended 2026-12-31: users can see their own keys again, behind a flag |
 | [0011](0011-oidc-integration.md) | OIDC for the management API; the configurable group claim |
 | [0012](0012-redaction-interface.md) | The redaction interface and deterministic placeholders |
 | [0013](0013-upstream-http-client.md) | httpx, its timeout traps, and a maintenance risk |
