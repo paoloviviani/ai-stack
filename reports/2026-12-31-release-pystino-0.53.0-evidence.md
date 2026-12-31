@@ -1,8 +1,8 @@
 # Release evidence: Pystino 0.53.0
 
 - **Date:** 2026-12-31.
-- **Status:** prepared, **not released, not tagged**. The release PR is open and is not merged; the tag waits for the Cerea half of this batch (the owner: "complete this redesign sweep, and then release at once, without waiting for me"). The live stack is not part of it.
-- **Tested commit:** main `014e77fa9` (PRs 174 to 183 merged; #183 added showing a user's own API key again, behind a flag that is off by default and a data migration `0103`). The release PR (#182) is main plus the release commit. The first test round ran on `a206e84`; the upgrade, the way back and the keys were repeated on `014e77fa9`. Paired with Cerea 0.107.0. If the Cerea half finds a Pystino fault, it is fixed in this release and the tests below are repeated for the change.
+- **Status:** released 2026-12-31: tag `v0.53.0` on `3953aec` (the merge of release PR #182 on main, CI green), the `images` and `stack` workflows succeeded, `pystino-gateway:0.53.0` and `pystino-redaction:0.53.0-pattern` pull with no login, the GitHub release is out. The owner: "complete this redesign sweep, and then release at once, without waiting for me". Not live.
+- **Tested commit:** main `014e77fa9` (unchanged until the release PR merged on top of it) (PRs 174 to 183 merged; #183 added showing a user's own API key again, behind a flag that is off by default and a data migration `0103`). The release PR (#182) is main plus the release commit. The first test round ran on `a206e84`; the upgrade, the way back and the keys were repeated on `014e77fa9`. Paired with Cerea 0.107.0. If the Cerea half finds a Pystino fault, it is fixed in this release and the tests below are repeated for the change.
 
 ## What is in it
 
