@@ -11,6 +11,12 @@ Date: 2026-09-13
 > `/v1/models`, still hold. Read the passages below about the chat's vendor
 > adapters as history.
 
+> **Amendment, 2026-12-31.** Superseded in part by
+> [Pystino's own ADR 0136](https://github.com/paoloviviani/Pystino/blob/main/docs/dev/adr-0136-unified-search.md):
+> the gateway translates on `POST /v1/search`, and each group's search backend
+> is chosen only there, no longer in the chat. Grants per backend and keeping
+> search backends off `/v1/models` still hold.
+
 ## Status
 
 Accepted. Supersedes the normalisation layer built with the search surface
