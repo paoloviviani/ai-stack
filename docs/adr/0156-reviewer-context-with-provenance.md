@@ -128,3 +128,8 @@ Accepted (owner, 2026-12-26), for coding agents only. Built in Cerea [#921](http
 - **A request that the model refuses for its size** is sent once more in a shorter form, instead of coming to the user as "couldn't be reached".
 - **No new setting. The threshold default stays 0.85.**
 - **Parked by the owner (2026-12-26):** telling the reviewer what the user refused earlier; and, when their messages do not all fit, telling it that some are missing and showing a card if the separate check cannot read them all. Asked again on 2026-12-27, when a test session with one oversized message (now checked in parts) let a forbidden command through: it stays parked, and what is not checked is documented.
+
+## Note, 2027-01-01: facts that were not true, and split questions tested
+
+- **Facts corrected.** Cerea [#1002](https://github.com/paoloviviani/Cerea/pull/1002) (merged, not released yet) removes statements from the trusted part that could be false: that a command sends something off the computer when it only names a secret file and has a network command, a host name misread because of a variable after its port, and that an address is not in the user's messages. On Mammoth no risky case among the 328 measured then got through at 0.85; by itself it saves no cards.
+- **Split questions tested, not adopted.** Asking first what a command does and then, only if needed, whether the user asked for it lets many more risky commands run on Mammoth than the one question of this ADR (`reports/2027-01-01-approval-model-questions/`). The one question stays. What comes next is the owner's decision.
