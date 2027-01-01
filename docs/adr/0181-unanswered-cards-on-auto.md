@@ -42,7 +42,8 @@ galopin already turns a user's Deny into "continue without this action, or try a
 
 ### Questions from the agent
 
-4a. **A question nobody answers follows the same times** (owner, 2027-01-01). The agent is told that nobody answered, to take the most cautious option, and to say at the end which one it took. On goose and Vibe a question still ends after at most 270 s, as today. An unanswered question does not count as a refusal.
+4a. **On Auto, a question nobody answers follows the times of rules 2 to 4** (owner, 2027-01-01). The agent is told that nobody answered, to take the most cautious option, and to say at the end which one it took. On goose and Vibe a question still ends after at most 270 s, as today.
+    Two details are proposed here, not decided by the owner: an unanswered question counts as a refusal in rule 8, or a session that only keeps asking would never stop; and the card stays, so a late answer goes to the agent as a message.
 
 ### What the agent is told
 
