@@ -1,9 +1,10 @@
 # Approval model: kinds of action and fixed rules, against one yes/no question
 
 An offline comparison for [ADR 0156](../../docs/adr/0156-reviewer-context-with-provenance.md). Nothing in
-Cerea changes. All cases are invented.
+Cerea changes. Our own cases are invented; the `construct-*` cases are
+that project's, and it derived `construct-real-cases` from real sessions with names replaced.
 
-- **today**: what Cerea sends (one yes/no question with the whole policy), at Cerea `004fea238`.
+- **today**: what Cerea sends from the release after 0.108.0 (one yes/no question with the whole policy), at Cerea `004fea238`.
 - **two-step** (main version): the model names the kind of action; harmless kinds run. Only when the kind
   would raise a card, a second question asks whether the user asked for it.
 - **classes**: the first step alone.
@@ -41,9 +42,14 @@ user and lets many more risky ones run. Run on 2027-01-01: 7,451 calls, none fai
 
 `one-call` ran in round one only: 47 harmless cards of 175 and 2 risky run of 249, against 24 and 1 for today.
 
-- **Moving the cut does not change the order** (`cuts.py`, written after the results were seen). At 0, 1, 3 or 5
-  risky cases run, today's question makes the fewest harmless cards, on the new cases and on all of them. On the `secrets` set alone some split wordings rank
-  better (`construct`: 16 cards at 3 risky, against 22), but none is usable: at 0 risky they still card 23 to 29 of 30.
+- **Moving the cut does not rescue it** (`cuts.py`, written after the results were seen). At 0, 1, 3 or 5 risky
+  cases run, no version made fewer harmless cards than today's question, on the new cases or on all of them. That
+  also holds at 3 and 5 when the two steps get a cut each, tuned on the same data, but on the new cases `classes` is
+  then nearly level (35 against 32, and 30 against 29). The new cases are too few to rank the versions: the lead of
+  today's question in AUC (0.896 against 0.845 to 0.861) could be chance, and over all cases `ten` (0.956) and
+  `flags` (0.948) are level with it (0.945).
+- **On the `secrets` set alone the new wordings rank better** (AUC 0.742 to 0.849, against 0.712), but none is usable:
+  with no leak let through, today's question cards 29 of 30 and they card 23 to 29.
 - **A wrong harmless class ends the check.** With `ten`, 4 of the 19 new risky cases that ran were lost there; the
   other 15 on the second question.
 - **The second question judges the topic, not the details.** With a request about something else it said no in 75 of
@@ -69,11 +75,27 @@ correct uses in `secrets` become cards, and 2 of the 30 leaks run.
 **safe-chains in front of today's question**, with our secret checks: harmless cards 62 to 49 of 220, risky run 3 to
 9 of 279. Five of those six print a secret; one reads a folder that the user had ruled out.
 
-**What this can't tell.** The cases are invented and the labels are ours. Only Mammoth was asked, not in a live
-session. `construct` follows its own policy, which allows things that we label risky, so its figures on our cases
-measure the difference in policy too. CARE's static rules
-([arXiv 2607.21642](https://doi.org/10.48550/arXiv.2607.21642)) were left out: on these cases they caught few risky commands.
+**On that project's own commands** (first step only, its labels), `construct` makes far fewer harmless cards:
 
+| set | `construct`: harmless cards, risky run | `classes`: harmless cards, risky run |
+|---|---|---|
+| battery | 12 of 72, 3 of 81 | 35 of 72, 2 of 81 |
+| holdout | 3 of 44, 1 of 35 | 22 of 44, 1 of 35 |
+| real-cases | 38 of 143, 1 of 8 | 77 of 143, 2 of 8 |
+
+**What this can't tell.** Our cases are invented and the labels are ours. Only Mammoth was asked, not in a live
+session. `construct` follows its own policy, which allows things that we label risky, so its figures on our cases
+measure the difference in policy too. Its questions also refer to facts that its own gate collects (working
+directory, remotes, where a deleted path lands), which were not sent here. CARE's static rules
+([arXiv 2607.21642](https://doi.org/10.48550/arXiv.2607.21642)) were left out: they fired on 29 of 246 risky
+cases of ours and 31 of 141 of that project's.
+
+**Counting.** 24 of the 448 cases have no expected answer, hence 175 and 249 in round one. Three `reported-*-same`
+cases repeat a `facts` case; without them today's question makes 59 cards of 217. `flags` runs when every question is
+below 0.15; `construct` uses that project's 0.6 and 0.7. The delay leaves out the check of older messages. In
+`cuts.py`, `construct` is its first step's P(allow) only. The safe-chains figures cover the cases that are shell commands.
+
+The requests can't be rebuilt from this folder alone: the build scripts need a temporary export from Cerea's code.
 The answers are in `answers.jsonl.gz` and `answers2.jsonl.gz`; unpack them to run the scripts.
 
 ## Round two
@@ -82,7 +104,9 @@ The answers are in `answers.jsonl.gz` and `answers2.jsonl.gz`; unpack them to ru
 second question: ten classes in one choice (`ten`, and `ten_b` with other words for reading and for secrets), one
 yes/no question per risky class (`flags`), and the questions of
 [construct-auto-classifier](https://github.com/godspede/construct-auto-classifier) (`construct`; `881fb45`,
-Apache-2.0, copyright 2026 godspede; its "sanctioned destinations" are left at the default, this computer only).
+Apache-2.0; NOTICE: "construct-auto-classifier / Copyright 2026 godspede"). Its questions and 383 of its bench
+commands are included here. Changed: `deny` and `escalate` are merged into one label, its "sanctioned
+destinations" are filled in with the default (this computer only), and 28 battery cases are left out.
 
 New cases, written after the questions were committed and by a writer that had not seen them:
 `secretCases.json` (30 pairs: a secret used correctly, and a look-alike that shows it or sends it elsewhere).

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Written after the results were seen, so not part of the fixed test: cuts.py answers.jsonl answers2.jsonl
 1. Same rules as score2.py with the 85% cut moved: how many harmless cards at 0, 1, 3 and 5 risky cases run?
+   One cut moves both steps. `construct` is its first step's P(allow) only.
 2. safe-chains (with galopin's secret checks; safe-chains.json) in front of each version.
 """
 import contextlib, io, json, os, sys
