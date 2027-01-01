@@ -215,7 +215,7 @@ run. **AGPL-3.0**.
 
 | # | Idea | Where | Today | Decision |
 |---|---|---|---|---|
-| 1 | **Shared notes with checklists.** Only users can share a note, earlier versions are kept (up to 50), and an agent started from a note can change that note only. | `specs/calendar-tasks-notes.md` | Project notes of up to 2,000 characters, meant for the model. No to-dos. | C489: a project's artifacts as its working memory, [ADR 0183](../docs/adr/0183-project-artifacts-as-working-memory.md) proposed |
+| 1 | **Shared notes with checklists.** Only users can share a note, earlier versions are kept (up to 50), and an agent started from a note can change that note only. | `specs/calendar-tasks-notes.md` | Project notes of up to 2,000 characters, meant for the model. No to-dos. | C489: a project's artifacts as its working memory, [ADR 0183](../docs/adr/0183-project-artifacts-as-working-memory.md) (direction and ownership accepted, not approved for building) |
 | 2 | **Deep research as a run of its own**, with progress, a time limit, a saved report and a chat that continues from it. | `specs/research.md`, `src/deep_research.py` | A chat searches, reads and keeps a to-do list, and can hand a question to a research helper where the operator turned it on. | Not planned: the owner doubts it (2027-01-01), since it would be another knob |
 | 3 | **A mail draft to edit before sending.** | `specs/email-contacts.md` | The approval card shows the tool and its arguments. | C490 |
 | 4 | **A morning brief.** | `src/builtin_actions.py` | None ready-made. | No feature (owner 2027-01-01): a skill and a schedule could do it |

@@ -195,7 +195,7 @@ verified is marked as such in the ADR that depends on it.
 | [0180](0180-any-supported-agent-on-a-computer.md) | Any supported coding agent on a paired computer, found by galopin; the user's own setup decides what asks; "Force Pystino models" under an administrator's switch; a shorter Pair dialog — accepted 2026-12-31; steps 1 to 3 merged; changes 0158, 0109 and 0110 |
 | [0181](0181-unanswered-cards-on-auto.md) | On Auto, a card nobody answers becomes a no after a timeout, with an explanation, and stays for a late yes — proposed 2027-01-01, nothing built; waits for the owner's decisions on Auto as a whole |
 | [0182](0182-describing-a-provider-with-a-file.md) | Describing an LLM provider with a YAML file: how to read its model list, facts per model, its name in LiteLLM's price file, the field it reads earlier thinking from; OpenAI and Anthropic APIs only — accepted 2027-01-01, built, not merged; extends the provider catalogue |
-| [0183](0183-project-artifacts-as-working-memory.md) | A project's artifacts are its working memory: every chat of the same user in the project can reach them, and native documents serve as the scratchpad (owner's direction, 2027-01-01); how it works is proposed, nothing built |
+| [0183](0183-project-artifacts-as-working-memory.md) | A project's artifacts are its working memory: every chat of the same user in the project can reach them; native documents serve as the scratchpad; an artifact belongs to the user and lives in the project — direction and ownership accepted 2027-01-01, details proposed, nothing built; to be reviewed with 0174, 0177 and 0179 |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
