@@ -8,10 +8,10 @@ Being listed here is not a go to build or to release. Each item's state and deta
 
 ## Now
 
-1. **Cerea 0.109.0, then Mac app 0.10.0.** Several agents per computer, an agent's own settings, and the approval threshold and policy text. Cerea is tagged and its release is being finished.
-   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md), [ADR 0109](../docs/adr/0109-one-person-one-selector.md) · [C478, C486](backlog.md#3-agents-galopin-and-desktop)
-2. **Sub-chats.** Every sub-chat is a chat. Helpers and background tasks go last, after the owner's explicit yes. Started on a branch.
+1. **Sub-chats.** Every sub-chat is a chat. Helpers and background tasks go last, after the owner's explicit yes. Started on a branch.
    [ADR 0174](../docs/adr/0174-chats-hand-work-to-agents.md#sub-chats) · [C428](backlog.md#1-owner-decisions)
+2. **Mac app 0.10.0.** The Mac app's side of Cerea 0.109.0: several agents per computer, an agent's own settings, and the approval threshold and policy text. Not published yet, and it doesn't hold up sub-chats.
+   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md), [ADR 0109](../docs/adr/0109-one-person-one-selector.md) · [C478, C486](backlog.md#3-agents-galopin-and-desktop)
 
 ## Alongside
 
@@ -21,7 +21,7 @@ These don't hold up the two items above.
   [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90, P91](backlog.md#4-pystino)
 - **Claude Code as an agent in galopin.** Started on a branch.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) (step 4) · [C478](backlog.md#3-agents-galopin-and-desktop)
-- **Next small release.** Refresh models, `galopin service restart`, and opencode turns that stayed hidden. Built, not merged. The restart command has no backlog row.
+- **Next small release.** Refresh models, `galopin service restart`, and opencode turns that stayed hidden: built, not merged. Chat files kept 90 days by default instead of 30: built, not merged ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012); [C489](backlog.md#2-cerea-chat) has the background). The restart command has no backlog row.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) · [C487, C488](backlog.md#3-agents-galopin-and-desktop)
 - **Python tool.** One line in its description, so that models don't run code only to print a note. No ADR or backlog row.
 
@@ -50,4 +50,5 @@ Reviewed together, and not approved for building yet.
 
 One line for each change of order, newest first: what moved, and why. Shipped items get a line too.
 
+- **2027-01-02:** Cerea 0.109.0 released, so sub-chats are now first. Chat files kept 90 days joined the next small release, on the owner's word.
 - **2027-01-02:** First version of this page. Order set: release, sub-chats, then the overhaul. Project artifacts joined the overhaul, because each may change the other. The approval model overhaul lost its place right after the release, because it is not urgent.
