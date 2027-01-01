@@ -1,7 +1,9 @@
 # Release evidence: Cerea 0.109.0
 
 - **Date:** 2027-01-01.
-- **Status:** NOT RELEASED YET. Test round and real-model check done, nothing found that stops the release. Release PR: Cerea #1009. To add: the release commit and the release script's result. The live stack is not part of this release.
+- **Status:** released 2027-01-01, 23:16 UTC: tag `v0.109.0` on `6f530b4a6` (the merge of release PR #1009, all its checks green), `stable` moved, `released v0.109.0` printed by the release script. The live stack is not part of it and was not touched (Cerea 0.108.0, Pystino 0.53.0).
+- **The release script's own checks:** main's CI and kit runs green; the images can be pulled with no sign-in; the fresh-kit test printed `E2E_OK`; the upgrade check printed `UPGRADE_OK v0.50.0 -> v0.109.0`; the API file is attached. The desktop preview builds for Linux, Intel Macs and Apple silicon Macs are attached ([run](https://github.com/paoloviviani/Cerea/actions/runs/53214994375)); they were built and passed their automatic checks, but nobody has opened them on a real computer for this release.
+- **The release PR's review** (separate, Opus): version and pins correct; two gaps in the notes found and corrected (what the switch for outside models starts, and that it must be on to put agents back before going back to 0.108.0).
 - **Tested commit:** Cerea main `d3910f651` (steps 1 to 3 of ADR 0180, PRs #1005 and #1006 included) merged with PR #1007 at `4910a45c6` (the approval model's threshold and policy text). #1007 was then merged as main `b98ec0959`, all checks green. That main differs from the build of the upgrade tests only in the changelog and one sentence in three language files; the browser tests here ran on exactly its content.
 - **Gateway:** Pystino 0.53.0, unchanged.
 - **Where:** a cloud machine (Linux x64) with the real images of Cerea, Pystino and Authelia from the deploy kit, real opencode 2.6.0, goose 1.63.0 and Mistral Vibe 3.2.9. **Every model was a stand-in** in this round, the approval model too; the check with real models is a separate section below.
@@ -50,7 +52,6 @@ Seen on the way, not a fault of this release: more than about 12 sign-ins of one
 - How well a real approval model judges: one harmless command was tried, no risky one, and not Mammoth. Mistral Vibe with a real model, and the pages in a browser with a real model (the check used the API).
 - galopin on macOS and on Windows, galopin in Docker, Safari.
 - The browser extension in a real browser, and a sign-in provider other than the bundled one.
-- The release script's own checks (a fresh kit, the upgrade check from the oldest release): they run at release time.
 
 ## Risks
 
