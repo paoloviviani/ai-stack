@@ -194,6 +194,7 @@ verified is marked as such in the ADR that depends on it.
 | [0179](0179-experiments-in-a-project.md) | Experiments recorded in a project, with a skill and a tool turned on per project — proposed 2026-12-28, to be reviewed; nothing built |
 | [0180](0180-any-supported-agent-on-a-computer.md) | Any supported coding agent on a paired computer, found by galopin; the user's own setup decides what asks; "Force Pystino models" under an administrator's switch; a shorter Pair dialog — accepted 2026-12-31; steps 1 to 3 merged; changes 0158, 0109 and 0110 |
 | [0181](0181-unanswered-cards-on-auto.md) | On Auto, a card nobody answers becomes a no after a timeout, with an explanation, and stays for a late yes — proposed 2027-01-01, nothing built; waits for the owner's decisions on Auto as a whole |
+| [0182](0182-describing-a-provider-with-a-file.md) | Describing an LLM provider with a YAML file: how to read its model list, facts per model, its name in LiteLLM's price file, the field it reads earlier thinking from; OpenAI and Anthropic APIs only — accepted 2027-01-01, built, not merged; extends the provider catalogue |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
