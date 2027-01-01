@@ -10,8 +10,9 @@ normal text." This compares the description without it and with it.
   them a note was already printed); 10 need Python.
 - `prompt.json`: the system prompt and tools of an ordinary chat with the server sandbox and code mode,
   made from Cerea 6f530b4a668c plus the sentence. `run.mjs` takes the sentence out for the "before" arm.
-- `run.mjs`: sends the cases and prints the tables. A run ends at the first code run, at an answer, or
-  after 3 requests. Code from the model is parsed by `notes.py`, never run.
+- `run.mjs`: sends the cases and prints the tables. A run ends at the first run of real code, at an
+  answer, or after 3 requests. It also counts turns that stop too early: in 7 cases a search or a run is
+  clearly still to do, and a note written as text with no tool call would end the turn. Code from the model is parsed by `notes.py`, never run.
 
 ```bash
 node run.mjs --base-url URL --model find:nano --token-file FILE --out answers.jsonl

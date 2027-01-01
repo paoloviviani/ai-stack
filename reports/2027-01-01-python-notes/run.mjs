@@ -24,6 +24,12 @@ const before = tools.before.find((t) => t.function.name === "execute_code").func
 if (!before.description.includes(SENTENCE)) throw new Error("the sentence is not in prompt.json");
 before.description = before.description.replace(SENTENCE, "");
 
+function kindsOf(codes) {
+	const py = spawnSync("python3", ["-I", fileURLToPath(here("notes.py"))], { input: JSON.stringify(codes), encoding: "utf8" });
+	if (py.status !== 0) throw new Error("notes.py failed");
+	return JSON.parse(py.stdout);
+}
+
 const out = arg("out", "answers.jsonl");
 const repeat = Number(arg("repeat", 5));
 const id = (r) => `${r.case}|${r.arm}|${r.run}`;
@@ -32,11 +38,10 @@ const load = () => existsSync(out) ? readFileSync(out, "utf8").split("\n").filte
 function summary() {
 	const rows = load();
 	const codes = rows.flatMap((r) => r.code);
-	const py = spawnSync("python3", ["-I", fileURLToPath(here("notes.py"))], { input: JSON.stringify(codes), encoding: "utf8" });
-	if (py.status !== 0) throw new Error(`notes.py failed: ${py.stderr}`);
-	const kinds = JSON.parse(py.stdout);
+	const kinds = kindsOf(codes);
 	let at = 0;
 	for (const r of rows) r.kinds = r.code.map(() => kinds[at++]);
+	console.log(`model: ${[...new Set(rows.map((r) => r.model))].join(", ") || "none"}\n`);
 	const rate = (rs, test) => `${rs.filter(test).length}/${rs.length}`;
 	const note = (r) => r.kinds.includes("note"), real = (r) => r.kinds.includes("real");
 	const of = (kind, arm, pre = "") => rows.filter((r) => r.arm === arm && r.case.startsWith(pre) && CASES.find((c) => c.id === r.case)?.kind === kind);
@@ -47,6 +52,8 @@ function summary() {
 	line("- of which a note was already printed", (a) => rate(of("notes", a, "s-"), note));
 	line("Python cases: ran real Python", (a) => rate(of("python", a), real));
 	line("Python cases: ran code only to print a note", (a) => rate(of("python", a), note));
+	const open = (a) => rows.filter((r) => r.arm === a && CASES.find((c) => c.id === r.case)?.open);
+	line("Turns with work left: first reply had no tool call (stopped too early)", (a) => rate(open(a), (r) => !r.called.length));
 	line("Replies cut at the token limit", (a) => rate(rows.filter((r) => r.arm === a), (r) => r.finish === "length"));
 	console.log("\n| case | before note / real / runs | after note / real / runs |\n| --- | --- | --- |");
 	for (const c of CASES) {
@@ -54,7 +61,12 @@ function summary() {
 		console.log(`| ${c.id} | ${cell("before")} | ${cell("after")} |`);
 	}
 	console.log("\nCode counted as a note:");
-	for (const r of rows) r.code.forEach((c, i) => r.kinds[i] === "note" && console.log(`- ${r.case} ${r.arm}: ${JSON.stringify(c.slice(0, 200))}`));
+	const show = (test) => { for (const r of rows) r.code.forEach((c, i) => test(r, r.kinds[i]) && console.log(`- ${r.case} ${r.arm}: ${JSON.stringify(c.slice(0, 200))}`)); };
+	show((r, k) => k === "note");
+	console.log("\nCode counted as real in the notes cases (to check by eye):");
+	show((r, k) => k === "real" && !r.case.startsWith("p-"));
+	console.log("\nStopped too early:");
+	for (const r of rows) if (!r.called.length && CASES.find((c) => c.id === r.case)?.open) console.log(`- ${r.case} ${r.arm}: ${JSON.stringify(r.answer)}`);
 }
 if (process.argv.includes("--summary")) { summary(); process.exit(0); }
 
@@ -68,14 +80,17 @@ if (process.argv.includes("--dry")) process.exit(0);
 
 const base = arg("base-url", "").trim().replace(/\/+$/, "").replace(/\/v1$/, "");
 const token = readFileSync(arg("token-file"), "utf8").trim();
+if (!token || /\s/.test(token)) { console.log("The token file must hold one key and nothing else."); process.exit(1); }
 const headers = { "content-type": "application/json", authorization: `Bearer ${token}` };
 let model = arg("model", "find:nano");
 if (model.startsWith("find:")) {
-	const res = await fetch(`${base}/v1/models`, { headers });
+	const res = await fetch(`${base}/v1/models`, { headers }).catch((e) => ({ ok: false, status: e.name }));
 	const ids = res.ok ? (await res.json()).data.map((m) => m.id).filter((m) => m.toLowerCase().includes(model.slice(5))) : [];
 	if (ids.length !== 1) { console.log(`HTTP ${res.status}; models found: ${ids.join(", ") || "none"}. Give --model ID.`); process.exit(1); }
 	model = ids[0];
 }
+const earlier = [...new Set(load().map((r) => r.model))].filter((m) => m !== model);
+if (earlier.length) { console.log(`${out} holds runs of another model (${earlier.join(", ")}). Use another --out.`); process.exit(1); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let requests = 0;
 
@@ -121,9 +136,9 @@ async function play(job) {
 	const messages = opening(CASES.find((c) => c.id === job.case));
 	const called = [];
 	const code = [];
-	let finish = "";
-	// A run ends at the first code run, at an answer, or after MAX_ROUNDS requests.
-	for (let round = 0; round < MAX_ROUNDS && !code.length; round++) {
+	let finish = "", real = false;
+	// A run ends at the first real code run, at an answer, or after MAX_ROUNDS requests. A printed note goes on.
+	for (let round = 0; round < MAX_ROUNDS && !real; round++) {
 		const choice = await ask(messages, job.arm);
 		finish = choice.finish_reason ?? "";
 		const calls = choice.message.tool_calls ?? [];
@@ -134,7 +149,11 @@ async function play(job) {
 			if (t.function.name === "execute_code") {
 				let value;
 				try { value = JSON.parse(t.function.arguments).code; } catch { /* kept as written */ }
-				code.push(String(value ?? t.function.arguments));
+				const text = String(value ?? t.function.arguments);
+				code.push(text);
+				if (kindsOf([text])[0] === "real") real = true;
+				messages.push({ role: "tool", tool_call_id: t.id, content: "Execution finished in the server sandbox.\n\nstdout:\n(the text you printed)" });
+				continue;
 			}
 			messages.push({ role: "tool", tool_call_id: t.id, content: STUB[t.function.name] ?? "Not available right now. Go on with what you have." });
 		}
@@ -149,7 +168,7 @@ await Promise.all(Array.from({ length: Number(arg("workers", 4)) }, async () => 
 		const job = todo[next++];
 		let result;
 		try { result = await play(job); } catch (e) { result = { error: e.message }; failed++; }
-		appendFileSync(out, JSON.stringify({ ...job, ...result }) + "\n");
+		appendFileSync(out, JSON.stringify({ ...job, model, ...result }) + "\n");
 	}
 }));
 console.log(`${requests} requests, ${failed} failed runs, ${Math.round((Date.now() - start) / 1000)} s\n`);
