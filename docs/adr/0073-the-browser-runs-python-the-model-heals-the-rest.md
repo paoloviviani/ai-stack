@@ -232,3 +232,12 @@ sandbox. Shared-conversation viewers still cannot download the owner's files
 store. The storage-bloat concern that motivated the old line is bounded by the
 caps and the TTL, which already applied per conversation. Out of scope: files
 from MCP tools, and the person's own attachments.
+
+## Amendment (2027-01-01): 90 days by default
+
+The default period goes from 30 to **90 days** (owner, 2027-01-01;
+[Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012), for the release
+after 0.109.0). An administrator can set another period or none, and that
+choice stays. An hourly sweep deletes the files, no longer the TTL index
+described above. Files made in a project's chats will not be deleted by age
+once [ADR 0183](0183-project-artifacts-as-working-memory.md) is built.

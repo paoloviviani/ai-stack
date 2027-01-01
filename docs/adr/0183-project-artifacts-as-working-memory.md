@@ -22,6 +22,7 @@ The owner's example: ask a new chat about the expense report filled in a couple 
 2. **Every artifact in a project can be reached from every chat in that project,** not only documents.
 3. **Sharing with other users is a different matter.** Chats are personal, and so are artifacts. An artifact can be shared, and a shared chat brings its artifacts with it.
 4. **The ownership model changes,** as below.
+5. **Files made in a project's chats are not deleted by age, and the default period for the others goes from 30 to 90 days.** Our reading: the first part is built with project artifacts. Until then the period applies to every chat, also in projects, with the new default of 90 days ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012), for the release after 0.109.0). A period set by an administrator stays.
 
 ### Who owns an artifact
 
@@ -44,7 +45,7 @@ The owner named two ways: move an artifact under the chat that now uses it, or a
 | **Reading an artifact from another chat** | Not as such. The artifact tool and the file tools look only in their own chat. With past chats on (off by default), a search can return passages of a text artifact, without edits by hand. |
 | **Finding one** | The user can: the project's Artifacts tab lists those of their own chats, without archived ones. The model has no list of them. |
 | **Text artifacts** (documents, tables, slides, pages, code) | Their versions are derived from the chat's messages, and edits by hand are stored beside them. They last as long as the chat. |
-| **Files made by code or the document tools** (Word, Excel, PDF) | **Kept for 30 days by default,** then deleted. An administrator can change the period or remove it. |
+| **Files made by code or the document tools** (Word, Excel, PDF) | **Kept for 30 days by default** in 0.109.0, 90 in the release after it, then deleted. An administrator can change the period or remove it. One chat holds at most 200 files or 250 MB, versions included, and refuses more. |
 | **Copying one into the project** | The assistant can save an artifact or a chat file into the project files when asked, and every chat then searches that copy. It can never pin a file (ADR 0137). |
 | **Archiving a chat** | Takes it out of its project. Unarchiving does not put it back. |
 | **Deleting a chat** | Deletes its artifacts and their share links. |
@@ -54,7 +55,7 @@ The owner named two ways: move an artifact under the chat that now uses it, or a
 
 ### The gaps
 
-- **The owner's example would still fail with point 2 built,** if the expense report was an Excel, Word or PDF file and the period is the default: after two months the file is gone. A native table or document would still be there.
+- **In 0.109.0 the owner's example would fail even with point 2 built,** if the expense report was an Excel, Word or PDF file and the period is the default: after two months the file is gone. With 90 days it works for three months. Point 5 closes the gap once it is built. A native table or document would still be there.
 - **Chats cannot be shared,** so nothing can bring its artifacts along. An artifact can be shared as a frozen link; whether that is enough is open.
 
 ## How it affects the other ADRs
@@ -85,7 +86,7 @@ Everything in this section is proposed, not the owner's.
 4. **The model gets names, not contents.** A tool searches the project's artifacts by name, lists them with kind, date and chat, and then opens one. Nothing is added to every message: as with past chats (ADR 0139), the model asks when it needs it. Searching inside them can come later.
 5. **Two chats at once:** a write names the version it read, and is refused if there is a newer one, as a save by hand is refused today. Today's turn lock (ADR 0135) does not do this: it only closes the user's open editors. It would have to close them also when the turn runs in another chat.
 6. **The scratchpad is an instruction, not a feature.** In a project, the model is told that it may keep working notes in a document, should look for an existing one first, and should keep one up to date instead of starting another. It needs a test on the model in use: too many small documents would be worse than none.
-7. **Files in a project are not deleted by age.** The period would apply only to chats outside projects. That changes what an administrator's setting covers, so it needs the owner's yes. It depends on proposal 1: today archiving a chat takes it out of the project, which would put its old files back under the period, and the next sweep would delete them.
+7. **What follows from not deleting files made in a project's chats** (the owner's point 5). The administrator's period then covers only chats outside projects, and the Storage page has to say so. The limit of 200 files or 250 MB for one chat was eased by old files being deleted, so it needs another rule in a project, and the administrator needs to see what projects use. It depends on proposal 1: today archiving a chat takes it out of the project, which would put its old files back under the period, and the next sweep would delete them.
 8. **Only the user's own artifacts,** checked at each read, as for past chats.
 
 ## Open
@@ -94,7 +95,7 @@ Everything in this section is proposed, not the owner's.
 2. **Moving a chat whose artifacts other chats use too:** leave those artifacts where they are, as proposed, or take them along, so that the other chats refer to something in another project?
 3. **Does a chat that only read an artifact count as using it?** Proposed: yes, so that deleting the chat that made the expense report does not delete it while a newer chat works from it. Such a chat would then be in the artifact's list too, but show no card.
 4. **Deleting a project.** Today its chats can be kept as regular chats. Its artifacts would then move to the user's own space; proposed, not settled.
-5. **Files by age** (proposal 7).
+5. **How much a project may hold,** now that its files are not deleted by age (proposal 7).
 6. **Artifacts shown by coding agents.** The project's Artifacts tab lists them when a chat started the session. Proposed: readable from every chat, and changed only as today.
 7. **Sharing (the owner's point 3).** Who can be given an artifact or a chat, whether they only read or also edit, and whether they see later changes. This is separate work and deserves its own ADR. The owner's points 1 and 2 do not wait for it.
 8. **Experiments (ADR 0179)** keep records in the database. Does a project's working memory make part of that unnecessary?
