@@ -1,0 +1,6 @@
+import { fromRaw, requestFor } from "./contextEval";
+/** What a live review sends for one command: text and the one yes/no question. */
+export const frameFor = (raw: unknown) => {
+	const r = requestFor(fromRaw("context", raw as never), "new");
+	return { input: r.input, instructions: r.instructions };
+};
