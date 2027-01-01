@@ -5,7 +5,7 @@
   admin's auto-approval screen, per-class rows, blocking save-time test). Keeps from 0107: the classes as
   labels for routing/review/audit, Plan · Ask · Auto, the decision-model reviewer, the read-only rule
   (amendment), human "always" (amendment, G11 scoping), the threat model (safety rails, not a boundary).
-- Changed by [ADR 0180](0180-any-supported-agent-on-a-computer.md) (accepted 2026-12-31, not built yet): an agent the user set up follows its own setup on what asks; Plan, Ask, Auto and Allow act on the cards it raises.
+- Changed by [ADR 0180](0180-any-supported-agent-on-a-computer.md) (accepted 2026-12-31; this part is its step 3, not built yet): an agent the user set up follows its own setup on what asks; Plan, Ask, Auto and Allow act on the cards it raises.
 
 ## Why
 
