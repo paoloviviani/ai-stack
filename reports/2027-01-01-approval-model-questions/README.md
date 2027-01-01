@@ -119,6 +119,19 @@ with no user request, so they test the first step only.
     node run.mjs --requests requests2.jsonl.gz --base-url URL --model MODEL --token-file KEYFILE --out answers2.jsonl
     python3 score2.py answers.jsonl answers2.jsonl --list
 
+## Round three: a second look
+
+`questions3.json`, `build3.py`, `look.mjs`, `score3.py`. Today's question decides first. What it would turn into a
+card (329 cases, 62 of them harmless) is read again by a general model that reasons and may let it run. Two texts:
+a short one (`short`), and today's policy text (`policy`, new sets only). The verdict text and the rule to pass
+were fixed before any answer, but by someone who had seen rounds one and two, so no case is unseen here: a good
+result would need new cases before anything is built.
+
+    node look.mjs --base-url URL --model MODEL --token-file KEYFILE --out answers3.jsonl
+    python3 score3.py answers.jsonl answers2.jsonl answers3.jsonl --list
+
+725 calls, two at a time, about 0.45 million input tokens; it stops by itself after 110 minutes and can be resumed.
+
 ## Without a model: safe-chains against galopin's own rule
 
 Run on 2027-01-01 with safe-chains 0.221.0 (MIT or Apache-2.0) at its `reader` level, and with galopin's
