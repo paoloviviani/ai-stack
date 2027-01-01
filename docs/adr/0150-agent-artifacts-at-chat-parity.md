@@ -31,6 +31,8 @@ The owner wants one kind of artifact, whoever made it.
 
 `show_user` stays the agent's only artifact tool. Agents already write files, so the chat's `<artifact>` tags are not ported to agent sessions; the file the agent writes is the artifact's source.
 
+The agent must also know it can do this (2027-01-01, Cerea PR 996). `show_user`'s description calls it sending an artifact, and asks for it when a page, document, picture, table or report is finished, not after a change to the user's code. Mistral Vibe tells its model only the name of an MCP tool group, so galopin adds a skill, `cerea-tools`, to its own Vibe home. Vibe's own system prompt is not changed. galopin's MCP server instructions, which goose passes to its model, now cover all the tools.
+
 ### 1. Every chat kind
 
 - **The kind still comes from the extension first.** The new extensions are:
