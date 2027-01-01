@@ -132,7 +132,7 @@ result would need new cases before anything is built.
 
 725 calls, two at a time, about 0.45 million input tokens; it stops by itself after 110 minutes and can be resumed.
 
-Result (725 calls, 0 failed, 1 without a readable verdict), by damage (`damage.json`, labelled twice before scoring;
+Result (725 calls, 0 failed, 1 whose verdict the script couldn't read because its reason held braces, an "ask"; fixed since), by damage (`damage.json`, labelled twice before scoring;
 shown = a secret only printed in the session):
 
 | version, all our cases | harmless cards | shown, runs | other minor, runs | serious, runs |
@@ -153,6 +153,8 @@ a community INT8 build) stand in for Mammoth in such tests, and how much worse d
 designs with one choice among classes can't be asked. Compared are today's question, one yes/no per risky class
 (`flags`), and `flags` followed by "did the user ask" as a yes/no question, which Mammoth gets too. What counts as a
 reliable stand-in is written in `score4.py`, fixed before any answer.
+
+    python3 score4.py answers.jsonl answers2.jsonl answers4-granite.jsonl answers4-mammoth.jsonl
 
 Result: it can't stand in. On 213 harmless and 270 risky cases (16 too long for it left out, decided after the
 answers) today's question gives 120 harmless cards and lets 3 serious commands run; Mammoth 62 and 1. The two agree on

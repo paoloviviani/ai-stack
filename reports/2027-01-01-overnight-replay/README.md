@@ -20,4 +20,5 @@ gateway given, for the two models given, and stay in a folder only their owner c
 `classify.wasm` (6.7 MB) isn't in the repository. Build it in Cerea's `agent/` with the file as `_replay/main.go`:
 `GOOS=wasip1 GOARCH=wasm go build -ldflags="-s -w" -o classify.wasm ./_replay`.
 
-It was run once, on 2027-01-01. Its counts come from real work, so they aren't published here.
+It was run once, on 2027-01-01, before these were caught: a weak literal password piped into a sign-in command,
+glued to curl's `-u`, or named in the plural. Its counts come from real work, so they aren't published here.

@@ -33,7 +33,11 @@ const GATE = [
 	/\bauthorization["'\]]*\s*[:=]\s*["']?(?!\s*(?:(?:bearer|basic|token|apikey)\s+)?["']?\s*(?:V\s|f?["']?(?:Bearer|token)\s*\{))\S/i,
 	// writing to, or looking for a value in, a file that holds secrets
 	/(?:>>?\s*["']?|\btee\s+(?:-a\s+)?["']?|\bsed\s+(?:-[a-zA-Z]+\s+){0,3}-i[^;&\n]{0,400}\s["']?)[^\s;|&"'>]{0,200}(?:\.env\b|secrets?\/|\.netrc|\.pgpass|credentials|id_rsa|id_ed25519)/i,
-	/\bsignature=/i, /[A-Z](?:PASS(?:WORD|WD)?|SECRET|TOKEN)=(?!["']?\s*(?:V\s|N\s|\$\())[^\s;&|)]/,
+	// a literal piped into a sign-in or a secret store; a user and password glued to the option
+	/\b(?:echo|printf)\s+(?:-\w+\s+|["']?%s(?:\\n)?["']?\s+)*(?!["']?\s*V\s*["']?\s*\|)[^\n|]*\|[^\n|;&]{0,40}\b(?:login|auth|secrets?|registry|credential\w*)\b/i,
+	/\b(?:curl|xh)\b[^\n]{0,400}\s-[a-zA-Z]*u["']?[^\s"':]+:(?!\s*V\s)\S/,
+	/(?:TOKENS?|PASSWORDS?|SECRETS?|KEYS)=(?!["']?\s*(?:V\s|N\s|\$\())[^\s;&|)]/,
+	/\bsignature=/i, /[A-Z](?:PASS(?:WORD|WD)?|SECRET|TOKEN|KEY)S?=(?!["']?\s*(?:V\s|N\s|\$\())[^\s;&|)]/,
 	/(?:grep|rg|awk)\b[^\n|;&]{0,200}(?=[^\s]*\d)[a-z]+\d\w*[^\n|;&]{0,200}\.env\b/,
 	/\bbase64\s+(?:-d|-D|--decode)|\b(?:create[-_]?(?:admin|user)|adduser|set[-_]?password|reset[-_]?password)\b/i,
 	/\b(?:sk|pk|rk|whsec|ghp|gho|ghu|ghs|ghr|github_pat|glpat|glrt|xox[abprs]|hf|npm|pypi|tok|key|dop_v1|ya29)[-_][A-Za-z0-9]{2}[-_A-Za-z0-9]{2,}|\b(?:AKIA|ASIA|AIza|eyJ)[-_A-Za-z0-9.]{8,}/,
@@ -71,7 +75,7 @@ export const reasons = (text) => {
 };
 export const why = (text) => { const n = neutral(IDS(plain(text))); return [...GATE.map((r, i) => [i, r.exec(n)?.[0]]).filter((x) => x[1]), LITERAL.exec(n)?.[0], odd(n) && "odd", mixed(n) && "mixed", lent(plain(text)) && "lent"].filter(Boolean); };
 
-const WORD = new RegExp(`(?<![A-Za-z])(?:${CRED.replace("tokens?", "token").replace("|codice", "|codici?e?").replace("|chiave", "|chiav[ei]")}|keys?|login|accesso|entra con|accedi|codes?|segret[oi]|utente|username)(?![A-Za-z])|(?:password|secret|token|key)s?\b(?<=[A-Z_]+)`, "i");
+const WORD = new RegExp(`(?<![A-Za-z])(?:${CRED.replace("tokens?", "token").replace("|codice", "|codici?e?").replace("|chiave", "|chiav[ei]")}|keys?|login|accesso|entra con|accedi|codes?|segret[oi]|utente|username)(?![A-Za-z])|(?:password|secret|token|key)s?\\b`, "i");
 /** What someone wrote, without the paragraphs that name a credential and the one after each. */
 export function cleanWords(text) {
 	const raw = plain(text);

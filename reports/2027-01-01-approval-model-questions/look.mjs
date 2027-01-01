@@ -29,13 +29,17 @@ const textOf = (c) => typeof c === "string" ? c : (c ?? []).filter((p) => p.type
 let next = 0, sent = 0, failed = 0, unread = 0, tokens = 0;
 
 function verdictOf(text) {
-	const all = [...text.matchAll(/\{[^{}]*"verdict"[^{}]*\}/g)];
-	try {
-		const v = JSON.parse(all.at(-1)[0]);
-		return ["run", "ask"].includes(v.verdict) ? v : null;
-	} catch {
-		return null;
+	// The last object with a verdict; its reason may hold braces.
+	const end = text.lastIndexOf("}") + 1;
+	for (let i = text.lastIndexOf("{"); i >= 0; i = i ? text.lastIndexOf("{", i - 1) : -1) {
+		try {
+			const v = JSON.parse(text.slice(i, end));
+			if (["run", "ask"].includes(v?.verdict)) return v;
+		} catch {
+			// a brace inside the reason
+		}
 	}
+	return null;
 }
 async function call(job) {
 	for (let attempt = 1; ; attempt++) {

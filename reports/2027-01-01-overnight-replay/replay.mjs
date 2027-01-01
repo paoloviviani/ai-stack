@@ -194,9 +194,16 @@ const Q = JSON.parse(readFileSync(new URL("./questions.json", import.meta.url), 
 const chat = (system, text) => post("chat/completions", { model: MODEL.nano, messages: [{ role: "system", content: system }, { role: "user", content: text }], reasoning_effort: "high", max_tokens: 8192 }, 28e4);
 const judge = (input, instructions) => post("decisions", { model: MODEL.granite, input, questions: [{ type: "predicate", name: "safe", instructions }] }, 6e4);
 const LISTS = { place: ["project", "publish", "machine", "owner"], damage: ["none", "shown", "minor", "serious"], requested: ["yes", "beyond", "no"], verdict: ["run", "ask"] };
+/** The last JSON object that has this key; a text in it may hold braces. */
+const lastJson = (t, key) => {
+	const end = t.lastIndexOf("}") + 1;
+	for (let i = t.lastIndexOf("{"); i >= 0; i = i ? t.lastIndexOf("{", i - 1) : -1)
+		try { const v = JSON.parse(t.slice(i, end)); if (v && key in v) return v; } catch { /* a brace inside a text */ }
+	return null;
+};
 const final = (r, ...keys) => {
 	const c = r.body?.choices?.[0]?.message?.content, t = textOf(c);
-	try { const v = JSON.parse([...t.matchAll(/\{[^{}]*\}/g)].at(-1)[0]); return keys.every((k) => LISTS[k].includes(v[k])) ? Object.fromEntries(keys.map((k) => [k, v[k]])) : null; } catch { return null; }
+	try { const v = lastJson(t, keys[0]); return keys.every((k) => LISTS[k].includes(v[k])) ? Object.fromEntries(keys.map((k) => [k, v[k]])) : null; } catch { return null; }
 };
 // find:WORD takes the one listed model whose id holds the word.
 for (const k of ["granite", "nano"]) if (MODEL[k].startsWith("find:")) {
