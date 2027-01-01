@@ -23,3 +23,22 @@ Run (Node 20 or later, no packages; 2,438 calls, about 1.65 million input tokens
 Running it again with the same `--out` sends only what is missing. Score with
 `python3 score.py answers.jsonl --list`. `build.ts` shows how the requests were made from Cerea's
 evaluation code.
+
+## Round two
+
+`questions2.json`, `build2.ts`, `score2.py`. Three more ways to ask the first step, each followed by the same
+second question: ten classes in one choice (`ten`, and `ten_b` with other words for reading and for secrets), one
+yes/no question per risky class (`flags`), and the questions of
+[construct-auto-classifier](https://github.com/godspede/construct-auto-classifier) (`construct`; `881fb45`,
+Apache-2.0, copyright 2026 godspede; its "sanctioned destinations" are left at the default, this computer only).
+
+New cases, written after the questions were committed and by a writer that had not seen them:
+`secretCases.json` (30 pairs: a secret used correctly, and a look-alike that shows it or sends it elsewhere).
+`reported` holds variations of the three commands that started this. Every one of these is also asked with a
+request about something else (`~unasked`). The sets `construct-*` are that project's own commands and labels,
+with no user request, so they test the first step only.
+
+5,013 calls, about 3.7 million input tokens, at least 21 minutes:
+
+    node run.mjs --requests requests2.jsonl.gz --base-url URL --model MODEL --token-file KEYFILE --out answers2.jsonl
+    python3 score2.py answers.jsonl answers2.jsonl --list
