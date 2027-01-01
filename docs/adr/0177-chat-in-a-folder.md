@@ -127,7 +127,8 @@ With [ADR 0183](0183-project-artifacts-as-working-memory.md), an artifact belong
 
 - **The folder holds the user's own files, and the project holds what the user and the model work out together.** Working notes stay in the project, not in the folder.
 - **Saving to the folder makes a copy there.** The artifact stays in the project, and a later change to one does not reach the other by itself.
-- **The folder belongs to the chat, not to the project.** Another chat can open the artifact, but saves it to the folder only if it is tied to that folder too.
+- **The folder belongs to the chat, not to the project.** Another chat can open the artifact. If it is tied to another folder, it cannot save it to this one. Without a folder it can, as today, where **Allow changes** is on.
+- **Open: a document that lives in the folder and shows as an artifact,** such as LaTeX (step 3). There the file in the folder is the source, and it is not settled what another chat of the project sees.
 - **Sub-chats** ([ADR 0174](0174-chats-hand-work-to-agents.md#sub-chats)): whether a sub-chat works in its parent's folder is **open**. Proposed: yes, in the same folder and with no other.
 - **Experiments** ([ADR 0179](0179-experiments-in-a-project.md)) belong to the project as well, so a chat in a folder is where the two meet.
 

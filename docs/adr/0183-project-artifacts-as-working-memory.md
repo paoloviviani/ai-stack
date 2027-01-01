@@ -63,11 +63,11 @@ That a sub-chat reads all its parent's files, and that what it makes appears in 
 
 | ADR | What it means here | What it means there |
 |---|---|---|
-| **[0174](0174-chats-hand-work-to-agents.md#sub-chats), sub-chats** (built first) | A sub-chat reads all its parent's files, and what it makes appears in the parent. | Inside a project this becomes a case of the general rule. Until then the parent refers to what the sub-chat made, and nothing is copied, so that there is nothing to undo later. |
+| **[0174](0174-chats-hand-work-to-agents.md#sub-chats), sub-chats** (built first) | A sub-chat reads all its parent's files, and what it makes appears in the parent. | For artifacts in a project, this becomes a case of the general rule. Files the user attached still need the rule for sub-chats, and so do sub-chats outside projects. Until then, the parent should refer to what the sub-chat made and not copy it. What happens when the parent edits it, or when only the sub-chat is deleted, is for ADR 0174 to settle. |
 | **0174, deleting** | For "only this chat used it", a parent and its sub-chats count as one chat. | A sub-chat is deleted with its parent. What it made is then listed in the parent's dialog. |
-| **[0177](0177-chat-in-a-folder.md), a chat in a folder** | A folder holds the user's own files, on one computer. The project holds what the user and the model work out together, on the server. Working notes go in the project, not in the folder. | A file saved into the folder is a copy. The artifact stays in the project, and a later change to one does not reach the other by itself. |
-| **0177, from another chat** | Any chat of the project can open an artifact that came from a folder. | It can save it back only if it is tied to that folder itself. |
-| **0177, Chat or Agent** | A coding session has no project, so it does not reach the project's artifacts. | If Agent is chosen from a project, the user may expect it to. Open, and the same question as the link of ADR 0118. |
+| **[0177](0177-chat-in-a-folder.md), a chat in a folder** | A folder holds the user's own files, on one computer. The project holds what the user and the model work out together, on the server. Working notes go in the project, not in the folder. | A file saved into the folder is a copy. The artifact stays in the project, and a later change to one does not reach the other by itself. A document that lives in the folder, such as LaTeX, is the exception, and open there. |
+| **0177, from another chat** | Any chat of the project can open an artifact that came from a folder. | A chat tied to another folder cannot save it back there. A chat without a folder can, as today, where **Allow changes** is on. |
+| **0177, Chat or Agent** | A coding session does not know the project, so it does not reach the project's artifacts. | If Agent is chosen from a project, the user may expect it to. Open, and the same question as the link of ADR 0118. |
 | **[0179](0179-experiments-in-a-project.md), experiments** | A document is enough for notes on what was tried. | Facts written by code (times, state, exit code) still need records. Whether the finding can be a document that the record points to is open. |
 
 ## Proposed
@@ -76,9 +76,9 @@ Everything in this section is proposed, not the owner's.
 
 1. **Details of ownership.**
    - **Archiving a chat** leaves its artifacts where they are.
-   - **Moving a chat** into a project, between projects or out of one: the artifacts that only it used go with it. Those that other chats used stay, and the chat can still open them.
+   - **Moving a chat** into a project, between projects or out of one: the artifacts that only it used go with it. Those that other chats used stay, and the chat can still open them. This limits the rule he agreed to (moving a chat brings its artifacts along): the chat then shows a card for an artifact that the other chats of its new project cannot open. Open question 2.
    - **The store and the migration.** Today the text of a document is inside the chat's messages, edits by hand are beside them, and files are rows tied to a chat. The store should be looked at together with the file registry of ADR 0152. The migration gives each existing artifact an id, its history and one chat that refers to it. Old messages keep showing their cards. It has to be safe to run twice and to stop halfway, and the way back to an earlier version has to be written down before it ships.
-2. **Two rules for the one history.** An edit from another chat makes a new version of the same artifact, not a copy. Still to be settled:
+2. **The one history: two things to settle.** An edit from another chat makes a new version of the same artifact, not a copy.
    - Answers can be regenerated, so a chat has branches, and today versions belong to one of them.
    - Names are unique within one chat only, so artifacts need an id of their own.
 3. **The chat that made it says so:** a line such as "Changed in *Expense report 2027*", with a link. The model there sees the new text, as after an edit by hand. A note saying who changed it exists for Office and PDF files only, and would be new for the rest.
@@ -90,12 +90,18 @@ Everything in this section is proposed, not the owner's.
 
 ## Open
 
-1. **Chats outside projects.** Their artifacts live in the user's own space. Can every other chat outside projects reach them, or only the chats that refer to them? Proposed: only those, because the owner asked for reach within a project.
-2. **Deleting a project.** Today its chats can be kept as regular chats. Its artifacts would then move to the user's own space; proposed, not settled.
-3. **Files by age** (proposal 7).
-4. **Artifacts shown by coding agents.** The project's Artifacts tab lists them when a chat started the session. Proposed: readable from every chat, and changed only as today.
-5. **Sharing (the owner's point 3).** Who can be given an artifact or a chat, whether they only read or also edit, and whether they see later changes. This is separate work and deserves its own ADR. The owner's points 1 and 2 do not wait for it.
-6. **Experiments (ADR 0179)** keep records in the database. Does a project's working memory make part of that unnecessary?
+1. **Chats outside projects.** Their artifacts live in the user's own space. The owner agreed that this works the same way as in a project, which could mean that every chat outside projects can reach them. Proposed: only the chats that refer to them, which is narrower. His to confirm.
+2. **Moving a chat whose artifacts other chats use too:** leave those artifacts where they are, as proposed, or take them along, so that the other chats refer to something in another project?
+3. **Does a chat that only read an artifact count as using it?** Proposed: yes, so that deleting the chat that made the expense report does not delete it while a newer chat works from it. Such a chat would then be in the artifact's list too, but show no card.
+4. **Deleting a project.** Today its chats can be kept as regular chats. Its artifacts would then move to the user's own space; proposed, not settled.
+5. **Files by age** (proposal 7).
+6. **Artifacts shown by coding agents.** The project's Artifacts tab lists them when a chat started the session. Proposed: readable from every chat, and changed only as today.
+7. **Sharing (the owner's point 3).** Who can be given an artifact or a chat, whether they only read or also edit, and whether they see later changes. This is separate work and deserves its own ADR. The owner's points 1 and 2 do not wait for it.
+8. **Experiments (ADR 0179)** keep records in the database. Does a project's working memory make part of that unnecessary?
+
+## Could use the same machinery
+
+- **The mail draft the user can edit before it is sent** (C490). The owner thinks it can use the machinery of native documents (2027-01-01). It stays in the backlog and is not part of this design.
 
 ## Not part of this
 

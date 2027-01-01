@@ -9,7 +9,7 @@
   - ADR 0118 (parked): a workspace linked to a project.
 - **To review together:**
   - [ADR 0183](0183-project-artifacts-as-working-memory.md) (direction accepted 2027-01-01): a project's artifacts are its working memory. Notes on what was tried could be such a document, so question 5 below asks what still needs a record.
-  - [ADR 0177](0177-chat-in-a-folder.md): the chat's folder holds the code and the result files of an experiment.
+  - [ADR 0177](0177-chat-in-a-folder.md): the chat's folder can hold the code and the result files of an experiment.
   - [ADR 0174](0174-chats-hand-work-to-agents.md#sub-chats): a sub-chat may run part of an experiment. Proposed: what it records belongs to the same project and names the parent chat.
 - **Based on:** reading Cerea at `1a9e051` and [OpenResearch](https://github.com/alphaXiv/OpenResearch) at `c4803af`. **Nothing was run.**
 - **Taken from:** the first drafts of ADR 0176, which held this text until 2026-12-28.
@@ -58,4 +58,4 @@ Nothing is waiting on these.
 2. Is a switch on the project right?
 3. Should members see each other's shared experiments?
 4. Which runs count besides remote jobs: a Python run in the sandbox, a command in a coding session, code run in the user's own JupyterHub? The owner wants JupyterHub to be one of the places to run (2026-12-28; [ADR 0176, section 3](0176-remote-jobs.md#3-another-place-to-run-the-users-own-jupyterhub), C450).
-5. With project artifacts (ADR 0183), could the finding be a document that the record points to, with only the facts written by code kept as records? A document is the user's own until shared, which fits the draft described above.
+5. With project artifacts (ADR 0183), could the finding be a document that the record points to, with only the facts written by code kept as records? It would need two things first: sharing an artifact with the project's members (ADR 0183, open question 7), and a rule that deleting a chat or a project does not remove a document that a record points to.

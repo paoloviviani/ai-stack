@@ -24,7 +24,7 @@ Neither worked in Cerea 0.103.0, which this page starts from. An Office file cha
 | **3. Remote jobs** | The chat submits a Slurm job over ssh, and is woken when it ends. The chat also manages the user's servers on their own JupyterHub and runs code there. | [0176](../docs/adr/0176-remote-jobs.md) | C445, C450 (JupyterHub) |
 | **4. Experiments in a project** | A project remembers what was tried, how, and what was learned. | [0179](../docs/adr/0179-experiments-in-a-project.md) | C445 |
 
-**Reviewed together with these, built in the same period** (owner, 2027-01-01): [ADR 0183](../docs/adr/0183-project-artifacts-as-working-memory.md) (C489), a project's artifacts as its working memory. Every chat of a user in a project can open what the others made. It affects parts 1 and 4, and its [table](../docs/adr/0183-project-artifacts-as-working-memory.md#how-it-affects-the-other-adrs) says how.
+**To be reviewed together with these, and to come in the same period if approved** (owner, 2027-01-01): [ADR 0183](../docs/adr/0183-project-artifacts-as-working-memory.md) (C489), a project's artifacts as its working memory. Every chat of a user in a project can open what that user's other chats there made. It affects parts 1 and 4, and its [table](../docs/adr/0183-project-artifacts-as-working-memory.md#how-it-affects-the-other-adrs) says how.
 
 ## The experience, across all parts
 
@@ -34,7 +34,7 @@ This is one way it could feel, to react to. The open choices are marked.
 2. **Always knowing where.** The folder and the computer stay visible at the top of the chat, with whether the computer can be reached. When it cannot, the chat says so and says what it cannot do. The rest goes on.
 3. **Files.** The assistant opens files from the folder, and the user sees them beside the chat with the viewers and editors that Cerea already has. Changes are saved back to the folder. A replaced file can be brought back.
 4. **Long requests.** The user sees the steps as today. When the context fills up, the chat summarizes its earlier steps and carries on, with one quiet line that says so.
-5. **Things that take hours.** A job shows under **Background work** in the chat, beside helpers and coding sessions. When it ends, the chat wakes up and reports. No separate place to look at.
+5. **Things that take hours.** A job shows under **Background work** in the chat, beside sub-chats (today helpers) and coding sessions. When it ends, the chat wakes up and reports. No separate place to look at.
 6. **What stays.** In a project where **Experiments** is on, the facts of each run are recorded without anybody writing them down. The user's next chat in the project can look them up, and so can other members once the user shares them.
 
 **What keeps it one thing:**
@@ -65,6 +65,8 @@ The look at OpenResearch ([ideas from similar tools](ideas-from-similar-tools.md
 3. **The chat tied to a folder** (ADR 0177 step 2), then **compiling LaTeX** (step 3).
 4. **Remote jobs** (ADR 0176), after secrets management (C148), which the owner wants first. The JupyterHub connector (C450) has no priority yet.
 5. **Experiments** (ADR 0179). They can record work without a cluster, but are most useful after 4.
+
+**Project artifacts** (ADR 0183) have no place in this order yet. That is open for the review.
 
 Steps 1 to 3 are the office work, and they already carry the paper and the literature review. Steps 4 and 5 can follow without holding them up.
 
