@@ -51,7 +51,9 @@ Seen on the way, not a fault of this release: more than about 12 sign-ins of one
 
 - How well a real approval model judges: one harmless command was tried, no risky one, and not Mammoth. Mistral Vibe with a real model, and the pages in a browser with a real model (the check used the API).
 - galopin on macOS and on Windows, galopin in Docker, Safari.
-- The browser extension in a real browser, and a sign-in provider other than the bundled one.
+- The browser opening other sites without a card (Cerea #998), with a real model, in the desktop panel and in a scheduled chat.
+- The browser extension on a Mac or with the bundled Authelia: its own tests used Chromium and a stand-in sign-in provider.
+- Cerea with a sign-in provider other than the bundled one.
 
 ## Risks
 
