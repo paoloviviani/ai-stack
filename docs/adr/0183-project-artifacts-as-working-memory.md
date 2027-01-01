@@ -17,6 +17,7 @@ The owner's example: ask a new chat about the expense report filled in a couple 
 1. **Native documents are the working memory.** The user and the model already write them together. They stay in the artifacts panel. The model only has to know that it may use them as a scratchpad.
 2. **Every artifact in a project can be reached from every chat in that project,** not only documents.
 3. **Sharing with other users is a different matter.** Chats are personal, and so are artifacts. An artifact can be shared, and a shared chat brings its artifacts with it.
+4. **The ownership model should change.** He named two ways, moving an artifact under the chat that now uses it, or allowing artifacts without a chat, and asked for ideas. Ours is the first proposal below; it waits for his answer.
 
 **Our reading:** there is no new kind of object, and project files and pinning do not change (he called pinning unrelated). Point 2 covers a user's own chats: in a shared project, a colleague's artifacts stay out of reach unless they share them.
 
@@ -48,23 +49,27 @@ A sub-chat reads all its parent's files, and what it makes appears in the parent
 
 Everything in this section is proposed, not the owner's.
 
-1. **The model gets names, not contents.** A tool searches the project's artifacts by name, lists them with kind, date and chat, and then opens one. Nothing is added to every message: as with past chats (ADR 0139), the model asks when it needs it. Searching inside them can come later.
-2. **One artifact, one history.** An edit from another chat makes a new version of the same artifact, not a copy. This is real work:
-   - Edits by hand are already stored outside the messages, but for documents and tables only, and always as the user's. An edit from another chat would need its author and its chat with it, and more types.
-   - Versions belong to a branch of the chat that made them, so a rule has to say which branch is meant. Proposed: the one the user sees in that chat.
-   - Files (Word, Excel, PDF) are stored in another way and need their own rule.
-   - Names are unique within one chat only, so the tool has to name the chat too.
+1. **An artifact belongs to the user and lives in the project.** Chats only refer to it. Outside projects it lives in the user's own space.
+   - It is close to the owner's second way, but no artifact is ever orphaned: its place is the project, not a chat.
+   - Moving it under the newest chat was the other way. The first chat would lose it, and two chats using it would pass it back and forth.
+   - Archiving a chat, or moving it, would leave its artifacts where they are.
+   - **Deleting a chat** would delete the artifacts that only it used, after listing them with a choice to keep them. Those that other chats used stay.
+   - It needs a store of its own and a migration. Today the text of a document is inside the chat's messages, and files are rows tied to a chat. It should be looked at together with the file registry of ADR 0152.
+2. **One artifact, one history.** An edit from another chat makes a new version of the same artifact, not a copy, and each version says which chat made it. Two things need a rule:
+   - Answers can be regenerated, so a chat has branches, and today versions belong to one of them.
+   - Names are unique within one chat only, so artifacts need an id of their own.
 3. **The chat that made it says so:** a line such as "Changed in *Expense report 2027*", with a link. The model there sees the new text, as after an edit by hand. A note saying who changed it exists for Office and PDF files only, and would be new for the rest.
-4. **Two chats at once:** a write names the version it read, and is refused if there is a newer one, as a save by hand is refused today. Today's turn lock (ADR 0135) does not do this: it only closes the user's open editors. It would have to close them also when the turn runs in another chat.
-5. **The scratchpad is an instruction, not a feature.** In a project, the model is told that it may keep working notes in a document, should look for an existing one first, and should keep one up to date instead of starting another. It needs a test on the model in use: too many small documents would be worse than none.
-6. **Files in a project are not deleted by age.** The period would apply only to chats outside projects. That changes what an administrator's setting covers, so it needs the owner's yes. Archiving a chat, or taking it out of the project, would put its old files back under the period, and the next sweep would delete them. So this depends on the answer about archiving below.
-7. **Only the user's own artifacts,** checked at each read, as for past chats.
+4. **The model gets names, not contents.** A tool searches the project's artifacts by name, lists them with kind, date and chat, and then opens one. Nothing is added to every message: as with past chats (ADR 0139), the model asks when it needs it. Searching inside them can come later.
+5. **Two chats at once:** a write names the version it read, and is refused if there is a newer one, as a save by hand is refused today. Today's turn lock (ADR 0135) does not do this: it only closes the user's open editors. It would have to close them also when the turn runs in another chat.
+6. **The scratchpad is an instruction, not a feature.** In a project, the model is told that it may keep working notes in a document, should look for an existing one first, and should keep one up to date instead of starting another. It needs a test on the model in use: too many small documents would be worse than none.
+7. **Files in a project are not deleted by age.** The period would apply only to chats outside projects. That changes what an administrator's setting covers, so it needs the owner's yes. It depends on proposal 1: today archiving a chat takes it out of the project, which would put its old files back under the period, and the next sweep would delete them.
+8. **Only the user's own artifacts,** checked at each read, as for past chats.
 
 ## Open
 
-1. **Deleting a chat whose artifacts other chats use.** Delete them with the chat, after a warning that names them, or keep them in the project? Proposed: ask when deleting, and keep them if the user says so. Kept ones need a home without a chat, which does not exist today.
-2. **Archiving, and moving a chat out of the project.** Do its artifacts stay reachable? We read the owner's example as a yes for archiving, since a finished report is what gets archived. Cerea keeps no record of the project an archived chat was in, so that would have to be stored. Deleting the project raises the same question when its chats are kept.
-3. **Files by age** (point 6 of the proposals).
+1. **Ownership:** proposal 1, or one of the owner's two ways?
+2. **Deleting a project.** Today its chats can be kept as regular chats. Its artifacts would then move to the user's own space; proposed, not settled.
+3. **Files by age** (proposal 7).
 4. **Artifacts shown by coding agents.** The project's Artifacts tab lists them when a chat started the session. Proposed: readable from every chat, and changed only as today.
 5. **Sharing (the owner's point 3).** Who can be given an artifact or a chat, whether they only read or also edit, and whether they see later changes. This is separate work and deserves its own ADR. The owner's points 1 and 2 do not wait for it.
 6. **Experiments (ADR 0179)** keep records in the database. Does a project's working memory make part of that unnecessary?
