@@ -272,7 +272,16 @@ Nothing changes until this is built. Then:
 
 ### Files
 
-A sub-chat reads its parent's files where they are; they are not copied. The alternative was that the parent names the files to pass on. That is tighter, but a small model would forget some. How a file that a sub-chat makes is stored, so that it appears in both, is settled when this part is built.
+That a sub-chat reads all its parent's files, and that what it makes appears in the parent, is decided. How is proposed here:
+
+- **Nothing is copied or moved.** A file stays stored under the chat that made it. The other chat refers to it by its id, its version and that chat. The alternative for reading, that the parent names the files to pass on, is tighter, but a small model would forget some.
+- **One function answers "may this chat open this artifact or file?"**, and every tool asks it. Here the answer is "the same chat, its parent or its sub-chat". ADR 0183 can later widen it to "the same user and the same project" in one place.
+- **Two files may have the same name** in a parent and its sub-chat, so a name alone never identifies one.
+- **Keep as its own chat** leaves the parent's references working.
+- **When the parent edits something a sub-chat made,** the new version belongs to the parent and is based on the sub-chat's version, which stays as it was.
+- **When only the sub-chat is deleted,** what it made goes with it, also where the parent refers to it. The confirmation names those files. Archiving the sub-chat tidies up without losing anything.
+
+**Artifacts later belong to the project** ([ADR 0183](0183-project-artifacts-as-working-memory.md), direction and ownership accepted 2027-01-01, built after sub-chats). For artifacts in a project, files between parent and sub-chat then become a case of its general rule. Files the user attached, and sub-chats outside projects, still need the rule here.
 
 ### Connector forms
 
@@ -286,6 +295,7 @@ When a scheduled reply parks, its run is recorded today as "Answered" and the us
 
 - **The short start** or the parent's full one. It is measured first.
 - **The Artifacts pages:** whether files made in a sub-chat are listed there, and under which chat.
+- **A chat in a folder** ([ADR 0177](0177-chat-in-a-folder.md)): whether a sub-chat works in its parent's folder. Proposed there: yes, in the same folder and with no other.
 
 ## How we will know
 
