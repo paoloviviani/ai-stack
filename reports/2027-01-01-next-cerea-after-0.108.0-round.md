@@ -2,7 +2,7 @@
 
 - **Date:** 2027-01-01.
 - **Status:** test round done, nothing found that stops the release. Not released: no release pull request, tag or live change is part of this report. Whoever releases adds the version, the release commit and the release script's result.
-- **Tested commit:** Cerea main `d3910f651` (steps 1 to 3 of ADR 0180, PRs #1005 and #1006 included) merged with PR #1007 at `4910a45c5` (the approval model's threshold and policy text). #1007's later head `5169559aa` changes one sentence on the page, in its languages, and the changelog, no code: the browser tests ran on it, the upgrade tests were not repeated. **If #1007 changes again in code, the approval part must be repeated.**
+- **Tested commit:** Cerea main `d3910f651` (steps 1 to 3 of ADR 0180, PRs #1005 and #1006 included) merged with PR #1007 at `4910a45c6` (the approval model's threshold and policy text). #1007 was then merged as main `b98ec0959`, all checks green. That main differs from the build of the upgrade tests only in the changelog and one sentence in three language files; the browser tests here ran on exactly its content.
 - **Gateway:** Pystino 0.53.0, unchanged.
 - **Where:** a cloud machine (Linux x64) with the real images of Cerea, Pystino and Authelia from the deploy kit, real opencode 2.6.0, goose 1.63.0 and Mistral Vibe 3.2.9. **Every model was a stand-in**, the approval model too.
 
@@ -13,6 +13,7 @@
 | **Cerea 0.107.0 to 0.108.0 to the candidate, the documented way** | **Passed.** Healthy, users stay signed in, no error line in the chat's log, a chat, a knowledge base and a project made before are intact. No database step for Pystino. |
 | **Back to 0.108.0 and forward again, on the same data** | **Passed.** Sessions, history and sign-in kept, with the new galopin and with the old one put back. 0.108.0 ignores a stored threshold and policy text, as it did, and leaves them in place. Restoring a backup, the documented way back, was not tried. |
 | **Threshold and policy text saved before 0.108.0** | **Apply again.** 60% and a text saved on 0.107.0 survived 0.108.0, also a save made there, and show on the page. At 70% certainty a command ran with no card and the model got the user's text; at 55% a card came and the declined command did not run. A new threshold saved on the page stays after a reload. |
+| **The Approval model page** | **Passed.** An own text is saved; Reset to default removes it and keeps the threshold. "Test on the standard cases" uses the unsaved text and stores nothing. With the model set to None the two fields are hidden and their values kept, back once a model is chosen. The page is in Italian for an Italian user. |
 | **Upgrading galopin on two computers paired on 0.108.0**, one with its own providers and with terminals and agent tools off | **Passed.** Same pairing and policy; what was off stays off. Sessions, schedules and profiles work and keep opencode, which stays the default. goose and Vibe appear. Ask still shows a card. |
 | **Old galopin with the new Cerea** | **Passed**: history, Ask, Auto, threshold and policy text. |
 | **A project's own opencode setup** | **As documented.** Loaded after the galopin upgrade on the normal computer, still ignored on the one with its own providers. |
@@ -35,7 +36,6 @@
 - galopin on macOS and on Windows, galopin in Docker, Safari.
 - The browser extension in a real browser, and a sign-in provider other than the bundled one.
 - The release script's own checks (a fresh kit, the upgrade check from the oldest release): they run at release time.
-- One CI job of #1007's last head (`check`) was still running when this was written.
 
 ## Risks
 
