@@ -112,6 +112,6 @@ Built in [Cerea #994](https://github.com/paoloviviani/Cerea/pull/994), backlog C
 The amendment of 2026-12-31 went further than the owner meant: the threshold and the policy text were to be joined on one page, not removed. They return on the "Approval model" page, next to the choice of model, with 85% as the default. Nothing is built and no release is named: Auto stays as it is until its whole design is settled.
 
 - **To settle before a build:** what happens to the values users had stored before, which are ignored today.
-- **For the own text:** a general model with today's long policy text made more needless cards than with a short question (`reports/2027-01-01-approval-model-questions/`, round three). An own text needs measuring too.
+- **For the own text:** a general model used as a second look made more needless cards with today's long policy text than with a short question (`reports/2027-01-01-approval-model-questions/`, round three). An own text needs measuring too.
 - **Dropped:** letting the agent delete freely what it created itself. Who created the target can't be established often enough.
 - **Still open:** whether permissions follow the place a command acts on, and a second look by a reasoning model.
