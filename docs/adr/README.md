@@ -192,7 +192,7 @@ verified is marked as such in the ADR that depends on it.
 | [0177](0177-chat-in-a-folder.md) | A chat works in one folder on the user's computer: any type of file saved back, undo, the computer off, and LaTeX compiled there — step 1 (saving and Undo) accepted and built 2026-12-28; the rest proposed, to be reviewed |
 | [0178](0178-long-work-in-one-reply.md) | Long work in one reply: summaries between tool rounds, generous limits, long tool results kept in a file; extends 0164 and 0171 — proposed 2026-12-28, to be reviewed; nothing built |
 | [0179](0179-experiments-in-a-project.md) | Experiments recorded in a project, with a skill and a tool turned on per project — proposed 2026-12-28, to be reviewed; nothing built |
-| [0180](0180-any-supported-agent-on-a-computer.md) | Any supported coding agent on a paired computer, found by galopin; the user's own setup decides what asks; "Force Pystino models" under an administrator's switch; a shorter Pair dialog — accepted 2026-12-31; nothing built; changes 0158, 0109 and 0110 |
+| [0180](0180-any-supported-agent-on-a-computer.md) | Any supported coding agent on a paired computer, found by galopin; the user's own setup decides what asks; "Force Pystino models" under an administrator's switch; a shorter Pair dialog — accepted 2026-12-31; steps 1 and 2 merged, step 3 being built; changes 0158, 0109 and 0110 |
 
 **0015, 0016 and 0041 — the chat frontend decisions — moved to the `chat`
 branch with the chat application itself** (A Vite SPA on `packages/ui` with
