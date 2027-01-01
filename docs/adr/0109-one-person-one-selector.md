@@ -115,4 +115,4 @@ The amendment of 2026-12-31 went further than the owner meant: the threshold and
 - **For the own text:** a general model used as a second look made more needless cards with today's long policy text than with a short question (`reports/2027-01-01-approval-model-questions/`, round three). An own text needs measuring too.
 - **Dropped:** letting the agent delete freely what it created itself. Who created the target can't be established often enough.
 - **Place, not as a setting:** that permissions depend on where a command acts is fine with the owner, but users get no new setting for it. The owner's idea, not decided: a tool, like a memory, with which the model stores standing rules for a computer.
-- **Still open:** the design as a whole, which the owner is reconsidering, a second look by a reasoning model included.
+- **Still open:** the rest of Auto's design, which the owner is reconsidering, including a second look by a reasoning model.
