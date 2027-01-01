@@ -28,7 +28,7 @@ Neither worked in Cerea 0.103.0, which this page starts from. An Office file cha
 
 This is one way it could feel, to react to. The open choices are marked.
 
-1. **Starting.** Near the message box there is a menu, **Work in a folder**, with the folders the user has shared from their computers. Choosing one ties the chat to it. A chat without a folder works as today. *Open: this menu, a question from the chat when it needs a folder, or both (ADR 0177).*
+1. **Starting.** Near the message box there is a menu, **Work in a folder**, with the folders the user has shared from their computers. Choosing one ties the chat to it. A chat without a folder works as today. *Open: this menu, a question from the chat when it needs a folder, or both (ADR 0177).* The same place could offer the choice between a chat and a coding agent (owner's idea, 2027-01-01; [ADR 0177](../docs/adr/0177-chat-in-a-folder.md#chat-or-agent-in-the-message-box)).
 2. **Always knowing where.** The folder and the computer stay visible at the top of the chat, with whether the computer can be reached. When it cannot, the chat says so and says what it cannot do. The rest goes on.
 3. **Files.** The assistant opens files from the folder, and the user sees them beside the chat with the viewers and editors that Cerea already has. Changes are saved back to the folder. A replaced file can be brought back.
 4. **Long requests.** The user sees the steps as today. When the context fills up, the chat summarizes its earlier steps and carries on, with one quiet line that says so.
@@ -76,6 +76,8 @@ Steps 1 to 3 are the office work, and they already carry the paper and the liter
 - **Secrets and shared projects** (2026-12-28): secrets management comes before remote jobs and the rest of the compute work. Settings of a place to run may be shared in a project; credentials are not, and each member brings their own.
 - **JupyterHub** (2026-12-28): users reach their own servers on a hub, also where no MCP server is installed, and can start and stop them. It is one of the places to run in Experiments. Hosting a hub is out of scope.
 - **Experiments** (2026-12-27): a skill and a tool, enabled in chosen projects.
+- **Chat or Agent in the message box** (2027-01-01): part of this overhaul, like the chat tied to a folder, with the place where the agent runs below the message box.
+- **A deep research mode** (2027-01-01): the owner doubts it. It would be another knob, chats already have to-dos and progress, and an assistant can do it when asked. Not planned, and not ruled out.
 - **LaTeX** (2026-12-27): a real artifact with code and preview, rendered by the LaTeX on the user's computer. No Overleaf integration in Cerea.
 - **A project is a chat concept and has no folder** (2026-12-27). Bringing chat and coding agents together is the real difficulty.
 

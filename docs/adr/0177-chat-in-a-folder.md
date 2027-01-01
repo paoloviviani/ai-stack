@@ -113,12 +113,29 @@ The folder is reachable from the web or a phone as long as the computer is on. W
 ## Safety (proposed, not decided by the owner)
 
 - **Mixing sources is the risk.** A chat that reads the folder and also the web or email can be tricked by an instruction hidden in either into sending a file out. Tying the chat to one folder limits the damage and does not remove it.
-- **So sending out needs care, also on Allow.** One option: once a chat has read its folder, actions that send content to somebody else ask every time. That costs more cards. **Open.**
+- **So sending out needs care, also on Allow.** One option: once a chat has read its folder, actions that send content to somebody else ask every time. That costs more cards. **Open.** On 2027-01-01 the owner said no to a general rule that asks more when private data and outside text meet in a run; whether that covers the folder too is to be confirmed.
 - **Undo covers mistakes in the folder,** which is why it came with step 1 and not later.
 
 ## Folders that hold a repository
 
 The same menu could serve both kinds of work, with a coding agent offered when the folder holds a repository. The chat's own tools stay available for its documents. This touches ADR 0174 (chats hand work to agents, proposed) and is **open**. So is whether the chat may change files in a workspace, which it can only read today, and whether the menu lists workspaces at all.
+
+## Chat or Agent in the message box
+
+**The owner's idea** (2027-01-01, from the look at [Odysseus](../../reports/ideas-from-similar-tools.md#odysseus)): choose chat or agent in the message box, with the place where the agent runs below it. It belongs to the overhaul, with the chat tied to a folder. The idea is the owner's; what follows is **proposed**, and nothing is approved for building.
+
+- **The choice is made when starting.** A coding session's agent, computer and workspace are fixed from its first message. After it, the choice goes away and the place stays visible; for a chat with a folder that is the top of the chat, as in step 2.
+- **One line below the message box says where.** For an agent: the computer or cloud environment, the workspace and, where there are several, the agent. For a chat: **Work in a folder**, empty unless the user picks one. So the menu of step 2 and this choice are one line, not two.
+- **Plan, Ask, Auto and Allow** are inside the message box when Agent is chosen, as in a session today.
+- **What was typed stays** when the user changes the choice. If the computer is off or refuses the session, the reason shows on that line and the text is kept.
+- **Users without coding agents** see no choice.
+- **The same on the web, the phone and the Mac app.** On a phone the line is one button that opens a sheet.
+- **New session** would open the same page with Agent chosen, and could replace its dialog. That dialog also sets the model, a profile (agent and model together) and an optional title, adds a folder, and opens pairing when no computer is paired. Each needs a place first: the model and the profile in the message box's model menu or on the line below, adding a folder and pairing in the menu of places. The same dialog also opens from a workspace, from the workspace's menu and from `/new` in a session. Removing it needs the owner's explicit yes.
+- **Sub-chats are not affected** ([ADR 0174](0174-chats-hand-work-to-agents.md#sub-chats)). This is what the user starts; a sub-chat is what a chat starts.
+
+**Different from Odysseus,** where the switch means "may it use tools?", within one conversation and always on its server, and the server often moves a Chat message to Agent by itself. A chat in Cerea already has tools, so here Agent means a coding agent in a folder on a chosen computer.
+
+**Open:** whether the word is Agent or Code, since somebody doing office work could pick Agent and get a coding agent; and whether it always starts on Chat or remembers the last choice. Proposed: Code, and always Chat.
 
 ## Alternatives considered
 
@@ -136,3 +153,4 @@ Nothing is waiting on these.
 2. ~~The previous versions: on the computer, or in the chat?~~ Decided on 2026-12-28: on the computer, see Undo.
 3. Sending content out, once the chat has read the folder: ask every time, or follow the chat's setting?
 4. Folders with a repository: the same menu, with the agent as an option?
+5. Chat or Agent in the message box: the word, and where it starts.
