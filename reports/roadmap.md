@@ -17,11 +17,11 @@ Being listed here is not a go to build or to release. Each item's state and deta
 
 These don't hold up the two items above.
 
-- **Pystino providers.** Ollama Cloud built in, provider files in YAML, and prices from public sources.
-  [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90](backlog.md#4-pystino)
+- **Pystino providers.** Provider files in YAML: built, not merged. Ollama Cloud as a built-in provider, and prices from public sources: in progress.
+  [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90, P91](backlog.md#4-pystino)
 - **Claude Code as an agent in galopin.** Started on a branch.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) (step 4) · [C478](backlog.md#3-agents-galopin-and-desktop)
-- **Next small release.** Refresh models, `galopin service restart`, and opencode turns that stayed hidden. Built, not merged.
+- **Next small release.** Refresh models, `galopin service restart`, and opencode turns that stayed hidden. Built, not merged. The restart command has no backlog row.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) · [C487, C488](backlog.md#3-agents-galopin-and-desktop)
 - **Python tool.** One line in its description, so that models don't run code only to print a note. No ADR or backlog row.
 
@@ -30,7 +30,7 @@ These don't hold up the two items above.
 Reviewed together, and not approved for building yet.
 
 - **The office and research overhaul.** One item, including chats tied to a folder, and Chat or Agent in the message box.
-  [Overview](office-and-research-overhaul.md), [ADR 0177](../docs/adr/0177-chat-in-a-folder.md), [0178](../docs/adr/0178-long-work-in-one-reply.md), [0176](../docs/adr/0176-remote-jobs.md), [0179](../docs/adr/0179-experiments-in-a-project.md) · [C445](backlog.md#1-owner-decisions)
+  [Overview](office-and-research-overhaul.md), [ADR 0177](../docs/adr/0177-chat-in-a-folder.md), [0178](../docs/adr/0178-long-work-in-one-reply.md), [0176](../docs/adr/0176-remote-jobs.md), [0179](../docs/adr/0179-experiments-in-a-project.md) · [C445 and the rows it names](backlog.md#1-owner-decisions)
 - **Project artifacts.** Every chat in a project can read and continue what the user's other chats there made.
   [ADR 0183](../docs/adr/0183-project-artifacts-as-working-memory.md) · [C489](backlog.md#2-cerea-chat)
 
@@ -43,7 +43,7 @@ Reviewed together, and not approved for building yet.
 
 - **Editable mail draft.** It could use the same machinery as native documents.
   [ADR 0183](../docs/adr/0183-project-artifacts-as-working-memory.md#could-use-the-same-machinery) · [C490](backlog.md#2-cerea-chat)
-- **Cost reconciliation.** For all providers, as one general approach.
+- **Cost reconciliation.** The owner wants one general approach for all providers; the ADR is an earlier proposal.
   [ADR 0140](../docs/adr/0140-provider-bill-reconciliation.md) · [C295](backlog.md#1-owner-decisions)
 
 ## Trail
