@@ -1,6 +1,6 @@
 # ADR 0180: Any supported coding agent on a paired computer, found by galopin
 
-- **Status:** Accepted (owner, 2026-12-31). Steps 1 and 2 are merged to Cerea's main (PRs 999 and 1000). Step 3 is being built (owner's go 2027-01-01), and the three are released together; step 4 is not started.
+- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are merged to Cerea's main (PRs 999, 1000 and 1005), to be released together after 0.108.0; step 4 is not started.
 - **Backlog:** C478 (this work), C314 (engine manifests). C476 and C477 are separate and not decided here.
 - **Changes:** ADR 0158 (who may keep an agent's own providers), ADR 0109 (whose approval rules apply), ADR 0110 (a computer runs one engine), ADR 0090 and ADR 0152 (where the built-in secret list applies, and terminals as a choice), and the C314 decisions of 2026-12-18 (pinned binaries only; no engine without gateway wiring; no engine without an always-ask mode).
 - **Based on:** Cerea `5a14ffb0d` read, not run; the current documentation of the agents; and `claude-agent-acp` 0.120.1 and `codex-acp` 2.18.0 started with a clean home and no account, up to an open session. No real turn was run on either.
@@ -108,7 +108,7 @@ Settled while building step 2 (ours):
 Settled for step 3 (ours):
 
 - **The switch is a setting of the deployment** in the administrator's Agents section, off by default. When it is turned off again, a running turn on another model is stopped, new ones are refused, and agents on their own setup run on Cerea's settings while it is off.
-- **A computer paired with models not forced keeps that choice,** and it takes effect only while the switch is on.
+- **A computer paired with models not forced keeps that choice,** and it takes effect only while the switch is on. Until then the Computers page says on that computer that its own models are held back, with a link for an administrator.
 
 ## Consequences
 
@@ -122,7 +122,7 @@ Settled for step 3 (ours):
 
 opencode, goose and Vibe run against a mock model and through Pystino. The Claude Code adapter should allow the same, which is still to be shown with a real turn. The owner allows small tests of Claude Code on a Claude subscription. A Mistral plan and a Mac need the owner.
 
-One session used from a terminal and through ACP at the same time was tested on 2027-01-01 with the real programs (opencode 2.6.0, goose 1.63.0, Vibe 3.2.9, Claude Code 2.1.358) and a stand-in model, without galopin. Each was tried first against a second ACP process or server, and then against the agent's own interactive program. The same test has to be repeated through galopin.
+One session used from a terminal and through ACP at the same time was tested on 2027-01-01 with the real programs (opencode 2.6.0, goose 1.63.0, Vibe 3.2.9, Claude Code 2.1.358) and a stand-in model, without galopin. Each was tried first against a second ACP process or server, and then against the agent's own interactive program. Through galopin, with opencode, goose and Vibe, turns that follow each other were tested: a session begun in a terminal is listed, carried on in Cerea and then in the terminal again, and in one begun in Cerea every message appears once and in order. Of use at the same moment, only the warning (opencode, goose) and the lock (Vibe) were tested. Also tested with the real programs: a computer paired with galopin 0.108.0 and upgraded in place. Not tested: two turns at the same moment through galopin, macOS, a real gateway with a real model, and a prompt that waits in a queue while galopin restarts.
 
 ## Options not taken
 
