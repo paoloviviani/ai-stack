@@ -116,3 +116,15 @@ The amendment of 2026-12-31 went further than the owner meant: the threshold and
 - **Dropped:** letting the agent delete freely what it created itself. Who created the target can't be established often enough.
 - **Place, not as a setting:** that permissions depend on where a command acts is fine with the owner, but users get no new setting for it. The owner's idea, not decided: a tool, like a memory, with which the model stores standing rules for a computer.
 - **Still open:** the rest of Auto's design, which the owner is reconsidering, including a second look by a reasoning model.
+
+## Amendment 2027-01-01: the threshold and the user's own policy text are back (owner)
+
+The owner gave the go for the next release, ahead of the rest of Auto's design. It replaces "design only" in the note above, and the fixed threshold and the removed policy text in the amendment of 2026-12-31.
+
+- **On the "Approval model" page, next to the model:** the threshold (50 to 99%, 85% by default) and the policy text (up to 4,000 characters; empty is the default policy, which follows its updates).
+- **Stored values apply again.** Nothing had deleted them. The old deployment-wide values are copied to a user only together with a model.
+- **The user's own text decides everything the approval model is asked,** commands that use secrets and outside access included (owner). Before 2026-12-31 secrets came to the user by default. The page says what the text covers; the changelog asks users to check theirs.
+- **Still fixed:** which kinds of action go to the approval model, and the rules that always ask the user.
+- **The default text stays.** Three shorter ones were compared with it. The best halved the needless cards on new cases but was weaker when a secret goes to the wrong address (`reports/2027-01-01-approval-policy-text/`).
+
+Built in [Cerea #1007](https://github.com/paoloviviani/Cerea/pull/1007), backlog C486.

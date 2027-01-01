@@ -1,8 +1,8 @@
 /** Builds the requests of the policy text comparison. Put this file in Cerea's scripts/ and run it with vite-node;
- * arguments: this folder, the folder of the earlier questions, the bench folder of construct-auto-classifier. `fromRaw` must be exported. */
+ * arguments: this folder, the folder of the earlier questions, the bench folder of construct-auto-classifier. It reads a copy of contextEval.ts named _policyEval.ts, with fromRaw exported. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-import { loadEvalCases, contextFor, staticReasonFor, requestFor, blockRequestFor, fromRaw, CASE_SETS } from "../src/lib/server/review/_policyEval";
+import { loadEvalCases, contextFor, staticReasonFor, requestFor, blockRequestFor, fromRaw, CASE_SETS } from "../src/lib/server/review/_policyEval" /* a copy of contextEval.ts with fromRaw exported */;
 import { estimateTokens } from "../src/lib/server/review/context";
 
 const [dir, old, bench] = process.argv.slice(-3);
