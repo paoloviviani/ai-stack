@@ -77,7 +77,7 @@ Steps 1 to 3 are the office work, and they already carry the paper and the liter
 - **JupyterHub** (2026-12-28): users reach their own servers on a hub, also where no MCP server is installed, and can start and stop them. It is one of the places to run in Experiments. Hosting a hub is out of scope.
 - **Experiments** (2026-12-27): a skill and a tool, enabled in chosen projects.
 - **Chat or Agent in the message box** (2027-01-01): part of this overhaul, like the chat tied to a folder, with the place where the agent runs below the message box.
-- **No deep research mode** (2027-01-01): it would be another knob, and a chat already has to-dos and progress.
+- **A deep research mode** (2027-01-01): the owner doubts it. It would be another knob, chats already have to-dos and progress, and an assistant can do it when asked. Not planned, and not ruled out.
 - **LaTeX** (2026-12-27): a real artifact with code and preview, rendered by the LaTeX on the user's computer. No Overleaf integration in Cerea.
 - **A project is a chat concept and has no folder** (2026-12-27). Bringing chat and coding agents together is the real difficulty.
 
