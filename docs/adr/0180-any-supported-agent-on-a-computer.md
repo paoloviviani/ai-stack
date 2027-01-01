@@ -1,6 +1,6 @@
 # ADR 0180: Any supported coding agent on a paired computer, found by galopin
 
-- **Status:** Accepted (owner, 2026-12-31). Steps 1 and 2 are merged to Cerea's main (PRs 999 and 1000) and in no release yet. Steps 3 and 4 are not started.
+- **Status:** Accepted (owner, 2026-12-31). Steps 1 and 2 are merged to Cerea's main (PRs 999 and 1000) and in no release yet. Step 3 is being built (owner's go 2027-01-01); step 4 is not started.
 - **Backlog:** C478 (this work), C314 (engine manifests). C476 and C477 are separate and not decided here.
 - **Changes:** ADR 0158 (who may keep an agent's own providers), ADR 0109 (whose approval rules apply), ADR 0110 (a computer runs one engine), ADR 0090 and ADR 0152 (where the built-in secret list applies, and terminals as a choice), and the C314 decisions of 2026-12-18 (pinned binaries only; no engine without gateway wiring; no engine without an always-ask mode).
 - **Based on:** Cerea `5a14ffb0d` read, not run; the current documentation of the agents; and `claude-agent-acp` 0.120.1 and `codex-acp` 2.18.0 started with a clean home and no account, up to an open session. No real turn was run on either.
@@ -34,15 +34,16 @@ Points marked (ours) are implementation choices, not the owner's words.
    - **Set up by Cerea** (installed and configured at pairing): as today. galopin makes the agent ask, and Plan, Ask, Auto and Allow decide.
    - **The user's own setup:** that setup decides what raises a card. galopin does not make it stricter. It acts only on the cards raised, with the same Plan, Ask, Auto and Allow.
    Whatever the setup, some things stay (ours): the gateway pin while models are forced, options turned off on the computer, the user's local `--deny`, and the refusal of galopin's own files. The last two act on what the agent asks about, so an agent that does not ask can get past them. The pin does not depend on asking and has to be kept apart from the rules that make opencode ask, since one plugin does both today.
-9. **This is recorded per agent, and nothing changes side by itself** (ours). On a computer paired before step 3, the engine it runs counts as set up by Cerea: most run the user's own opencode under galopin's stricter rules, and treating that as the user's own setup would loosen it without anyone choosing it. An agent found later counts as the user's own. Moving an agent from one side to the other is an explicit choice that says what changes.
+9. **This is recorded per agent, and nothing changes side by itself** (ours). On a computer paired before step 3, the engine it runs counts as set up by Cerea: most run the user's own opencode under galopin's stricter rules, and treating that as the user's own setup would loosen it without anyone choosing it. From step 3, an agent found later on a computer where models are not forced to Pystino counts as the user's own; one that already ran under Cerea's settings stays there. Where models are forced, every agent runs on Cerea's settings, because Cerea then has to configure it. Moving an agent from one side to the other is an explicit choice that says what changes.
 10. **Plan is the exception** (ours). galopin refuses only what is asked, so on an agent that asks little, Plan alone would not prevent changes. For a Plan session galopin puts the agent in its own read-only or asking mode. Where that cannot be guaranteed for an agent, Plan is not offered there. Each agent needs a test showing that a Plan session cannot edit a file or run a command that changes one.
 11. **galopin's own tools always follow Plan, Ask, Auto and Allow** (as today)**:** connectors, starting and writing to sessions, schedules, other computers. galopin checks these itself, whatever the agent's setup.
 
-### The delegation skill
+### The delegation skill and Cerea's tools
 
-12. **Every agent can have it.** The skill explains how to brief and use another session. Today only opencode gets it. Agents Cerea sets up get it automatically. For any other agent, the Computers page offers to install it (owner: "offer from computer the option to install the delegation skill to any agent that comes up").
-    - It goes into the agent's own skills folder, only after the user presses the button. A skill of the same name that is not ours is never overwritten. The page shows whether it is installed or out of date, and can remove it; a galopin update refreshes the copies it installed.
-    - Several agents can read the same folder, so one copy serves them, and its text must be true for each. It also has to make sense when the agent runs outside Cerea, without the session tools.
+12. **Every session started from Cerea has galopin's tools, and the skill that explains them where the agent can take it.** The skill explains how to brief and use another session. Today only opencode gets it. Agents Cerea sets up get it automatically. An agent on the user's own setup gets galopin's tools when Cerea starts the session, without a change to its files. It gets the skill too if it can take one for a single session; otherwise the tools' descriptions have to be enough.
+    - **An agent started in a terminal is offered "Cerea's tools" instead** (owner, 2027-01-01; this replaces the button that offered the skill). A button on the Computers page adds galopin's MCP server to that agent's own settings, only after the user presses it, and can remove it. An entry of the same name that is not ours is never overwritten.
+    - In a terminal the tools are mainly the user's connectors. There is no delegation there, and no artifacts: `show_user` answers that it needs a session started in Cerea ("terminal is terminal").
+    - Inside a session started from Cerea the agent must not see the tools twice, so the installed server is left out there.
     - Agents rarely open skills: 3 of 40 runs in the test of 2026-12-25. What an agent must know therefore stays in the tools' own descriptions. No agent's system prompt is changed.
 
 ### Pairing
@@ -70,13 +71,26 @@ Points marked (ours) are implementation choices, not the owner's words.
     - If a file that an agent shows could also reach a model, or be copied to the server, without the user asking, secret files do not take that second path.
     - "Hide files" applies everywhere, as today. galopin's own sign-in files are never shown.
 
+### Sessions
+
+16. **Cerea lists every session of the folders added as workspaces,** also those started in a terminal (owner, 2027-01-01). There is no import. Each agent therefore uses the user's own session store, and a session started in Cerea also shows in the agent's own list. This replaces the separate store of step 2; sessions made in one are carried over, or the separate store stays in use where that fails (ours).
+17. **Recent sessions come first,** the rest behind "All sessions". Deleting one in Cerea deletes the agent's own session, and the dialog says so.
+18. **The same session open in two places** is handled for each agent by what was measured (below), not by one guess for all:
+
+| Agent | What happens | What Cerea does |
+|---|---|---|
+| opencode | Nothing is lost, even with two turns at once | Asks only when a turn is running elsewhere |
+| goose | Nothing is lost in turns; of two turns at once, one lost its answer | Asks when the session changed in the last two minutes and not through Cerea |
+| Vibe | It locks a session to one process | Says it is open in a terminal and has to be closed there. galopin closes a session soon after use, so that the terminal can open it, but not while a turn, a background command or a card is waiting |
+| Claude Code (step 4) | Each side keeps its own history, and the other's turns are lost without a word | Reads Claude Code's own record of open sessions, asks, and says that turns can be lost |
+
 ### Order
 
 Each step can be released alone, and covers the web and the Mac app:
 
 1. the simpler pairing (13 to 15), with "Force Pystino models" working as the own-providers option does today;
 2. several agents per computer, found by galopin: opencode, Vibe and goose, through Pystino; profiles with an agent, and easier to find; the delegation skill (12);
-3. the administrator's switch, and the user's own installs with their configured models (6 to 10);
+3. the administrator's switch, the user's own installs with their configured models (6 to 10), Cerea's tools for agents started in a terminal (12), and the sessions of the workspaces (16 to 18);
 4. Claude Code.
 
 Docker computers and cloud environments keep opencode only for now.
@@ -86,8 +100,12 @@ Settled while building step 2 (ours):
 - **Agents that galopin only finds run through Pystino under Cerea's rules until step 3,** with a session store of their own, apart from the user's own opencode or goose sessions, unless the computer was paired with that agent before. So point 9's "an agent found later counts as the user's own" starts with step 3.
 - **A schedule or a profile keeps its agent** when the computer's default agent changes. Otherwise an old read-only schedule could start writing because of a change made elsewhere.
 - **"Install and configure" gets an "Automatic" choice, which becomes the default:** it uses the agents already on the computer, and installs opencode only if there are none.
-- **The button that offers the delegation skill comes with step 3,** because until then every agent is set up by Cerea and gets the skill by itself.
 - **A listing of sessions says which agents are missing from it,** so that an agent that is still starting is not taken for one whose sessions are gone.
+
+Settled for step 3 (ours):
+
+- **The switch is a setting of the deployment** in the administrator's Agents section, off by default. When it is turned off again, sessions on other models are refused at once, and agents on their own setup go back to Cerea's settings.
+- **A computer paired with models not forced keeps that choice,** and it takes effect only while the switch is on.
 
 ## Consequences
 
@@ -101,6 +119,8 @@ Settled while building step 2 (ours):
 
 opencode, goose and Vibe run against a mock model and through Pystino. The Claude Code adapter should allow the same, which is still to be shown with a real turn. The owner allows small tests of Claude Code on a Claude subscription. A Mistral plan and a Mac need the owner.
 
+One session used from a terminal and through ACP at the same time was tested on 2027-01-01 with the real programs (opencode 2.6.0, goose 1.63.0, Vibe 3.2.9, Claude Code 2.1.358) and a stand-in model, without galopin. Each was tried first against a second ACP process or server, and then against the agent's own interactive program. The same test has to be repeated through galopin.
+
 ## Options not taken
 
 - **Approval rules from Cerea on every agent** (our first recommendation). It would override a setup the user already made, and each agent would need its own way of being made to ask.
@@ -108,4 +128,7 @@ opencode, goose and Vibe run against a mock model and through Pystino. The Claud
 - **Any command as an agent.** Nothing could be promised about approvals, models or resuming sessions.
 - **Letting each user turn Force off without the administrator.** An organisation relies on Pystino for quotas and privacy rules.
 - **The delegation skill dropped, with its rules moved into the tools' descriptions** (our proposal). The owner wants the skill on every agent.
+- **An "Add agent" button on a paired computer.** The owner does not need it: users install agents themselves and galopin finds them.
+- **Importing sessions one by one,** as Paseo does. The owner prefers that the sessions of a workspace are simply there.
+- **One warning for every session changed in the last minutes** (our first proposal). The tests showed it would mostly warn for nothing, and would not be enough for Claude Code.
 - **Forcing computers with options turned off to pair again.** The owner allows it, but it would stop working computers for no gain.
