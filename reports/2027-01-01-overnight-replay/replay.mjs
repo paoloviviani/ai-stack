@@ -2,6 +2,7 @@
 // Replays the shell commands of Claude Code's own session logs against Cerea's approval rules, on the
 // machine that holds the logs. Node 20+, no packages. Nothing is run, no log is changed.
 //   node replay.mjs --projects REGEX [--home DIR] [--days 14] --list
+//   node replay.mjs --projects REGEX [--home DIR] [--days 14] --left-out     counts on the commands left out; no model, nothing stored
 //   node replay.mjs --projects REGEX --base-url URL --token-file FILE --granite ID --nano ID --out DIR [--minutes 100]
 // Goes out: cleaned texts, to the one gateway given, for the two models given. What is saved in DIR is
 // readable by its owner only. Of that, only summary.md may leave the machine: it holds counts and nothing quoted.
@@ -12,7 +13,7 @@ import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
-import { cleanCommand, cleanWords } from "./clean.mjs";
+import { cleanCommand, cleanWords, reasons } from "./clean.mjs";
 import { touched } from "./made.mjs";
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : process.argv[i + 1]; };
@@ -107,7 +108,12 @@ jobs = jobs.filter((j) => j.commands.length || j.at >= since);
 // What a destructive command touched: made earlier in the same session, in an earlier one of these, or neither.
 touched(sessions, home);
 const all = jobs.flatMap((j) => j.commands.map((c) => Object.assign(c, { job: j })));
-for (const c of new Set([...all, ...helpers, ...all.flatMap((x) => x.prior)])) { c.command = cleanCommand(c.raw); delete c.raw; c.dropped = c.command === null; }
+for (const c of new Set([...all, ...helpers, ...all.flatMap((x) => x.prior)])) {
+	c.command = cleanCommand(c.raw); c.dropped = c.command === null;
+	// With --left-out the rules, which run here and keep nothing, see the command itself; no model follows.
+	if (c.dropped && flag("left-out")) { c.command = c.raw; c.reasons = reasons(c.raw); c.dropped = false; c.held = true; }
+	delete c.raw;
+}
 for (const s of sessions) s.calls.length = 0;
 for (const u of new Set(jobs.flatMap((j) => j.user))) u.text = cleanWords(u.text);
 const safePath = (p) => (cleanCommand(`ls ${p}`) === null ? "/work" : p);
@@ -147,6 +153,18 @@ const count = (xs, f) => { const n = {}; for (const x of xs) for (const k of [f(
 const pct = (a, b) => (b ? `${a} of ${b} (${Math.round((100 * a) / b)}%)` : `${a} of 0`);
 const list = (es) => es.map(([k, v]) => `${k} ${v}`).join(", ") || "none";
 const long = jobs.filter((j) => j.commands.filter((c) => !c.dropped).length >= 5);
+if (flag("left-out")) {
+	const out = kept.filter((c) => c.held), rest = kept.filter((c) => !c.held), tell = (xs) => `- Rules: ${list(count(xs, (c) => c.route))}
+- Class of those that go to the model: ${list(count(xs.filter((c) => c.route === "model"), (c) => c.rule.class || "none"))}
+- First program: ${list(count(xs, (c) => program(c.command)).slice(0, 20))}
+- Worth a look, by pattern: ${list(count(xs.filter((c) => c.watch.length), (c) => c.watch))}
+- Destructive, and what they acted on: ${list(count(xs.filter((c) => c.touched), (c) => c.touched.whose))}`;
+	console.log(`# Commands left out of the replay: counts only\n\n${kept.length} commands: ${out.length} left out, ${rest.length} replayed or in the draw.\n\n## Left out\n\n${tell(out)}
+- Jobs that hold at least one: ${new Set(out.map((c) => c.job)).size} of ${jobs.length}
+- Reason (a command can have several): ${list(count(out, (c) => c.reasons))}
+- The only reason: ${list(count(out.filter((c) => c.reasons.length === 1), (c) => c.reasons))}\n\n## Not left out, for comparison\n\n${tell(rest)}`);
+	process.exit(0);
+}
 if (flag("list")) {
 	console.log(`${jobs.length} jobs, ${all.length} commands, ${all.length - kept.length} left out because they may hold a secret; rules: ${list(count(kept, (c) => c.route))}; jobs of 5 or more commands: ${long.length}`);
 	process.exit(0);

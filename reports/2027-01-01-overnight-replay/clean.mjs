@@ -63,6 +63,12 @@ export function cleanCommand(text) {
 	const t = IDS(raw), n = neutral(t);
 	return /=\s*'\$[A-Za-z]|\$(?:apr1|2[aby]|5|6)\$/.test(t) || GATE.some((r) => r.test(n)) || LITERAL.test(n) || odd(n) || mixed(n) || lent(t) ? null : t;
 }
+/** Why it is left out: fixed words and numbers of the rules above, nothing of the command. */
+export const reasons = (text) => {
+	const raw = plain(text), t = IDS(raw), n = neutral(t);
+	if (raw.length > 12000) return ["too long"];
+	return [...GATE.map((r, i) => r.test(n) && `rule ${i}`), LITERAL.test(n) && "word with digits", odd(n) && "looks generated", mixed(n) && "mixed like a password", lent(t) && "value used as a credential", /=\s*'\$[A-Za-z]|\$(?:apr1|2[aby]|5|6)\$/.test(t) && "starts with a dollar sign"].filter(Boolean);
+};
 export const why = (text) => { const n = neutral(IDS(plain(text))); return [...GATE.map((r, i) => [i, r.exec(n)?.[0]]).filter((x) => x[1]), LITERAL.exec(n)?.[0], odd(n) && "odd", mixed(n) && "mixed", lent(plain(text)) && "lent"].filter(Boolean); };
 
 const WORD = new RegExp(`(?<![A-Za-z])(?:${CRED.replace("tokens?", "token").replace("|codice", "|codici?e?").replace("|chiave", "|chiav[ei]")}|keys?|login|accesso|entra con|accedi|codes?|segret[oi]|utente|username)(?![A-Za-z])|(?:password|secret|token|key)s?\b(?<=[A-Z_]+)`, "i");
