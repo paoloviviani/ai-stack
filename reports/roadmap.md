@@ -17,7 +17,7 @@ Being listed here is not a go to build or to release. Each item's state and deta
 
 These don't hold up the two items above.
 
-- **Pystino providers.** Provider files in YAML: built, not merged. Ollama Cloud as a built-in provider, and prices from public sources: in progress.
+- **Pystino providers.** Provider files in YAML, Ollama Cloud as a built-in provider, and prices from public sources: merged, for the next Pystino release.
   [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90, P91](backlog.md#4-pystino)
 - **Claude Code as an agent in galopin.** Started on a branch.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) (step 4) · [C478](backlog.md#3-agents-galopin-and-desktop)
