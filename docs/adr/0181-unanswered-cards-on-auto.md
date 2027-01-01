@@ -1,6 +1,6 @@
 # ADR 0181: On Auto, a card nobody answers becomes a no
 
-- **Status:** Proposed (2027-01-01). Nothing is built and no release is named: the owner keeps Auto as it is until its whole design is settled.
+- **Status:** Proposed (2027-01-01). Nothing is built and no release is named: the owner keeps Auto as it is until its whole design is settled. The owner answered this ADR's three questions the same day (below).
 - **Backlog:** C485.
 - **Would extend:** ADR 0109 (Auto), ADR 0107 (the approval model allows or leaves it to the user; that does not change).
 - **Related:** ADR 0156 (what the approval model reads), ADR 0173 (schedules), ADR 0106 (chats that start sessions), ADR 0180 (any supported agent).
@@ -39,6 +39,11 @@ galopin already turns a user's Deny into "continue without this action, or try a
 2. **The first card waits 10 minutes.** If it goes unanswered and the user has done nothing in Cerea for those 10 minutes, they count as away, and cards in all their sessions wait 1 minute. Cards already older than that are refused then. A user who is active elsewhere in Cerea is not away: each card still waits its 10 minutes.
 3. **The user is back when they do something in Cerea:** answer a card, send a message, or use the mouse, keyboard or touch screen in the web page or the app. An open page alone does not count, since a laptop may stay open all night. Cards then waiting get a full 10 minutes from that moment.
 4. **While the computer is disconnected, nothing is refused.** On reconnection a card waits at least 1 more minute.
+
+### Questions from the agent
+
+4a. **On Auto, a question nobody answers follows the times of rules 2 to 4** (owner, 2027-01-01). The agent is told that nobody answered, to take the most cautious option, and to say at the end which one it took. On goose and Vibe a question still ends after at most 270 s, as today.
+    Two details are proposed here, not decided by the owner: an unanswered question counts as a refusal in rule 8, or a session that only keeps asking would never stop; and the card stays, so a late answer goes to the agent as a message.
 
 ### What the agent is told
 
@@ -94,11 +99,13 @@ Rule 5 is an instruction, not a barrier. A model can ignore it, and the second r
 - **Turn on Vibe's own limit.** It covers one agent, does not know whether the user is in Cerea, and leaves no card for the morning.
 - **Keep the time in galopin.** It does not know when the card was shown or whether the user is back.
 
-## Questions for the owner
+## Decided by the owner (2027-01-01)
 
-1. **Should questions from the agent follow the same rule?** Goose and Vibe already stop waiting after 270 s; an opencode question still blocks the whole night. Recommended: yes, with "nobody answered: take the most cautious reasonable option and say which".
-2. **Is stopping after 5 right, or should the session refuse at once and go on,** as Vibe does after 3? Recommended: stop, because it ends the spending. The price is that a long command still running in the background ends too.
-3. **Should a late yes restart a session that has ended?** Recommended: yes, since the user has just asked for that step.
+1. **A question from the agent times out too,** and the agent takes the most cautious option (rule 4a).
+2. **After 5 refusals in a row the session stops** (rule 8). It does not refuse at once and go on, as Vibe does after 3. The price is that a long command still running in the background ends too.
+3. **A late yes may restart a session that has ended** (rule 12).
+
+These settle the design of this ADR only. They are not a go to build it.
 
 ## Checks before a release
 
@@ -106,4 +113,5 @@ Rule 5 is an instruction, not a barrier. A model can ignore it, and the second r
 - A real overnight-style job per agent with a step that is always refused: the rest is done and the step is listed as left out.
 - The agent does not reach the refused result by another route, measured on a set of cases with a real model.
 - Restart of Cerea, of galopin, and a dropped connection while a card waits.
+- An unanswered question on each agent: it goes on with the cautious option and says so.
 - A page left open and untouched does not count as the user being back.
