@@ -9,7 +9,7 @@ const arg = (name, fallback) => {
 	const i = process.argv.indexOf(`--${name}`);
 	return i < 0 ? fallback : process.argv[i + 1];
 };
-const requests = gunzipSync(readFileSync(new URL("./requests.jsonl.gz", import.meta.url)))
+const requests = gunzipSync(readFileSync(new URL(`./${arg("requests", "requests.jsonl.gz")}`, import.meta.url)))
 	.toString("utf8").trim().split("\n").map((l) => JSON.parse(l));
 let jobs = requests.flatMap((r) => Array.from({ length: r.repeat }, (_, run) => ({ ...r, run })));
 const key = (j) => `${j.id}|${j.arm}|${j.run}`;
