@@ -1,6 +1,6 @@
 # ADR 0182: Describing an LLM provider with a file
 
-- **Status:** Accepted (owner, 2027-01-01): "three new fields, console and docs", and a fourth and a fifth field the same day. Built in [Pystino #186](https://github.com/paoloviviani/Pystino/pull/186), not merged: it waits for the release in progress.
+- **Status:** Accepted (owner, 2027-01-01). Four fields, the console group and the how-to page are merged in [Pystino #186](https://github.com/paoloviviani/Pystino/pull/186). `models_dev_tag`, the public price sources and the Ollama Cloud type follow in [Pystino #187](https://github.com/paoloviviani/Pystino/pull/187).
 - **Backlog:** P90.
 - **Changes:** extends the provider catalogue in YAML (backlog P4). [ADR 0032](0032-provider-plugins.md) stands; its Python entry point is not developed further for now.
 
