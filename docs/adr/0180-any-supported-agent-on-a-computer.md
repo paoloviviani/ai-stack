@@ -83,7 +83,7 @@ Docker computers and cloud environments keep opencode only for now.
 
 Settled while building step 2 (ours):
 
-- **Agents that galopin only finds run through Pystino under Cerea's rules until step 3,** with a session store of their own, apart from the user's own opencode or goose sessions. So point 9's "an agent found later counts as the user's own" starts with step 3.
+- **Agents that galopin only finds run through Pystino under Cerea's rules until step 3,** with a session store of their own, apart from the user's own opencode or goose sessions, unless the computer was paired with that agent before. So point 9's "an agent found later counts as the user's own" starts with step 3.
 - **A schedule or a profile keeps its agent** when the computer's default agent changes. Otherwise an old read-only schedule could start writing because of a change made elsewhere.
 - **"Install and configure" gets an "Automatic" choice, which becomes the default:** it uses the agents already on the computer, and installs opencode only if there are none.
 - **The button that offers the delegation skill comes with step 3,** because until then every agent is set up by Cerea and gets the skill by itself.
