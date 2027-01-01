@@ -69,22 +69,22 @@ models:
 
 ### `models_dev_tag`, and filling prices from public sources
 
-[models.dev](https://models.dev) is a public list of models and prices (MIT licence), kept by volunteers and not by the providers. `models_dev_tag: ollama-cloud` names the provider's entry there, as `price_file_tag` does for LiteLLM's file.
+[models.dev](https://models.dev) is a public list of models and prices (MIT licence), kept by volunteers and not by the providers. `models_dev_tag: groq` names the provider's entry there, as `price_file_tag` does for LiteLLM's file. Without it, a provider of the generic type is not looked up on models.dev, so "Both" means LiteLLM alone. The types for a server of one's own refuse it at start.
 
 - **The choice:** for every provider, *Fill missing prices* takes them from public sources: **Both, the higher price** (default), LiteLLM, or models.dev (owner). The higher of the two is an upper bound where the lists disagree, for example when one holds only an off-peak rate.
-- **Order:** the provider's own list, then `prices` in the file, then the public sources when the box is ticked. (ours)
-- **Never free, never silently lower:** an entry without a price, or with 0 for both input and output, gives no price. Where models.dev has a higher price for long prompts, the highest is used. With "Both", if a list that applies cannot be read, nothing is filled from either and the administrator is told; a model that models.dev bills in another unit, or whose audio costs more, is not filled from LiteLLM alone. (ours)
+- **Order:** the provider's own list, then, when the box is ticked, `prices` in the file and after them the public sources. Anthropic and Mistral use `prices` without the tick. (ours)
+- **Never free, never silently lower:** an entry without a price, or with 0 for both input and output, gives no price. Where models.dev has a higher price for long prompts, the highest is used. With "Both", if a list that applies cannot be read, nothing is filled from either and the administrator is told; a model that models.dev bills in another unit, whose cost there cannot be read, or whose audio costs more (unless the provider's list says the model has no audio), is not filled from LiteLLM alone. (ours)
 - **Refresh prices** is unchanged: it reads only the provider's own prices (owner).
-- No price is copied from a provider's web page (owner). A model in neither list needs a typed price.
+- No price is copied from a provider's web page (owner). A model in neither list needs a price typed at import or written in the file.
 
 ### Ollama Cloud as a built-in type
 
 - It uses Ollama's OpenAI-compatible endpoint and is named for it, "Ollama Cloud (OpenAI-compatible)" (owner). A translation layer for Ollama's own API would not add the cost, which that API does not report either.
-- **Cost is an estimate:** Ollama returns token counts but no cost, so the cost is those counts times static token prices. The documentation says so. DeepSeek is estimated at the full rate at all hours; Ollama charges half outside 12:00 to 18:00 UTC on weekdays.
+- **Cost is an estimate:** Ollama returns token counts but no cost, so the cost is those counts times static token prices. The documentation says so. Ollama charges DeepSeek half outside 12:00 to 18:00 UTC on weekdays. With "Both", a DeepSeek model that LiteLLM also lists is estimated at the full rate at all hours (all of them on 2027-01-01). One that only models.dev lists, or any with models.dev alone, is estimated at the lower rate, so its price needs checking.
 - On 2027-01-01, "Both" priced 28 of its 31 models, LiteLLM alone 7 and models.dev alone 28.
-- **Test** checks the key against an address that needs one. Context, tools, pictures and thinking levels are read from Ollama. (ours)
+- **Test** checks the key against an address that needs one, and says so when that address does not answer and the key stays unchecked. Context, tools, pictures and thinking levels are read from Ollama. (ours)
 - Its decision models (Clef) answer on Pystino's decision endpoints. (ours)
-- Requests Ollama refuses though they are valid are adjusted where the meaning stays the same: an earlier reply without content, and `true` or `false` as a schema under `properties` or inside `anyOf`. (ours)
+- Requests Ollama refuses though they are valid are adjusted: an earlier reply without content, and `true` or `false` as a schema under `properties` or inside `anyOf`. `true` becomes `{}`, which means the same. A `false` branch is left out, unless it is the only one. A `false` property is left out too, so it is no longer forbidden, only not described. (ours)
 
 ### Around the fields
 
