@@ -22,7 +22,7 @@ The owner's example: ask a new chat about the expense report filled in a couple 
 2. **Every artifact in a project can be reached from every chat in that project,** not only documents.
 3. **Sharing with other users is a different matter.** Chats are personal, and so are artifacts. An artifact can be shared, and a shared chat brings its artifacts with it.
 4. **The ownership model changes,** as below.
-5. **Files in a project are never deleted by age** (agreed the same day). It is built with project artifacts, not before. Until then the period for files made in a chat is 90 days by default instead of 30 ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012), for the release after 0.109.0). A period set by an administrator stays.
+5. **Files made in a project's chats are not deleted by age, and the default period for the others goes from 30 to 90 days.** Our reading: the first part is built with project artifacts. Until then the period applies to every chat, also in projects, with the new default of 90 days ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012), for the release after 0.109.0). A period set by an administrator stays.
 
 ### Who owns an artifact
 
@@ -55,7 +55,7 @@ The owner named two ways: move an artifact under the chat that now uses it, or a
 
 ### The gaps
 
-- **The owner's example would still fail with point 2 built,** if the expense report was an Excel, Word or PDF file and the period is the default: after two months the file is gone in 0.109.0, and after three in the next release. Point 5 closes this gap. A native table or document would still be there.
+- **In 0.109.0 the owner's example would fail even with point 2 built,** if the expense report was an Excel, Word or PDF file and the period is the default: after two months the file is gone. With 90 days it works for three months. Point 5 closes the gap once it is built. A native table or document would still be there.
 - **Chats cannot be shared,** so nothing can bring its artifacts along. An artifact can be shared as a frozen link; whether that is enough is open.
 
 ## How it affects the other ADRs
@@ -86,7 +86,7 @@ Everything in this section is proposed, not the owner's.
 4. **The model gets names, not contents.** A tool searches the project's artifacts by name, lists them with kind, date and chat, and then opens one. Nothing is added to every message: as with past chats (ADR 0139), the model asks when it needs it. Searching inside them can come later.
 5. **Two chats at once:** a write names the version it read, and is refused if there is a newer one, as a save by hand is refused today. Today's turn lock (ADR 0135) does not do this: it only closes the user's open editors. It would have to close them also when the turn runs in another chat.
 6. **The scratchpad is an instruction, not a feature.** In a project, the model is told that it may keep working notes in a document, should look for an existing one first, and should keep one up to date instead of starting another. It needs a test on the model in use: too many small documents would be worse than none.
-7. **What follows from keeping project files** (the owner's point 5). The administrator's period then covers only chats outside projects, and the Storage page has to say so. The limit of 200 files or 250 MB for one chat was eased by old files being deleted, so it needs another rule in a project, and the administrator needs to see what projects use. It depends on proposal 1: today archiving a chat takes it out of the project, which would put its old files back under the period, and the next sweep would delete them.
+7. **What follows from not deleting files made in a project's chats** (the owner's point 5). The administrator's period then covers only chats outside projects, and the Storage page has to say so. The limit of 200 files or 250 MB for one chat was eased by old files being deleted, so it needs another rule in a project, and the administrator needs to see what projects use. It depends on proposal 1: today archiving a chat takes it out of the project, which would put its old files back under the period, and the next sweep would delete them.
 8. **Only the user's own artifacts,** checked at each read, as for past chats.
 
 ## Open

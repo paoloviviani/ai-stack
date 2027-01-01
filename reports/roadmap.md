@@ -21,7 +21,7 @@ These don't hold up the two items above.
   [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90, P91](backlog.md#4-pystino)
 - **Claude Code as an agent in galopin.** Started on a branch.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) (step 4) · [C478](backlog.md#3-agents-galopin-and-desktop)
-- **Next small release.** Refresh models, `galopin service restart`, and opencode turns that stayed hidden: built, not merged. Chat files kept 90 days by default instead of 30: decided on 2 January ([C489](backlog.md#2-cerea-chat) has the background). The restart command has no backlog row.
+- **Next small release.** Refresh models, `galopin service restart`, and opencode turns that stayed hidden: built, not merged. Chat files kept 90 days by default instead of 30: built, not merged ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012); [C489](backlog.md#2-cerea-chat) has the background). The restart command has no backlog row.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) · [C487, C488](backlog.md#3-agents-galopin-and-desktop)
 - **Python tool.** One line in its description, so that models don't run code only to print a note. No ADR or backlog row.
 
