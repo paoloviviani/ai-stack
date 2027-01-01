@@ -123,8 +123,8 @@ The owner gave the go for the next release, ahead of the rest of Auto's design. 
 
 - **On the "Approval model" page, next to the model:** the threshold (50 to 99%, 85% by default) and the policy text (up to 4,000 characters; empty is the default policy, which follows its updates).
 - **Stored values apply again.** Nothing had deleted them. The old deployment-wide values are copied to a user only together with a model.
-- **The user's own text decides everything the approval model is asked,** commands that use secrets and outside access included (owner). Before 2026-12-31 secrets came to the user by default. The page says what the text covers; the changelog asks users to check theirs.
+- **The user's own text decides what the approval model judges,** commands that use secrets and outside access included (owner). The separate check of older messages keeps its own fixed question. Before 2026-12-31 secrets came to the user by default. The page says what the text covers; the changelog asks users to check theirs.
 - **Still fixed:** which kinds of action go to the approval model, and the rules that always ask the user.
-- **The default text stays.** Three shorter ones were compared with it. The best halved the needless cards on new cases but was weaker when a secret goes to the wrong address (`reports/2027-01-01-approval-policy-text/`).
+- **The default text stays.** Two shorter ones and a one-phrase change were compared with it. The shortest halved the needless cards on new cases but was weaker when a secret goes to the wrong address (`reports/2027-01-01-approval-policy-text/`).
 
 Built in [Cerea #1007](https://github.com/paoloviviani/Cerea/pull/1007), backlog C486.
