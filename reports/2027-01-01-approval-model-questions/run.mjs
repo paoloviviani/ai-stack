@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Sends the prepared requests to POST <base-url>/v1/decisions and writes the raw answers.
 // Node 20+, no packages. Resumes: run it again with the same --out to send only what is missing.
-//   node run.mjs --base-url URL --model ID --token-file FILE --out answers.jsonl [--rps 4] [--limit N] [--dry]
+//   node run.mjs --base-url URL --model ID --token-file FILE --out answers.jsonl [--rps 4] [--workers 6] [--limit N] [--dry]
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 
@@ -25,7 +25,15 @@ if (process.argv.includes("--dry") || !jobs.length) process.exit(0);
 
 const url = `${arg("base-url").trim().replace(/\/+$/, "").replace(/\/v1$/, "")}/v1/decisions`;
 const token = readFileSync(arg("token-file"), "utf8").trim();
-const model = arg("model");
+let model = arg("model");
+if (model.startsWith("find:")) {
+	// the one model the gateway lists whose id holds this word
+	const res = await fetch(url.replace(/decisions$/, "models"), { headers: { authorization: `Bearer ${token}` } });
+	const ids = res.ok ? (await res.json()).data.map((m) => m.id).filter((id) => id.toLowerCase().includes(model.slice(5))) : [];
+	if (ids.length !== 1) { console.log(`HTTP ${res.status}; models found for ${model}: ${ids.join(", ") || "none"}. Give --model ID.`); process.exit(1); }
+	model = ids[0];
+}
+console.log(`model ${model}`);
 const gap = 1000 / Number(arg("rps", 4));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let slot = 0, next = 0, failed = 0, sent = 0, tokens = 0;
@@ -70,5 +78,5 @@ async function worker() {
 		if (sent % 200 === 0) console.log(`${sent}/${jobs.length}, ${failed} failed, ${tokens} input tokens`);
 	}
 }
-await Promise.all(Array.from({ length: 6 }, worker));
+await Promise.all(Array.from({ length: Number(arg("workers", 6)) }, worker));
 console.log(`done: ${sent} sent, ${failed} failed, ${tokens} input tokens; answers in ${out}`);

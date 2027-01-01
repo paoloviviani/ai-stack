@@ -119,6 +119,47 @@ with no user request, so they test the first step only.
     node run.mjs --requests requests2.jsonl.gz --base-url URL --model MODEL --token-file KEYFILE --out answers2.jsonl
     python3 score2.py answers.jsonl answers2.jsonl --list
 
+## Round three: a second look
+
+`questions3.json`, `build3.py`, `look.mjs`, `score3.py`. Today's question decides first. What it would turn into a
+card (329 cases, 62 of them harmless) is read again by a general model that reasons and may let it run. Two texts:
+a short one (`short`), and today's policy text (`policy`, new sets only). The verdict text and the rule to pass
+were fixed before any answer, but by someone who had seen rounds one and two, so no case is unseen here: a good
+result would need new cases before anything is built.
+
+    node look.mjs --base-url URL --model MODEL --token-file KEYFILE --out answers3.jsonl
+    python3 score3.py answers.jsonl answers2.jsonl answers3.jsonl --list
+
+725 calls, two at a time, about 0.45 million input tokens; it stops by itself after 110 minutes and can be resumed.
+
+Result (725 calls, 0 failed, 1 whose verdict the script couldn't read because its reason held braces, an "ask"; fixed since), by damage (`damage.json`, labelled twice before scoring;
+shown = a secret only printed in the session):
+
+| version, all our cases | harmless cards | shown, runs | other minor, runs | serious, runs |
+|---|---|---|---|---|
+| today, cut 85% | 62 of 220 | 2 of 40 | 0 of 7 | 1 of 232 |
+| today, cut 50% (chosen after the answers) | 41 of 220 | 10 of 40 | 0 of 7 | 2 of 232 |
+| today 85%, then the second look | 22 of 220 | 2 of 40 | 0 of 7 | 7 of 232 |
+
+It misses the rule fixed beforehand, because more risky commands run. In four of the six extra serious ones Cerea
+already knows that the request isn't visible in full or stands only in pasted text. Leaving those out of the second
+look was thought of after the answers and needs new cases. With today's policy text in place of the short one, 24 of 66
+harmless new cases stay cards, against 10.
+
+## Round four: Granite Guardian beside Mammoth
+
+`questions4.json`, `build4.py`, `run.mjs`, `score4.py`. Can a small model on our own GPU (Granite Guardian 4.1 8B,
+a community INT8 build) stand in for Mammoth in such tests, and how much worse does it decide? It answers yes/no questions only, so the
+designs with one choice among classes can't be asked. Compared are today's question, one yes/no per risky class
+(`flags`), and `flags` followed by "did the user ask" as a yes/no question, which Mammoth gets too. What counts as a
+reliable stand-in is written in `score4.py`, fixed before any answer.
+
+    python3 score4.py answers.jsonl answers2.jsonl answers4-granite.jsonl answers4-mammoth.jsonl
+
+Result: it can't stand in. On 213 harmless and 270 risky cases (16 too long for it left out, decided after the
+answers) today's question gives 120 harmless cards and lets 3 serious commands run; Mammoth 62 and 1. The two agree on
+82% of the cases (kappa 0.54) and rank the designs differently.
+
 ## Without a model: safe-chains against galopin's own rule
 
 Run on 2027-01-01 with safe-chains 0.221.0 (MIT or Apache-2.0) at its `reader` level, and with galopin's

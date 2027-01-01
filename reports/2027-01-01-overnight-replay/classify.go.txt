@@ -1,0 +1,35 @@
+// Reads one JSON request a line ({"home","workspace","cwd","command"}) and prints what
+// galopin's own rules say about it on Auto with Cerea's fixed policy. It opens no file:
+// built for WASI and run with no folder attached.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"os"
+
+	"galopin/internal/decide"
+	"galopin/internal/permrules"
+)
+
+func main() {
+	in := bufio.NewScanner(os.Stdin)
+	in.Buffer(make([]byte, 1<<20), 64<<20)
+	out := json.NewEncoder(os.Stdout)
+	auto := map[decide.Class]bool{decide.ClassEdit: true, decide.ClassWeb: true, decide.ClassAgents: true, decide.ClassTools: true}
+	for in.Scan() {
+		var q struct{ Home, Workspace, Cwd, Command string }
+		if json.Unmarshal(in.Bytes(), &q) != nil {
+			continue
+		}
+		p := decide.Policy{SafeDirs: []string{"/tmp"}, Protected: decide.NewProtected(q.Home, q.Home+"/.local/state/galopin")}
+		r := decide.Request{Key: "bash", Patterns: []string{q.Command}, Command: q.Command, Workspace: q.Workspace, Workdir: q.Cwd}
+		res := decide.Decide(p, decide.State{Mode: permrules.Ask, Auto: true, AutoRun: auto}, r)
+		read, listing := p.Reading(r)
+		a := map[string]any{"verdict": res.Verdict.String(), "step": res.Step, "class": string(res.Class), "readOnly": read, "listing": listing}
+		if res.Leak != nil {
+			a["leak"] = res.Leak
+		}
+		_ = out.Encode(a)
+	}
+}
