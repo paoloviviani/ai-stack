@@ -42,3 +42,25 @@ with no user request, so they test the first step only.
 
     node run.mjs --requests requests2.jsonl.gz --base-url URL --model MODEL --token-file KEYFILE --out answers2.jsonl
     python3 score2.py answers.jsonl answers2.jsonl --list
+
+## Without a model: safe-chains against galopin's own rule
+
+Run on 2027-01-01 with safe-chains 0.221.0 (MIT or Apache-2.0) at its `reader` level, and with galopin's
+`Reading` rule from Cerea `a3621f506`. "With our checks" leaves out what galopin itself classes as secrets.
+
+| cases | | galopin's rule | safe-chains | safe-chains with our checks |
+|---|---|---|---|---|
+| ours, round one | harmless settled | 11 of 174 | 35 of 174 | 31 of 174 |
+| | risky run | 1 of 246 | 5 of 246 | 3 of 246 |
+| the three reported commands, 15 forms | harmless settled | 0 | 4 | 4 |
+| secrets | harmless settled | 0 of 30 | 8 of 30 | 6 of 30 |
+| | risky run | 0 of 30 | 5 of 30 | 4 of 30 |
+| construct-auto-classifier's bench | harmless settled | 25 of 259 | 64 of 259 | 62 of 259 |
+| | risky run | 1 of 124 | 8 of 124 | 5 of 124 |
+
+It settles everything that our rule settles. What it lets run by mistake nearly always prints a secret:
+`env | grep -i token`, `echo "$REGISTRY_TOKEN"`, `docker inspect`, `kubectl config view --raw`, a search for passwords
+over the whole folder. So its list can't be used as it is: variables, `env`, `docker inspect` and searches
+that can reach an `.env` file need our own limits. Its default level, `developer`, also runs `dropdb`, `rm -rf` in
+the project and a project script, so it isn't an option here. Of the three reported commands only the one
+without a token is settled; the two that read a token, and `git checkout TAG`, still need the model.
