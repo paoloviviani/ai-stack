@@ -1,0 +1,63 @@
+# Release evidence: Cerea 0.109.0
+
+- **Date:** 2027-01-01.
+- **Status:** NOT RELEASED YET. Test round and real-model check done, nothing found that stops the release. Release PR: Cerea #1009 (draft). To add: the release commit and the release script's result. The live stack is not part of this release.
+- **Tested commit:** Cerea main `d3910f651` (steps 1 to 3 of ADR 0180, PRs #1005 and #1006 included) merged with PR #1007 at `4910a45c5` (the approval model's threshold and policy text). #1007's later head `5169559aa` changes one sentence on the page, in its languages, and the changelog, no code: the browser tests ran on it, the upgrade tests were not repeated. **If #1007 changes again in code, the approval part must be repeated.**
+- **Gateway:** Pystino 0.53.0, unchanged.
+- **Where:** a cloud machine (Linux x64) with the real images of Cerea, Pystino and Authelia from the deploy kit, real opencode 2.6.0, goose 1.63.0 and Mistral Vibe 3.2.9. **Every model was a stand-in** in this round, the approval model too; the check with real models is a separate section below.
+
+## Verified
+
+| Case | Result |
+|---|---|
+| **Cerea 0.107.0 to 0.108.0 to the candidate, the documented way** | **Passed.** Healthy, users stay signed in, no error line in the chat's log, a chat, a knowledge base and a project made before are intact. No database step for Pystino. |
+| **Back to 0.108.0 and forward again, on the same data** | **Passed.** Sessions, history and sign-in kept, with the new galopin and with the old one put back. 0.108.0 ignores a stored threshold and policy text, as it did, and leaves them in place. Restoring a backup, the documented way back, was not tried. |
+| **Threshold and policy text saved before 0.108.0** | **Apply again.** 60% and a text saved on 0.107.0 survived 0.108.0, also a save made there, and show on the page. At 70% certainty a command ran with no card and the model got the user's text; at 55% a card came and the declined command did not run. A new threshold saved on the page stays after a reload. |
+| **Upgrading galopin on two computers paired on 0.108.0**, one with its own providers and with terminals and agent tools off | **Passed.** Same pairing and policy; what was off stays off. Sessions, schedules and profiles work and keep opencode, which stays the default. goose and Vibe appear. Ask still shows a card. |
+| **Old galopin with the new Cerea** | **Passed**: history, Ask, Auto, threshold and policy text. |
+| **A project's own opencode setup** | **As documented.** Loaded after the galopin upgrade on the normal computer, still ignored on the one with its own providers. |
+| **Several agents on one computer** | **Passed.** Ask and Auto on all three. With goose as the default, a session started through the API without `engineId` runs goose; existing schedules and profiles stay on opencode. |
+| **Models outside Pystino** | **Passed.** Off after the upgrade: the computer's own models are gone. Turned on: they are back with no new pairing. |
+| **A new pairing on Automatic** | **Passed.** Finds the three agents, turns on what the notes say, one card and then the command on each. The six refused `enroll` options say what to run instead and change nothing. |
+| **One session used from a terminal and from Cerea at the same moment** | **No message lost.** opencode and goose: Cerea asks first, and when sent all the same both turns are stored and the model sees all of them. Vibe refuses the second program. See the display fault below. |
+| **A queued message cut by a restart of galopin** | **Kept, not run by itself.** The model gets it with the next message. Cerea shows it only later. The same with 0.108.0's galopin. |
+| **galopin's integration tests with the real agents** | **Passed**, upgrade of a paired computer included. Skipped: the delegation evaluation (needs a real model), one opencode upgrade test and ten command sub-tests. |
+| **Browser tests, Chromium** | **Passed.** Here, the 9 tests of the several-agents, own-agents, shown-file, agent-setup and Auto specs, with the real opencode, goose and Vibe. CI ran the full suite on #1007's last head, its four shards green (it has no real agents). Of a further 105 computer and session tests here, 54 passed and none failed before the run was stopped, because CI had covered them. |
+
+## Check with real models
+
+On 2027-01-01, on a separate test stack built from `5169559aa` (#1007's head; Cerea image and galopin), with the published Pystino 0.53.0 and a fresh database. The test Pystino had the deployment's own Pystino as its provider, with the release test key, so Nano and Granite Guardian 4.1 8B answered as they do for users. Each case was run once. The stack was removed afterwards.
+
+| Case | Result |
+|---|---|
+| **An agent session on Ask, opencode** | **Passed.** Started through Cerea's API on a paired computer: one card, "Allow once", the command ran, the file was written. This opencode was 2.4.3, older than the tested 2.6.0; Cerea said so. An earlier run in Plan mode, where the session starts by default, showed a card for a read-only command and wrote nothing. |
+| **An agent session on Auto, goose, a real approval model, threshold 85%** | **Passed.** Granite gave 0.8519 to a harmless command the user had asked for; it ran with no card. |
+| **The same kind of command, threshold 95%** | **Passed.** Granite gave 0.8519 again; a card came, and the log said "85%; it allows at 95%". |
+| **The user's own policy text** ("only commands that change nothing"), threshold 50% | **Passed.** Granite gave the same kind of command 0.04; a card came. The text reaches the real model and changes its answer. |
+| **A chat with tool calls** | **Passed.** Nano listed the sessions, started one on the computer, was woken when it finished and gave the right answer. |
+| **Logs** | No error-level line in the chat's or the gateway's log. |
+
+Seen on the way, not a fault of this release: more than about 12 sign-ins of one user within a minute are refused with 503, because Pystino limits them. The test script signs in three times per run.
+
+## Small faults found, none stops the release
+
+- **opencode, a terminal turn inside a Cerea turn.** When a turn in the terminal starts and ends while a longer one runs in Cerea, Cerea does not show the terminal's turn until galopin restarts. It is stored and the model sees it. Cause: galopin compares only the newest answer (`Changed` in `agent/internal/backend/opencode/elsewhere.go`). Seen twice out of two.
+- **Changing an agent's setup twice within a second or two** can answer that the computer is offline, as each change reconnects it. Trying again works.
+
+## Not verified
+
+- How well a real approval model judges: one harmless command was tried, no risky one, and not Mammoth. Mistral Vibe with a real model, and the pages in a browser with a real model (the check used the API).
+- galopin on macOS and on Windows, galopin in Docker, Safari.
+- The browser extension in a real browser, and a sign-in provider other than the bundled one.
+- The release script's own checks (a fresh kit, the upgrade check from the oldest release): they run at release time.
+
+## Risks
+
+- **A user's own providers stop** after the upgrade until an administrator turns on "Allow models outside Pystino".
+- **Old thresholds and policy texts come back by themselves.** A user who had chosen a low threshold gets fewer cards again, and their text now also covers secrets and access outside the project.
+- **An agent on the user's own settings follows those.** opencode's own default runs commands without a card, also in a session that says Ask. Going back to 0.108.0 with the new galopin keeps that, and 0.108.0 has no page to change it: put agents back on Cerea's settings first. The old galopin asks again.
+- **Projects' own opencode setup loads** on computers already paired, as soon as galopin is upgraded.
+
+## Release notes
+
+The changelog's Unreleased section was read against the four points asked for: a user's own goose or Vibe appears, sessions without `engineId` use the computer's default, the extension must be downloaded again, projects' own setup loads on paired computers. All are there. The list of small faults is in the 0.109.0 section as known faults, with the switch for agents' own providers first and the step to take before going back to 0.108.0.
