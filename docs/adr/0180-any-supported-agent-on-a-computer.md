@@ -1,6 +1,6 @@
 # ADR 0180: Any supported coding agent on a paired computer, found by galopin
 
-- **Status:** Accepted (owner, 2026-12-31). Nothing built yet.
+- **Status:** Accepted (owner, 2026-12-31). Step 1 is merged to Cerea's main (PR 999) and in no release yet. Step 2 is being built, steps 3 and 4 are not started.
 - **Backlog:** C478 (this work), C314 (engine manifests). C476 and C477 are separate and not decided here.
 - **Changes:** ADR 0158 (who may keep an agent's own providers), ADR 0109 (whose approval rules apply), ADR 0110 (a computer runs one engine), ADR 0090 and ADR 0152 (where the built-in secret list applies, and terminals as a choice), and the C314 decisions of 2026-12-18 (pinned binaries only; no engine without gateway wiring; no engine without an always-ask mode).
 - **Based on:** Cerea `5a14ffb0d` read, not run; the current documentation of the agents; and `claude-agent-acp` 0.120.1 and `codex-acp` 2.18.0 started with a clean home and no account, up to an open session. No real turn was run on either.
@@ -80,6 +80,14 @@ Each step can be released alone, and covers the web and the Mac app:
 4. Claude Code.
 
 Docker computers and cloud environments keep opencode only for now.
+
+Settled while building step 2 (ours):
+
+- **Agents that galopin only finds run through Pystino under Cerea's rules until step 3,** with a session store of their own, apart from the user's own opencode or goose sessions, unless the computer was paired with that agent before. So point 9's "an agent found later counts as the user's own" starts with step 3.
+- **A schedule or a profile keeps its agent** when the computer's default agent changes. Otherwise an old read-only schedule could start writing because of a change made elsewhere.
+- **"Install and configure" gets an "Automatic" choice, which becomes the default:** it uses the agents already on the computer, and installs opencode only if there are none.
+- **The button that offers the delegation skill comes with step 3,** because until then every agent is set up by Cerea and gets the skill by itself.
+- **A listing of sessions says which agents are missing from it,** so that an agent that is still starting is not taken for one whose sessions are gone.
 
 ## Consequences
 
