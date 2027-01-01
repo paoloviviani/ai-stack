@@ -1,7 +1,7 @@
 # ADR 0174: A chat hands work to agents, and follows it, without being steered
 
-- **Status:** Partly accepted; **nothing is approved for building**.
-  - **[Sub-chats](#sub-chats):** the direction is accepted (owner, 2026-12-30: "Very good, go ahead with the ADR"). That section says which parts he decided and which are proposed.
+- **Status:** Partly accepted. **Sub-chats are approved for building** (owner, 2027-01-01); nothing is released.
+  - **[Sub-chats](#sub-chats):** the direction is accepted (owner, 2026-12-30: "Very good, go ahead with the ADR"), and so is building them (2027-01-01). That section says which parts he decided and which are proposed.
   - **Point 2** (the chat answers its sessions' questions) is decided in principle (owner, 2026-12-26).
   - **The rest is proposed** (2026-12-26). Points marked **Owner** are his to choose.
 - **Backlog:** C428.
@@ -95,12 +95,12 @@ Nobody chooses how much a chat hands off. The default model for sub-chats is the
 
 ## Not decided
 
-1. **The open parts of sub-chats.** See [For the owner](#for-the-owner) and [Still open](#still-open). *Any chat, or one main chat for each project*, which stood here, is settled: both work at once.
+1. **The open parts of sub-chats.** See [Still open](#still-open). *Any chat, or one main chat for each project*, which stood here, is settled: both work at once.
 2. **How far to go (Owner).** The points on agent sessions (2, 3 and 4) are useful without sub-chats, and the work can stop after any of them.
 
 ## Sub-chats
 
-**The direction is accepted (owner, 2026-12-30). Building is not approved.** This section replaces "Threads are chats" of 2026-12-28. The claims about today's code come from reading Cerea 0.107.0 (`ce7860d4c`); nothing was run or measured.
+**The direction is accepted (owner, 2026-12-30), and building is approved (2027-01-01).** Removing helpers and background tasks comes last, and only after the owner has seen exactly what disappears and agreed to it. This section replaces "Threads are chats" of 2026-12-28. The claims about today's code come from reading Cerea 0.107.0 (`ce7860d4c`); nothing was run or measured.
 
 A **sub-chat** is a full chat with a parent: the chat that started it. It takes the place of helpers and of background tasks.
 
@@ -111,6 +111,7 @@ A **sub-chat** is a full chat with a parent: the chat that started it. It takes 
 - **The parent waits inside its reply,** then answers with all the results.
 - **Cerea ends the wait, not the model:** when the user writes, or when the work runs long. The sub-chats carry on, and the parent is woken with their results. Nothing is converted, because they were chats from the start.
 - **They show only in the side panel of the parent,** collapsed when completed, and in no list of chats.
+- **Sub-chats and agent sessions are equals in that panel** (2027-01-01): one list, the same kind of row, completed ones collapsed. Agent sessions that a chat started also stay in the lists where they are today; sub-chats appear in none.
 - **One level** (2026-12-28). A sub-chat starts no sub-chats.
 - **A parent is not the user** (2026-12-28). What it writes in a sub-chat is marked as coming from a chat, and never counts as the user's words or approval.
 - **Sub-chats have their own default model** (2026-12-31), chosen by the user in Resources > Models, beside the default for new chats. It is built together with sub-chats, not before.
@@ -118,6 +119,10 @@ A **sub-chat** is a full chat with a parent: the chat that started it. It takes 
 - **Python with nobody watching** runs in the server sandbox only (2026-12-28).
 - **Old background tasks** need not stay readable (2026-12-28).
 - **Capacity is handled carefully and documented** (2026-12-28).
+- **"Runs long" is 10 minutes** (2027-01-01), to be corrected with measured times. A scheduled chat waits until all its sub-chats have ended, because nobody is watching it.
+- **Six sub-chats at once for each user,** over all chats, and the rest queue (2027-01-01).
+- **A sub-chat's question goes to its parent first** (2027-01-01). The parent answers from what it knows, or asks the user. Approval cards do not change.
+- **A sub-chat can read all the files of its parent,** and the files it makes appear in the parent with its result (2027-01-01).
 
 **Dropped from the text of 2026-12-28,** because there are no helpers left: turning a working helper into a thread, and holding back a message in a thread until its helpers are done.
 
@@ -150,7 +155,7 @@ Everything from here to the end of the section is **proposed**, unless it says o
 |---|---|
 | **All its sub-chats have ended** | Continues the same reply with all the results. No wake-up is used. |
 | **The user writes in the parent** | The reply ends at once, without another call to the model, and the message is answered next. The results that are ready are already in the chat; the others come by wake-up. A parked reply that continues already looks for such a message before it calls the model (ADR 0172); new is that the message makes it continue. A message that cannot be sent yet, for example because of a rate limit, does not end the wait. |
-| **10 minutes have passed** | Continues with the results that are ready, says what is still running, and ends. The rest comes by wake-up. |
+| **10 minutes have passed** | Continues with the results that are ready, says what is still running, and ends. The rest comes by wake-up. This does not apply to a scheduled chat. |
 | **The user presses Stop** | The reply ends, and the sub-chats it was waiting for stop too, as helpers do today. Those from earlier replies carry on; each has its own Stop. |
 
 **Why 10 minutes ("runs long").** The wait costs nothing, so the limit is only there for the user: it is when a partial answer is worth more than a complete one later. A short limit cuts answers in two, and a small model may present the first half badly. A long limit leaves the user looking at a reply that says nothing. It is a fixed number, counted from the start of the wait, and time spent queuing or waiting for an approval counts. The baseline runs record how long real hand-offs take, and the number is set from that.
@@ -226,7 +231,7 @@ Sub-chats are not released before the documentation for operators says how many 
 ### Where they show
 
 - **In the conversation,** one line for each sub-chat, where it was started (point 3), with its approval card when it has one. This is a proposed addition to the panel, which the owner decided on.
-- **In the In this chat panel,** with a state, and folded under **Completed** when done. One that failed or needs the user stays in view.
+- **In the In this chat panel,** in one list with the agent sessions that the chat started (owner, 2027-01-01): the same kind of row, with a state, and folded under **Completed** when done. One that failed or needs the user stays in view.
 - **It opens beside the parent,** as a chat in which the user can write.
 - **In no list of chats:** not in the sidebar, the chats page, search, project pages, past-chat search or the count of chats. The parent's row in the sidebar says "Working" or "Needs you" for them.
 - **The rules of agent sessions apply:** archived and deleted with the parent, and **Keep as its own chat** makes one a normal chat, which can then start sub-chats itself.
@@ -265,19 +270,22 @@ Nothing changes until this is built. Then:
 - **ADR 0156** (the reviewer): one more kind of author, "a chat", which is not trusted as the user.
 - **ADR 0169** (public API): sub-chats take the place of sub-agents and tasks.
 
-### For the owner
+### Files
 
-Each has a recommendation above, and none blocks the measuring:
+A sub-chat reads its parent's files where they are; they are not copied. The alternative was that the parent names the files to pass on. That is tighter, but a small model would forget some. How a file that a sub-chat makes is stored, so that it appears in both, is settled when this part is built.
 
-1. **"Runs long" is 10 minutes,** to be corrected with measured times.
-2. **Six sub-chats at once for each user,** and the rest queue.
-3. **A sub-chat's question goes to its parent first,** not to the user.
+### Connector forms
+
+A form that a connector shows while a sub-chat works appears in the parent, like an approval card. In the code (`b98ec0959`, read and not run), a reply that the server starts already has what it needs to open such a form and to park on it. What is missing is showing it in the parent.
+
+### Scheduled chats
+
+When a scheduled reply parks, its run is recorded today as "Answered" and the user is notified, although the answer is still to come (read in `chatScheduleExecutor.ts` and `chatTurn.ts` at `b98ec0959`, not run). With sub-chats this would happen on every scheduled reply that hands work off. The run therefore has to stay "the answer is still coming" until the reply has really ended, and notify once.
 
 ### Still open
 
-- **Files** between parent and sub-chat (row 10).
-- **Forms that a connector shows** in a sub-chat. Whether they work in a reply without the user was not checked.
-- **A schedule whose reply waits for sub-chats:** what its list of runs says meanwhile was not checked.
+- **The short start** or the parent's full one. It is measured first.
+- **The Artifacts pages:** whether files made in a sub-chat are listed there, and under which chat.
 
 ## How we will know
 
@@ -290,7 +298,7 @@ The view that the software matters more than the model is plausible and unmeasur
 
 The routing evaluation measures only the choice. That the work comes back and is used well has to be tried with a real computer.
 
-## Order of work, if approved
+## Order of work
 
 0. Collect cases. Nothing is built.
 1. The evaluation cases and the baseline with today's helpers, on Mistral 5 Nano: what is handed off, how long it takes, and the tokens.
