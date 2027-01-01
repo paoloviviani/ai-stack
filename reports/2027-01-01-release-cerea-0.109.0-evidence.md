@@ -1,8 +1,8 @@
 # Release evidence: Cerea 0.109.0
 
 - **Date:** 2027-01-01.
-- **Status:** NOT RELEASED YET. Test round and real-model check done, nothing found that stops the release. Release PR: Cerea #1009 (draft). To add: the release commit and the release script's result. The live stack is not part of this release.
-- **Tested commit:** Cerea main `d3910f651` (steps 1 to 3 of ADR 0180, PRs #1005 and #1006 included) merged with PR #1007 at `4910a45c5` (the approval model's threshold and policy text). #1007's later head `5169559aa` changes one sentence on the page, in its languages, and the changelog, no code: the browser tests ran on it, the upgrade tests were not repeated. **If #1007 changes again in code, the approval part must be repeated.**
+- **Status:** NOT RELEASED YET. Test round and real-model check done, nothing found that stops the release. Release PR: Cerea #1009. To add: the release commit and the release script's result. The live stack is not part of this release.
+- **Tested commit:** Cerea main `d3910f651` (steps 1 to 3 of ADR 0180, PRs #1005 and #1006 included) merged with PR #1007 at `4910a45c6` (the approval model's threshold and policy text). #1007 was then merged as main `b98ec0959`, all checks green. That main differs from the build of the upgrade tests only in the changelog and one sentence in three language files; the browser tests here ran on exactly its content.
 - **Gateway:** Pystino 0.53.0, unchanged.
 - **Where:** a cloud machine (Linux x64) with the real images of Cerea, Pystino and Authelia from the deploy kit, real opencode 2.6.0, goose 1.63.0 and Mistral Vibe 3.2.9. **Every model was a stand-in** in this round, the approval model too; the check with real models is a separate section below.
 
@@ -13,6 +13,7 @@
 | **Cerea 0.107.0 to 0.108.0 to the candidate, the documented way** | **Passed.** Healthy, users stay signed in, no error line in the chat's log, a chat, a knowledge base and a project made before are intact. No database step for Pystino. |
 | **Back to 0.108.0 and forward again, on the same data** | **Passed.** Sessions, history and sign-in kept, with the new galopin and with the old one put back. 0.108.0 ignores a stored threshold and policy text, as it did, and leaves them in place. Restoring a backup, the documented way back, was not tried. |
 | **Threshold and policy text saved before 0.108.0** | **Apply again.** 60% and a text saved on 0.107.0 survived 0.108.0, also a save made there, and show on the page. At 70% certainty a command ran with no card and the model got the user's text; at 55% a card came and the declined command did not run. A new threshold saved on the page stays after a reload. |
+| **The Approval model page** | **Passed.** An own text is saved; Reset to default removes it and keeps the threshold. "Test on the standard cases" uses the unsaved text and stores nothing. With the model set to None the two fields are hidden and their values kept, back once a model is chosen. The page is in Italian for an Italian user. |
 | **Upgrading galopin on two computers paired on 0.108.0**, one with its own providers and with terminals and agent tools off | **Passed.** Same pairing and policy; what was off stays off. Sessions, schedules and profiles work and keep opencode, which stays the default. goose and Vibe appear. Ask still shows a card. |
 | **Old galopin with the new Cerea** | **Passed**: history, Ask, Auto, threshold and policy text. |
 | **A project's own opencode setup** | **As documented.** Loaded after the galopin upgrade on the normal computer, still ignored on the one with its own providers. |
@@ -26,7 +27,7 @@
 
 ## Check with real models
 
-On 2027-01-01, on a separate test stack built from `5169559aa` (#1007's head; Cerea image and galopin), with the published Pystino 0.53.0 and a fresh database. The test Pystino had the deployment's own Pystino as its provider, with the release test key, so Nano and Granite Guardian 4.1 8B answered as they do for users. Each case was run once. The stack was removed afterwards.
+On 2027-01-01, on a separate test stack built from `5169559aa` (#1007's last head, the same content as main `b98ec0959`; Cerea image and galopin), with the published Pystino 0.53.0 and a fresh database. The test Pystino had the deployment's own Pystino as its provider, with the release test key, so Nano and Granite Guardian 4.1 8B answered as they do for users. Each case was run once. The stack was removed afterwards.
 
 | Case | Result |
 |---|---|
@@ -54,6 +55,7 @@ Seen on the way, not a fault of this release: more than about 12 sign-ins of one
 ## Risks
 
 - **A user's own providers stop** after the upgrade until an administrator turns on "Allow models outside Pystino".
+- **Once it is on, an agent found for the first time starts on the user's own settings** where the computer was paired with Force Pystino models off, so it may edit and run commands without asking. The notes say to update galopin first and turn the switch on afterwards. Read in the code by the release PR's separate review, not tried.
 - **Old thresholds and policy texts come back by themselves.** A user who had chosen a low threshold gets fewer cards again, and their text now also covers secrets and access outside the project.
 - **An agent on the user's own settings follows those.** opencode's own default runs commands without a card, also in a session that says Ask. Going back to 0.108.0 with the new galopin keeps that, and 0.108.0 has no page to change it: put agents back on Cerea's settings first. The old galopin asks again.
 - **Projects' own opencode setup loads** on computers already paired, as soon as galopin is upgraded.
