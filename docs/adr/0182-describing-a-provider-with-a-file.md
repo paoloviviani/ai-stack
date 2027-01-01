@@ -6,7 +6,7 @@
 
 ## Context
 
-A YAML file in `providers.d` can add a provider: name, address, type, region, retention and prices. Chat works for a provider that speaks OpenAI's or Anthropic's API. Importing its models mostly does not: of the public model lists of eight hosted services read on 2027-01-01 (Chutes, SambaNova, Cerebras, Novita, Venice, DeepInfra, Hugging Face, Ollama Cloud), the generic type read no price from any, and lost the context window or the features of most. Prices were there in six of them, without a currency, per single token, or under other names.
+A YAML file in `providers.d` can add a provider: name, address, type, region, retention and prices. Chat works for a provider that speaks OpenAI's or Anthropic's API. Importing its models mostly does not: of the public model lists of eight hosted services read on 2027-01-01 (Chutes, SambaNova, Cerebras, Novita, Venice, DeepInfra, Hugging Face, Ollama Cloud), the generic type read no price from any, and lost the context window or the features of most. Six of them had one price per model, without a currency, per single token, or under other names.
 
 The owner wants providers described by files for now, limited to the two APIs Pystino speaks, and wants this easier to find. A provider with another API still needs a translation layer in Pystino.
 
@@ -38,7 +38,7 @@ model_list:
 
 1. Every part is optional, but `currency` and `price_per` come together, and a price field needs both. There is no default unit: a price per token read as a price per million is wrong by a million, in the dangerous direction. (ours)
 2. A path is names separated by dots. In `inputs` and `features`, a value counts when it is `true`, and where the path reaches a list, the rest of the path is looked up in the list (`tags.vision`). There are no expressions, defaults or templates.
-3. A field that is not named is read as today. An input or output price that is missing, negative or not a number leaves the model unpriced, which the import refuses; it is never read as free. A missing cache price leaves cached tokens at the input price. A currency stated by the list itself wins over the file's, and two that disagree leave the model unpriced. Input and output prices that are both 0 also leave it unpriced, because lists say 0 for models billed another way; a model that really is free is imported by typing 0 or writing it under `prices`. (ours)
+3. A field that is not named is read as today. An input or output price that is missing, negative or not a number leaves the model unpriced, which the import refuses; it is never read as free. An embedding or rerank model needs no output price. A missing cache price leaves cached tokens at the input price. A currency stated by the list itself wins over the file's, and two that disagree leave the model unpriced. Input and output prices that are both 0 also leave it unpriced, because lists say 0 for models billed another way, unless the list also gives, in its own currency, the rate that kind of model is billed by (per page for OCR, for example); a model that really is free is imported by typing 0 or writing it under `prices`. (ours)
 4. The result is the same listing the reader gets from any provider, rewritten before it is read, so prices, limits and features keep one reader. (ours)
 5. It is accepted only for a type that reads its list the generic way. A type that fetches its own list (Mistral, Anthropic and others) refuses it at start. The types for a server of one's own (vLLM, SGLang, llama.cpp) refuse its price part, because their models are free by default and a wrong path would go unnoticed. (ours)
 
@@ -70,10 +70,10 @@ models:
 
 ### Around the fields
 
-12. **Test** says when the key was not checked: if the list also comes without the key, the result still passes and says so. This is for every provider and needs no field.
+12. **Test** says when the key was not checked: if the list also comes without the key, the result still passes and says so. This is for every provider tested through its model list, and needs no field.
 13. The console groups the operator's own entries under **From your files** in **Add provider**, and the generic type links to the how-to page.
 14. Files are read at start and only from the server. They hold no code and no key, so who may add one needs no rule of its own.
-15. *Refresh prices* uses `model_list` too, since those are the provider's own prices. It still uses neither `prices` nor LiteLLM's file, except where a type already does. (ours)
+15. *Refresh prices* uses `model_list` too, since those are the provider's own prices. It still uses neither `prices` nor LiteLLM's file. (ours)
 
 ## Not decided or left out
 
