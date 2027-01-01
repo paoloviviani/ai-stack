@@ -20,6 +20,11 @@ What the code does today (Cerea `9e1d2cd6a`; Vibe 3.2.9; goose 1.63.0):
 | A message sent while it works | Joins the running turn | Waits for the turn to end | Waits for the turn to end |
 | A question to the user | No limit | 270 s, then the agent is told nobody answered | 270 s, same |
 
+The table covers the agent's own tools. Two kinds of card differ:
+
+- **galopin's own cards** (for example, to message or start a session). galopin holds these calls itself, so our explanation can go with the no on every agent. According to galopin's code, Vibe ends such a call after 300 s.
+- **Requests to another computer.** Their approval expires after 6 hours.
+
 These limits were read in the code, not measured with a card left open for 10 minutes. That is the first check of a build.
 
 Vibe already has this feature for its own users: a no after 300 s, and after 3 unanswered prompts in a row it refuses at once until the user acts. Its text is close to ours.
@@ -31,29 +36,30 @@ galopin already turns a user's Deny into "continue without this action, or try a
 ### When a card becomes a no
 
 1. **Only on Auto, and only cards the user would have to answer.** Time starts when the card is shown, after the approval model has passed it on. Plan, Ask and Allow do not change. If the user moves the session to Ask while the card waits, it waits for them.
-2. **The first card waits 10 minutes.** After one goes unanswered, the user counts as away, and cards in all their sessions wait 1 minute. Cards already older than that are refused then.
+2. **The first card waits 10 minutes.** If it goes unanswered and the user has done nothing in Cerea for those 10 minutes, they count as away, and cards in all their sessions wait 1 minute. Cards already older than that are refused then. A user who is active elsewhere in Cerea is not away: each card still waits its 10 minutes.
 3. **The user is back when they do something in Cerea:** answer a card, send a message, or use the mouse, keyboard or touch screen in the web page or the app. An open page alone does not count, since a laptop may stay open all night. Cards then waiting get a full 10 minutes from that moment.
 4. **While the computer is disconnected, nothing is refused.** On reconnection a card waits at least 1 more minute.
 
 ### What the agent is told
 
 5. The text says that nobody answered in time, so the action did not run; that this is not the user's decision; to find a safer way or leave the step and do the rest; **not to reach the same result by another route**; and to list at the end what was left out.
-6. **opencode** gets it with the no. **goose and Vibe** get their own fixed text, then ours as a message when the turn ends. This matters most for goose, which is told to stop: our message starts it again. One message covers all the refusals of a turn.
+6. **opencode** gets it with the no. **goose and Vibe** get their own fixed text, then ours as a message when the turn ends. This matters most for goose, which is told to stop: our message starts it again. One message covers all the refusals of a turn. It restarts a session at most 20 times without the user, whatever the count in rule 8, so that "one edit, one refusal" cannot go on all night.
 7. That message is marked as Cerea's, never as the user's own words, so the approval model does not read it as a request.
 
 Rule 5 is an instruction, not a barrier. A model can ignore it, and the second route is then judged by Auto like any other command.
 
 ### When the job stops
 
-8. **After 5 refusals in a row, the session stops** and the user is notified. Commands already running in the background go on.
-9. **A refusal counts when the agent asks again after an earlier no.** Five sub-agents whose cards expire together count once, not five times.
+8. **After 5 refusals in a row, the session stops** and the user is notified. Commands it runs in the background end too: the news of one ending would start the agent again.
+9. **Refusals of cards that waited at the same time count as one.** Each later one adds one. So five sub-agents whose cards expire together count once, not five times.
 10. **The count starts again after useful work:** a file edit that completed, or a command that ran and was not a plain read. Reads do not count, or an agent going round in circles would never stop. The count is for the whole session, sub-agents included, so one that makes progress keeps the job alive.
 
 ### The late yes
 
 11. **The card stays**, marked "Not answered in time, so the agent went on without it". The same request refused twice is one card. It goes when the user closes it, or with the session.
 12. **Allow** tells the agent it may do that step now if it is still needed. A session at work gets the message as in the table; one that ended or was stopped starts again. Several yeses close together go in one message.
-13. **The yes is for that exact request, once.** Cerea keeps a fingerprint of the whole request (tool, command, folder, content of the edit). If the agent asks for the same thing it runs; anything else is judged as new. An unused yes ends after 24 hours.
+13. **The yes is for that exact request, once.** Cerea keeps a fingerprint of the whole request (tool, command, folder, content of the edit). If the agent asks for the same thing it runs; anything else is judged as new. It holds for that session and its sub-agents, on that computer, and ends after 24 hours if unused. A request Cerea cannot read whole gets no late yes.
+    The message to the agent is marked as Cerea's, as in rule 7, and the yes is not added to the approved commands the approval model reads: it must not widen to anything else.
 14. **If it cannot apply, the card says so:** computer offline (the card stays), session deleted (the card goes), session moved to Plan (refused).
 15. **Requests to another computer have no late yes.** Their approval is tied to the call that waited, which is gone. The agent has to ask again.
 
@@ -69,9 +75,9 @@ Rule 5 is an instruction, not a barrier. A model can ignore it, and the second r
 ## How it would be built
 
 - **Cerea keeps the time**, not galopin: it knows when the card was shown and whether the user is there. Times, refused cards and late yeses are stored, so a restart does not lose them.
-- **galopin** gains one kind of answer, "nobody answered", which can only refuse and uses the text above. A computer with an older galopin keeps waiting as today.
-- **The late yes** is answered by Cerea as the user's own, through the same path as a click. The machine's fixed refusals still win.
-- **The web page and the Mac app** report activity only while the user counts as away, at most once a minute.
+- **galopin** gains one kind of answer, "nobody answered", which can only refuse and uses the text above, also for its own cards. It also marks each completed command as a plain read or not, because Cerea never sees the ones that run without a card. A computer with an older galopin keeps waiting as today.
+- **The late yes** is answered by Cerea as the user's own, as a click is, but without recording an approved command. The machine's fixed refusals still win.
+- **The web page and the Mac app** report activity only while a card waits or the user counts as away, at most once a minute.
 - **Agents the user set up themselves** (ADR 0180) may have their own limit, such as Vibe's 300 s. The shorter one wins.
 
 ## Risks
@@ -91,7 +97,7 @@ Rule 5 is an instruction, not a barrier. A model can ignore it, and the second r
 ## Questions for the owner
 
 1. **Should questions from the agent follow the same rule?** Goose and Vibe already stop waiting after 270 s; an opencode question still blocks the whole night. Recommended: yes, with "nobody answered: take the most cautious reasonable option and say which".
-2. **Is stopping after 5 right, or should the session refuse at once and go on,** as Vibe does after 3? Recommended: stop, because it ends the spending.
+2. **Is stopping after 5 right, or should the session refuse at once and go on,** as Vibe does after 3? Recommended: stop, because it ends the spending. The price is that a long command still running in the background ends too.
 3. **Should a late yes restart a session that has ended?** Recommended: yes, since the user has just asked for that step.
 
 ## Checks before a release
