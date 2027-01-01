@@ -3,7 +3,7 @@
 - **Status:** Proposed (2027-01-01). The owner gave the direction the same day; how it works is open. **Design only: nothing is built or approved for building.**
 - **Backlog:** C489.
 - **Would extend:** ADR 0135 (versions and turn-based editing of documents), ADR 0139 (a project's past chats are searched on demand).
-- **Related:** ADR 0120 (share links), ADR 0137 (project files), ADR 0174 (sub-chats), ADR 0179 (experiments in a project).
+- **Related:** ADR 0120 (share links), ADR 0137 (project files), ADR 0152 (file storage and registry), ADR 0174 (sub-chats), ADR 0179 (experiments in a project).
 - **Based on:** reading Cerea at `6f530b4a` (0.109.0) and its documentation. Nothing was run.
 
 ## Context
@@ -52,7 +52,8 @@ Everything in this section is proposed, not the owner's.
 1. **An artifact belongs to the user and lives in the project.** Chats only refer to it. Outside projects it lives in the user's own space.
    - It is close to the owner's second way, but no artifact is ever orphaned: its place is the project, not a chat.
    - Moving it under the newest chat was the other way. The first chat would lose it, and two chats using it would pass it back and forth.
-   - Archiving a chat, or moving it, would leave its artifacts where they are.
+   - Archiving a chat would leave its artifacts where they are.
+   - **Moving a chat** into a project, between projects or out of one: the artifacts that only it used go with it. Those that other chats used stay, and the chat can still open them.
    - **Deleting a chat** would delete the artifacts that only it used, after listing them with a choice to keep them. Those that other chats used stay.
    - It needs a store of its own and a migration. Today the text of a document is inside the chat's messages, and files are rows tied to a chat. It should be looked at together with the file registry of ADR 0152.
 2. **One artifact, one history.** An edit from another chat makes a new version of the same artifact, not a copy, and each version says which chat made it. Two things need a rule:
