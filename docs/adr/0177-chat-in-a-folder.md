@@ -120,6 +120,23 @@ The folder is reachable from the web or a phone as long as the computer is on. W
 
 The same menu could serve both kinds of work, with a coding agent offered when the folder holds a repository. The chat's own tools stay available for its documents. This touches ADR 0174 (chats hand work to agents, proposed) and is **open**. So is whether the chat may change files in a workspace, which it can only read today, and whether the menu lists workspaces at all.
 
+## Chat or Agent in the message box
+
+**The owner's idea** (2027-01-01, from the look at [Odysseus](../../reports/ideas-from-similar-tools.md#odysseus)): choose chat or agent in the message box, with the place where the agent runs below it. It belongs to the overhaul, with the chat tied to a folder. The idea is the owner's; what follows is **proposed**, and nothing is approved for building.
+
+- **The choice is made when starting.** A coding session's agent, computer and workspace are fixed from its first message. After it, the choice goes away and the place stays as a label.
+- **One line below the message box says where.** For an agent: the computer or cloud environment, the workspace and, where there are several, the agent. For a chat: **Work in a folder**, empty unless the user picks one. So the menu of step 2 and this choice are one line, not two.
+- **Plan, Ask, Auto and Allow** are inside the message box when Agent is chosen, as in a session today.
+- **What was typed stays** when the user changes the choice. If the computer is off or refuses the session, the reason shows on that line and the text is kept.
+- **Users without coding agents** see no choice.
+- **The same on the web, the phone and the Mac app.** On a phone the line is one button that opens a sheet.
+- **New session** would open the same page with Agent chosen, and its dialog would no longer be needed. Removing the dialog, with its optional title, needs the owner's explicit yes.
+- **Sub-chats are not affected** ([ADR 0174](0174-chats-hand-work-to-agents.md#sub-chats)). This is what the user starts; a sub-chat is what a chat starts.
+
+**Different from Odysseus,** where the switch means "may it use tools?", within one conversation and always on its server. A chat in Cerea already has tools, so here Agent means a coding agent in a folder on a chosen computer.
+
+**Open:** whether the word is Agent or Code, since somebody doing office work could pick Agent and get a coding agent; and whether it always starts on Chat or remembers the last choice. Proposed: Code, and always Chat.
+
 ## Alternatives considered
 
 - **Ship opencode with the desktop app for office work.** See above: the owner prefers tools in the chat.
@@ -136,3 +153,4 @@ Nothing is waiting on these.
 2. ~~The previous versions: on the computer, or in the chat?~~ Decided on 2026-12-28: on the computer, see Undo.
 3. Sending content out, once the chat has read the folder: ask every time, or follow the chat's setting?
 4. Folders with a repository: the same menu, with the agent as an option?
+5. Chat or Agent in the message box: the word, and where it starts.
