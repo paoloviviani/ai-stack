@@ -234,7 +234,7 @@ Sub-chats are not released before the documentation for operators says how many 
 - **In the In this chat panel,** in one list with the agent sessions that the chat started (owner, 2027-01-01): the same kind of row, with a state, and folded under **Completed** when done. One that failed or needs the user stays in view.
 - **It opens beside the parent,** as a chat in which the user can write.
 - **In no list of chats:** not in the sidebar, the chats page, search, project pages, past-chat search or the count of chats. The parent's row in the sidebar says "Working" or "Needs you" for them.
-- **The rules of agent sessions apply:** archived and deleted with the parent, and **Keep as its own chat** makes one a normal chat, which can then start sub-chats itself.
+- **The rules of agent sessions apply:** archiving the parent puts its sub-chats away with it, and deleting it deletes them. One sub-chat can also be archived on its own, and stays archived when the parent comes back. **Keep as its own chat** makes one a normal chat, which can then start sub-chats itself.
 - **The same on the web and in the Mac app.**
 
 ### What has to be built
@@ -275,11 +275,11 @@ Nothing changes until this is built. Then:
 That a sub-chat reads all its parent's files, and that what it makes appears in the parent, is decided. How is proposed here:
 
 - **Nothing is copied or moved.** A file stays stored under the chat that made it. The other chat refers to it by its id, its version and that chat. The alternative for reading, that the parent names the files to pass on, is tighter, but a small model would forget some.
-- **One function answers "may this chat open this artifact or file?"**, and every tool asks it. Here the answer is "the same chat, its parent or its sub-chat". ADR 0183 can later widen it to "the same user and the same project" in one place.
+- **One function answers "may this chat open this artifact or file?"**, and every tool asks it. Here the answer is "the same chat, its parent or its sub-chat, or something this chat already refers to". ADR 0183 can later widen it to "the same user and the same project" in one place.
 - **Two files may have the same name** in a parent and its sub-chat, so a name alone never identifies one.
-- **Keep as its own chat** leaves the parent's references working.
-- **When the parent edits something a sub-chat made,** the new version belongs to the parent and is based on the sub-chat's version, which stays as it was.
-- **When only the sub-chat is deleted,** what it made goes with it, also where the parent refers to it. The confirmation names those files. Archiving the sub-chat tidies up without losing anything.
+- **Keep as its own chat** leaves the parent's references working, although the link between the two is gone. That is why a recorded reference is enough.
+- **When the parent edits something a sub-chat made,** the new version belongs to the parent and is based on the sub-chat's version, which stays as it was. It records which artifact and version it came from, so that ADR 0183 can later join the two into one history.
+- **When only the sub-chat is deleted,** what it made goes with it, also where the parent refers to it. The confirmation names those files. Archiving the sub-chat tidies up without losing anything. Under ADR 0183, where a parent and its sub-chats are proposed to count as one chat, artifacts in a project would then stay as long as the parent does.
 
 **Artifacts later belong to the project** ([ADR 0183](0183-project-artifacts-as-working-memory.md), direction and ownership accepted 2027-01-01, built after sub-chats). For artifacts in a project, files between parent and sub-chat then become a case of its general rule. Files the user attached, and sub-chats outside projects, still need the rule here.
 
@@ -310,11 +310,13 @@ The routing evaluation measures only the choice. That the work comes back and is
 
 ## Order of work
 
+Building is approved for sub-chats only. Points 2 and 4, on agent sessions, are still proposed.
+
 0. Collect cases. Nothing is built.
 1. The evaluation cases and the baseline with today's helpers, on Mistral 5 Nano: what is handed off, how long it takes, and the tokens.
 2. A trial of the one tool with the new text (point 1) and the two ways to start a sub-chat, in the evaluation only. **If it does not hand off more where it should, stop here and look again.**
 3. The display (point 3 and the panel), first as pictures for the owner.
-4. Sub-chats, with helpers and background tasks removed in the same release, so that the model never has both.
+4. Sub-chats, with helpers and background tasks removed in the same release, so that the model never has both. That release waits for the owner's yes to the exact list of what disappears.
 5. Questions and follow-ups of agent sessions (points 2 and 4), with the changes in galopin and in what the reviewer reads. This does not depend on sub-chats and can come earlier.
 
 ## Alternatives considered
