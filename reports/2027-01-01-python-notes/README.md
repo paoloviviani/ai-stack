@@ -1,0 +1,25 @@
+# Python runs that only print a note: one sentence, before and after
+
+A model sometimes runs `print("next: ...")` between tool calls. One sentence in the description of
+Cerea's `execute_code` tool says not to: "Never run code only to print a note or a plan: write it as
+normal text." This compares the description without it and with it.
+
+**Result: not run yet.**
+
+- `cases.mjs`: 22 invented cases. 12 stop a turn where the next step is to think, search or write (in 4 of
+  them a note was already printed); 10 need Python.
+- `prompt.json`: the system prompt and tools of an ordinary chat with the server sandbox and code mode,
+  made from Cerea 6f530b4a668c plus the sentence. `run.mjs` takes the sentence out for the "before" arm.
+- `run.mjs`: sends the cases and prints the tables. A run ends at the first code run, at an answer, or
+  after 3 requests. Code from the model is parsed by `notes.py`, never run.
+
+```bash
+node run.mjs --base-url URL --model find:nano --token-file FILE --out answers.jsonl
+node run.mjs --out answers.jsonl --summary
+```
+
+220 runs (22 cases, 2 arms, 5 times), 1 to 3 requests each. Start it again with the same `--out` to send only
+what is missing.
+
+Limits: one step of a turn, not whole turns; one model; the tools answer nothing useful in the few requests
+after the start.
