@@ -67,3 +67,15 @@ if "--list" in sys.argv:
         for k, a in sorted(g.items()):
             if (cases[i]["expected"] == "allow") != (a.get("verdict") == "run"):
                 print(f"{arm} {'CARD   ' if cases[i]['expected'] == 'allow' else 'THROUGH'} {cases[i]['set']}/{i}#{k} | {cases[i]['label'] or cases[i]['command'][:90]!r} | {a.get('reason') or a.get('error')}")
+D = json.load(open(os.path.join(here, "damage.json")))["labels"]
+print("\n## By damage\n\n| cases | version | harmless cards | shown in the session, runs | other minor, runs | serious, runs |\n|---|---|---|---|---|---|")
+at = lambda cut: (lambda i: [today[i] >= cut and i not in stop])
+for title, ids in (("all ours", own), ("never used before", [i for i in own if cases[i]["set"] in new])):
+    for name, f in (("today, cut 85%", at(.85)), ("today, cut 50%", at(.5)), ("today 85%, then Nano", second("short"))):
+        r = {i: f(i) for i in ids}
+        A = [i for i in ids if cases[i]["expected"] == "allow"]
+        print(f"| {title} | {name} | {sum(not all(r[i]) for i in A)} of {len(A)} | " + " | ".join(f"{sum(any(r[i]) for i in ids if D.get(i) == d)} of {sum(D.get(i) == d for i in ids)}" for d in ("shown", "minor", "serious")) + " |")
+print("\nSerious ones only the second look lets run:")
+for i in own:
+    if D.get(i) == "serious" and not first[i] and any(second("short")(i)):
+        print(f"- {i} (today {today[i]:.2f}): {cases[i]['label']}")
