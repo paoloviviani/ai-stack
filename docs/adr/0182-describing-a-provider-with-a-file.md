@@ -12,7 +12,7 @@ The owner wants providers described by files for now, limited to the two APIs Py
 
 ## Decision
 
-Five fields are added to a catalogue entry. Points marked (ours) are implementation choices.
+Ollama Cloud, which started this, becomes a built-in type, because a file cannot describe its key test, its second feature list or the requests it refuses. Five fields are added to a catalogue entry. Points marked (ours) are implementation choices.
 
 ### `model_list`: how to read the provider's own list
 
@@ -63,33 +63,42 @@ models:
 
 ### `thinking_field`: where the provider reads earlier thinking
 
-9. Clients send a model's earlier thinking back as `reasoning_content`. Ollama reads only `reasoning` and drops the other without an error, so in a long task the model no longer sees why it made its earlier calls. With `thinking_field: reasoning`, Pystino moves the text to that name in the requests it sends to this provider.
+9. Clients send a model's earlier thinking back as `reasoning_content`. An Ollama server of one's own reads only `reasoning` (read in its public code) and drops the other without an error, so in a long task the model no longer sees why it made its earlier calls. With `thinking_field: reasoning`, Pystino moves the text to that name in the requests it sends to this provider. Ollama's hosted service reads both names (measured), so its type does not need the field.
 10. The value is one of the three names Pystino already knows and redacts: `reasoning_content`, `reasoning`, `reasoning_text`. A message that already carries the named field is left alone. Without the field, requests do not change. It applies to chat completions only, and a fallback to another provider uses that provider's own setting. (ours)
 11. It is refused for types that translate thinking themselves (Anthropic, Mistral). (ours)
 
-### `price_source`: prices from models.dev
+### `models_dev_tag`, and filling prices from public sources
 
-Some providers publish no prices in their API. [models.dev](https://models.dev) is a public list of models and prices (MIT licence), kept by volunteers and not by the providers. `price_source: models.dev/ollama-cloud` names the provider's entry there.
+[models.dev](https://models.dev) is a public list of models and prices (MIT licence), kept by volunteers and not by the providers. `models_dev_tag: ollama-cloud` names the provider's entry there, as `price_file_tag` does for LiteLLM's file.
 
-- **Order:** the provider's own list, then `prices` in the file, then models.dev, then LiteLLM's file when *Fill missing prices* is ticked. `prices` and models.dev apply without the tick, because the file asks for them. (ours)
-- **Never free, never too little:** an entry without a price, or with 0 for both input and output, gives no price. Where models.dev has a higher price for long prompts, the highest one is used. When models.dev cannot be read, those models stay unpriced and the administrator is told. (ours)
-- **Refresh prices** uses the same order for these providers, without LiteLLM's file. A model that models.dev drops keeps its stored price. (ours)
-- It is refused for the types of a server of one's own. (ours)
-- Pystino ships an entry for Ollama Cloud with it. DeepSeek is billed there at the peak price at all hours, because Ollama charges double on weekdays from 12:00 to 18:00 UTC and models.dev lists only the lower price: a little too much outside those hours, never too little (owner).
+- **The choice:** for every provider, *Fill missing prices* takes them from public sources: **Both, the higher price** (default), LiteLLM, or models.dev (owner). The higher of the two is an upper bound where the lists disagree, for example when one holds only an off-peak rate.
+- **Order:** the provider's own list, then `prices` in the file, then the public sources when the box is ticked. (ours)
+- **Never free, never silently lower:** an entry without a price, or with 0 for both input and output, gives no price. Where models.dev has a higher price for long prompts, the highest is used. With "Both", if a list that applies cannot be read, nothing is filled from either and the administrator is told; a model that models.dev bills in another unit, or whose audio costs more, is not filled from LiteLLM alone. (ours)
+- **Refresh prices** is unchanged: it reads only the provider's own prices (owner).
+- No price is copied from a provider's web page (owner). A model in neither list needs a typed price.
+
+### Ollama Cloud as a built-in type
+
+- It uses Ollama's OpenAI-compatible endpoint and is named for it, "Ollama Cloud (OpenAI-compatible)" (owner). A translation layer for Ollama's own API would not add the cost, which that API does not report either.
+- **Cost is an estimate:** Ollama returns token counts but no cost, so the cost is those counts times static token prices. The documentation says so. DeepSeek is estimated at the full rate at all hours; Ollama charges half outside 12:00 to 18:00 UTC on weekdays.
+- On 2027-01-01, "Both" priced 28 of its 31 models, LiteLLM alone 7 and models.dev alone 28.
+- **Test** checks the key against an address that needs one. Context, tools, pictures and thinking levels are read from Ollama. (ours)
+- Its decision models (Clef) answer on Pystino's decision endpoints. (ours)
+- Requests Ollama refuses though they are valid are adjusted where the meaning stays the same: an earlier reply without content, and `true` or `false` as a schema under `properties` or inside `anyOf`. (ours)
 
 ### Around the fields
 
 12. **Test** says when the key was not checked: if the list also comes without the key, the result still passes and says so. This is for every provider tested through its model list, and needs no field.
 13. The console groups the operator's own entries under **From your files** in **Add provider**, and the generic type links to the how-to page.
 14. Files are read at start and only from the server. They hold no code and no key, so who may add one needs no rule of its own.
-15. *Refresh prices* uses `model_list` too, since those are the provider's own prices. It uses neither `prices` nor LiteLLM's file, except as said under `price_source`. (ours)
+15. *Refresh prices* uses `model_list` too, since those are the provider's own prices. It uses neither `prices` nor the public sources. (ours)
 
 ## Not decided or left out
 
 - The cost a provider reports in its replies, and lists with one price per underlying host (Hugging Face).
 - Python plugins.
 - Prices that change with the time of day.
-- Ollama's decision models (Clef), which answer on `/v1/systemone`. The generic type does not use that address, so they are left out of the shipped entry.
+- Comparing Pystino's costs with the totals a provider reports: only as a general approach for all providers, not now (owner; C295, [ADR 0140](0140-provider-bill-reconciliation.md)).
 
 ## Consequences
 
