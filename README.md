@@ -34,6 +34,8 @@ merge worse.
 - **[docs/adr/](docs/adr/README.md)** — the decision record, 0001 to 0168.
   Read the index first. An ADR whose decision was reversed is kept and marked,
   never deleted: the reversal is usually the most useful part.
+- **[reports/roadmap.md](reports/roadmap.md)** — the order of work: what is now, next and
+  later, and a dated trail of what moved and why.
 - **[reports/backlog.md](reports/backlog.md)** — the backlog (one row per open item and
   open issue), with release evidence reports and archives beside it in
   [reports/](reports/).

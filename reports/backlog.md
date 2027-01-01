@@ -1,5 +1,7 @@
 # Backlog
 
+**The order of work is in the [roadmap](roadmap.md).** This page lists every open item.
+
 **State on 2026-12-27: Cerea 0.103.0 and Pystino 0.51.1 are released.** Checked on 2026-12-27 against the release tags, merged and open pull requests and open issues and, for the rows that say "checked", the code on main; the last full pass before it was on 2026-12-22. Every open issue in Cerea and Pystino has a row. What the live test stack runs is not recorded here. Closed rows are in `backlog-archive-2026-12-27.md` (this pass), `backlog-archive-2026-12-22.md`, `backlog-archive-2026-12-19.md`, `backlog-archive-2026-12-16.md`, `backlog-archive-2026-11-19.md` and `backlog-archive-2026-11-06.md`; older detail is in `backlog-notes-2026-11-06.md`. Update this file, don't keep lists in chat.
 
 **Status words:** Open, Planned (owner yes, not started or just started), In progress, Partly shipped or Mostly done (what is left is in the row), Owner decision, Parked (owner, date), Idea, Later (owner: not now), Watch (flake not reproduced), Done (merged; section 8 until it is released, then archived), "(verify)" = not conclusively checked.
