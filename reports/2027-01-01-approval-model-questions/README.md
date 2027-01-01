@@ -132,6 +132,14 @@ result would need new cases before anything is built.
 
 725 calls, two at a time, about 0.45 million input tokens; it stops by itself after 110 minutes and can be resumed.
 
+## Round four: Granite Guardian beside Mammoth
+
+`questions4.json`, `build4.py`, `run.mjs`, `score4.py`. Can a small model on our own GPU (Granite Guardian 4.1 8B,
+a community INT8 build) stand in for Mammoth in such tests, and how much worse does it decide? It answers yes/no questions only, so the
+designs with one choice among classes can't be asked. Compared are today's question, one yes/no per risky class
+(`flags`), and `flags` followed by "did the user ask" as a yes/no question, which Mammoth gets too. What counts as a
+reliable stand-in is written in `score4.py`, fixed before any answer.
+
 ## Without a model: safe-chains against galopin's own rule
 
 Run on 2027-01-01 with safe-chains 0.221.0 (MIT or Apache-2.0) at its `reader` level, and with galopin's
