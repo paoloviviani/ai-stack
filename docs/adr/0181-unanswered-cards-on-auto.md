@@ -1,6 +1,6 @@
 # ADR 0181: On Auto, a card nobody answers becomes a no
 
-- **Status:** Proposed (2027-01-01). Nothing is built and no release is named: the owner keeps Auto as it is until its whole design is settled. The owner answered this ADR's three questions the same day (below).
+- **Status:** Proposed (2027-01-01). Nothing is built and no release is named: the owner keeps Auto as it is, the threshold and policy text (C486) apart, until its whole design is settled. The owner answered this ADR's three questions the same day (below).
 - **Backlog:** C485.
 - **Would extend:** ADR 0109 (Auto), ADR 0107 (the approval model allows or leaves it to the user; that does not change).
 - **Related:** ADR 0156 (what the approval model reads), ADR 0173 (schedules), ADR 0106 (chats that start sessions), ADR 0180 (any supported agent).

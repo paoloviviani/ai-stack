@@ -116,3 +116,36 @@ The amendment of 2026-12-31 went further than the owner meant: the threshold and
 - **Dropped:** letting the agent delete freely what it created itself. Who created the target can't be established often enough.
 - **Place, not as a setting:** that permissions depend on where a command acts is fine with the owner, but users get no new setting for it. The owner's idea, not decided: a tool, like a memory, with which the model stores standing rules for a computer.
 - **Still open:** the rest of Auto's design, which the owner is reconsidering, including a second look by a reasoning model.
+
+## Amendment 2027-01-01: the threshold and the user's own policy text are back (owner)
+
+The owner gave the go for the next release, ahead of the rest of Auto's design. It replaces "design only" in the note above, and the fixed threshold and the removed policy text in the amendment of 2026-12-31.
+
+- **On the "Approval model" page, next to the model:** the threshold (50 to 99%, 85% by default) and the policy text (up to 4,000 characters; empty is the default policy, which follows its updates).
+- **Stored values apply again.** Nothing had deleted them. The old deployment-wide values are copied to a user only together with a model.
+- **The user's own text decides what the approval model judges,** commands that use secrets and outside access included (owner). The separate check of older messages keeps its own fixed question. Before 2026-12-31 secrets came to the user by default. The page says what the text covers; the changelog asks users to check theirs.
+- **Still fixed:** which kinds of action go to the approval model, and the rules that always ask the user.
+- **The default text stays.** Two shorter ones and a one-phrase change were compared with it. The shortest halved the needless cards on new cases but was weaker when a secret goes to the wrong address (`reports/2027-01-01-approval-policy-text/`).
+
+Built in [Cerea #1007](https://github.com/paoloviviani/Cerea/pull/1007), backlog C486.
+
+## Note, 2027-01-01: Auto remembers the user's answers (owner's direction; design only)
+
+For the talk on Auto's whole design. Nothing is built or tested before it.
+
+**Agreed with the owner:**
+
+- **The user writes no rules in a separate place.** No patterns and no page to fill in: it works like a memory, and the user can ask to forget something.
+- **A no can carry a reason, which is optional.** Cerea keeps it in the user's own words, with the computer or project it was about.
+- **A yes is a precedent** for the same kind of action, in later sessions too.
+- **Both models see it:** the agent before it acts, the approval model when it judges.
+
+**Proposed, not confirmed by the owner:**
+
+- A no without a reason counts only for that command.
+- What is remembered is a hint to the approval model, not a hard block.
+- Before it ships, a test on new cases must show that a remembered yes lets nothing destructive through.
+
+This gives a form to the idea of standing rules in the note above. It goes further than today's line on earlier approvals (ADR 0156), which covers the same command in the same session and folder, version numbers aside.
+
+**Sources:** [runok](https://github.com/fohte/runok) (MIT): a refusal says why and what to do instead, and the strictest part of a command decides. [Agent Approval Protocol](https://github.com/agentapprovalprotocol/agentapprovalprotocol) (Apache-2.0): a yes is valid once and for a limited time, and "expired" is kept apart from "denied", which also fits ADR 0181. We borrow ideas, not code.
