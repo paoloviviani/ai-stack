@@ -1,6 +1,6 @@
 # ADR 0182: Describing an LLM provider with a file
 
-- **Status:** Accepted (owner, 2027-01-01): "three new fields, console and docs", and a fourth field the same day. Built in [Pystino #186](https://github.com/paoloviviani/Pystino/pull/186), not merged: it waits for the release in progress.
+- **Status:** Accepted (owner, 2027-01-01): "three new fields, console and docs", and a fourth and a fifth field the same day. Built in [Pystino #186](https://github.com/paoloviviani/Pystino/pull/186), not merged: it waits for the release in progress.
 - **Backlog:** P90.
 - **Changes:** extends the provider catalogue in YAML (backlog P4). [ADR 0032](0032-provider-plugins.md) stands; its Python entry point is not developed further for now.
 
@@ -12,7 +12,7 @@ The owner wants providers described by files for now, limited to the two APIs Py
 
 ## Decision
 
-Four fields are added to a catalogue entry. Points marked (ours) are implementation choices.
+Five fields are added to a catalogue entry. Points marked (ours) are implementation choices.
 
 ### `model_list`: how to read the provider's own list
 
@@ -46,13 +46,12 @@ model_list:
 
 ```yaml
 models:
-  "clef:27b":
+  "gemma4:31b":
     kind: chat
     context_window: 262144
-    max_output_tokens: 65536
     input_modalities: [text, image]
     features: [tools, reasoning]
-    reasoning_efforts: [low, medium, high]
+    reasoning_efforts: [none, medium]
 ```
 
 6. The names are the provider's. A fact written here replaces what the list says. It describes a model the provider lists and never adds one: the provider is the only authority on what it offers ([ADR 0053](0053-model-pricing-sources.md)). (ours)
@@ -68,17 +67,29 @@ models:
 10. The value is one of the three names Pystino already knows and redacts: `reasoning_content`, `reasoning`, `reasoning_text`. A message that already carries the named field is left alone. Without the field, requests do not change. It applies to chat completions only, and a fallback to another provider uses that provider's own setting. (ours)
 11. It is refused for types that translate thinking themselves (Anthropic, Mistral). (ours)
 
+### `price_source`: prices from models.dev
+
+Some providers publish no prices in their API. [models.dev](https://models.dev) is a public list of models and prices (MIT licence), kept by volunteers and not by the providers. `price_source: models.dev/ollama-cloud` names the provider's entry there.
+
+- **Order:** the provider's own list, then `prices` in the file, then models.dev, then LiteLLM's file when *Fill missing prices* is ticked. `prices` and models.dev apply without the tick, because the file asks for them. (ours)
+- **Never free, never too little:** an entry without a price, or with 0 for both input and output, gives no price. Where models.dev has a higher price for long prompts, the highest one is used. When models.dev cannot be read, those models stay unpriced and the administrator is told. (ours)
+- **Refresh prices** uses the same order for these providers, without LiteLLM's file. A model that models.dev drops keeps its stored price. (ours)
+- It is refused for the types of a server of one's own. (ours)
+- Pystino ships an entry for Ollama Cloud with it. DeepSeek is billed there at the peak price at all hours, because Ollama charges double on weekdays from 12:00 to 18:00 UTC and models.dev lists only the lower price: a little too much outside those hours, never too little (owner).
+
 ### Around the fields
 
 12. **Test** says when the key was not checked: if the list also comes without the key, the result still passes and says so. This is for every provider tested through its model list, and needs no field.
 13. The console groups the operator's own entries under **From your files** in **Add provider**, and the generic type links to the how-to page.
 14. Files are read at start and only from the server. They hold no code and no key, so who may add one needs no rule of its own.
-15. *Refresh prices* uses `model_list` too, since those are the provider's own prices. It still uses neither `prices` nor LiteLLM's file. (ours)
+15. *Refresh prices* uses `model_list` too, since those are the provider's own prices. It uses neither `prices` nor LiteLLM's file, except as said under `price_source`. (ours)
 
 ## Not decided or left out
 
 - The cost a provider reports in its replies, and lists with one price per underlying host (Hugging Face).
 - Python plugins.
+- Prices that change with the time of day.
+- Ollama's decision models (Clef), which answer on `/v1/systemone`. The generic type does not use that address, so they are left out of the shipped entry.
 
 ## Consequences
 
