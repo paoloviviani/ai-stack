@@ -21,6 +21,7 @@
 ## Small faults found, none stops the release
 
 - **clef:27b asks for an output price at import**, although the docs say it is billed on input only. Typing 0 works.
+- **Complete opencode requests are labelled `client_disconnected`**, as in released versions. Spend, reports and quotas count them. Backlog P92.
 
 ## Not verified
 

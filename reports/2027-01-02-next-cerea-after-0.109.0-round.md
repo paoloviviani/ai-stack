@@ -1,7 +1,7 @@
 # Test round: the Cerea after 0.109.0
 
 - **Date:** 2027-01-02.
-- **Status:** tested, not released. **One fault should be fixed first** (a terminal turn that goes missing, below), and PR #1021 merged. The real-machine part is half done: see its section. The release waits for the owner's go.
+- **Status:** tested, not released. **One fault should be fixed first** (a terminal turn that goes missing, below), and PR #1021 merged. The real-machine part passed except one fault, now on the same list. The release waits for the owner's go.
 - **Tested commit:** main `93ca677ef` (PRs #1010 to #1018 after 0.109.0), with Pystino `b98f8d54`. PR #1019 (sub-chats) is not in it.
 - **Where:** a cloud machine (Linux x64) with the real images of the deploy kit, real opencode 2.6.0, goose 1.63.0, Mistral Vibe 3.2.9 and Claude Code 2.1.358 with its adapter 0.120.1. **Every model was a stand-in**, and Claude Code was not signed in.
 
@@ -13,6 +13,7 @@
 | **A model that leaves the gateway.** If it was first in the list when galopin started, every new session on Cerea's settings then failed until galopin restarted, whichever model it was given. Claude Code named the missing model and turned to `claude-opus-5-5`. Seen in two starts of galopin. | Fixed in PR #1021. Tried at `f8d7074ab`: new and older sessions stay on their own model, also where the gateway offers `claude-opus-5-5`. A session on the missing model is refused, and nothing is sent. |
 | **A turn made in the terminal goes missing.** Open a session in Cerea, continue it with `claude --resume <id>`, close the terminal, go back to Cerea: the terminal's turn is not shown, and the model does not get it with the next message. It stays only in the session's file. Seen on both kinds of settings, also after 80 seconds idle. A session not opened in Cerea since galopin started is right. | **Open.** The docs promise the opposite. |
 | **A terminal session changes model.** Started in a terminal on a model the gateway has, it continues in Cerea on the first model of the list, which can cost more. | **Open**, small. |
+| **Tool search loops on the self-hosted model.** On Cerea's settings Claude Code searched for its tools 11 times, over 10 requests of up to 52,000 tokens: the results look empty to the model. Found on the real machine. | **Open.** |
 | **Wrong dates.** A streaming reply had the date 0001-01-01 in the API. Older than this release. | Fixed in PR #1021. Tried: right on Claude Code and goose. |
 
 ## Verified
@@ -29,6 +30,7 @@
 | **Claude Code on the user's own settings** | **Passed.** Requests go to the user's own address with their own key, never to the gateway. With `defaultMode` set to `default` a card comes. |
 | **Changing the model while a subagent runs** (PR #1021) | **Passed.** The session goes on with the new model; the subagent finishes on the one before. |
 | **`galopin launch claude`** in a folder Cerea lists (PR #1021) | **Passed** on three models. The sessions are listed in Cerea. |
+| **goose and Vibe, a turn in the terminal between two in Cerea** | **Passed.** Shown in Cerea, and the model gets it. Vibe refuses the terminal until Cerea lets go of the session, about a minute after its last use. |
 | **"Allow models outside Pystino" turned off and on** | **Passed.** Off: nothing more reached the user's address; the sessions ran on the gateway. On: the own settings came back once the agent was idle. |
 | **The user's Claude files** | **Passed.** `~/.claude/settings.json` unchanged at the end. The sessions are in `~/.claude/projects`. |
 | **galopin's own Claude Code tests** | **23 passed**, none failed or skipped. |
@@ -53,13 +55,16 @@ Run on 2027-01-02 by a separate session, on a scratch stack built from the same 
 | **D1 to D3**, Claude Code on its own settings, on the plan | **Passed.** D1 needed the computer paired again with `--allow-opencode-provider`. |
 | **D4**, the session made in Cerea is listed by `claude --resume` | **Failed.** It is not listed. `claude --resume <id>` opens it with its full history. The docs will say so. |
 | **D5**, a session made in the terminal shows in Cerea | **Passed.** |
-| **Extras**: a model second in the list, a subagent, a web page | **Passed.** All 13 requests went to the chosen model. |
-| **Part C**, Claude Code on Cerea's settings with the real model, and **part E**, the clean-up | **Not run yet.** They wait for PR #1021. |
+| **Extras** in part D: a model second in the list, a subagent, a web page | **Passed.** All 13 requests went to the chosen model. |
+| **Part C**, Claude Code on Cerea's settings with the real model | **Passed** (C1 to C4), with galopin from PR #1021 at `f8d7074ab`. But see tool search in the table of faults. |
+| **B2 again**, on opencode 2.6.0 | **Passed.** |
+| **Part E**, clean-up | **Passed.** The user's `settings.json` is unchanged and all older session files are there. |
+| **A subagent and a web page**, Claude Code on Cerea's settings | **Not run yet.** |
 
 Also found there, not checked against 0.109.0 by that session:
 
 - A session started through the API without `modeId` starts on Plan. The code for this has not changed since 0.109.0.
-- Complete opencode requests are recorded as `client_disconnected` in Pystino. A deployment on released versions has such rows from December too.
+- Complete opencode requests are recorded as `client_disconnected` in Pystino, on released versions too. It is a wrong label, not wrong spend: reports and quotas count these rows (read in the code of `b98f8d54`). Backlog P92.
 - Two `--set` options in one `./configure` call apply only the last, without a warning. `configure` has not changed since 0.109.0.
 
 ## CI
@@ -74,7 +79,7 @@ On `93ca677ef` the finished jobs of the `ci`, `kit` and `goose` runs were green 
 
 ## Not verified
 
-- **Claude Code on Cerea's settings with a real model** (part C above), and opencode 2.6.0 with a real model.
+- A subagent and a web page in Claude Code on Cerea's settings with a real model.
 - galopin on macOS and on Windows, `galopin service restart` on macOS, galopin in Docker, Safari, a phone.
 - Claude Code as a computer's default agent. Undo, fork and steering, which it does not support.
 - The sentence that tells the assistant not to run Python for a note: it needs a real model.
