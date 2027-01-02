@@ -4,7 +4,17 @@ A model sometimes runs `print("next: ...")` between tool calls. One sentence in 
 Cerea's `execute_code` tool says not to: "Never run code only to print a note or a plan: write it as
 normal text." This compares the description without it and with it.
 
-**Result: not run yet.**
+**Result (Mistral 5 Nano, 2027-01-02, 220 runs, 336 requests, none failed): no harm seen, and no benefit shown.**
+
+| | before | after |
+| --- | --- | --- |
+| Notes cases: ran code only to print a note | 0/60 | 0/60 |
+| Python cases: ran real Python | 50/50 | 50/50 |
+| Turns with work left: stopped too early | 0/35 | 0/35 |
+
+Nano never printed a note, even where the turn already held one, so there was nothing to reduce. The fault
+was seen on DeepSeek, which was not tested. The answers are in `answers.jsonl` (`default` is the gateway's
+name for Nano).
 
 - `cases.mjs`: 22 invented cases. 12 stop a turn where the next step is to think, search or write (in 4 of
   them a note was already printed); 10 need Python.
