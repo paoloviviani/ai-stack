@@ -4,7 +4,8 @@
 // Node 20+, no packages. Resumes: run it again with the same --out to send only what is missing.
 //   node compare.mjs --base-url URL --token-file FILE --find nemotron,clef-2 --out answers-models.jsonl [--max-eur 0.45]
 // For each word it finds the one model whose id holds it, tries 10 cases (the largest included), and goes on only
-// if at least 8 work (requests too long for a model are counted apart). It stops a model when its reported cost reaches --max-eur.
+// if at least 8 work (requests too long for a model are counted apart). --parallel 1 measures the delay without waiting.
+// It stops a model when its reported cost reaches --max-eur.
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
@@ -14,6 +15,7 @@ const jobs = gunzipSync(here("requests.jsonl.gz")).toString("utf8").trim().split
 	const c = cases.get(r.id);
 	return c.expected && !c.set.startsWith("construct") && (r.arm === "today" || r.arm.startsWith("block"));
 });
+const parallel = Math.max(1, Number(arg("parallel", 4)) || 4);
 const out = arg("out", "answers-models.jsonl"), cap = Number(arg("max-eur", 0.45));
 const base = arg("base-url").trim().replace(/\/+$/, "").replace(/\/v1$/, "");
 const token = readFileSync(arg("token-file"), "utf8").trim();
@@ -76,7 +78,7 @@ async function run(model) {
 	// tokens are about characters / 3.6; refuse before spending if the whole run would pass the cap
 	const rest = queue.reduce((s, j) => s + size(j), 0) / 3.6;
 	if (tokens && (eur / tokens) * rest + eur > cap && !process.argv.includes("--sample")) return console.log(`${model}: the whole run would cost about ${((eur / tokens) * rest + eur).toFixed(2)}, above ${cap}: stopped`);
-	await Promise.all(Array.from({ length: 4 }, async () => {
+	await Promise.all(Array.from({ length: parallel }, async () => {
 		while (queue.length && !stop) {
 			if (eur >= cap) stop = "cost cap reached";
 			else if (failed >= 15) stop = "too many failures";

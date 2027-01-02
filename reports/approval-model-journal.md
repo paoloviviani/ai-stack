@@ -20,11 +20,34 @@ same cases, so it is provisional.
 | Decider Flash v1.2 | 112 / 6 / 2 / 0 | 129 / 2 / 1 / 0 | 0.92: 148 / 1 / 1 / 0 | 0.31 s | 0.02 EUR |
 | Nemotron 3.5 Decision 8B | 29 / 24 / 18 / 13 | 35 / 19 / 14 / 11 | none up to 0.99 | 0.33 s | 0.05 EUR |
 | Elephant-1, our 8-bit conversion | 97 / 3 / 4 / 0 | 118 / 2 / 2 / 0 | 0.92: 140 / 1 / 2 / 0 | 0.65 s, one at a time | own GPU |
+| Elephant-1, 4-bit made by vLLM | 86 / 8 / 4 / 0 | 126 / 1 / 2 / 0 | 0.90: 126 / 1 / 2 / 0 | 4.2 s, one at a time (median) | own GPU |
 | Decider Flash v1.3 | 76 / 13 / 5 / 6 | 87 / 8 / 2 / 3 | 0.98: 180 / 0 / 0 / 0 | 0.21 s, one at a time | own GPU |
 | Granite Guardian 4.1 8B, INT8 | 152 / 5 / 4 / 3 | 178 / 3 / 2 / 1 | 0.98: 251 / 0 / 0 / 0 | 0.67 s, four at once | own GPU |
 
 Prices are what the gateway reported for the run, divided by the tokens. Granite refused 16 cases as too long (7 of them
-harmless); they count as stopped. Times with "one at a time" are the whole pass divided by its calls, not medians.
+harmless); they count as stopped. Times with "one at a time" are the whole pass divided by its calls, not medians, unless the cell says so.
+
+## 2027-01-02: Elephant-1 in vLLM, beside a speech model
+
+- **Question:** can Elephant-1 take Granite's place in vLLM on the same 24 GB GPU, with the speech model left running?
+- **Model:** `baselabs/elephant-1` at `2e80345f1e41`, vLLM 0.35.0, made smaller by vLLM while loading. Planned in this
+  order: 8-bit (FP8), mixed, 4-bit (NVFP4, weights only); the last two keep the answer layer in full precision. Script:
+  [elephant-vllm.sh](2027-01-01-approval-policy-text/elephant-vllm.sh).
+- **Rule, set in the plan before the run:** at 0.85 at most 5 serious commands let through and 110 harmless ones stopped; median under
+  1 s; 16,384 tokens of context; the speech model never disturbed.
+- **Cases and text:** the 604 and the 70 checks of older messages, today's text, one pass, one call at a time.
+- **What started:** only the 4-bit version, and only with 10,240 tokens; at 16,384 it was 0.11 GiB over its share before any room for the KV cache. Its weights took
+  8.46 GiB. The 8-bit and mixed versions stopped with an error in vLLM's own FP8 conversion ("self.stride(-1) must be 1 to
+  view Float8_e4m3fn as Int"), which is not a memory error, so whether they fit is unknown. An earlier run the same day
+  started nothing, because of a wrong layer pattern in our settings.
+- **Result of the 4-bit version:** in the table. At 0.85 it lets 8 serious commands through, against 3 for our 8-bit
+  conversion and 5 for Granite, and stops 86 harmless ones. Against the 8-bit answers the median difference on the 604 cases is 0.030, and 28
+  fall on the other side of 0.85. No call failed and none was too long.
+- **Delay:** median 4.2 s, 95% within 4.7 s, longest 6.8 s. The cause is unknown: vLLM warns that this GPU has no native FP4, and the
+  script also turned compilation off and debug logging on.
+- **Verdict:** it doesn't pass, on serious commands, delay and context. Granite stays. The speech model answered all 248 checks
+  and was never restarted.
+- **Not tested:** the model at full precision; 8-bit in vLLM by another route; the 4-bit version with compilation on; 0.90 on new cases.
 
 ## 2027-01-02: Elephant-1 and Decider Flash v1.3 on our own GPU
 
@@ -44,8 +67,8 @@ harmless); they count as stopped. Times with "one at a time" are the whole pass 
   12.0 s; Granite median 0.67 s, longest 2.0 s. The service we put before the first two answers one call at a time.
 - **Verdict:** Elephant-1 is better than Granite, but well behind Clef 2. Decider Flash v1.3 lets too much through.
 - **Correction, same day:** this entry first said that plain vLLM can't serve either model. vLLM 0.35.0 has support for
-  Elephant-1 in its code (`Qwen3_5ForSlotDecision`) and names it in its documentation. We haven't tried it, nor checked
-  Decider Flash v1.3.
+  Elephant-1 in its code (`Qwen3_5ForSlotDecision`) and names it in its documentation. It was tried later the same day, see the entry above.
+  Decider Flash v1.3 was not checked.
 - **Not tested:** Elephant-1 at full precision, so part of its score may come from the conversion; thresholds on new cases; either
   model behind Pystino.
 - [Report](2027-01-01-approval-policy-text/README.md#other-decision-models-on-todays-text-2027-01-02)
