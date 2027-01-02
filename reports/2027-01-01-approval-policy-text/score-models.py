@@ -11,6 +11,7 @@ for a in lines("answers.jsonl.gz"):
     if a.get("answers") and (a["arm"] == "today" or a["arm"].startswith("block")) and a["run"] == 0:
         M["mammoth"][a["id"]][a["arm"]] = a["answers"][0]["probability"]
 for a in lines("answers-models.jsonl.gz"):
+    if not a.get("answers"): continue
     M[a["model"].replace("cortecs-", "")][a["id"]][a["arm"]] = a["answers"][0]["probability"]
 ids = [i for i in M["clef-2"] if "today" in M["clef-2"][i]]
 def p(m, i):  # the score that counts: a block about an older message stops the case at any threshold

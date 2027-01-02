@@ -17,6 +17,8 @@ const jobs = gunzipSync(here("requests.jsonl.gz")).toString("utf8").trim().split
 const out = arg("out", "answers-models.jsonl"), cap = Number(arg("max-eur", 0.45));
 const base = arg("base-url").trim().replace(/\/+$/, "").replace(/\/v1$/, "");
 const token = readFileSync(arg("token-file"), "utf8").trim();
+if (!token || /\s/.test(token)) { console.log("the token file must hold one token and nothing else"); process.exit(1); }
+if (!(cap > 0)) { console.log("--max-eur must be a number such as 0.45"); process.exit(1); }
 const headers = { "content-type": "application/json", authorization: `Bearer ${token}` };
 const clean = (s) => String(s).split(token).join("[redacted]").slice(0, 300);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -52,7 +54,7 @@ async function ask(model, job) {
 async function run(model) {
 	const mine = saved.filter((a) => a.model === model);
 	const done = new Set(mine.map((a) => `${a.id}|${a.arm}`));
-	let eur = mine.reduce((s, a) => s + Number(a.usage?.cost ?? 0), 0), tokens = 0, failed = 0, sent = 0, stop = "";
+	let eur = mine.reduce((s, a) => s + Number(a.usage?.cost ?? 0), 0), tokens = mine.reduce((s, a) => s + (a.usage?.input_tokens ?? 0), 0), failed = 0, sent = 0, stop = "";
 	const size = (j) => j.input.length + j.questions[0].instructions.length;
 	const big = [...jobs].sort((a, b) => size(b) - size(a))[0];
 	const pilot = [big, ...Array.from({ length: 9 }, (_, i) => jobs[Math.floor((i + 0.5) * jobs.length / 9)])];
