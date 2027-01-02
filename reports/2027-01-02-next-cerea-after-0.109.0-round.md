@@ -1,0 +1,69 @@
+# Test round: the Cerea after 0.109.0
+
+- **Date:** 2027-01-02.
+- **Status:** tested, not released. **One fault must be fixed first** (a model that leaves the gateway, below). The real-machine part is not run yet. The release waits for the owner's go.
+- **Tested commit:** main `93ca677ef` (PRs #1010 to #1018 after 0.109.0), with Pystino `b98f8d54`. PR #1019 (sub-chats) is not in it.
+- **Where:** a cloud machine (Linux x64) with the real images of the deploy kit, real opencode 2.6.0, goose 1.63.0, Mistral Vibe 3.2.9 and Claude Code 2.1.358 with its adapter 0.120.1. **Every model was a stand-in**, and Claude Code was not signed in.
+
+## Faults in Claude Code to fix before the release
+
+| Fault | State |
+|---|---|
+| **A notice about "auto mode"** began the first reply of every new session on Cerea's settings. | Fixed in PR #1021. Tried at `ec88f8c14`: gone, on both kinds of settings. |
+| **A model that leaves the gateway.** If it was first in the list when galopin started, every new session on Cerea's settings then fails until galopin restarts, whichever model it was given. Claude Code names the missing model and turns to `claude-opus-5-5`. The gateway refused that; nothing went to the user's own address or key. Seen in two starts of galopin. | **Open.** To recheck, also with a gateway that does offer `claude-opus-5-5`. |
+| **Wrong dates.** A streaming reply had the date 0001-01-01 in the API. Older than this release. | Fixed in PR #1021. Tried: right on Claude Code and goose. |
+
+## Verified
+
+| Case | Result |
+|---|---|
+| **Upgrade from 0.109.0** | **Passed.** Healthy, users stay signed in, no error line in the chat's log, chats, knowledge base, project and schedules intact. |
+| **Back to 0.109.0 and forward again, on the same data** | **Passed**, with the new galopin and with the old one put back. |
+| **Chat files at 90 days** | **As the notes say.** Files of 20 and 45 days stay, one of 100 days goes. Back on 0.109.0 the 45-day file is deleted at the start, unless 90 days were saved first: then it stays. |
+| **First start with many chats** (140,000, 2.8 GB) | **Passed.** Cerea was listening about 4 seconds after the restart. The new indexes were built in the background in about 1.5 seconds, and listing chats took at most 28 ms meanwhile. The data was in memory; on a slow disk it takes longer. |
+| **galopin upgraded in place on paired computers** | **Passed.** Same pairing and policy, same default agent. galopin's own upgrade test passes from 0.109.0 for opencode, goose and Vibe (its two steps written for 0.108.0 were adapted here). Claude Code appears by itself. |
+| **Old galopin with the new Cerea** | **Passed**: history, schedules, Auto with its threshold. |
+| **Claude Code on Cerea's settings** | **Passed apart from the faults above.** Ask shows a card. Auto ran a command at 90% and asked at 55%. Every request went through the gateway on the session's model and was counted for the user. |
+| **Claude Code on the user's own settings** | **Passed.** Requests go to the user's own address with their own key, never to the gateway. With `defaultMode` set to `default` a card comes. |
+| **"Allow models outside Pystino" turned off and on** | **Passed.** Off: nothing more reached the user's address; the sessions ran on the gateway. On: the own settings came back once the agent was idle. |
+| **The user's Claude files** | **Passed.** `~/.claude/settings.json` unchanged at the end. The sessions are in `~/.claude/projects`. |
+| **galopin's own Claude Code tests** | **23 passed**, none failed or skipped. |
+| **Schedules** | **Passed.** Allow ran with no card although the approval model gave 10%, on opencode and on Claude Code. "The session's own" asked, on a session set to Ask. A reused session has its own permission mode back after each run; on 0.109.0 it stayed on Auto. Schedules from before run on Auto. "The session's own" is refused for a new session. |
+| **New schedules after going back to 0.109.0** | **Safe.** Allow runs on Auto, "The session's own" on Ask. A schedule on Claude Code fails with a clear message when the old galopin is back. |
+| **Refresh models** | **Passed** on all four agents, for a model added and one removed, with no restart. A running turn went on. |
+| **opencode, a terminal turn inside a longer Cerea turn** | **Passed**: now shown without a restart. |
+| **`galopin service restart`** | **Passed on a real systemd** (in a container): restarts, uses a changed unit, reconnects, starts a stopped service, and says what to do when no service is installed. |
+| **Sub-chats stay hidden** | **Passed.** A sub-chat put into the database by hand was in no list, search or sidebar. |
+| **Built-in skills folded** | **Passed**, opened with the keyboard. |
+| **Browser tests, Chromium** | **Passed.** 55 tests of schedules, agent setup, own and several agents, Auto, shown files, permissions, models and the session page. One failed at first because this machine has a Claude Code of its own, and passed with it out of the way. |
+
+## CI
+
+On `93ca677ef` the finished jobs of the `ci`, `kit` and `goose` runs were green when read; the `ci` run was not complete yet. The daily job with opencode's **newest** release, 2.7.0, failed in one test (a tool's pictures over ACP). galopin installs 2.6.0, so this does not stop the release, but a user who updates opencode themselves could meet it.
+
+## Small faults, none stops the release
+
+- A scheduled session on Claude Code shows the start of its prompt as title, not the schedule's name.
+- A schedule or session started through the API with a model name of another agent's spelling can be accepted, and then fails with a sign-in error from the gateway (seen on goose).
+- A schedule made through the API for a new opencode session, without `modeId`, runs on Plan even if it says Allow. This is how 0.109.0 works too, and the run says so.
+
+## Not verified
+
+- **A signed-in Claude Code, and a real model through the new gateway.** The steps are in `scripts/release-tests/real-machine-steps-next.md`.
+- galopin on macOS and on Windows, `galopin service restart` on macOS, galopin in Docker, Safari, a phone.
+- Claude Code as a computer's default agent. Undo, fork and steering, which it does not support.
+- The sentence that tells the assistant not to run Python for a note: it needs a real model.
+- Several chat replicas during the upgrade.
+
+## Risks
+
+- **Claude Code can use the user's own plan.** Where models outside Pystino are allowed and the computer was paired for the user's own models, Claude Code starts on the user's own settings when it is first found. It then follows its own rules, and without a `defaultMode` it starts in its own auto mode, which does not ask about every command.
+- **Allow in a schedule runs commands with nobody asked.** It is a choice the user makes; old schedules do not get it.
+- **Disk space:** files kept three times as long.
+- **Claude Code and its adapter change often.** Both faults above come from how they behave today.
+
+## Release notes
+
+The Unreleased section matches what was seen, with the step about 90 days before going back. To add to the "going back" part:
+
+> Schedules you set to **Allow** run on **Auto** in v0.109.0, and those on **The session's own** run on **Ask**. Claude Code sessions and schedules need the new galopin; the sessions stay in `~/.claude/projects` on the computer. If you also go back to Pystino 0.53.0, read its notes first: it does not start with provider files that use the new fields.
