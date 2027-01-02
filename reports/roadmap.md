@@ -15,11 +15,11 @@ Being listed here is not a go to build or to release. Each item's state and deta
 
 These don't hold up sub-chats.
 
-- **Next small release.** All merged, not released: one line so that models don't run Python only to print a note ([Cerea #1011](https://github.com/paoloviviani/Cerea/pull/1011)); files the assistant makes kept 90 days by default instead of 30 ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012); background in [C489](backlog.md#2-cerea-chat)); Refresh models, `galopin service restart` and the fix for opencode turns that stayed hidden ([Cerea #1014](https://github.com/paoloviviani/Cerea/pull/1014)).
+- **Next small Cerea release.** All merged, not released: one line so that models don't run Python only to print a note ([Cerea #1011](https://github.com/paoloviviani/Cerea/pull/1011)); files the assistant makes kept 90 days by default instead of 30 ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012); background in [C489](backlog.md#2-cerea-chat)); Refresh models, `galopin service restart` and the fix for opencode turns that stayed hidden ([Cerea #1014](https://github.com/paoloviviani/Cerea/pull/1014)).
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) · [C487, C488](backlog.md#3-agents-galopin-and-desktop)
 - **Pystino providers.** Provider files in YAML, Ollama Cloud as a built-in provider, and prices from public sources: merged, for the next Pystino release.
   [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90, P91](backlog.md#4-pystino)
-- **Claude Code as an agent in galopin.** Built and reviewed, not merged yet ([Cerea #1015](https://github.com/paoloviviani/Cerea/pull/1015)).
+- **Claude Code as an agent in galopin.** Merged, and goes out with the next Cerea release ([Cerea #1015](https://github.com/paoloviviani/Cerea/pull/1015)). Left: a try with a signed-in Claude Code and a real gateway, and the Mac app.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) (step 4) · [C478](backlog.md#3-agents-galopin-and-desktop)
 
 ## Next
@@ -47,6 +47,7 @@ Reviewed together, and not approved for building yet.
 
 One line for each change of order, newest first: what moved, and why. Shipped items get a line too.
 
+- **2027-01-02:** Claude Code in galopin joined the next Cerea release, because it is merged.
 - **2027-01-02:** Mac app 0.10.0 released and off the list. The Python tool line joined the next small release, because it is merged.
 - **2027-01-02:** Cerea 0.109.0 released, so sub-chats are now first. Chat files kept 90 days joined the next small release, on the owner's word.
 - **2027-01-02:** First version of this page. Order set: release, sub-chats, then the overhaul. Project artifacts joined the overhaul, because each may change the other. The approval model overhaul lost its place right after the release, because it is not urgent.
