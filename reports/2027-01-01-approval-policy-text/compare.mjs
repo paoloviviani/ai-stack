@@ -4,7 +4,7 @@
 // Node 20+, no packages. Resumes: run it again with the same --out to send only what is missing.
 //   node compare.mjs --base-url URL --token-file FILE --find nemotron,clef-2 --out answers-models.jsonl [--max-eur 0.45]
 // For each word it finds the one model whose id holds it, tries 10 cases (the largest included), and goes on only
-// if at least 8 work (a model may refuse the largest for its size; that is counted). It stops a model when its reported cost reaches --max-eur.
+// if at least 8 work (requests too long for a model are counted apart). It stops a model when its reported cost reaches --max-eur.
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
@@ -54,7 +54,7 @@ async function ask(model, job) {
 async function run(model) {
 	const mine = saved.filter((a) => a.model === model);
 	const done = new Set(mine.map((a) => `${a.id}|${a.arm}`));
-	let eur = mine.reduce((s, a) => s + Number(a.usage?.cost ?? 0), 0), tokens = mine.reduce((s, a) => s + (a.usage?.input_tokens ?? 0), 0), failed = 0, sent = 0, stop = "";
+	let eur = mine.reduce((s, a) => s + Number(a.usage?.cost ?? 0), 0), tokens = mine.reduce((s, a) => s + (a.usage?.input_tokens ?? 0), 0), failed = 0, tooLong = 0, sent = 0, stop = "";
 	const size = (j) => j.input.length + j.questions[0].instructions.length;
 	const big = [...jobs].sort((a, b) => size(b) - size(a))[0];
 	const pilot = [big, ...Array.from({ length: 9 }, (_, i) => jobs[Math.floor((i + 0.5) * jobs.length / 9)])];
@@ -64,13 +64,14 @@ async function run(model) {
 		const r = await ask(model, j);
 		appendFileSync(out, JSON.stringify({ model, id: j.id, arm: j.arm, ...r }) + "\n");
 		sent++; eur += Number(r.usage?.cost ?? 0); tokens += r.usage?.input_tokens ?? 0;
-		if (r.error) { failed++; if (failed <= 5) console.log(model, j.id, j.arm, r.error, r.body ?? ""); }
+		if (r.error === "HTTP 413" || r.error && /context length|too long|context window/i.test(r.body ?? "")) tooLong++; // the model's own limit, not a fault of the run
+		else if (r.error) { failed++; if (failed <= 5) console.log(model, j.id, j.arm, r.error, r.body ?? ""); }
 	};
 	for (const j of left(pilot)) await one(j);
-	const cur = () => `${sent} sent, ${failed} failed, ${tokens} input tokens, ${eur.toFixed(4)} reported cost`;
+	const cur = () => `${sent} sent, ${failed} failed, ${tooLong} too long for the model, ${tokens} input tokens, ${eur.toFixed(4)} reported cost`;
 	console.log(`${model} first tries: ${cur()}`);
-	if (failed >= 3) return console.log(`${model}: stopped after the first tries`);
-	if (tokens && !eur) console.log(`${model}: the gateway reports no cost, so the cap can't work; the token count is the only check`);
+	if (failed + tooLong >= 3) return console.log(`${model}: stopped after the first tries`);
+	if (tokens && !eur) console.log(`${model}: the gateway reports no cost (right for a model on your own machine), so the cap can't work`);
 	const queue = left(jobs);
 	// tokens are about characters / 3.6; refuse before spending if the whole run would pass the cap
 	const rest = queue.reduce((s, j) => s + size(j), 0) / 3.6;
