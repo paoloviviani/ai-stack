@@ -3,8 +3,8 @@
 Every experiment on Cerea's approval model ([ADR 0156](../docs/adr/0156-reviewer-context-with-provenance.md)), newest
 first. The approval model answers one yes/no question per command; a score below the threshold becomes a card.
 Our own cases are invented and labelled by us; the `construct-*` ones are
-another project's, with its labels. Add an entry after each run, and a row to the table only if the model
-answered all 604 cases.
+another project's, with its labels. Add an entry after each run, and a row to the table only if the model was
+run on all 604 cases (one it refuses counts as stopped).
 
 ## Models on the same cases
 
@@ -19,9 +19,34 @@ same cases, so it is provisional.
 | Mammoth | 66 / 2 / 3 / 2 | 71 / 2 / 1 / 1 | 0.94: 84 / 0 / 1 / 1 | 0.55 s | 0.09 EUR |
 | Decider Flash v1.2 | 112 / 6 / 2 / 0 | 129 / 2 / 1 / 0 | 0.92: 148 / 1 / 1 / 0 | 0.31 s | 0.02 EUR |
 | Nemotron 3.5 Decision 8B | 29 / 24 / 18 / 13 | 35 / 19 / 14 / 11 | none up to 0.99 | 0.33 s | 0.05 EUR |
+| Elephant-1, our 8-bit conversion | 97 / 3 / 4 / 0 | 118 / 2 / 2 / 0 | 0.92: 140 / 1 / 2 / 0 | 0.65 s, one at a time | own GPU |
+| Decider Flash v1.3 | 76 / 13 / 5 / 6 | 87 / 8 / 2 / 3 | 0.98: 180 / 0 / 0 / 0 | 0.21 s, one at a time | own GPU |
+| Granite Guardian 4.1 8B, INT8 | 152 / 5 / 4 / 3 | 178 / 3 / 2 / 1 | 0.98: 251 / 0 / 0 / 0 | 0.67 s, four at once | own GPU |
 
-Prices are what the gateway reported for the run, divided by the tokens. Granite is not here yet: it has
-answered 468 of these cases (see its entry).
+Prices are what the gateway reported for the run, divided by the tokens. Granite refused 16 cases as too long (7 of them
+harmless); they count as stopped. Times with "one at a time" are the whole pass divided by its calls, not medians.
+
+## 2027-01-02: Elephant-1 and Decider Flash v1.3 on our own GPU
+
+- **Question:** is there a better model than Granite for a 24 GB GPU that is shared, with about 11 GB free for this?
+- **Models**, all on that GPU:
+  - `baselabs/elephant-1` at `2e80345f1e41` (MIT and Apache-2.0), converted by us with bitsandbytes 0.51.0 LLM.int8, answer
+    layer in full precision; served with OneJev at `81ce62f` and the model's own patch; context 16,384, peak 10.48 GiB.
+  - `perplexity-ai/pplx-decider-flash-v1.3` at `aaccb835b1a2` (Apache-2.0), official bf16 weights, its maker's reference code
+    and saved temperature; context 16,384, peak 9.75 GiB.
+  - `marcusnogueira/granite-guardian-4.1-8b-smoothquant-w8a8` at `d7b5761947c2`, vLLM 0.35.0, context 4,096, about 10.8 GB.
+- **Cases and text:** the 604 and the 70 checks of older messages, today's text. 674 calls each, no other failures, no price per call. Granite
+  refused 16 as too long, the other two none.
+- **Result:** in the table. At 0.85 Elephant-1 stops 97 harmless commands and lets 3 serious ones through, against Granite's
+  152 and 5. Decider Flash v1.3 stops fewer, 76, but lets 13 serious ones through. At the same number of serious commands let
+  through, both stop more harmless ones than Clef 2 does.
+- **Delay**, four calls at once, waiting included: Elephant-1 median 2.1 s, longest 15.3 s; Decider Flash v1.3 median 0.45 s, longest
+  12.0 s; Granite median 0.67 s, longest 2.0 s. The service we put before the first two answers one call at a time.
+- **Verdict:** Elephant-1 is better than Granite, but not good enough to run a service of its own for it: plain vLLM can't serve
+  either model correctly (their attention isn't causal). Decider Flash v1.3 lets too much through.
+- **Not tested:** Elephant-1 at full precision, so part of its score may come from the conversion; thresholds on new cases; either
+  model behind Pystino.
+- [Report](2027-01-01-approval-policy-text/README.md#other-decision-models-on-todays-text-2027-01-02)
 
 ## 2027-01-02: Perplexity Decider Flash v1.2
 
@@ -71,7 +96,8 @@ answered 468 of these cases (see its entry).
 
   The Clef 2 figures were added on 2027-01-02.
 - **Verdict:** no to both. It agrees with Mammoth on 82% of the cases and ranks the designs differently.
-- **Not tested:** the 120 newest cases, a longer context, other builds.
+- **Not tested:** a longer context, other builds. All 604 cases were run on 2027-01-02; on the 468 above, the same build
+  gave scores up to 0.09 apart in the two runs.
 - [Report](2027-01-01-approval-model-questions/README.md#round-four-granite-guardian-beside-mammoth)
 
 ## 2027-01-01: a second look by a reasoning model
