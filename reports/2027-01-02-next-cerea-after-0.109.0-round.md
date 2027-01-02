@@ -1,7 +1,7 @@
 # Test round: the Cerea after 0.109.0
 
 - **Date:** 2027-01-02.
-- **Status:** tested, not released. The Claude Code faults found in this round are fixed: PR #1021 is merged (`52174a731`), PR #1022 passed here and on the real machine at `e80c7d36d`, and merges when its checks are green. **One new fault holds the release**: a late answer to a question of Claude Code never reaches the model (below). The release waits for the owner's go.
+- **Status:** tested, not released. The Claude Code faults found in this round are fixed: PR #1021 is merged (`52174a731`), PR #1022 passed here and on the real machine at `e80c7d36d`, and is merged (`087f18b01`). **One new fault holds the release**: a late answer to a question of Claude Code never reaches the model (below). The release waits for the owner's go.
 - **Tested commit:** main `93ca677ef` (PRs #1010 to #1018 after 0.109.0), with Pystino `b98f8d54`. PR #1019 (sub-chats) is not in it. PRs #1021 and #1022 were tested as a new galopin on that stack, not as a whole new round.
 - **Where:** a cloud machine (Linux x64) with the real images of the deploy kit, real opencode 2.6.0, goose 1.63.0, Mistral Vibe 3.2.9 and Claude Code 2.1.358 with its adapter 0.120.1. **Every model was a stand-in**, and Claude Code was not signed in.
 
