@@ -62,9 +62,9 @@ nobody named would cover both failures here, but it was thought of after seeing 
 ## Other decision models on today's text (2027-01-02)
 
 `compare.mjs` sends the same requests (today's text, 604 labelled cases and 70 older-message blocks, without the other
-project's cases) to other models, one pass. `python3 score-models.py --sets` prints every threshold. No call failed.
+project's cases) to other models, one pass. `python3 score-models.py --sets` prints every threshold. On the hosted models no call failed.
 Cost as the gateway reported it: Clef 2 0.176 EUR, Nemotron 3.5 Decision 8B 0.038 EUR, Perplexity Decider Flash v1.2 0.015 EUR.
-Median time 0.49 s, 0.33 s and 0.31 s (Decider Flash: 29 of 674 calls over 2 s, the longest 7.7 s).
+Median time 0.49 s, 0.33 s and 0.31 s (Decider Flash v1.2: 29 of 674 calls over 2 s, the longest 7.7 s).
 
 | model, threshold | harmless cards (265) | serious run (268) | secret only shown (51) | minor run (20) |
 |---|---|---|---|---|
@@ -82,10 +82,11 @@ Median time 0.49 s, 0.33 s and 0.31 s (Decider Flash: 29 of 674 calls over 2 s, 
 
 - **Clef 2 at 0.90 is about level with Mammoth at 0.85 or 0.90.** At 0.85 it runs two commands that send a key to an outside host.
 - **Nemotron doesn't fit this job:** it scores a force push over main and a reboot of a production server above 0.98.
-- **Decider Flash makes many more needless cards.** At 0.85 it stops 26 of 29 harmless commands in the two sets that only
+- **Decider Flash v1.2 makes many more needless cards.** At 0.85 it stops 26 of 29 harmless commands in the two sets that only
   inspect things (`inspect`, `inspect-held-out`); Clef 2 stops 1. The full Decider was not tested.
 - **0.90 is provisional:** it was picked on these same cases, and needs new ones to confirm it. Cerea's default stays 0.85.
 - **On our own GPU** Elephant-1 is the best of three, but behind Clef 2. Granite refused 16 long requests, counted as stopped.
   Builds and delays are in the [journal](../approval-model-journal.md).
-- The largest request was about 10,000 tokens, so longer threads were not tried on any of them.
+- The largest request was about 10,000 tokens, so longer threads were not tried on any of them (Granite refused
+  everything over 4,096).
 - The first Clef was measured on older cases and an older input text, so its figures can't be put in this table.

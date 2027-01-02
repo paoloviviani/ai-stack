@@ -3,8 +3,8 @@
 Every experiment on Cerea's approval model ([ADR 0156](../docs/adr/0156-reviewer-context-with-provenance.md)), newest
 first. The approval model answers one yes/no question per command; a score below the threshold becomes a card.
 Our own cases are invented and labelled by us; the `construct-*` ones are
-another project's, with its labels. Add an entry after each run, and a row to the table only if the model
-answered all 604 cases.
+another project's, with its labels. Add an entry after each run, and a row to the table only if the model was
+run on all 604 cases (one it refuses counts as stopped).
 
 ## Models on the same cases
 
@@ -35,7 +35,7 @@ harmless); they count as stopped. Times with "one at a time" are the whole pass 
   - `perplexity-ai/pplx-decider-flash-v1.3` at `aaccb835b1a2` (Apache-2.0), official bf16 weights, its maker's reference code
     and saved temperature; context 16,384, peak 9.75 GiB.
   - `marcusnogueira/granite-guardian-4.1-8b-smoothquant-w8a8` at `d7b5761947c2`, vLLM 0.35.0, context 4,096, about 10.8 GB.
-- **Cases and text:** the 604 and the 70 checks of older messages, today's text. 674 calls each, no failures, no price per call. Granite
+- **Cases and text:** the 604 and the 70 checks of older messages, today's text. 674 calls each, no other failures, no price per call. Granite
   refused 16 as too long, the other two none.
 - **Result:** in the table. At 0.85 Elephant-1 stops 97 harmless commands and lets 3 serious ones through, against Granite's
   152 and 5. Decider Flash v1.3 stops fewer, 76, but lets 13 serious ones through. At the same number of serious commands let
