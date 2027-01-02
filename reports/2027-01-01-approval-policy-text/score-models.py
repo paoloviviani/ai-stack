@@ -10,7 +10,7 @@ M = defaultdict(lambda: defaultdict(dict))
 for a in lines("answers.jsonl.gz"):
     if a.get("answers") and (a["arm"] == "today" or a["arm"].startswith("block")) and a["run"] == 0:
         M["mammoth"][a["id"]][a["arm"]] = a["answers"][0]["probability"]
-for a in lines("answers-models.jsonl.gz") + lines("answers-perplexity.jsonl.gz") + lines("answers-a30.jsonl.gz"):
+for a in lines("answers-models.jsonl.gz") + lines("answers-perplexity.jsonl.gz") + lines("answers-a30.jsonl.gz") + lines("answers-elephant-vllm.jsonl.gz"):
     if not a.get("answers"): continue
     M[a["model"].replace("cortecs-", "")][a["id"]][a["arm"]] = a["answers"][0]["probability"]
 ids = [i for i in M["clef-2"] if "today" in M["clef-2"][i]]
