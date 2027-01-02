@@ -42,8 +42,13 @@ say "before: GPU total/used/free MiB $(gpu); speech $(speech)"
 MOUNT=$MODEL; INSIDE=/model
 if [[ -n $(find "$MODEL" -maxdepth 1 -type l | head -1) ]]; then MOUNT=$(cd "$MODEL/../.." && pwd); INSIDE=/model${MODEL#"$MOUNT"}; fi
 
+# Main memory: below 2.5 GB available on the machine, only the test container is removed.
+ram() { awk '/^MemAvailable/ { print int($2/1024) }' /proc/meminfo; }
+watch_ram() { while sleep 1; do (( $(ram) < 2500 )) && { say "main memory low ($(ram) MB): test container removed"; docker rm -f "$NAME" >/dev/null 2>&1; }; done; }
+WATCH=""
 restore() { # nothing interrupts it, and it starts the judge again until it answers three times in a row
 	trap '' INT TERM HUP; trap - EXIT
+	[[ -n $WATCH ]] && kill "$WATCH" 2>/dev/null
 	docker rm -f "$NAME" >/dev/null 2>&1; sleep 8
 	local fine=0
 	for _ in $(seq 1 180); do
@@ -59,10 +64,12 @@ restore() { # nothing interrupts it, and it starts the judge again until it answ
 }
 trap restore EXIT; trap 'exit 130' INT TERM HUP
 (trap '' INT TERM HUP; exec docker stop -t 30 "$GRANITE") >/dev/null || die "could not stop $GRANITE"
-sleep 8; say "judge stopped: GPU $(gpu)"
+sleep 8; say "judge stopped: GPU $(gpu); main memory available $(ram) MB"
+watch_ram & WATCH=$!
 
 E8='{"weight":"fp8_per_channel_static","activation":null}'
-ATT='re:.*layers\\.\\d+\\.(self_attn|linear_attn)\\.(?!conv1d|in_proj_(ba|b|a)$).*'; MLP='re:.*layers\\.\\d+\\.mlp\\..*'
+# Exact layer names: a wider pattern also matches the attention module itself, which vLLM refuses.
+ATT='re:.*layers\\.\\d+\\.(self_attn|linear_attn)\\.(qkv_proj|o_proj|in_proj_qkvz|out_proj)$'; MLP='re:.*layers\\.\\d+\\.mlp\\.(gate_up_proj|down_proj)$'
 W8="{\"targets\":{\"$ATT\":$E8,\"$MLP\":$E8,\"re:.*lm_head\$\":$E8}}"                    # all 8-bit
 MIX="{\"targets\":{\"$ATT\":$E8,\"$MLP\":\"nvfp4_weight_only\"}}"                          # 4-bit MLP, 8-bit attention, full answer layer
 W4="{\"targets\":{\"$ATT\":\"nvfp4_weight_only\",\"$MLP\":\"nvfp4_weight_only\"}}"         # 4-bit, full answer layer
@@ -75,8 +82,8 @@ try() { # name, share of the card, context length, quantization
 	[[ $total =~ ^[0-9]+$ && $free =~ ^[0-9]+$ ]] || die "nvidia-smi gives no memory figures"
 	if (( free < $(python3 -c "print(int($total*$share)+300)") )); then say "$name at $share: only $free MiB free, skipped"; return 1; fi
 	docker run -d --name "$NAME" --runtime nvidia -e NVIDIA_VISIBLE_DEVICES="${GPU:-all}" -e HF_HUB_OFFLINE=1 -e VLLM_LOGGING_LEVEL=DEBUG \
-		-v "$MOUNT:/model:ro" -p "127.0.0.1:$PORT:8000" --shm-size 2g --cpus 4 --memory 24g --cap-drop ALL --security-opt no-new-privileges:true \
-		"$IMAGE" "$INSIDE" --served-model-name "$name" --host 0.0.0.0 --port 8000 --language-model-only --enforce-eager \
+		-v "$MOUNT:/model:ro" -p "127.0.0.1:$PORT:8000" --shm-size 2g --cpus 4 --memory 12g --memory-swap 12g --cap-drop ALL --security-opt no-new-privileges:true \
+		"$IMAGE" "$INSIDE" --served-model-name "$name" --host 0.0.0.0 --port 8000 --language-model-only --safetensors-load-strategy lazy --enforce-eager \
 		--gpu-memory-utilization "$share" --max-model-len "$len" --max-num-seqs 2 \
 		"${head[@]}" --quantization online --quantization-config "$q" >/dev/null || { say "$name: docker could not run it"; docker rm -f "$NAME" >/dev/null 2>&1; return 1; }
 	local up=""
@@ -88,7 +95,9 @@ try() { # name, share of the card, context length, quantization
 	done
 	docker logs "$NAME" > "$OUT/$name-$share-$len.log" 2>&1
 	if [[ -z $up ]]; then
-		say "$name at $share, $len tokens: did not start: $(grep -E 'Error|error:|out of memory|No available memory' "$OUT/$name-$share-$len.log" | tail -2 | cut -c1-300 | tr '\n' ' ')"
+		local why; why=$(grep -hoE '[A-Za-z_.]*(Error|Exception): .*' "$OUT/$name-$share-$len.log" | grep -v 'Engine core init' | awk '!seen[$0]++' | head -3 | cut -c1-500)
+		say "$name at $share, $len tokens: did not start: ${why:-no error line, see the log}"
+		[[ $why =~ out\ of\ memory|[Mm]emory|KV\ cache ]] || broken=$name # more memory would not help: skip its other tries
 		docker rm -f "$NAME" >/dev/null; sleep 8; return 1
 	fi
 	say "$name at $share, $len tokens: started; GPU $(gpu)"
@@ -109,7 +118,7 @@ measure() {
 }
 # The first that starts is measured. 0.45 is the judge's own share; 0.48 uses memory that was free before.
 for step in "elephant-1-w8 0.45 16384" "elephant-1-w8 0.48 16384" "elephant-1-mix 0.45 16384" "elephant-1-mix 0.48 16384" "elephant-1-w4 0.48 16384" "elephant-1-w4 0.48 10240"; do
-	read -r n share len <<< "$step"
+	read -r n share len <<< "$step"; [[ $n == "${broken:-}" ]] && continue
 	case $n in *w8) q=$W8 ;; *mix) q=$MIX ;; *) q=$W4 ;; esac
 	if try "$n" "$share" "$len" "$q"; then measure "$n" && exit 0; say "$n: not a whole run"; fi
 done
