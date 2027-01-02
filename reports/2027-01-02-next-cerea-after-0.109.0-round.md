@@ -1,7 +1,7 @@
 # Test round: the Cerea after 0.109.0
 
 - **Date:** 2027-01-02.
-- **Status:** tested, not released. **One fault must be fixed first** (a model that leaves the gateway, below). The real-machine part is not run yet. The release waits for the owner's go.
+- **Status:** tested, not released. **One fault must be fixed first** (a model that leaves the gateway, below). The real-machine part is half done: see its section. The release waits for the owner's go.
 - **Tested commit:** main `93ca677ef` (PRs #1010 to #1018 after 0.109.0), with Pystino `b98f8d54`. PR #1019 (sub-chats) is not in it.
 - **Where:** a cloud machine (Linux x64) with the real images of the deploy kit, real opencode 2.6.0, goose 1.63.0, Mistral Vibe 3.2.9 and Claude Code 2.1.358 with its adapter 0.120.1. **Every model was a stand-in**, and Claude Code was not signed in.
 
@@ -37,6 +37,27 @@
 | **Built-in skills folded** | **Passed**, opened with the keyboard. |
 | **Browser tests, Chromium** | **Passed.** 55 tests of schedules, agent setup, own and several agents, Auto, shown files, permissions, models and the session page. One failed at first because this machine has a Claude Code of its own, and passed with it out of the way. |
 
+## On a real machine
+
+Run on 2027-01-02 by a separate session, on a scratch stack built from the same commits, with a Claude Code signed in to a plan and the self-hosted model behind Pystino. Reported by that session, not repeated here. Tested as the administrator only. It used 3 turns on the Claude plan and about 7 on the real model. The steps are in `scripts/release-tests/real-machine-steps-next.md`.
+
+| Steps | Result |
+|---|---|
+| **A1 to A3**, set up | **Passed.** |
+| **B1**, a chat with a tool on the real model | **Passed.** |
+| **B2**, an opencode session on Ask | **Passed, on opencode 2.4.3**, not the pinned 2.6.0. To be repeated on 2.6.0 with part C. |
+| **D1 to D3**, Claude Code on its own settings, on the plan | **Passed.** D1 needed the computer paired again with `--allow-opencode-provider`. |
+| **D4**, the session made in Cerea is listed by `claude --resume` | **Failed.** It is not listed. `claude --resume <id>` opens it with its full history. The docs will say so. |
+| **D5**, a session made in the terminal shows in Cerea | **Passed.** |
+| **Extras**: a model second in the list, a subagent, a web page | **Passed.** All 13 requests went to the chosen model. |
+| **Part C**, Claude Code on Cerea's settings with the real model, and **part E**, the clean-up | **Not run yet.** They wait for PR #1021. |
+
+Also found there, not checked against 0.109.0 by that session:
+
+- A session started through the API without `modeId` starts on Plan. The code for this has not changed since 0.109.0.
+- Complete opencode requests are recorded as `client_disconnected` in Pystino. A deployment on released versions has such rows from December too.
+- Two `--set` options in one `./configure` call apply only the last, without a warning. `configure` has not changed since 0.109.0.
+
 ## CI
 
 On `93ca677ef` the finished jobs of the `ci`, `kit` and `goose` runs were green when read; the `ci` run was not complete yet. The daily job with opencode's **newest** release, 2.7.0, failed in one test (a tool's pictures over ACP). galopin installs 2.6.0, so this does not stop the release, but a user who updates opencode themselves could meet it.
@@ -49,7 +70,7 @@ On `93ca677ef` the finished jobs of the `ci`, `kit` and `goose` runs were green 
 
 ## Not verified
 
-- **A signed-in Claude Code, and a real model through the new gateway.** The steps are in `scripts/release-tests/real-machine-steps-next.md`.
+- **Claude Code on Cerea's settings with a real model** (part C above), and opencode 2.6.0 with a real model.
 - galopin on macOS and on Windows, `galopin service restart` on macOS, galopin in Docker, Safari, a phone.
 - Claude Code as a computer's default agent. Undo, fork and steering, which it does not support.
 - The sentence that tells the assistant not to run Python for a note: it needs a real model.
