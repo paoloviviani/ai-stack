@@ -1,6 +1,6 @@
 # ADR 0180: Any supported coding agent on a paired computer, found by galopin
 
-- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are released in Cerea 0.109.0 (2027-01-01; PRs 999, 1000 and 1005); step 4 (Claude Code) is built and reviewed, in Cerea PR 1015.
+- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are released in Cerea 0.109.0 (2027-01-01; PRs 999, 1000 and 1005); step 4 (Claude Code) is merged for the next release (2027-01-02, Cerea PR 1015).
 - **Backlog:** C478 (this work), C314 (engine manifests). C476 and C477 are separate and not decided here.
 - **Changes:** ADR 0158 (who may keep an agent's own providers), ADR 0109 (whose approval rules apply), ADR 0110 (a computer runs one engine), ADR 0090 and ADR 0152 (where the built-in secret list applies, and terminals as a choice), and the C314 decisions of 2026-12-18 (pinned binaries only; no engine without gateway wiring; no engine without an always-ask mode).
 - **Based on:** Cerea `5a14ffb0d` read, not run; the current documentation of the agents; and `claude-agent-acp` 0.120.1 and `codex-acp` 2.18.0 started with a clean home and no account, up to an open session. No real turn was run on either.
