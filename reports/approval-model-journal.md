@@ -42,8 +42,10 @@ harmless); they count as stopped. Times with "one at a time" are the whole pass 
   through, both stop more harmless ones than Clef 2 does.
 - **Delay**, four calls at once, waiting included: Elephant-1 median 2.1 s, longest 15.3 s; Decider Flash v1.3 median 0.45 s, longest
   12.0 s; Granite median 0.67 s, longest 2.0 s. The service we put before the first two answers one call at a time.
-- **Verdict:** Elephant-1 is better than Granite, but not good enough to run a service of its own for it: plain vLLM can't serve
-  either model correctly (their attention isn't causal). Decider Flash v1.3 lets too much through.
+- **Verdict:** Elephant-1 is better than Granite, but well behind Clef 2. Decider Flash v1.3 lets too much through.
+- **Correction, same day:** this entry first said that plain vLLM can't serve either model. vLLM 0.35.0 has support for
+  Elephant-1 in its code (`Qwen3_5ForSlotDecision`) and names it in its documentation. We haven't tried it, nor checked
+  Decider Flash v1.3.
 - **Not tested:** Elephant-1 at full precision, so part of its score may come from the conversion; thresholds on new cases; either
   model behind Pystino.
 - [Report](2027-01-01-approval-policy-text/README.md#other-decision-models-on-todays-text-2027-01-02)
