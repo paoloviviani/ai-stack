@@ -1,7 +1,7 @@
 # Test round: the Pystino after 0.53.0
 
 - **Date:** 2027-01-02.
-- **Status:** tested, not released. **One fault holds the release**: cached tokens are counted twice on `/v1/messages` (below). It needs a new commit and a recheck of accounting, costs and quotas. The release also waits for the owner's go.
+- **Status:** tested, not released. The release waits for the owner's go.
 - **Tested commit:** main `b98f8d54` (PRs #186 and #187 after 0.53.0), its CI green.
 - **Where:** a cloud machine with the real images of the deploy kit, first under Cerea 0.109.0, then under the next Cerea (`93ca677ef`). Models were stand-ins. The public model and price lists of Ollama, Chutes, LiteLLM and models.dev were the real ones.
 
@@ -18,9 +18,9 @@
 | **A provider from a file** | **Passed.** The Chutes example of the docs on the real list: 42 models, all with price and context window. |
 | **Console** | **Add provider** shows **Ollama Cloud (OpenAI-compatible)** and, for the file, the group **From your files**. |
 
-## Fault to fix before the release
+## Known fault of one engine, not of Pystino
 
-- **Cached tokens are counted twice on `/v1/messages`.** The same prompt of 3,037 tokens is recorded as 6,074 once it is cached. `/v1/chat/completions` is right. Released 0.53.0 does the same. Found on the real machine by a separate session, and missed here: the stand-in models never reported cached tokens. **Open.**
+- **With spark.cu, cached tokens are counted twice on `/v1/messages`.** The same prompt of 3,037 tokens is recorded as 6,074 once it is cached, on released 0.53.0 too. Anthropic's API leaves cached tokens out of `input_tokens`, and so do vLLM, SGLang and LiteLLM, so Pystino's sum is right for them. spark.cu leaves them in. Until this is fixed, usage, costs and quotas of a spark.cu model come out too high for clients of `/v1/messages`, such as Claude Code. `/v1/chat/completions` is right. Found on the real machine and explained by separate sessions, not repeated here: the stand-in models never reported cached tokens. Where to fix it is the owner's choice.
 
 ## Small faults found, none stops the release
 
