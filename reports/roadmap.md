@@ -8,15 +8,17 @@ Being listed here is not a go to build or to release. Each item's state and deta
 
 ## Now
 
-- **Sub-chats.** Every sub-chat is a chat. Helpers and background tasks go last, after the owner's explicit yes. The groundwork is merged ([Cerea #1010](https://github.com/paoloviviani/Cerea/pull/1010)); the rest is being built.
+- **Sub-chats.** Every sub-chat is a chat. Helpers and background tasks go last, after the owner's explicit yes. The groundwork is merged ([Cerea #1010](https://github.com/paoloviviani/Cerea/pull/1010)); the owner approved the pictures on 2 January, and the rest is being built.
   [ADR 0174](../docs/adr/0174-chats-hand-work-to-agents.md#sub-chats) · [C428](backlog.md#1-owner-decisions)
 
 ## Alongside
 
 These don't hold up sub-chats.
 
-- **Next small Cerea release.** All merged, not released: one line so that models don't run Python only to print a note ([Cerea #1011](https://github.com/paoloviviani/Cerea/pull/1011)); files the assistant makes kept 90 days by default instead of 30 ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012); background in [C489](backlog.md#2-cerea-chat)); Refresh models, `galopin service restart` and the fix for opencode turns that stayed hidden ([Cerea #1014](https://github.com/paoloviviani/Cerea/pull/1014)); and Claude Code in galopin (below).
+- **Next small Cerea release.** All merged, not released: one line so that models don't run Python only to print a note ([Cerea #1011](https://github.com/paoloviviani/Cerea/pull/1011)); files the assistant makes kept 90 days by default instead of 30 ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012); background in [C489](backlog.md#2-cerea-chat)); Refresh models, `galopin service restart` and the fix for opencode turns that stayed hidden ([Cerea #1014](https://github.com/paoloviviani/Cerea/pull/1014)); and Claude Code in galopin (below). Refresh Models is merged in the Mac app too, for the version after 0.10.0 ([cerea-app #2](https://github.com/paoloviviani/cerea-app/pull/2)).
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) · [C487, C488](backlog.md#3-agents-galopin-and-desktop)
+- **Allow for schedules of coding agents.** A schedule can be set to Allow, and doesn't move a session from Allow to Auto. On its own, before the approval model overhaul, if it proves small.
+  [ADR 0181](../docs/adr/0181-unanswered-cards-on-auto.md) · [C491](backlog.md#3-agents-galopin-and-desktop)
 - **Pystino providers.** Provider files in YAML, Ollama Cloud as a built-in provider, and prices from public sources: merged, for the next Pystino release.
   [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90, P91](backlog.md#4-pystino)
 - **Claude Code as an agent in galopin.** Merged, and goes out with the next Cerea release ([Cerea #1015](https://github.com/paoloviviani/Cerea/pull/1015)). The Mac app's part is merged too, for the version after 0.10.0 ([cerea-app #2](https://github.com/paoloviviani/cerea-app/pull/2)). Left: a try with a signed-in Claude Code and a real gateway, also from the Mac app.
@@ -47,6 +49,7 @@ Reviewed together, and not approved for building yet.
 
 One line for each change of order, newest first: what moved, and why. Shipped items get a line too.
 
+- **2027-01-02:** Allow for schedules joined Alongside, ahead of the approval model overhaul, because unattended runs get stuck without it. The owner agreed, if it proves small.
 - **2027-01-02:** Claude Code in galopin joined the next Cerea release, because it is merged.
 - **2027-01-02:** Mac app 0.10.0 released and off the list. The Python tool line joined the next small release, because it is merged.
 - **2027-01-02:** Cerea 0.109.0 released, so sub-chats are now first. Chat files kept 90 days joined the next small release, on the owner's word.
