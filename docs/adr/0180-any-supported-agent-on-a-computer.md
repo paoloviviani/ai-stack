@@ -1,6 +1,6 @@
 # ADR 0180: Any supported coding agent on a paired computer, found by galopin
 
-- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are released in Cerea 0.109.0 (2027-01-01; PRs 999, 1000 and 1005); step 4 (Claude Code) is built and reviewed on a branch.
+- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are released in Cerea 0.109.0 (2027-01-01; PRs 999, 1000 and 1005); step 4 (Claude Code) is built and reviewed, in Cerea PR 1015.
 - **Backlog:** C478 (this work), C314 (engine manifests). C476 and C477 are separate and not decided here.
 - **Changes:** ADR 0158 (who may keep an agent's own providers), ADR 0109 (whose approval rules apply), ADR 0110 (a computer runs one engine), ADR 0090 and ADR 0152 (where the built-in secret list applies, and terminals as a choice), and the C314 decisions of 2026-12-18 (pinned binaries only; no engine without gateway wiring; no engine without an always-ask mode).
 - **Based on:** Cerea `5a14ffb0d` read, not run; the current documentation of the agents; and `claude-agent-acp` 0.120.1 and `codex-acp` 2.18.0 started with a clean home and no account, up to an open session. No real turn was run on either.
@@ -120,7 +120,7 @@ Settled while building step 4 (ours), for Claude Code on Cerea's settings:
 - **It has a configuration folder of galopin's own.** Only the sessions are shared with the user's `~/.claude`. Two things come along with them and are held: Claude Code's clean-up, which would delete the user's old sessions, and its memory, which would be sent to the gateway.
 - **A project's MCP servers load with its setup.** They start with the session, without asking, and each use of their tools asks.
 - **Plan also holds when the agent enters its plan mode by itself.** The user's step comes back when they approve leaving it; Auto comes back asking about everything until Cerea sends the current rules.
-- **Subagents and background calls run on the first of the gateway's models,** not on the session's: otherwise a project's agent could name another.
+- **Everything a session does runs on the model chosen for it:** subagents take it over, and galopin's proxy puts it on Claude Code's own side calls (titles, summaries of fetched pages), which know only one model for the whole program. A project can name neither another model nor a fallback. The choice is kept over a restart of galopin. If the model is gone from the gateway, nothing is sent until the user chooses another.
 - **These guarantees rest on a program that galopin does not pin.** Tests against the real Claude Code run for the tested version and for the latest.
 
 ## Consequences
