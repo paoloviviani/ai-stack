@@ -19,7 +19,7 @@ These don't hold up sub-chats.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) · [C487, C488](backlog.md#3-agents-galopin-and-desktop)
 - **Pystino providers.** Provider files in YAML, Ollama Cloud as a built-in provider, and prices from public sources: merged, for the next Pystino release.
   [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90, P91](backlog.md#4-pystino)
-- **Claude Code as an agent in galopin.** Merged, and goes out with the next Cerea release ([Cerea #1015](https://github.com/paoloviviani/Cerea/pull/1015)). Left: a try with a signed-in Claude Code and a real gateway, and support for it in the Mac app.
+- **Claude Code as an agent in galopin.** Merged, and goes out with the next Cerea release ([Cerea #1015](https://github.com/paoloviviani/Cerea/pull/1015)). The Mac app's part is merged too, for the version after 0.10.0 ([cerea-app #2](https://github.com/paoloviviani/cerea-app/pull/2)). Left: a try with a signed-in Claude Code and a real gateway, also from the Mac app.
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md) (step 4) · [C478](backlog.md#3-agents-galopin-and-desktop)
 
 ## Next
