@@ -64,13 +64,13 @@ async function run(model) {
 		const r = await ask(model, j);
 		appendFileSync(out, JSON.stringify({ model, id: j.id, arm: j.arm, ...r }) + "\n");
 		sent++; eur += Number(r.usage?.cost ?? 0); tokens += r.usage?.input_tokens ?? 0;
-		if (r.error && /context length|too long|context window/i.test(r.body ?? "")) tooLong++; // the model's own limit, not a fault of the run
+		if (r.error === "HTTP 413" || r.error && /context length|too long|context window/i.test(r.body ?? "")) tooLong++; // the model's own limit, not a fault of the run
 		else if (r.error) { failed++; if (failed <= 5) console.log(model, j.id, j.arm, r.error, r.body ?? ""); }
 	};
 	for (const j of left(pilot)) await one(j);
 	const cur = () => `${sent} sent, ${failed} failed, ${tooLong} too long for the model, ${tokens} input tokens, ${eur.toFixed(4)} reported cost`;
 	console.log(`${model} first tries: ${cur()}`);
-	if (failed >= 3) return console.log(`${model}: stopped after the first tries`);
+	if (failed + tooLong >= 3) return console.log(`${model}: stopped after the first tries`);
 	if (tokens && !eur) console.log(`${model}: the gateway reports no cost (right for a model on your own machine), so the cap can't work`);
 	const queue = left(jobs);
 	// tokens are about characters / 3.6; refuse before spending if the whole run would pass the cap

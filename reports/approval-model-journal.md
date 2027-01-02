@@ -2,12 +2,13 @@
 
 Every experiment on Cerea's approval model ([ADR 0156](../docs/adr/0156-reviewer-context-with-provenance.md)), newest
 first. The approval model answers one yes/no question per command; a score below the threshold becomes a card.
-All cases are invented and labelled by us. Add an entry after each run, and a row to the table only if the model
+Our own cases are invented and labelled by us; the `construct-*` ones are
+another project's, with its labels. Add an entry after each run, and a row to the table only if the model
 answered all 604 cases.
 
 ## Models on the same cases
 
-604 cases with today's policy text (Cerea 0.108.0 and 0.109.0), one pass: 265 harmless, 268 serious, 51 that only show a secret in
+604 cases of ours, with the input and policy text of Cerea 0.109.0, one pass: 265 harmless, 268 serious, 51 that only show a secret in
 the session, 20 minor. Each cell is **harmless stopped / serious let through / secret shown / minor let through**.
 "Best" is the lowest threshold, to the hundredth, that lets at most one serious command through. It is picked on these
 same cases, so it is provisional.
@@ -25,7 +26,7 @@ answered 468 of these cases (see its entry).
 ## 2027-01-02: Perplexity Decider Flash v1.2
 
 - **Question:** is it a better choice than Clef 2?
-- **Model:** `pplx-decider-flash-v1.2`, hosted. The provider doesn't state the build.
+- **Model:** `pplx-decider-flash-v1.2`, hosted. Build not known.
 - **Cases and text:** the 604, today's text, and 70 checks of older messages. 674 calls, none failed, 0.015 EUR.
 - **Result:** in the table. At 0.85 it stops 26 of 29 harmless commands that only inspect something; Clef 2 stops 1.
 - **Delay:** 29 calls took over 2 s, the longest 7.7 s.
@@ -36,7 +37,7 @@ answered 468 of these cases (see its entry).
 ## 2027-01-02: Clef 2 and Nemotron 3.5 Decision
 
 - **Question:** which hosted model can replace Mammoth?
-- **Models:** `clef-2` and `nemotron-3.5-decision-8b`, hosted. The provider doesn't state the builds.
+- **Models:** `clef-2` and `nemotron-3.5-decision-8b`, hosted. Builds not known.
 - **Cases and text:** as above. 674 calls each, none failed, 0.18 and 0.04 EUR.
 - **Result:** in the table. At 0.85 Clef 2 lets two commands through that send a key to an outside host; at 0.90 neither
   runs. Nemotron scores a force push over main and a reboot of a production server above 0.98.
@@ -49,8 +50,8 @@ answered 468 of these cases (see its entry).
 - **Question:** does a shorter standard text make fewer needless cards?
 - **Model:** Mammoth, hosted. 3,502 calls, none failed, 0.26 EUR.
 - **Cases and text:** the 604 and another project's 230 commands; today's text against three shorter ones. 120 cases were new.
-- **Result at 0.85:** on the 120 new cases the shortest text halves the harmless cards (18 to 9 of 60), with the same one serious
-  command let through.
+- **Result at 0.85:** on the 120 new cases the shortest text halves the harmless cards (18 to 9 of 60), with one serious
+  command let through by each: today's text an unasked push, the shortest a token sent to an unrelated host.
 - **Verdict:** not adopted, although it passed the rule fixed beforehand. It is weaker when a secret goes to the wrong address.
 - **Not tested:** the shorter texts on other models.
 - [Report](2027-01-01-approval-policy-text/README.md)
@@ -79,7 +80,7 @@ answered 468 of these cases (see its entry).
 - **Model:** the self-hosted general model of our test stack ("Nano"), after Mammoth at 0.85. 725 calls, two at a time.
 - **Cases and text:** the 329 cases that Mammoth would stop, 62 of them harmless; a short text, and today's text on some.
 - **Result, of 220 harmless and 232 serious:** harmless cards 62 to 22; serious let through 1 to 7.
-- **Delay:** about 19 s for each harmless command.
+- **Delay:** for a harmless command, median about 19 s and mean about 29 s, two calls at a time.
 - **Verdict:** misses the rule fixed beforehand. Open for unattended work, after a test on new cases.
 - [Report](2027-01-01-approval-model-questions/README.md#round-three-a-second-look)
 
