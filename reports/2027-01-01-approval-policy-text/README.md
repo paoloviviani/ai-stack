@@ -1,5 +1,7 @@
 # A shorter default policy for the approval model
 
+All runs, in order: [journal](../approval-model-journal.md).
+
 An offline comparison for [ADR 0109](../../docs/adr/0109-one-person-one-selector.md). Today's default policy against three candidates
 (`policies.json`), each with a text for when all the user's messages are known and a stricter one.
 
