@@ -54,3 +54,7 @@ The owner went through every screen and removed what they called unnecessary kno
 - **Old addresses keep working.** API clients that still send a removed setting are not refused; the setting is ignored (API revision 9).
 
 [Cerea #988](https://github.com/paoloviviani/Cerea/pull/988) and [#994](https://github.com/paoloviviani/Cerea/pull/994), backlog C480, for the release after 0.107.0.
+
+## Amendment (2027-01-02): the Mac app follows
+
+The native Mac app has the same lists since 0.9.0 (2027-01-01), backlog C456. Two things differ: Settings opens in the main window and has a group "This Mac", and Administration and Console open in the browser.
