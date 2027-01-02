@@ -1,6 +1,6 @@
 # ADR 0180: Any supported coding agent on a paired computer, found by galopin
 
-- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are released in Cerea 0.109.0 (2027-01-01; PRs 999, 1000 and 1005); step 4 (Claude Code) is merged for the next release (2027-01-02, Cerea PR 1015).
+- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are released in Cerea 0.109.0 (2027-01-01; PRs 999, 1000 and 1005); step 4 (Claude Code) is merged for the next release (2027-01-02, Cerea PR 1015, with corrections from the release test in PRs 1021 and 1022).
 - **Backlog:** C478 (this work), C314 (engine manifests). C476 and C477 are separate and not decided here.
 - **Changes:** ADR 0158 (who may keep an agent's own providers), ADR 0109 (whose approval rules apply), ADR 0110 (a computer runs one engine), ADR 0090 and ADR 0152 (where the built-in secret list applies, and terminals as a choice), and the C314 decisions of 2026-12-18 (pinned binaries only; no engine without gateway wiring; no engine without an always-ask mode).
 - **Based on:** Cerea `5a14ffb0d` read, not run; the current documentation of the agents; and `claude-agent-acp` 0.120.1 and `codex-acp` 2.18.0 started with a clean home and no account, up to an open session. No real turn was run on either.
@@ -87,7 +87,7 @@ Points marked (ours) are implementation choices, not the owner's words.
 | opencode | Nothing is lost, even with two turns at once | Asks only when the stored session shows a recent turn that galopin did not start |
 | goose | Nothing is lost in turns; of two turns at once, one lost its answer | Asks when goose's own record changed in the last two minutes and not through Cerea. A longer silent turn goes unnoticed |
 | Vibe | It locks a session to one process, also for reading | Says it is open in a terminal and has to be closed there. galopin closes a session soon after use, so that the terminal can open it, but not while a turn, a background command or a card is waiting |
-| Claude Code (step 4) | Each side keeps its own history, and the other's turns are lost without a word | Reads Claude Code's own record of open sessions, asks, and says that turns can be lost |
+| Claude Code (step 4) | Each side keeps its own history, and the other's turns are lost without a word | Reads Claude Code's own record of open sessions, asks, and says that turns can be lost. Also reads in the session's transcript who wrote each message: what a terminal added is read before the session is shown or prompted, and nothing is sent when that cannot be checked |
 
 A session that changed outside Cerea is read again before it is shown or continued.
 
@@ -121,6 +121,8 @@ Settled while building step 4 (ours), for Claude Code on Cerea's settings:
 - **A project's MCP servers load with its setup.** They start with the session, without asking, and each use of their tools asks.
 - **Plan also holds when the agent enters its plan mode by itself.** The user's step comes back when they approve leaving it; Auto comes back asking about everything until Cerea sends the current rules.
 - **Everything a session does runs on the model chosen for it** (a subagent already at work when the model is changed can finish on the one before)**:** subagents take it over, and galopin's proxy puts it on Claude Code's own side calls (titles, summaries of fetched pages), which know only one model for the whole program. A project can name neither another model nor a fallback. The choice is kept over a restart of galopin. If the model is gone from the gateway, nothing is sent until the user chooses another.
+- **A session from a terminal stays on the model it last ran on** until the user chooses one in Cerea. When the gateway lacks it, nothing is sent until they do.
+- **No tool search.** Every tool is in each request. In the release test (2027-01-02) Nano repeated Claude Code's tool search, whose results it did not read. The cost is about 58 KB more in each request, roughly 15,000 tokens, which is a lot for a model with a small context window.
 - **These guarantees rest on a program that galopin does not pin.** Tests against the real Claude Code run for the tested version and for the latest.
 
 ## Consequences
