@@ -48,11 +48,14 @@ Reviewed together, and not approved for building yet.
   [ADR 0183](../docs/adr/0183-project-artifacts-as-working-memory.md#could-use-the-same-machinery) · [C490](backlog.md#2-cerea-chat)
 - **Cost reconciliation.** The owner wants one general approach for all providers; the ADR is an earlier proposal.
   [ADR 0140](../docs/adr/0140-provider-bill-reconciliation.md) · [C295](backlog.md#1-owner-decisions)
+- **Global search panel.** In the left panel, under All chats: searches the text of all chats, in projects and outside them, and artifact titles. The search box on the All chats page would then likely go; the owner decides when this is built.
+  No ADR yet · [C498](backlog.md#2-cerea-chat)
 
 ## Trail
 
 One line for each change of order, newest first: what moved, and why. Shipped items get a line too.
 
+- **2027-01-02:** Global search panel added at the end of Later, a new idea of the owner. Nothing moved for it.
 - **2027-01-02:** Allow for schedules joined the next small Cerea release, because it is merged.
 - **2027-01-02:** Allow for schedules joined Alongside, ahead of the approval model overhaul, because unattended runs get stuck without it. The owner agreed, if it proves small.
 - **2027-01-02:** Claude Code in galopin joined the next Cerea release, because it is merged.
