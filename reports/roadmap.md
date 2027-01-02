@@ -15,7 +15,13 @@ Being listed here is not a go to build or to release. Each item's state and deta
 
 These don't hold up sub-chats.
 
-- **Next small Cerea release.** All merged, not released: one line so that models don't run Python only to print a note ([Cerea #1011](https://github.com/paoloviviani/Cerea/pull/1011)); files the assistant makes kept 90 days by default instead of 30 ([Cerea #1012](https://github.com/paoloviviani/Cerea/pull/1012); background in [C489](backlog.md#2-cerea-chat)); Refresh models, `galopin service restart` and the fix for opencode turns that stayed hidden ([Cerea #1014](https://github.com/paoloviviani/Cerea/pull/1014)); Allow as a choice for schedules of coding agents ([Cerea #1016](https://github.com/paoloviviani/Cerea/pull/1016); its Mac app part is still to do); and Claude Code in galopin (below). Refresh models is merged in the Mac app too, for the version after 0.10.0 ([cerea-app #2](https://github.com/paoloviviani/cerea-app/pull/2)).
+- **Next small Cerea release.** All merged, not released:
+  - Python: one line so that models don't run it only to print a note ([#1011](https://github.com/paoloviviani/Cerea/pull/1011)).
+  - Files the assistant makes are kept 90 days by default instead of 30 ([#1012](https://github.com/paoloviviani/Cerea/pull/1012); background in [C489](backlog.md#2-cerea-chat)).
+  - Refresh models, `galopin service restart`, and the fix for opencode turns that stayed hidden ([#1014](https://github.com/paoloviviani/Cerea/pull/1014)). Refresh models is merged in the Mac app too, for the version after 0.10.0 ([cerea-app #2](https://github.com/paoloviviani/cerea-app/pull/2)).
+  - Schedules of coding agents can be on Allow, and a reused session gets its own step back ([#1016](https://github.com/paoloviviani/Cerea/pull/1016)). Left: the Mac app's part, and a try with a real coding agent.
+  - Claude Code in galopin (below).
+
   [ADR 0180](../docs/adr/0180-any-supported-agent-on-a-computer.md), [ADR 0109](../docs/adr/0109-one-person-one-selector.md) · [C487, C488, C491](backlog.md#3-agents-galopin-and-desktop)
 - **Pystino providers.** Provider files in YAML, Ollama Cloud as a built-in provider, and prices from public sources: merged, for the next Pystino release.
   [ADR 0182](../docs/adr/0182-describing-a-provider-with-a-file.md) · [P90, P91](backlog.md#4-pystino)
