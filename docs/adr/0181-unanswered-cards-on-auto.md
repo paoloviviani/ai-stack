@@ -1,6 +1,6 @@
 # ADR 0181: On Auto, a card nobody answers becomes a no
 
-- **Status:** Proposed (2027-01-01). Nothing is built and no release is named: the owner keeps Auto as it is until its whole design is settled. The owner answered this ADR's three questions the same day (below).
+- **Status:** Proposed (2027-01-01). Nothing is built and no release is named: the owner keeps Auto as it is, the threshold and policy text (C486) apart, until its whole design is settled. The owner answered this ADR's three questions the same day (below).
 - **Backlog:** C485.
 - **Would extend:** ADR 0109 (Auto), ADR 0107 (the approval model allows or leaves it to the user; that does not change).
 - **Related:** ADR 0156 (what the approval model reads), ADR 0173 (schedules), ADR 0106 (chats that start sessions), ADR 0180 (any supported agent).
@@ -71,7 +71,7 @@ Rule 5 is an instruction, not a barrier. A model can ignore it, and the second r
 ### Where it applies
 
 16. **Sub-agents** follow the main session, as their permissions already do. The no goes to the sub-agent that asked.
-17. **Schedules on Auto** follow the same rules. A run no longer waits for days, which today also makes the following runs skip.
+17. **Schedules on Auto** follow the same rules. A run no longer waits for days, which today also makes the following runs skip. A schedule on Allow, or on its session's own step, is separate from this ADR (backlog C491).
 18. **A chat that started the session** is told how many steps were refused when the session ends.
 19. **Chats themselves do not change.** Their scheduled runs already refuse what would need a card.
 20. **Web and Mac app alike**, through `/api/v3`.

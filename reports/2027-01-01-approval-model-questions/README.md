@@ -1,5 +1,7 @@
 # Approval model: kinds of action and fixed rules, against one yes/no question
 
+All runs, in order: [journal](../approval-model-journal.md).
+
 An offline comparison for [ADR 0156](../../docs/adr/0156-reviewer-context-with-provenance.md). Nothing in
 Cerea changes. Our own cases are invented; the `construct-*` cases are
 that project's, and it derived `construct-real-cases` from real sessions with names replaced.

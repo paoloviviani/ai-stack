@@ -24,15 +24,17 @@ Neither worked in Cerea 0.103.0, which this page starts from. An Office file cha
 | **3. Remote jobs** | The chat submits a Slurm job over ssh, and is woken when it ends. The chat also manages the user's servers on their own JupyterHub and runs code there. | [0176](../docs/adr/0176-remote-jobs.md) | C445, C450 (JupyterHub) |
 | **4. Experiments in a project** | A project remembers what was tried, how, and what was learned. | [0179](../docs/adr/0179-experiments-in-a-project.md) | C445 |
 
+**To be reviewed together with these, and to come in the same period if approved** (owner, 2027-01-01): [ADR 0183](../docs/adr/0183-project-artifacts-as-working-memory.md) (C489), a project's artifacts as its working memory. Every chat of a user in a project can open what that user's other chats there made. It affects parts 1 and 4, and its [table](../docs/adr/0183-project-artifacts-as-working-memory.md#how-it-affects-the-other-adrs) says how.
+
 ## The experience, across all parts
 
 This is one way it could feel, to react to. The open choices are marked.
 
-1. **Starting.** Near the message box there is a menu, **Work in a folder**, with the folders the user has shared from their computers. Choosing one ties the chat to it. A chat without a folder works as today. *Open: this menu, a question from the chat when it needs a folder, or both (ADR 0177).*
+1. **Starting.** Near the message box there is a menu, **Work in a folder**, with the folders the user has shared from their computers. Choosing one ties the chat to it. A chat without a folder works as today. *Open: this menu, a question from the chat when it needs a folder, or both (ADR 0177).* The same place could offer the choice between a chat and a coding agent (owner's idea, 2027-01-01; [ADR 0177](../docs/adr/0177-chat-in-a-folder.md#chat-or-agent-in-the-message-box)).
 2. **Always knowing where.** The folder and the computer stay visible at the top of the chat, with whether the computer can be reached. When it cannot, the chat says so and says what it cannot do. The rest goes on.
 3. **Files.** The assistant opens files from the folder, and the user sees them beside the chat with the viewers and editors that Cerea already has. Changes are saved back to the folder. A replaced file can be brought back.
 4. **Long requests.** The user sees the steps as today. When the context fills up, the chat summarizes its earlier steps and carries on, with one quiet line that says so.
-5. **Things that take hours.** A job shows under **Background work** in the chat, beside helpers and coding sessions. When it ends, the chat wakes up and reports. No separate place to look at.
+5. **Things that take hours.** A job shows under **Background work** in the chat, beside sub-chats (today helpers) and coding sessions. When it ends, the chat wakes up and reports. No separate place to look at.
 6. **What stays.** In a project where **Experiments** is on, the facts of each run are recorded without anybody writing them down. The user's next chat in the project can look them up, and so can other members once the user shares them.
 
 **What keeps it one thing:**
@@ -64,6 +66,8 @@ The look at OpenResearch ([ideas from similar tools](ideas-from-similar-tools.md
 4. **Remote jobs** (ADR 0176), after secrets management (C148), which the owner wants first. The JupyterHub connector (C450) has no priority yet.
 5. **Experiments** (ADR 0179). They can record work without a cluster, but are most useful after 4.
 
+**Project artifacts** (ADR 0183) have no place in this order yet. That is open for the review.
+
 Steps 1 to 3 are the office work, and they already carry the paper and the literature review. Steps 4 and 5 can follow without holding them up.
 
 ## What the owner has said
@@ -76,6 +80,10 @@ Steps 1 to 3 are the office work, and they already carry the paper and the liter
 - **Secrets and shared projects** (2026-12-28): secrets management comes before remote jobs and the rest of the compute work. Settings of a place to run may be shared in a project; credentials are not, and each member brings their own.
 - **JupyterHub** (2026-12-28): users reach their own servers on a hub, also where no MCP server is installed, and can start and stop them. It is one of the places to run in Experiments. Hosting a hub is out of scope.
 - **Experiments** (2026-12-27): a skill and a tool, enabled in chosen projects.
+- **Chat or Agent in the message box** (2027-01-01): part of this overhaul, like the chat tied to a folder, with the place where the agent runs below the message box.
+- **Project artifacts** (2027-01-01): an artifact belongs to the user and lives in the project, and chats refer to it. To be reviewed together with this overhaul.
+- **What comes first** (2027-01-01): Cerea 0.109.0, then sub-chats ([ADR 0174](../docs/adr/0174-chats-hand-work-to-agents.md#sub-chats)), then this overhaul and project artifacts.
+- **A deep research mode** (2027-01-01): the owner doubts it. It would be another knob, chats already have to-dos and progress, and an assistant can do it when asked. Not planned, and not ruled out.
 - **LaTeX** (2026-12-27): a real artifact with code and preview, rendered by the LaTeX on the user's computer. No Overleaf integration in Cerea.
 - **A project is a chat concept and has no folder** (2026-12-27). Bringing chat and coding agents together is the real difficulty.
 
@@ -112,4 +120,4 @@ Used strictly on this page and in the four ADRs. Those marked (new) do not exist
 
 - A link between a workspace and a project ([ADR 0118](../docs/adr/0118-project-context-for-agents.md), parked). It is question 1 of ADR 0179.
 
-**Direction accepted (owner, 2026-12-28 and 2026-12-30), not approved for building:** a chat can start other chats as sub-chats, one level deep, in place of helpers and background tasks. Users who want one main chat for a project work from one, and the others keep a flat list, so there is no entry point to choose. See [ADR 0174](../docs/adr/0174-chats-hand-work-to-agents.md#sub-chats).
+**Direction accepted (owner, 2026-12-28 and 2026-12-30), building approved on 2027-01-01, before this overhaul:** a chat can start other chats as sub-chats, one level deep, in place of helpers and background tasks. Users who want one main chat for a project work from one, and the others keep a flat list, so there is no entry point to choose. See [ADR 0174](../docs/adr/0174-chats-hand-work-to-agents.md#sub-chats).
