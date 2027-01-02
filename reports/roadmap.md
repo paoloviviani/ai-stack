@@ -49,7 +49,7 @@ Reviewed together, and not approved for building yet.
 - **Cost reconciliation.** The owner wants one general approach for all providers; the ADR is an earlier proposal.
   [ADR 0140](../docs/adr/0140-provider-bill-reconciliation.md) · [C295](backlog.md#1-owner-decisions)
 - **Global search panel.** In the left panel, under All chats: searches the text of all chats, in projects and outside them, and artifact titles. The search box on the All chats page would then likely go; the owner decides when this is built.
-  No ADR yet · [C496](backlog.md#2-cerea-chat)
+  No ADR yet · [C498](backlog.md#2-cerea-chat)
 
 ## Trail
 
