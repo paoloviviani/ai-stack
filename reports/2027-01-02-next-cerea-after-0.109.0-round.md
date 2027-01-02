@@ -1,7 +1,7 @@
 # Test round: the Cerea after 0.109.0
 
 - **Date:** 2027-01-02.
-- **Status:** tested, not released. **One fault must be fixed first** (a model that leaves the gateway, below). The real-machine part is half done: see its section. The release waits for the owner's go.
+- **Status:** tested, not released. **One fault should be fixed first** (a terminal turn that goes missing, below), and PR #1021 merged. The real-machine part is half done: see its section. The release waits for the owner's go.
 - **Tested commit:** main `93ca677ef` (PRs #1010 to #1018 after 0.109.0), with Pystino `b98f8d54`. PR #1019 (sub-chats) is not in it.
 - **Where:** a cloud machine (Linux x64) with the real images of the deploy kit, real opencode 2.6.0, goose 1.63.0, Mistral Vibe 3.2.9 and Claude Code 2.1.358 with its adapter 0.120.1. **Every model was a stand-in**, and Claude Code was not signed in.
 
@@ -10,7 +10,9 @@
 | Fault | State |
 |---|---|
 | **A notice about "auto mode"** began the first reply of every new session on Cerea's settings. | Fixed in PR #1021. Tried at `ec88f8c14`: gone, on both kinds of settings. |
-| **A model that leaves the gateway.** If it was first in the list when galopin started, every new session on Cerea's settings then fails until galopin restarts, whichever model it was given. Claude Code names the missing model and turns to `claude-opus-5-5`. The gateway refused that; nothing went to the user's own address or key. Seen in two starts of galopin. | **Open.** To recheck, also with a gateway that does offer `claude-opus-5-5`. |
+| **A model that leaves the gateway.** If it was first in the list when galopin started, every new session on Cerea's settings then failed until galopin restarted, whichever model it was given. Claude Code named the missing model and turned to `claude-opus-5-5`. Seen in two starts of galopin. | Fixed in PR #1021. Tried at `f8d7074ab`: new and older sessions stay on their own model, also where the gateway offers `claude-opus-5-5`. A session on the missing model is refused, and nothing is sent. |
+| **A turn made in the terminal goes missing.** Open a session in Cerea, continue it with `claude --resume <id>`, close the terminal, go back to Cerea: the terminal's turn is not shown, and the model does not get it with the next message. It stays only in the session's file. Seen on both kinds of settings, also after 80 seconds idle. A session not opened in Cerea since galopin started is right. | **Open.** The docs promise the opposite. |
+| **A terminal session changes model.** Started in a terminal on a model the gateway has, it continues in Cerea on the first model of the list, which can cost more. | **Open**, small. |
 | **Wrong dates.** A streaming reply had the date 0001-01-01 in the API. Older than this release. | Fixed in PR #1021. Tried: right on Claude Code and goose. |
 
 ## Verified
@@ -25,6 +27,8 @@
 | **Old galopin with the new Cerea** | **Passed**: history, schedules, Auto with its threshold. |
 | **Claude Code on Cerea's settings** | **Passed apart from the faults above.** Ask shows a card. Auto ran a command at 90% and asked at 55%. Every request went through the gateway on the session's model and was counted for the user. |
 | **Claude Code on the user's own settings** | **Passed.** Requests go to the user's own address with their own key, never to the gateway. With `defaultMode` set to `default` a card comes. |
+| **Changing the model while a subagent runs** (PR #1021) | **Passed.** The session goes on with the new model; the subagent finishes on the one before. |
+| **`galopin launch claude`** in a folder Cerea lists (PR #1021) | **Passed** on three models. The sessions are listed in Cerea. |
 | **"Allow models outside Pystino" turned off and on** | **Passed.** Off: nothing more reached the user's address; the sessions ran on the gateway. On: the own settings came back once the agent was idle. |
 | **The user's Claude files** | **Passed.** `~/.claude/settings.json` unchanged at the end. The sessions are in `~/.claude/projects`. |
 | **galopin's own Claude Code tests** | **23 passed**, none failed or skipped. |
@@ -79,6 +83,7 @@ On `93ca677ef` the finished jobs of the `ci`, `kit` and `goose` runs were green 
 ## Risks
 
 - **Claude Code can use the user's own plan.** Where models outside Pystino are allowed and the computer was paired for the user's own models, Claude Code starts on the user's own settings when it is first found. It then follows its own rules, and without a `defaultMode` it starts in its own auto mode, which does not ask about every command.
+- **A short gap in the model check** (PR #1021, known to its author, not tried here): for up to a minute after a user types `/model`, a request on another model of the gateway's list would pass.
 - **Allow in a schedule runs commands with nobody asked.** It is a choice the user makes; old schedules do not get it.
 - **Disk space:** files kept three times as long.
 - **Claude Code and its adapter change often.** Both faults above come from how they behave today.
