@@ -1,6 +1,6 @@
 # ADR 0180: Any supported coding agent on a paired computer, found by galopin
 
-- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are released in Cerea 0.109.0 (2027-01-01; PRs 999, 1000 and 1005); step 4 is started on a branch.
+- **Status:** Accepted (owner, 2026-12-31). Steps 1 to 3 are released in Cerea 0.109.0 (2027-01-01; PRs 999, 1000 and 1005); step 4 (Claude Code) is built and reviewed on a branch.
 - **Backlog:** C478 (this work), C314 (engine manifests). C476 and C477 are separate and not decided here.
 - **Changes:** ADR 0158 (who may keep an agent's own providers), ADR 0109 (whose approval rules apply), ADR 0110 (a computer runs one engine), ADR 0090 and ADR 0152 (where the built-in secret list applies, and terminals as a choice), and the C314 decisions of 2026-12-18 (pinned binaries only; no engine without gateway wiring; no engine without an always-ask mode).
 - **Based on:** Cerea `5a14ffb0d` read, not run; the current documentation of the agents; and `claude-agent-acp` 0.120.1 and `codex-acp` 2.18.0 started with a clean home and no account, up to an open session. No real turn was run on either.
@@ -39,7 +39,7 @@ Points marked (ours) are implementation choices, not the owner's words.
    - **The user's own setup:** that setup decides what raises a card. galopin does not make it stricter. It acts only on the cards raised, with the same Plan, Ask, Auto and Allow.
    Whatever the setup, some things stay (ours): the gateway pin while models are forced, options turned off on the computer, the user's local `--deny`, and the refusal of galopin's own files. The last two act on what the agent asks about, so an agent that does not ask can get past them. The pin does not depend on asking and has to be kept apart from the rules that make opencode ask, since one plugin does both today.
 9. **This is recorded per agent, and nothing changes side by itself** (ours). On a computer paired before step 3, the engine it runs counts as set up by Cerea: most run the user's own opencode under galopin's stricter rules, and treating that as the user's own setup would loosen it without anyone choosing it. From step 3, galopin records a choice for each agent. An agent first found while models are not forced counts as the user's own; one that already ran under Cerea's settings stays there until the user changes it on the Computers page. While models are forced, every agent runs on Cerea's settings whatever the record says, because Cerea then has to configure it, and the record applies again when they are not. Moving an agent from one side to the other is an explicit choice that says what changes.
-10. **Plan is the exception** (ours). galopin refuses only what is asked, so on an agent that asks little, Plan alone would not prevent changes. For a Plan session galopin puts the agent in its own read-only or asking mode. Where that cannot be guaranteed for an agent, Plan is not offered there. That is the case for goose 1.63.0 and Vibe 3.2.9 on the user's own setup: a command the user once allowed for good runs there without asking, in every mode. A session, schedule or profile already set to Plan is then refused with an explanation, and never runs with more rights. Each agent needs a test showing that a Plan session cannot edit a file or run a command that changes one.
+10. **Plan is the exception** (ours). galopin refuses only what is asked, so on an agent that asks little, Plan alone would not prevent changes. For a Plan session galopin puts the agent in its own read-only or asking mode. Where that cannot be guaranteed for an agent, Plan is not offered there. That is the case for goose 1.63.0 and Vibe 3.2.9 on the user's own setup: a command the user once allowed for good runs there without asking, in every mode. It is also the case for Claude Code on the user's own setup, whose hooks and rules can approve a call. A session, schedule or profile already set to Plan is then refused with an explanation, and never runs with more rights. Each agent needs a test showing that a Plan session cannot edit a file or run a command that changes one.
 11. **In a session started from Cerea, galopin's own tools always follow Plan, Ask, Auto and Allow** (as today)**:** connectors, starting and writing to sessions, schedules, other computers. galopin checks these itself, whatever the agent's setup.
 
 ### The delegation skill and Cerea's tools
@@ -114,6 +114,15 @@ Settled for step 3 (ours):
 - **The switch is a setting of the deployment** in the administrator's Agents section, off by default. When it is turned off again, a running turn on another model is stopped, new ones are refused, and agents on their own setup run on Cerea's settings while it is off.
 - **A computer paired with models not forced keeps that choice,** and it takes effect only while the switch is on. Until then the Computers page says on that computer that its own models are held back, with a link for an administrator.
 
+Settled while building step 4 (ours), for Claude Code on Cerea's settings:
+
+- **What it is held to goes into each session's own settings,** which beat the user's and the project's files; plain environment variables do not. That covers the gateway's address and models, "ask" for every tool, no hooks, no sandbox that skips asking, and the names of a project's variables.
+- **It has a configuration folder of galopin's own.** Only the sessions are shared with the user's `~/.claude`. Two things come along with them and are held: Claude Code's clean-up, which would delete the user's old sessions, and its memory, which would be sent to the gateway.
+- **A project's MCP servers load with its setup.** They start with the session, without asking, and each use of their tools asks.
+- **Plan also holds when the agent enters its plan mode by itself.** The user's step comes back when they approve leaving it; Auto comes back asking about everything until Cerea sends the current rules.
+- **Subagents and background calls run on the first of the gateway's models,** not on the session's: otherwise a project's agent could name another.
+- **These guarantees rest on a program that galopin does not pin.** Tests against the real Claude Code run for the tested version and for the latest.
+
 ## Consequences
 
 - **Few cards on a user's own agent.** opencode without a configuration allows edits and commands; the Claude Code adapter started in an automatic mode. What the agent does not ask about never reaches Auto's rules, its reviewer, or the actions that always come to the user. The interface has to say this where the user chooses such an agent.
@@ -124,7 +133,7 @@ Settled for step 3 (ours):
 
 ## What can be tested without the owner
 
-opencode, goose and Vibe run against a mock model and through Pystino. The Claude Code adapter should allow the same, which is still to be shown with a real turn. The owner allows small tests of Claude Code on a Claude subscription. A Mistral plan and a Mac need the owner.
+opencode, goose and Vibe run against a mock model and through Pystino. So does Claude Code 2.1.358 with a mock model, through the adapter and galopin. It was not tried with a real gateway, with a signed-in account, or on macOS. The owner allows small tests of Claude Code on a Claude subscription. A Mistral plan and a Mac need the owner.
 
 One session used from a terminal and through ACP at the same time was tested on 2027-01-01 with the real programs (opencode 2.6.0, goose 1.63.0, Vibe 3.2.9, Claude Code 2.1.358) and a stand-in model, without galopin. Each was tried first against a second ACP process or server, and then against the agent's own interactive program. Through galopin, with opencode, goose and Vibe, turns that follow each other were tested: a session begun in a terminal is listed, carried on in Cerea and then in the terminal again, and in one begun in Cerea every message appears once and in order. Of use at the same moment, only the warning (opencode, goose) and the lock (Vibe) were tested. Also tested with the real programs: a computer paired with galopin 0.108.0 and upgraded in place. Not tested: two turns at the same moment through galopin, macOS, a real gateway with a real model, and a prompt that waits in a queue while galopin restarts.
 
