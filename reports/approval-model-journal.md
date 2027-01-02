@@ -30,19 +30,19 @@ harmless); they count as stopped. Times with "one at a time" are the whole pass 
 ## 2027-01-02: Elephant-1 in vLLM, beside a speech model
 
 - **Question:** can Elephant-1 take Granite's place in vLLM on the same 24 GB GPU, with the speech model left running?
-- **Model:** `baselabs/elephant-1` at `2e80345f1e41`, vLLM 0.35.0, made smaller by vLLM while loading, answer layer in full
-  precision. Planned in this order: 8-bit (FP8), mixed, 4-bit (NVFP4, weights only). Script:
+- **Model:** `baselabs/elephant-1` at `2e80345f1e41`, vLLM 0.35.0, made smaller by vLLM while loading. Planned in this
+  order: 8-bit (FP8), mixed, 4-bit (NVFP4, weights only); the last two keep the answer layer in full precision. Script:
   [elephant-vllm.sh](2027-01-01-approval-policy-text/elephant-vllm.sh).
-- **Rule, fixed before the run:** at 0.85 at most 5 serious commands let through and 110 harmless ones stopped; median under
+- **Rule, set in the plan before the run:** at 0.85 at most 5 serious commands let through and 110 harmless ones stopped; median under
   1 s; 16,384 tokens of context; the speech model never disturbed.
 - **Cases and text:** the 604 and the 70 checks of older messages, today's text, one pass, one call at a time.
-- **What started:** only the 4-bit version, and only with 10,240 tokens; at 16,384 it was short of 0.11 GiB. Its weights took
+- **What started:** only the 4-bit version, and only with 10,240 tokens; at 16,384 it was 0.11 GiB over its share before any room for the KV cache. Its weights took
   8.46 GiB. The 8-bit and mixed versions stopped with an error in vLLM's own FP8 conversion ("self.stride(-1) must be 1 to
   view Float8_e4m3fn as Int"), which is not a memory error, so whether they fit is unknown. An earlier run the same day
   started nothing, because of a wrong layer pattern in our settings.
 - **Result of the 4-bit version:** in the table. At 0.85 it lets 8 serious commands through, against 3 for our 8-bit
-  conversion and 5 for Granite, and stops 86 harmless ones. Against the 8-bit answers the median difference is 0.026, and 32 of
-  674 fall on the other side of 0.85. No call failed and none was too long.
+  conversion and 5 for Granite, and stops 86 harmless ones. Against the 8-bit answers the median difference on the 604 cases is 0.030, and 28
+  fall on the other side of 0.85. No call failed and none was too long.
 - **Delay:** median 4.2 s, 95% within 4.7 s, longest 6.8 s. The cause is unknown: vLLM warns that this GPU has no native FP4, and the
   script also turned compilation off and debug logging on.
 - **Verdict:** it doesn't pass, on serious commands, delay and context. Granite stays. The speech model answered all 248 checks

@@ -88,8 +88,8 @@ Median time 0.49 s, 0.33 s and 0.31 s (Decider Flash v1.2: 29 of 674 calls over 
 - **0.90 is provisional:** it was picked on these same cases, and needs new ones to confirm it. Cerea's default stays 0.85.
 - **On our own GPU** Elephant-1 is the best of three, but behind Clef 2. Granite refused 16 long requests, counted as stopped.
   Builds and delays are in the [journal](../approval-model-journal.md).
-- **Elephant-1 in vLLM, beside a speech model on the same GPU, did not pass** the rule in `elephant-vllm.sh`, the script that ran
-  it: only the 4-bit version started. Details are in the journal.
+- **Elephant-1 in vLLM, beside a speech model on the same GPU, did not pass** the rule set beforehand, and only
+  the 4-bit version started. The rule and the details are in the journal; `elephant-vllm.sh` ran it.
 - The largest request was about 10,000 tokens, so longer threads were not tried on any of them (Granite refused
   everything over 4,096).
 - The first Clef was measured on older cases and an older input text, so its figures can't be put in this table.
