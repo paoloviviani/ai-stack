@@ -149,3 +149,13 @@ For the talk on Auto's whole design. Nothing is built or tested before it.
 This gives a form to the idea of standing rules in the note above. It goes further than today's line on earlier approvals (ADR 0156), which covers the same command in the same session and folder, version numbers aside.
 
 **Sources:** [runok](https://github.com/fohte/runok) (MIT): a refusal says why and what to do instead, and the strictest part of a command decides. [Agent Approval Protocol](https://github.com/agentapprovalprotocol/agentapprovalprotocol) (Apache-2.0): a yes is valid once and for a limited time, and "expired" is kept apart from "denied", which also fits ADR 0181. We borrow ideas, not code.
+
+## Amendment 2027-01-02: schedules can be on Allow (owner)
+
+A coding agent's schedule offers Allow too. Until now a schedule's loosest step was Auto, so that an unattended run was never handed off; the owner needs runs that finish with nobody there.
+
+- **Stored apart.** A schedule's `permissionMode: "allow"` keeps meaning Auto. Allow is a second field, `step: "allow"`, so no schedule from before gets looser, and an older Cerea or app reads it as Auto.
+- **A reused session keeps its own step** (`step: "session"`) unless the user picks another for the schedule. That one holds for the run, and the session's own step and agent mode come back when it ends. What the user changes meanwhile stays.
+- **Agents are still held to their own step.** They cannot set Allow for new sessions, nor give a prompt to a schedule that may run looser than they do.
+
+[Cerea #1016](https://github.com/paoloviviani/Cerea/pull/1016), backlog C491.

@@ -71,7 +71,7 @@ Rule 5 is an instruction, not a barrier. A model can ignore it, and the second r
 ### Where it applies
 
 16. **Sub-agents** follow the main session, as their permissions already do. The no goes to the sub-agent that asked.
-17. **Schedules on Auto** follow the same rules. A run no longer waits for days, which today also makes the following runs skip. A schedule cannot be set to Allow today, and moves a session it reuses from Allow to Auto: backlog C491, separate from this ADR.
+17. **Schedules on Auto** follow the same rules. A run no longer waits for days, which today also makes the following runs skip. A schedule on Allow, or on its session's own step, is separate from this ADR (backlog C491).
 18. **A chat that started the session** is told how many steps were refused when the session ends.
 19. **Chats themselves do not change.** Their scheduled runs already refuse what would need a card.
 20. **Web and Mac app alike**, through `/api/v3`.
