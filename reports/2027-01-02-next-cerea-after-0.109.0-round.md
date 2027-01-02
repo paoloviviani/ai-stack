@@ -1,7 +1,7 @@
 # Test round: the Cerea after 0.109.0
 
 - **Date:** 2027-01-02.
-- **Status:** tested, not released. The Claude Code faults found in this round are fixed: PR #1021 is merged (`52174a731`), **PR #1022 is tested at `e80c7d36d` and not merged yet**. The real-machine part passed; what PR #1022 changes still has to run there. The release waits for the owner's go.
+- **Status:** tested, not released. The Claude Code faults found in this round are fixed: PR #1021 is merged (`52174a731`), PR #1022 passed here and on the real machine at `e80c7d36d`, and merges when its checks are green. **One new fault holds the release**: a late answer to a question of Claude Code never reaches the model (below). The release waits for the owner's go.
 - **Tested commit:** main `93ca677ef` (PRs #1010 to #1018 after 0.109.0), with Pystino `b98f8d54`. PR #1019 (sub-chats) is not in it. PRs #1021 and #1022 were tested as a new galopin on that stack, not as a whole new round.
 - **Where:** a cloud machine (Linux x64) with the real images of the deploy kit, real opencode 2.6.0, goose 1.63.0, Mistral Vibe 3.2.9 and Claude Code 2.1.358 with its adapter 0.120.1. **Every model was a stand-in**, and Claude Code was not signed in.
 
@@ -13,7 +13,9 @@
 | **A model that leaves the gateway.** If it was first in the list when galopin started, every new session on Cerea's settings then failed until galopin restarted, whichever model it was given. Claude Code named the missing model and turned to `claude-opus-5-5`. Seen in two starts of galopin. | Fixed in PR #1021. Tried at `f8d7074ab`: new and older sessions stay on their own model, also where the gateway offers `claude-opus-5-5`. A session on the missing model is refused, and nothing is sent. |
 | **A turn made in the terminal goes missing.** Open a session in Cerea, continue it with `claude --resume <id>`, close the terminal, go back to Cerea: the terminal's turn is not shown, and the model does not get it with the next message. It stays only in the session's file. Seen on both kinds of settings, also after 80 seconds idle. A session not opened in Cerea since galopin started is right. | Fixed in PR #1022. Tried: the turn is shown and the model gets it with the next message, on both kinds of settings, also after a galopin restart. |
 | **A terminal session changes model.** Started in a terminal on a model the gateway has, it continues in Cerea on the first model of the list, which can cost more. | Fixed in PR #1022. Tried: it goes on with its own model. If the gateway no longer has that model, nothing is sent and the notice names it; after choosing another the session goes on with its history. |
-| **Tool search loops on the self-hosted model.** On Cerea's settings Claude Code searched for its tools 11 times, over 10 requests of up to 52,000 tokens: the results look empty to the model. Found on the real machine. | Fixed in PR #1022: tool search is off on Cerea's settings. Tried with the stand-in: no search tool, all 43 tools in the request. **Not run yet on the real model.** |
+| **Tool search loops on the self-hosted model.** On Cerea's settings Claude Code searched for its tools 11 times, over 10 requests of up to about 26,000 tokens (first reported as 52,000, because Pystino counted cached tokens twice): the results look empty to the model. Found on the real machine. | Fixed in PR #1022: tool search is off on Cerea's settings. Tried with the stand-in: no search tool, all 43 tools in the request. On the real model: no search and no loop. |
+| **A late answer is lost.** Claude Code's question to the user (`ask_user`) times out after 60 seconds. A later answer shows "Answered" but never reaches the model. Found on the real machine, on Cerea's settings; not tried on own settings. | **Open. Holds the release.** |
+| **A finished plan has no card.** When Claude Code leaves Plan, the request is refused without a card and the plan is not shown to the user. Found on the real machine. | **Open**, smaller. |
 | **Wrong dates.** A streaming reply had the date 0001-01-01 in the API. Older than this release. | Fixed in PR #1021. Tried: right on Claude Code and goose. |
 
 ## Verified
@@ -32,7 +34,7 @@
 | **`galopin launch claude`** in a folder Cerea lists (PR #1021) | **Passed** on three models. The sessions are listed in Cerea. |
 | **goose and Vibe, a turn in the terminal between two in Cerea** | **Passed**, also with PR #1022. Shown in Cerea, and the model gets it. Vibe refuses the terminal until Cerea lets go of the session, about a minute after its last use. |
 | **"Allow models outside Pystino" turned off and on** | **Passed.** Off: nothing more reached the user's address; the sessions ran on the gateway. On: the own settings came back once the agent was idle. |
-| **Plan in Claude Code** (PR #1022) | **Passed.** The plan is written and shown, the turn ends, nothing else is changed. After switching to Ask a change gets its card and runs. |
+| **Plan in Claude Code** (PR #1022) | **Passed apart from the missing card** in the table of faults. The turn ends and nothing is changed. After switching to Ask a change gets its card and runs. The plan's text is in the session's data here; the page was not looked at. |
 | **Terminal and Cerea at the same time, in one Claude Code session** (PR #1022) | **As intended.** The next message is held once with a notice, then accepted. Of the two turns one is left out of the conversation: here the terminal's. |
 | **An approval Claude Code asks for by itself, after a terminal turn** (PR #1022) | **Passed.** A new message is held until the card is answered. |
 | **The user's Claude files** | **Passed.** `~/.claude/settings.json` unchanged at the end. The sessions are in `~/.claude/projects`. |
@@ -62,7 +64,10 @@ Run on 2027-01-02 by a separate session, on a scratch stack built from the same 
 | **Part C**, Claude Code on Cerea's settings with the real model | **Passed** (C1 to C4), with galopin from PR #1021 at `f8d7074ab`. But see tool search in the table of faults. |
 | **B2 again**, on opencode 2.6.0 | **Passed.** |
 | **Part E**, clean-up | **Passed.** The user's `settings.json` is unchanged and all older session files are there. |
-| **A subagent and a web page**, Claude Code on Cerea's settings | **Not run yet.** |
+| **PR #1022** at `e80c7d36d`: terminal and back, on both kinds of settings | **Passed.** |
+| **PR #1022**: a terminal session's model | **Passed.** It is kept, and a missing one is named with nothing sent. |
+| **PR #1022**: Plan asked three times to create a file, on the real model | **Passed.** No file, no tool search, no loop. |
+| **A subagent and a web page**, Claude Code on Cerea's settings | **Passed**, one of each. |
 
 Also found there, not checked against 0.109.0 by that session:
 
@@ -82,7 +87,7 @@ On `93ca677ef` the finished jobs of the `ci`, `kit` and `goose` runs were green 
 
 ## Not verified
 
-- On the real model: a subagent and a web page in Claude Code on Cerea's settings, and Claude Code without tool search (PR #1022).
+- On the real machine: the terminal and Cerea working at the same time, and background commands during a terminal turn. Both were tried here with the stand-in only.
 - The new button text "Add Cerea's tools in the terminal" was read in the code, not looked at in a browser here. The browser tests of PR #1022 check it.
 - galopin on macOS and on Windows, `galopin service restart` on macOS, galopin in Docker, Safari, a phone.
 - Claude Code as a computer's default agent. Undo, fork and steering, which it does not support.
@@ -94,7 +99,7 @@ On `93ca677ef` the finished jobs of the `ci`, `kit` and `goose` runs were green 
 - **Claude Code can use the user's own plan.** Where models outside Pystino are allowed and the computer was paired for the user's own models, Claude Code starts on the user's own settings when it is first found. It then follows its own rules, and without a `defaultMode` it starts in its own auto mode, which does not ask about every command.
 - **A short gap in the model check** (PR #1021, known to its author, not tried here): for up to a minute after a user types `/model`, a request on another model of the gateway's list would pass.
 - **Allow in a schedule runs commands with nobody asked.** It is a choice the user makes; old schedules do not get it.
-- **Larger requests in Claude Code on Cerea's settings:** every tool now goes with each request, about 93 KB by its author's measure. A model with a small context window has less room left.
+- **Larger requests in Claude Code on Cerea's settings:** every tool now goes with each request, about 93 KB by its author's measure. On the real machine a first request went from about 12,600 to 27,200 tokens, and the self-hosted model handled it. A model with a small context window has less room left.
 - **One of two turns can drop out** when a user works in the terminal and in Cerea at the same moment in one Claude Code session. Cerea says so before it sends the next message.
 - **Disk space:** files kept three times as long.
 - **Claude Code and its adapter change often.** The faults above come from how they behave today.

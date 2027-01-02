@@ -1,7 +1,7 @@
 # Test round: the Pystino after 0.53.0
 
 - **Date:** 2027-01-02.
-- **Status:** tested, not released. The release waits for the owner's go.
+- **Status:** tested, not released. **One fault holds the release**: cached tokens are counted twice on `/v1/messages` (below). It needs a new commit and a recheck of accounting, costs and quotas. The release also waits for the owner's go.
 - **Tested commit:** main `b98f8d54` (PRs #186 and #187 after 0.53.0), its CI green.
 - **Where:** a cloud machine with the real images of the deploy kit, first under Cerea 0.109.0, then under the next Cerea (`93ca677ef`). Models were stand-ins. The public model and price lists of Ollama, Chutes, LiteLLM and models.dev were the real ones.
 
@@ -14,9 +14,13 @@
 | **Ollama Cloud as a built-in provider** | **Passed, without a real key.** A wrong key is refused with a message that says where to check it. Discovery on the real list: 31 models, all with a context window, 22 that take pictures, two Clef models recognised as decision models. |
 | **Fill missing prices** | **Passed.** For those 31 models: "Both" fills 28, models.dev alone 28, LiteLLM alone 7. "Both" was the higher of the two prices every time, for input, output and cached input. beam, clef-2 and clef:27b stay without a price, as documented. |
 | **Import** | **Passed.** A model with a public price is imported with it. beam is refused until a price is typed. |
-| **Recorded cost** | **Passed.** One chat of 50 tokens in and 5 out, through the Ollama type pointed at a stand-in, was recorded at exactly tokens times price. |
+| **Recorded cost** | **Passed.** One chat of 50 tokens in and 5 out, none of them cached, through the Ollama type pointed at a stand-in, was recorded at exactly tokens times price. |
 | **A provider from a file** | **Passed.** The Chutes example of the docs on the real list: 42 models, all with price and context window. |
 | **Console** | **Add provider** shows **Ollama Cloud (OpenAI-compatible)** and, for the file, the group **From your files**. |
+
+## Fault to fix before the release
+
+- **Cached tokens are counted twice on `/v1/messages`.** The same prompt of 3,037 tokens is recorded as 6,074 once it is cached. `/v1/chat/completions` is right. Released 0.53.0 does the same. Found on the real machine by a separate session, and missed here: the stand-in models never reported cached tokens. **Open.**
 
 ## Small faults found, none stops the release
 
