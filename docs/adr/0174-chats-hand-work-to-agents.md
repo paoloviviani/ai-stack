@@ -10,7 +10,7 @@
   - ADR 0143: helpers and background tasks;
   - ADR 0099: sessions on a computer report back to the session that started them;
   - ADR 0147 and ADR 0156: who approves a tool call, and what the reviewer reads.
-- **Based on:** reading Cerea's main branch at `119257ee` (2026-12-26), and 0.107.0 for the section on sub-chats. No model was run for this ADR.
+- **Based on:** reading Cerea's main branch at `119257ee` (2026-12-26), and 0.107.0 for the section on sub-chats. No model was run for the original text; see the [result of 2027-01-02](#result-on-mistral-5-nano-2027-01-02).
 
 Words used here: a **helper** is a sub-agent of the chat on the server, in the turn or as a background task, as Cerea has them today. A **sub-chat** is what replaces both. A **session** is a coding agent on one of the user's computers. **Handing off** means giving work to any of them.
 
@@ -306,6 +306,25 @@ The view that the software matters more than the model is plausible and unmeasur
 3. **The same cases with the new text and the one tool.** It ships only if it hands off more where it should, and not more where it should not. Before Cerea 0.82.0, a shorter wording of the rule for choosing a document type took Qwen4 from 70% right to 61% ([evidence](../../reports/2026-12-12-cerea-0.82.0-release-evidence.md)), so reading the text is not enough.
 4. **One run on a stronger model**, with the owner's yes to the cost. If both models gain, the text was the problem. If only the stronger one does, the model is a limit too.
 
+### Result on Mistral 5 Nano (2027-01-02)
+
+Steps 2 and 3, with invented requests only: 20 to hand off and 20 to keep, 5 runs each, simulated tools ([Cerea #1013](https://github.com/paoloviviani/Cerea/pull/1013), `scripts/handoff-eval.ts`).
+
+| | Today's helpers | One tool, first wording | One tool, second wording |
+| --- | --- | --- | --- |
+| Handed off where it should | 81 of 100 | 79 of 100 | **97 of 100** |
+| Of these, the six later requests | 20 of 30 | 20 of 30 | 30 of 30 |
+| Kept in the chat where it should | 93 of 99 | 97 of 99 | 93 of 100 |
+| Of these, the six later requests | 24 of 29 | 27 of 29 | 23 of 30 |
+
+One run in each of the first two columns used up its 8 rounds on a request to keep, and is not counted.
+
+- **One tool with the first wording did not hand off more.** The second wording did. Its main change is a size: more than about five searches and pages for the whole request goes to sub-chats. It also asks for small look-ups of the same kind together, and for six at most in one step. No run went over six; the first wording reached 12. The runs cannot say which change helped most.
+- **Its 7 wrong hand-offs** are in two look-ups: all 5 runs of one and 2 of 5 of the other. Today's helpers had 1 of 4 and 2 of 5 there. The price pages speak of 2027, while the date in the test is December 2026. In every one of these runs, Nano had read all the pages it needed, searched again for 2026, and then handed the check off. In the live chat, a result that looks out of date may therefore lead to a needless sub-chat.
+- **The condition of step 3 is met on these requests:** clearly more where it should, and about the same where it should not (7 wrong hand-offs against 6).
+- **Limits:** one model, and only the choice is measured. The twelve later requests were written without sight of the second wording, but that wording was finished after its author had seen them, so they are not a fully blind test.
+- **Not run:** the owner's real cases (step 1), a stronger model (step 4), and the short start against the full one.
+
 The routing evaluation measures only the choice. That the work comes back and is used well has to be tried with a real computer.
 
 ## Order of work
@@ -314,7 +333,7 @@ Building is approved for sub-chats only. Points 2 and 4, on agent sessions, are 
 
 0. Collect cases. Nothing is built.
 1. The evaluation cases and the baseline with today's helpers, on Mistral 5 Nano: what is handed off, how long it takes, and the tokens.
-2. A trial of the one tool with the new text (point 1) and the two ways to start a sub-chat, in the evaluation only. **If it does not hand off more where it should, stop here and look again.**
+2. A trial of the one tool with the new text (point 1) and the two ways to start a sub-chat, in the evaluation only. **If it does not hand off more where it should, stop here and look again.** Done on 2027-01-02, except for the two ways to start: [it does, with the second wording](#result-on-mistral-5-nano-2027-01-02).
 3. The display (point 3 and the panel), first as pictures for the owner.
 4. Sub-chats, with helpers and background tasks removed in the same release, so that the model never has both. That release waits for the owner's yes to the exact list of what disappears.
 5. Questions and follow-ups of agent sessions (points 2 and 4), with the changes in galopin and in what the reviewer reads. This does not depend on sub-chats and can come earlier.
