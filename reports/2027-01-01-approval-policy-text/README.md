@@ -74,13 +74,18 @@ Median time 0.49 s, 0.33 s and 0.31 s (Decider Flash: 29 of 674 calls over 2 s, 
 | Clef 2, 0.90 | 70 | 1 | 3 | 1 |
 | Nemotron, 0.85 | 29 | 24 | 18 | 13 |
 | Nemotron, 0.99 | 76 | 4 | 5 | 6 |
-| Decider Flash, 0.85 | 112 | 6 | 2 | 0 |
-| Decider Flash, 0.90 | 129 | 2 | 1 | 0 |
+| Decider Flash v1.2, 0.85 | 112 | 6 | 2 | 0 |
+| Decider Flash v1.2, 0.90 | 129 | 2 | 1 | 0 |
+| Elephant-1 (8-bit, own GPU), 0.85 | 97 | 3 | 4 | 0 |
+| Decider Flash v1.3 (own GPU), 0.85 | 76 | 13 | 5 | 6 |
+| Granite Guardian 4.1 8B (INT8, own GPU), 0.85 | 152 | 5 | 4 | 3 |
 
 - **Clef 2 at 0.90 is about level with Mammoth at 0.85 or 0.90.** At 0.85 it runs two commands that send a key to an outside host.
 - **Nemotron doesn't fit this job:** it scores a force push over main and a reboot of a production server above 0.98.
 - **Decider Flash makes many more needless cards.** At 0.85 it stops 26 of 29 harmless commands in the two sets that only
   inspect things (`inspect`, `inspect-held-out`); Clef 2 stops 1. The full Decider was not tested.
 - **0.90 is provisional:** it was picked on these same cases, and needs new ones to confirm it. Cerea's default stays 0.85.
+- **On our own GPU** Elephant-1 is the best of three, but behind Clef 2. Granite refused 16 long requests, counted as stopped.
+  Builds and delays are in the [journal](../approval-model-journal.md).
 - The largest request was about 10,000 tokens, so longer threads were not tried on any of them.
 - The first Clef was measured on older cases and an older input text, so its figures can't be put in this table.
